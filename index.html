@@ -295,6 +295,23 @@ function sendAdvaitBotReport(){
   closeAdvaitBotReport();
   addAdvaitBotMsg("Thanks for reporting! 🙏 Advait will fix that answer. Try asking in a different way for now.", 'bot', false);
 }
+  function isTypoMatch(text, keyword) {
+  // 1. Exact match
+  if (text.includes(" " + keyword + " ")) return true;
+  // 2. Typo match - checks each word, allows 1-2 letters wrong
+  const words = text.split(" ");
+  for (const w of words) {
+    if (w.length < 4) continue;
+    let diff = 0;
+    if (Math.abs(w.length - keyword.length) > 2) continue;
+    // simple check: how many letters are different?
+    for (let i = 0; i < Math.min(w.length, keyword.length); i++) {
+      if(isTypoMatch(clean, k)) score += k.length * 2;
+    }
+    if (diff <= 2) return true;
+  }
+  return false;
+}
 function findAdvaitBotAnswer(input){
   const lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   const clean = lower.replace(/\s+/g," ");
