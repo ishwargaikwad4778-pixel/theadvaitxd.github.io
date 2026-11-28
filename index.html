@@ -306,8 +306,9 @@ function sendAdvaitBotReport(){
     // Also if word is inside keyword or vice versa
     if (keyword.includes(w) || w.includes(keyword)) return true;
   }
-  return false;
 }
+ return false;
+ }
 function findAdvaitBotAnswer(input){
   const lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   const clean = lower.replace(/\s+/g," ");
