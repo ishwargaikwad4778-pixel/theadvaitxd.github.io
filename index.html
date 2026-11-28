@@ -116,17 +116,34 @@
     siteLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{siteLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
-  <!-- ================= ADVAITBOT v13 - DIRECT DISCORD ================= -->
+  <!-- ================= ADVAITBOT v14 - REPORT + RESIZABLE ================= -->
 <style>
 #advaitbot-btn { position: fixed; bottom: 90px; right: 20px; z-index: 9999; width: 60px; height: 60px; border-radius: 50%; border: none; background: #A3E635; color: #0B0F0B; font-size: 26px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-#advaitbot-box { display: none; position: fixed; bottom: 90px; right: 20px; z-index: 9999; width: 350px; max-width: 90vw; height: 500px; max-height: 70vh; background: #0B0F0B; border: 1px solid #2A332A; border-radius: 16px; overflow: hidden; flex-direction: column; box-shadow: 0 8px 25px rgba(0,0,0,0.5); font-family: sans-serif; }
+#advaitbot-box { display: none; position: fixed; bottom: 90px; right: 20px; z-index: 9999; width: 350px; max-width: 92vw; height: 500px; max-height: 82vh; min-width: 300px; min-height: 380px; background: #0B0F0B; border: 1px solid #2A332A; border-radius: 16px; overflow: hidden; flex-direction: column; box-shadow: 0 8px 25px rgba(0,0,0,0.5); font-family: sans-serif; resize: both; }
 #advaitbot-box.open { display: flex; }
-#advaitbot-header { background: #141A14; color: #fff; padding: 14px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2A332A; }
+#advaitbot-box.expanded { width: 620px !important; height: 78vh !important; }
+#advaitbot-header { background: #141A14; color: #fff; padding: 14px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2A332A; cursor: grab; user-select: none; }
 #advaitbot-header small { display: block; font-weight: normal; opacity: 0.7; font-size: 12px; color: #A3E635; }
+#advaitbot-header-actions { display: flex; gap: 8px; align-items: center; }
+#advaitbot-expand-btn, #advaitbot-close-btn { cursor: pointer; background: #2A332A; border: 1px solid #3A453A; color: #fff; border-radius: 6px; width: 28px; height: 28px; display: grid; place-items: center; font-size: 14px; }
+#advaitbot-expand-btn:hover { background: #A3E635; color: #0B0F0B; }
 #advaitbot-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #0B0F0B; }
-.ab-msg { padding: 10px 12px; border-radius: 12px; max-width: 85%; font-size: 14px; line-height: 1.4; white-space: pre-line; }
+.ab-msg { padding: 10px 12px; border-radius: 12px; max-width: 92%; font-size: 14px; line-height: 1.4; white-space: pre-line; }
 .ab-bot { background: #141A14; color: #E5E5E5; align-self: flex-start; border: 1px solid #2A332A; }
 .ab-user { background: #A3E635; color: #0B0F0B; align-self: flex-end; font-weight: 500; }
+.ab-report-btn { display: inline-block; margin-top: 6px; font-size: 11px; color: #888; background: transparent; border: none; cursor: pointer; padding: 0; text-decoration: underline; }
+.ab-report-btn:hover { color: #ff6b6b; }
+.ab-report-done { font-size: 11px; color: #A3E635; margin-top: 6px; }
+#advaitbot-report-panel { display: none; padding: 12px; background: #1A241A; border-top: 1px solid #FF6B6B; }
+#advaitbot-report-panel.open { display: block; }
+#advaitbot-report-panel h4 { margin: 0 0 8px; font-size: 13px; color: #fff; }
+.ab-report-opt { display: flex; gap: 8px; align-items: center; background: #141A14; border: 1px solid #2A332A; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 12px; color: #ddd; cursor: pointer; width: 100%; text-align: left; }
+.ab-report-opt.selected { border-color: #FF6B6B; background: #2A1A1A; color: #fff; }
+#advaitbot-report-note { width: 100%; margin-top: 6px; padding: 8px; border-radius: 8px; border: 1px solid #2A332A; background: #0B0F0B; color: #fff; font-size: 12px; outline: none; }
+.ab-report-actions { display: flex; gap: 8px; margin-top: 8px; }
+.ab-report-actions button { flex: 1; padding: 8px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; font-size: 12px; }
+#ab-report-send { background: #FF6B6B; color: #fff; }
+#ab-report-cancel { background: #2A332A; color: #fff; }
 #advaitbot-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #0B0F0B; }
 .ab-quick { background: #141A14; color: #A3E635; border: 1px solid #2A332A; border-radius: 20px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
 .ab-quick:hover { background: #A3E635; color: #0B0F0B; }
@@ -134,11 +151,22 @@
 #advaitbot-input { flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #2A332A; background: #141A14; color: white; outline: none; }
 #advaitbot-input::placeholder { color: #777; }
 #advaitbot-send { background: #A3E635; color: #0B0F0B; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-weight: bold; }
+#advaitbot-resize-hint { text-align: center; font-size: 10px; color: #666; padding: 3px; background: #0B0F0B; }
 </style>
 <button id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</button>
 <div id="advaitbot-box">
-  <div id="advaitbot-header"><div>AdvaitBot 🤖<small>Chill helper for AdvaitMC</small></div><span onclick="toggleAdvaitBot()" style="cursor:pointer">✕</span></div>
+  <div id="advaitbot-header"><div>AdvaitBot 🤖<small>Chill helper for AdvaitMC</small></div><div id="advaitbot-header-actions"><button id="advaitbot-expand-btn" onclick="toggleAdvaitBotExpand(event)" title="Expand / Shrink">⛶</button><span id="advaitbot-close-btn" onclick="toggleAdvaitBot()">✕</span></div></div>
   <div id="advaitbot-messages"></div>
+  <div id="advaitbot-report-panel">
+    <h4>Why was this answer unhelpful?</h4>
+    <button class="ab-report-opt" data-reason="Wrong person / Wrong info" onclick="selectReportReason(this)">❌ Wrong person / Wrong info</button>
+    <button class="ab-report-opt" data-reason="Not what I searched for" onclick="selectReportReason(this)">🔍 Not what I searched for</button>
+    <button class="ab-report-opt" data-reason="Bad language / Offensive" onclick="selectReportReason(this)">🤬 Bad language / Offensive</button>
+    <button class="ab-report-opt" data-reason="Outdated info" onclick="selectReportReason(this)">📅 Outdated info</button>
+    <button class="ab-report-opt" data-reason="Confusing / Other" onclick="selectReportReason(this)">😕 Confusing / Other</button>
+    <input id="advaitbot-report-note" placeholder="What did you actually want? (optional)" />
+    <div class="ab-report-actions"><button id="ab-report-send" onclick="sendAdvaitBotReport()">Send Report 🚨</button><button id="ab-report-cancel" onclick="closeAdvaitBotReport()">Cancel</button></div>
+  </div>
   <div id="advaitbot-quick">
     <button class="ab-quick" onclick="askAdvaitBot('How to join Minecraft?')">How to join?</button>
     <button class="ab-quick" onclick="askAdvaitBot('When is Season 2?')">Season 2?</button>
@@ -151,6 +179,7 @@
     <input id="advaitbot-input" placeholder="Ask AdvaitBot..." onkeydown="if(event.key==='Enter') sendAdvaitBot()" />
     <button id="advaitbot-send" onclick="sendAdvaitBot()">➤</button>
   </div>
+  <div id="advaitbot-resize-hint">↘ Drag bottom-right corner to resize • ⛶ to expand</div>
 </div>
 <script>
 const ADVAITBOT_BRAIN = [
@@ -205,14 +234,37 @@ const ADVAITBOT_JOKES = [
 const DISCORD_WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1576216274743197719/PHTjDwEL7UY8efjs5ep6lSByhvvs7pI1Ur4ZxD5dBkASK7DwKylgclkeDdoCPheGvrNa";
 let advaitbotWaitingForPassword = false;
 let advaitbotAdminUnlocked = false;
-function toggleAdvaitBot(){ const box=document.getElementById('advaitbot-box'); box.classList.toggle('open'); if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){ addAdvaitBotMsg("Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Team, Events, Rules, or just say 'Tell me a joke'!", 'bot'); } }
-function addAdvaitBotMsg(text, who){ const div=document.createElement('div'); div.className='ab-msg ab-'+who; div.textContent=text; const box=document.getElementById('advaitbot-messages'); box.appendChild(div); box.scrollTop=box.scrollHeight; }
+let advaitbotLastQA = { q: "", a: "" };
+let advaitbotReportQA = { q: "", a: "", btn: null };
+let advaitbotSelectedReason = "";
+function toggleAdvaitBot(){ const box=document.getElementById('advaitbot-box'); box.classList.toggle('open'); if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){ addAdvaitBotMsg("Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Team, Events, Rules, or just say 'Tell me a joke'!", 'bot', false); } }
+function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
+function addAdvaitBotMsg(text, who, showReport=true){ const div=document.createElement('div'); div.className='ab-msg ab-'+who; const txt=document.createElement('div'); txt.textContent=text; div.appendChild(txt); if(who==='bot' && showReport){ const btn=document.createElement('button'); btn.className='ab-report-btn'; btn.textContent='👎 Report - was this wrong?'; btn.onclick=()=>openAdvaitBotReport(text, btn); div.appendChild(btn); } const box=document.getElementById('advaitbot-messages'); box.appendChild(div); box.scrollTop=box.scrollHeight; return div; }
 function showSavedQuestions(){
   try{
     let saved = JSON.parse(localStorage.getItem('advaitbot_saved_questions') || '[]');
     if(saved.length === 0) return "📋 No saved questions yet on THIS device. Check your Discord #bot-questions channel for questions from ALL players!";
     return "📋 SAVED QUESTIONS ON THIS DEVICE (" + saved.length + "):\n\n" + saved.map((s,i)=> (i+1)+". " + s.q + " - " + s.time).join("\n") + "\n\nFor ALL players, check Discord #bot-questions\nTo clear them, type /AdvaitMCClear";
   }catch(e){ return "Could not load saved questions. Check Discord #bot-questions"; }
+}
+function openAdvaitBotReport(botAnswer, btn){
+  advaitbotReportQA = { q: advaitbotLastQA.q, a: botAnswer, btn: btn };
+  advaitbotSelectedReason = "";
+  document.querySelectorAll('.ab-report-opt').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('advaitbot-report-note').value='';
+  document.getElementById('advaitbot-report-panel').classList.add('open');
+  document.getElementById('advaitbot-report-panel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function selectReportReason(el){ advaitbotSelectedReason = el.getAttribute('data-reason'); document.querySelectorAll('.ab-report-opt').forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
+function closeAdvaitBotReport(){ document.getElementById('advaitbot-report-panel').classList.remove('open'); }
+function sendAdvaitBotReport(){
+  if(!advaitbotSelectedReason){ alert('Please pick a reason first!'); return; }
+  const note = document.getElementById('advaitbot-report-note').value.trim();
+  const payload = `🚨 **Wrong Answer Report**\n**Q:** ${advaitbotReportQA.q || '(unknown)'}\n**Bot said:** ${advaitbotReportQA.a.slice(0,800)}\n**Reason:** ${advaitbotSelectedReason}\n**User note:** ${note || 'No extra note'}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
+  try{ fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: payload }) }).catch(()=>{}); }catch(e){}
+  if(advaitbotReportQA.btn){ advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">✅ Thanks! Report sent to Advait.</div>'; }
+  closeAdvaitBotReport();
+  addAdvaitBotMsg("Thanks for reporting! 🙏 Advait will fix that answer. Try asking in a different way for now.", 'bot', false);
 }
 function findAdvaitBotAnswer(input){
   const lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
@@ -238,7 +290,6 @@ function findAdvaitBotAnswer(input){
     saved.push({ q: input, time: new Date().toLocaleString() });
     localStorage.setItem('advaitbot_saved_questions', JSON.stringify(saved));
   }catch(e){}
-  // DIRECT DISCORD v13 - sends to YOUR #bot-questions channel
   try{
     fetch(DISCORD_WEBHOOK_URL, {
       method: 'POST',
@@ -249,18 +300,19 @@ function findAdvaitBotAnswer(input){
   return "I do not have an appropriate answer for that question tho I have saved your question for improvement and sent it to Advait.\n\nTry asking about: How to Join, Season 2, Team, Events, Giveaways, Rules, Ticket, Mod, or Commands.";
 }
 function askAdvaitBot(text){
-  addAdvaitBotMsg(text,'user');
+  addAdvaitBotMsg(text,'user', false);
   if(advaitbotWaitingForPassword){
     advaitbotWaitingForPassword = false;
-    if(text.trim() === "TheAdvaitXD3911"){ advaitbotAdminUnlocked = true; setTimeout(()=>addAdvaitBotMsg("✅ Welcome back, Advait! 👑\n\n" + showSavedQuestions(), 'bot'), 400); }
-    else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Nice try.", 'bot'), 400); }
+    if(text.trim() === "TheAdvaitXD3911"){ advaitbotAdminUnlocked = true; setTimeout(()=>addAdvaitBotMsg("✅ Welcome back, Advait! 👑\n\n" + showSavedQuestions(), 'bot', false), 400); }
+    else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Nice try.", 'bot', false), 400); }
     return;
   }
   const ans=findAdvaitBotAnswer(text);
-  setTimeout(()=>addAdvaitBotMsg(ans,'bot'),400);
+  advaitbotLastQA = { q: text, a: ans };
+  setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
 }
 function sendAdvaitBot(){ const inp=document.getElementById('advaitbot-input'); const text=inp.value.trim(); if(!text) return; inp.value=''; askAdvaitBot(text); }
 </script>
-<!-- ================= END ADVAITBOT v13 ================= -->
+<!-- ================= END ADVAITBOT v14 ================= -->
 </body>
 </html>
