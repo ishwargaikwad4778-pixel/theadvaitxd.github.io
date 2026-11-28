@@ -300,17 +300,14 @@ function sendAdvaitBotReport(){
   const words = text.split(" ");
   for (const w of words) {
     if (w.length < 4) continue;
-    // Levenshtein - counts edits needed
-    const a = w, b = keyword;
-    const matrix = [];
-    for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-    for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-    for (let i = 1; i <= b.length; i++) {
-      for (let j = 1; j <= a.length; j++) {
-        if (b[i-1] === a[j-1]) matrix[i][j] = matrix[i-1][j-1];
-        else matrix[i][j] = Math.min(matrix[i-1][j-1]+1, matrix[i][j-1]+1, matrix[i-1][j]+1);
-      }
-    }
+    // If first 4 letters match, it's a typo of that word
+    // suggtion -> sugg, suggestion -> sugg = MATCH
+    if (w.slice(0, 4) === keyword.slice(0, 4)) return true;
+    // Also if word is inside keyword or vice versa
+    if (keyword.includes(w) || w.includes(keyword)) return true;
+  }
+  return false;
+}
     const distance = matrix[b.length][a.length];
     // allow 2 edits for short words, 3 edits for long words
     const allowed = keyword.length > 7 ? 3 : 2;
