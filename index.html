@@ -308,13 +308,6 @@ function sendAdvaitBotReport(){
   }
   return false;
 }
-    const distance = matrix[b.length][a.length];
-    // allow 2 edits for short words, 3 edits for long words
-    const allowed = keyword.length > 7 ? 3 : 2;
-    if (distance <= allowed) return true;
-  }
-  return false;
-}
 function findAdvaitBotAnswer(input){
   const lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   const clean = lower.replace(/\s+/g," ");
@@ -326,7 +319,7 @@ function findAdvaitBotAnswer(input){
     let score=0;
     for(const k of item.keywords){
       const kw = " " + k.toLowerCase() + " ";
-      if(clean.includes(kw)) score += k.length * 2;
+      if(isTypoMatch(clean, k)) score += k.length * 2;
       else if(clean.trim() === k.toLowerCase()) score += 20;
     }
     if(score>bestScore){ bestScore=score; best=item; }
@@ -365,4 +358,3 @@ function sendAdvaitBot(){ const inp=document.getElementById('advaitbot-input'); 
 <!-- ================= END ADVAITBOT v15 ================= -->
 </body>
 </html>
-
