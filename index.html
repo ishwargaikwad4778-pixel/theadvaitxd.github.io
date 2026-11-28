@@ -116,7 +116,7 @@
     siteLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{siteLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
-  <!-- ================= ADVAITBOT v14 - REPORT + RESIZABLE ================= -->
+  <!-- ================= ADVAITBOT v15 - SPLIT LEO / LIAM + REPORT + RESIZABLE ================= -->
 <style>
 #advaitbot-btn { position: fixed; bottom: 90px; right: 20px; z-index: 9999; width: 60px; height: 60px; border-radius: 50%; border: none; background: #A3E635; color: #0B0F0B; font-size: 26px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 #advaitbot-box { display: none; position: fixed; bottom: 90px; right: 20px; z-index: 9999; width: 350px; max-width: 92vw; height: 500px; max-height: 82vh; min-width: 300px; min-height: 380px; background: #0B0F0B; border: 1px solid #2A332A; border-radius: 16px; overflow: hidden; flex-direction: column; box-shadow: 0 8px 25px rgba(0,0,0,0.5); font-family: sans-serif; resize: both; }
@@ -208,7 +208,9 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["trailer", "trailers", "sneak", "sneak peek", "sneak peak", "teaser", "preview"], q: "Where are trailers?", a: "Trailers will be dropped in our Discord server!\nGo to #sneak-peaks channel in 'Important' section.\nJoin Discord from the Info page on this website to see them first!" },
 { keywords: ["who is advait", "owner", "founder", "theadvaitxd", "who made", "who created"], q: "Who is Advait?", a: "👑 Advait (TheAdvaitXD) is the Owner and Founder of AdvaitMC Empire.\nHe started everything." },
 { keywords: ["who is foxy", "foxy", "manager"], q: "Who is Foxy?", a: "🦊 Foxy is our most trusted staff member with the role Manager.\nSecond in command, the person who keeps everything running." },
-{ keywords: ["liam", "larry", "liam_larry", "leo", "moderator", "moderators", "mods"], q: "Who are the Moderators?", a: "🛡️ Our Trusted Moderators:\n\n• Liam_Larry - Experienced Moderator\n• Leo - Experienced Moderator\n\nThey are the perfect people who can help you with any problem!" },
+{ keywords: ["who is liam", "who is liam larry", "liam larry", "liam_larry", "liam", "larry", "tell me about liam"], q: "Who is Liam?", a: "🔰 Liam_Larry - Moderator\n\nExperienced Moderator. He helps moderate the community and support players.\n\nIf you need help, you can ask him in Discord!" },
+{ keywords: ["who is leo", "leo", "tell me about leo"], q: "Who is Leo?", a: "🔰 Leo - Moderator\n\nExperienced Moderator. He helps moderate the community and support players.\n\nIf you need help, you can ask him in Discord!" },
+{ keywords: ["who are the moderators", "who are mods", "moderators", "mods", "moderator"], q: "Who are the Moderators?", a: "🛡️ Our Trusted Moderators:\n\n• Liam_Larry - Experienced Moderator\n• Leo - Experienced Moderator\n\nThey are the perfect people who can help you with any problem!\n\nAsk me 'Who is Leo?' or 'Who is Liam?' for just one of them." },
 { keywords: ["dragon", "star", "trainee", "new staff", "staff members"], q: "Who are the new Staff?", a: "🌟 Our 2 New Staff:\n\n• Dragon - Trainee\n• Star - Trainee\n\nThey are still training but they are very sharp and good at what they do!" },
 { keywords: ["team", "staff", "staff team", "who is staff", "admins", "hierarchy", "roles", "who runs"], q: "Who is the Team?", a: "👑 ADVAITMC TEAM:\n\n👑 Owner: Advait (TheAdvaitXD) - Founder of AdvaitMC Empire\n🦊 Manager: Foxy - Most trusted staff\n🛡️ Moderators: Liam_Larry + Leo - Experienced, here to help you\n🌟 Trainees: Dragon + Star - New, sharp, and learning fast\n\n⚠️ Senior Moderator role is still EMPTY - you could be there!\n\nAdmins: Foxy, Liam Larry, Leo, Star, Dragon" },
 { keywords: ["senior", "senior moderator", "senior mod", "empty role", "vacancy"], q: "Senior Moderator?", a: "Senior Moderator role is still EMPTY! 👀\nThat could be YOU. Apply in #Apply-for-mod in Discord and prove yourself!" },
@@ -313,6 +315,6 @@ function askAdvaitBot(text){
 }
 function sendAdvaitBot(){ const inp=document.getElementById('advaitbot-input'); const text=inp.value.trim(); if(!text) return; inp.value=''; askAdvaitBot(text); }
 </script>
-<!-- ================= END ADVAITBOT v14 ================= -->
+<!-- ================= END ADVAITBOT v15 ================= -->
 </body>
 </html>
