@@ -8,7 +8,7 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V7";
+let siteVersion = "V8.1";
 
 const ADVAITBOT_BRAIN = [
   // --- V6.1 FIX: DIAMONDS + NOTCH ---
@@ -73,25 +73,29 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 ];
-// ===== V7: SELF-LEARNING BRAIN =====
+// ===== V7: SELF-LEARNING BRAIN + V8.1 SAFETY FILTER =====
 let advaitbotLearned = JSON.parse(localStorage.getItem("advaitbot_learned") || "[]");
 let advaitbotWaitingForCorrection = false;
 let advaitbotLastWrongQ = "";
 
+const ADVAITBOT_BANNED = ["fuck","shit","bitch","dick","pussy","sex","porn","nude","rape","kill yourself","kys","horny","onlyfans","penis","vagina","boob","cock","wank","jerk off","blowjob","handjob","anal","orgasm","masturbate","hentai","xxx","slut","whore","bastard","motherfucker"];
+function isCleanText(text){
+  let low = (text||"").toLowerCase();
+  for(let bad of ADVAITBOT_BANNED){ if(low.includes(bad)) return false; }
+  if((text||"").length > 300) return false;
+  return true;
+}
 function saveLearned(){
   localStorage.setItem("advaitbot_learned", JSON.stringify(advaitbotLearned));
 }
-
 function teachBot(question, answer){
-  // Remove old learning for same question
+  if(!isCleanText(answer) || !isCleanText(question)) return "BLOCKED";
   advaitbotLearned = advaitbotLearned.filter(x => x.q.toLowerCase() !== question.toLowerCase());
   advaitbotLearned.unshift({ q: question, a: answer });
-  if(advaitbotLearned.length > 200) advaitbotLearned.pop(); // Don't grow forever
+  if(advaitbotLearned.length > 200) advaitbotLearned.pop();
   saveLearned();
   return "✅ Learned! I will remember: '" + question + "' = '" + answer + "'";
 }
-
-// Check learned brain first - this is the "memory"
 function findInLearned(text){
   let low = text.toLowerCase();
   for(let item of advaitbotLearned){
@@ -108,30 +112,24 @@ const ADVAITBOT_JOKES = [
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
 async function searchMinecraftWiki(query){
-  // Try 1: Minecraft Wiki
   const tries = [
     "https://minecraft.wiki/api.php?action=query&format=json&origin=*&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=1",
     "https://minecraft.fandom.com/api.php?action=query&format=json&origin=*&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=1",
     "https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(query)
   ];
-
   for(let url of tries){
     try{
-      console.log("Trying Wiki:", url);
       const res = await fetch(url);
       const data = await res.json();
-
-      // Fandom / Wiki style
       if(data.query && data.query.search && data.query.search[0]){
         let title = data.query.search[0].title;
         let text = data.query.search[0].snippet.replace(/<[^>]*>/g, "");
         return "📚 From Minecraft Wiki - " + title + ":\n\n" + text;
       }
-      // Wikipedia style
       if(data.extract){
         return "📚 From Wiki - " + data.title + ":\n\n" + data.extract.slice(0, 600);
       }
-    }catch(e){ console.log("Wiki try failed", e); continue; }
+    }catch(e){ continue; }
   }
   return null;
 }
@@ -191,7 +189,6 @@ function isTypoMatch(text, keyword) {
 function findAdvaitBotAnswer(input){
   const lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   const clean = lower.replace(/\s+/g," ");
-  // REMOVED: /AdvaitMCQuestions - now in Discord
   if(input.trim() === "/AdvaitMCClear" && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
   if(clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
   let best=null, bestScore=0;
@@ -219,11 +216,11 @@ function findAdvaitBotAnswer(input){
       }).catch(()=>{});
     }
   }catch(e){}
-  return "I do not have an appropriate answer for that question tho I have saved your question for improvement and sent it to Advait.\n\nTry asking about: How to Join, Season 2, Team, Events, Giveaways, Rules, Ticket, Mod, Commands, Survival, Nether, Enchanting, Marketplace, Servers, Realms.";
+  // V8 NEW FALLBACK MESSAGE
+  return "Sorry I do not know the answer of your quere tho i have saved your question for improvement, check for typo mistakes in your quere and go to \"AdvaitBot\" page to see instructions on how to use me";
 }
 async function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
-  // VERSION CHECK - password RTX5090
   if(advaitbotWaitingForVersionPassword){
     advaitbotWaitingForVersionPassword = false;
     if(text.trim() === "RTX5090"){
@@ -244,53 +241,65 @@ async function askAdvaitBot(text){
     else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Nice try.", 'bot', false), 400); }
     return;
   }
-// V7: Are we waiting for a correction?
-if(advaitbotWaitingForCorrection){
-  advaitbotWaitingForCorrection = false;
-  let learnedMsg = teachBot(advaitbotLastWrongQ, text);
-  setTimeout(()=>addAdvaitBotMsg(learnedMsg + "\n\nThank you for teaching me, Advait! I won't make that mistake again.", 'bot', false), 400);
-  return;
-}
-
-// V7: User says bot is wrong
-let lowText = text.toLowerCase();
-if(lowText === "wrong" || lowText.includes("you're wrong") || lowText.includes("you are wrong") || lowText === "no" || lowText.includes("that's wrong")){
-  advaitbotWaitingForCorrection = true;
-  advaitbotLastWrongQ = advaitbotLastQA ? advaitbotLastQA.q : "last question";
-  setTimeout(()=>addAdvaitBotMsg("Oh sorry! 😅 What's the correct answer for '" + advaitbotLastWrongQ + "'? Tell me and I'll learn it.", 'bot', false), 400);
-  return;
-}
-
-// V7: User teaches directly
-if(lowText.startsWith("learn ") || lowText.startsWith("teach ")){
-  // Format: learn question | answer
-  let parts = text.slice(6).split("|");
-  if(parts.length === 2){
-    let msg = teachBot(parts[0].trim(), parts[1].trim());
-    setTimeout(()=>addAdvaitBotMsg(msg, 'bot', false), 400);
+  // V7.1 + V8.1: Are we waiting for a correction?
+  if(advaitbotWaitingForCorrection){
+    advaitbotWaitingForCorrection = false;
+    let learnedMsg = teachBot(advaitbotLastWrongQ, text);
+    if(learnedMsg === "BLOCKED"){
+      setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. Try a real Minecraft answer.", 'bot', false), 400);
+    } else {
+      setTimeout(()=>addAdvaitBotMsg(learnedMsg + "\n\nThank you for teaching me! I won't make that mistake again.", 'bot', false), 400);
+    }
     return;
   }
-}
-
-// V7: Check LEARNED memory FIRST - before normal BRAIN
-let learnedAns = findInLearned(text);
-if(learnedAns){
-  advaitbotLastQA = { q: text, a: learnedAns };
-  setTimeout(()=>addAdvaitBotMsg(learnedAns,'bot', true),400);
-  return;
-}
+  // V7.1: "wrong <correction>" in ONE message + normal "wrong"
+  let lowText = text.toLowerCase();
+  if(lowText.startsWith("wrong ") || lowText.startsWith("wrong,") || lowText === "wrong" || lowText.includes("you're wrong") || lowText.includes("you are wrong") || lowText.includes("that's wrong")){
+    if((lowText.startsWith("wrong ") || lowText.startsWith("wrong,")) && text.length > 7){
+      let correction = text.slice(6).trim();
+      let q = advaitbotLastQA ? advaitbotLastQA.q : "last question";
+      let msg = teachBot(q, correction);
+      if(msg === "BLOCKED"){
+        setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean.", 'bot', false), 400);
+      } else {
+        setTimeout(()=>addAdvaitBotMsg(msg + "\n\nGot it! Ask me '" + q + "' again to test me.", 'bot', false), 400);
+      }
+      return;
+    }
+    advaitbotWaitingForCorrection = true;
+    advaitbotLastWrongQ = advaitbotLastQA ? advaitbotLastQA.q : "last question";
+    setTimeout(()=>addAdvaitBotMsg("Oh sorry! 😅 What's the correct answer for '" + advaitbotLastWrongQ + "'? Tell me and I'll learn it.", 'bot', false), 400);
+    return;
+  }
+  // V7: User teaches directly - learn Q | A
+  if(lowText.startsWith("learn ") || lowText.startsWith("teach ")){
+    let parts = text.slice(6).split("|");
+    if(parts.length === 2){
+      let msg = teachBot(parts[0].trim(), parts[1].trim());
+      if(msg === "BLOCKED"){
+        setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean.", 'bot', false), 400);
+      } else {
+        setTimeout(()=>addAdvaitBotMsg(msg, 'bot', false), 400);
+      }
+      return;
+    }
+  }
+  // V7: Check LEARNED memory FIRST
+  let learnedAns = findInLearned(text);
+  if(learnedAns){
+    advaitbotLastQA = { q: text, a: learnedAns };
+    setTimeout(()=>addAdvaitBotMsg(learnedAns,'bot', true),400);
+    return;
+  }
   const ans = findAdvaitBotAnswer(text);
   advaitbotLastQA = { q: text, a: ans };
-
-  // If bot already knows it, just send it
-  if(!ans.startsWith("I do not have an appropriate answer")){
+  // If bot knows it, send it - V8 fallback starts with "Sorry I do not know"
+  if(!ans.startsWith("Sorry I do not know")){
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
     return;
   }
-
   // V6: Bot DOESN'T know -> Try Wiki!
   addAdvaitBotMsg("Hmm, I don't know that one... let me check Minecraft Wiki real quick... 🔍", 'bot', false);
-
   const wikiAns = await searchMinecraftWiki(text);
   if(wikiAns){
     teachBot(text, wikiAns);
