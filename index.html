@@ -214,4 +214,21 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="login.js"></script>
 <---------- SCRIPTS end ---------->
+  <---------- LOGIN-MODAL ---------->
+<div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this) closeLogin()">
+  <div style="background:#191e18;border:1px solid #354032;border-radius:18px;padding:28px;width:100%;max-width:360px;text-align:center">
+    <h2 style="margin:0 0 6px">Welcome to AdvaitMC</h2>
+    <p style="color:#b5b9a8;margin:0 0 20px;font-size:14px">Choose how to sign in</p>
+    <button onclick="loginWithDiscord()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#5865F2;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">💬 Continue with Discord</button>
+    <button onclick="loginWithGoogle()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:800;cursor:pointer;margin-bottom:18px">G Continue with Google</button>
+    <div style="border-top:1px solid #354032;padding-top:16px">
+      <input id="login-email" type="email" placeholder="Email" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:8px;box-sizing:border-box">
+      <input id="login-pass" type="password" placeholder="Password" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:10px;box-sizing:border-box">
+      <button onclick="loginWithEmail()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#b8f26a;color:#172010;font-weight:800;cursor:pointer">Continue with Email</button>
+    </div>
+    <button onclick="closeLogin()" style="margin-top:14px;background:none;border:none;color:#888;cursor:pointer">Close ✕</button>
+  </div>
+</div>
+<---------- LOGIN-MODAL end ---------->
+</body>
 </html>
