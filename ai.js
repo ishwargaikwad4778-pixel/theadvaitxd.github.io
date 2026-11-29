@@ -1,16 +1,22 @@
-// ================= ADVAITBOT v9.1 - SEPARATE FILE =================
+// ================= ADVAITBOT v9.2 - SEPARATE FILE =================
 // Lives in DigiPlat htdocs. Edit ONLY this file to teach bot new things.
 // index.html just loads it with <script src="ai.js"></script>
+// HOW TO FIND STUFF: Press Ctrl+F and search for the banner, like:
+// <-------------- AdvaitBot Filter -------------->
 
+// <-------------- AdvaitBot Config / Version -------------->
 let advaitbotWaitingForPassword = false;
 let advaitbotWaitingForVersionPassword = false;
 let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V9.1";
+let siteVersion = "V9.2";
+// <-------------- AdvaitBot Config / Version -------------->
 
-// ===== V9.1: NAME MEMORY (localStorage for now, Supabase later) =====
+// <-------------- AdvaitBot Name Memory -------------->
+// Saves user's name in localStorage (this device only for now, Supabase later)
+// User says: "my name is Arjun" -> bot remembers forever on this device
 let advaitbotUserName = localStorage.getItem("advaitbot_user_name") || "";
 function getNameTag(){
   return advaitbotUserName ? " " + advaitbotUserName : "";
@@ -23,7 +29,10 @@ function saveUserName(name){
   localStorage.setItem("advaitbot_user_name", advaitbotUserName);
   return true;
 }
+// <-------------- AdvaitBot Name Memory -------------->
 
+// <-------------- AdvaitBot Brain / Answers -------------->
+// ALL the Q&A live here. To teach bot a new answer, just add a new line here.
 const ADVAITBOT_BRAIN = [
 { keywords: ["diamonds", "diamond", "what is diamond"], q: "What is diamonds?", a: "💎 Diamonds are a rare ore found deep underground (Y -59 to -16). Mine Diamond Ore with an Iron Pickaxe or better. Used for Diamond Tools, Armor, Enchanting Table, and more!" },
 { keywords: ["notch", "noch", "who is notch", "who created minecraft", "creator of minecraft"], q: "Who is Notch?", a: "👑 Notch (Markus Persson) is the creator of Minecraft! He made the first version in 2009 and later sold Mojang to Microsoft." },
@@ -88,10 +97,18 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["smartest mob", "smart mob", "clever mob", "best mob"], q: "Smartest mob?", a: "🧠 Smartest mob? Easy - Villager!\n\nThey trade, they have jobs, they run from zombies, they sleep at night, they breed... they basically have a whole economy. More organized than some real servers 😂" },
 { keywords: ["strongest mob", "most powerful mob", "hardest mob", "scariest mob"], q: "Strongest mob?", a: "💀 Strongest mob is Warden - 500 HP, kills you in 2 hits even in Netherite.\n\nSecond: Wither + Ender Dragon (bosses).\n\nPro tip: Don't fight Warden. Just SNEAK past it. Crouch = survive." },
 ];
+// <-------------- AdvaitBot Brain / Answers -------------->
+
+// <-------------- AdvaitBot Learned Answers -------------->
+// Stuff users taught the bot with "wrong" / "learn". Saved in localStorage.
 let advaitbotLearned = JSON.parse(localStorage.getItem("advaitbot_learned") || "[]");
 let advaitbotWaitingForCorrection = false;
 let advaitbotLastWrongQ = "";
-// ===== V8.8 FILTER - FIXED =====
+// <-------------- AdvaitBot Learned Answers -------------->
+
+// <-------------- AdvaitBot Filter -------------->
+// This is the swear filter. It catches typos like fcking, fuking, ficking, etc.
+// NEVER edit this unless you want to add a new bad word to "stems" or "BANNED".
 function normalizeForFilter(text){
   let s = (text||"").toLowerCase();
   s = s.replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/!/g,"i");
@@ -125,15 +142,26 @@ function isCleanText(text){
   if((text||"").length > 300) return false;
   return !hasSwearWord(text);
 }
-/function isTeachingAboutSwear(text){
+// <-------------- AdvaitBot Filter -------------->
+
+// <-------------- AdvaitBot Teaching About Swear -------------->
+// DIFFERENCE between USING a swear vs TEACHING about it:
+// USING = "f*** you" -> should get warned
+// TEACHING = "my message contained F U C K, you were supposed to warn me" -> should be allowed
+function isTeachingAboutSwear(text){
   let low = (text||"").toLowerCase();
-  // V9.2: Catch spaced swear too - "F U C K" -> "fuck"
+  // V9.2: Catch "F U C K" with spaces too - remove all non-letters and check
   let noSpaces = low.replace(/[^a-z]/g,"");
   let hasSpacedSwear = noSpaces.includes("fuck") || noSpaces.includes("shit") || noSpaces.includes("bitch");
   if(!hasSwearWord(text) && !hasSpacedSwear) return false;
   let teachingPhrases = ["you were supposed","you should","supposed to warn","contained","my message","my last message","i said","the word","you missed","you didn't","you did not","warn me","correct","not to use","don't use","dont use","you were meant"];
   return teachingPhrases.some(p => low.includes(p));
 }
+// <-------------- AdvaitBot Teaching About Swear -------------->
+
+// <-------------- AdvaitBot Teaching / Learning -------------->
+// When user says "wrong" and teaches correct answer, it comes here.
+// isSafeToLearn = bot only learns AdvaitMC / Minecraft stuff, nothing dirty.
 function isSafeToLearn(question, answer){
   let low = (answer||"").toLowerCase();
   let qlow = (question||"").toLowerCase();
@@ -148,7 +176,6 @@ function saveLearned(){
   localStorage.setItem("advaitbot_learned", JSON.stringify(advaitbotLearned));
 }
 function teachBot(question, answer){
-  // V9.0: Teaching about swear = learn the RULE, don't block
   if(isTeachingAboutSwear(answer)){
     return "✅ Got it! I understand now - if someone says that word, I should warn them to keep it clean. Thanks for teaching me!";
   }
@@ -168,11 +195,14 @@ function findInLearned(text){
   }
   return null;
 }
+// <-------------- AdvaitBot Teaching / Learning -------------->
+
+// <-------------- AdvaitBot Vibe -------------->
+// love = hype / happy, hate = insult, neutral = normal
+// FIXED: removed "w" (it matched ANY word with w), added "hat you" / "h8" typos
 function getUserVibe(text){
   let low = text.toLowerCase();
-  // V8.9 FIX: removed "w" - it matched ANY word with w. Removed "op" - too short.
   const LOVE_WORDS = ["love","like","liked","loved","awesome","amazing","cool","great","best","fire","lit","good","nice","funny","lol","haha","😂","❤️","🔥","gg","thanks","thank","lets go","lets goo","lfg","letsgoo","gooo","goo","yess","yesss","lets gooo","hyped","hype"];
-  // V8.9 FIX: added "hat you", "h8", "hates" for typos like "hat"
   const HATE_WORDS = ["hate","hated","hates","hat you","h8","stupid","dumb","idiot","suck","sucks","trash","worst","bad","boring","lame","shut up","kill","die","noob","useless","annoying"];
   let loveScore = 0, hateScore = 0;
   for(let w of LOVE_WORDS) if(low.includes(w)) loveScore++;
@@ -182,11 +212,18 @@ function getUserVibe(text){
   if(hateScore > loveScore) return "hate";
   return "neutral";
 }
+// <-------------- AdvaitBot Vibe -------------->
+
+// <-------------- AdvaitBot Jokes -------------->
 const ADVAITBOT_JOKES = [
   "Why did the Minecraft player bring a ladder to the bar? Because he heard the drinks were on the house! 😄",
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
+// <-------------- AdvaitBot Jokes -------------->
+
+// <-------------- AdvaitBot Wiki Search -------------->
+// If bot doesn't know answer, it checks Minecraft Wiki
 async function searchMinecraftWiki(query){
   const tries = [
     "https://minecraft.wiki/api.php?action=query&format=json&origin=*&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=1",
@@ -209,6 +246,10 @@ async function searchMinecraftWiki(query){
   }
   return null;
 }
+// <-------------- AdvaitBot Wiki Search -------------->
+
+// <-------------- AdvaitBot UI / Messages -------------->
+// Handles opening/closing box, showing messages on screen
 const WORKER_URL = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
 const DISCORD_WEBHOOK_URL = "";
 function toggleAdvaitBot(){ const box=document.getElementById('advaitbot-box'); box.classList.toggle('open'); if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){ addAdvaitBotMsg("Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Team, Events, Rules, or just say 'Tell me a joke'!", 'bot', false); } }
@@ -221,6 +262,10 @@ function showSavedQuestions(){
     return "📋 SAVED QUESTIONS ON THIS DEVICE (" + saved.length + "):\n\n" + saved.map((s,i)=> (i+1)+". " + s.q + " - " + s.time).join("\n") + "\n\nFor ALL players, check Discord #bot-questions\nTo clear them, type /AdvaitMCClear";
   }catch(e){ return "Could not load saved questions. Check Discord #bot-questions"; }
 }
+// <-------------- AdvaitBot UI / Messages -------------->
+
+// <-------------- AdvaitBot Report -------------->
+// "👎 Report - was this wrong?" button -> sends report to Advait via Worker + captcha
 function openAdvaitBotReport(botAnswer, btn){
   advaitbotReportQA = { q: advaitbotLastQA.q, a: botAnswer, btn: btn };
   advaitbotSelectedReason = "";
@@ -251,6 +296,10 @@ async function sendAdvaitBotReport(){
   addAdvaitBotMsg("Thanks for reporting! 🙏 Advait will fix that answer. Try asking in a different way for now.", 'bot', false);
   if(window.hcaptcha) hcaptcha.reset();
 }
+// <-------------- AdvaitBot Report -------------->
+
+// <-------------- AdvaitBot Find Answer -------------->
+// Looks in BRAIN for best matching answer. Handles typos.
 function isTypoMatch(text, keyword) {
   if (text.includes(" " + keyword + " ")) return true;
   const words = text.split(" ");
@@ -293,9 +342,21 @@ function findAdvaitBotAnswer(input){
   }catch(e){}
   return "Sorry I do not know the answer of your quere tho i have saved your question for improvement, check for typo mistakes in your quere and go to \"AdvaitBot\" page to see instructions on how to use me";
 }
+// <-------------- AdvaitBot Find Answer -------------->
+
+// <-------------- AdvaitBot Asks Questions -------------->
+// THIS IS THE MAIN BRAIN - Every message user sends comes here first.
+// ORDER MATTERS HERE - Don't shuffle this:
+// 1. Name Memory
+// 2. Correction / Teaching (MUST be before swear check, or teaching gets blocked)
+// 3. Passwords / Admin
+// 4. Vibe / Swear check
+// 5. Wrong / Learn
+// 6. Normal answer / Wiki
 async function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
-  // ===== V9.1: NAME MEMORY - must be BEFORE vibe/filter =====
+
+  // ---- STEP 1: Name Memory ----
   let lowName = text.toLowerCase().trim();
   let nameMatch = lowName.match(/my name is ([a-z]+)/) || lowName.match(/call me ([a-z]+)/) || lowName.match(/i am ([a-z]+)/) || lowName.match(/i'm ([a-z]+)/);
   if(nameMatch){
@@ -312,33 +373,26 @@ async function askAdvaitBot(text){
     }
     return;
   }
-  let vibe = getUserVibe(text);
-  let hasSwear = hasSwearWord(text);
-  let lowForTarget = text.toLowerCase();
-  let isAboutGame = lowForTarget.includes("mob") || lowForTarget.includes("minecraft") || lowForTarget.includes("creeper") || lowForTarget.includes("zombie") || lowForTarget.includes("skeleton") || lowForTarget.includes("villager") || lowForTarget.includes("enderman") || lowForTarget.includes("pig") || lowForTarget.includes("cow") || lowForTarget.includes("what") || lowForTarget.includes("which") || lowForTarget.includes("?");
-  let isAboutBot = lowForTarget.includes("you") || lowForTarget.includes("bot") || lowForTarget.includes("advaitbot") || lowForTarget.includes("advait");
-  // ===== V9.1 VIBE FIRST =====
-  if(vibe === "love" && !isAboutGame){
-    if(hasSwear){
-      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype" + getNameTag() + "!\n\nPsst - keep it clean tho, AdvaitMC is family-friendly 😅\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+
+  // ---- STEP 2: Correction / Teaching - BEFORE swear check (V9.2 FIX) ----
+  // If user said "wrong" last time, THIS message is the correction.
+  // We MUST check this before vibe/swear, or "my message contained F U C K..." gets blocked as swear.
+  if(advaitbotWaitingForCorrection){
+    advaitbotWaitingForCorrection = false;
+    if(isTeachingAboutSwear(text)){
+      setTimeout(()=>addAdvaitBotMsg("Ohhh my bad" + getNameTag() + " 😅 You're right - your last message had that word in it and I missed it.\n\nGot it now, next time I'll warn to keep it clean. Thanks for teaching me!", 'bot', false), 400);
+      return;
+    }
+    let learnedMsg = teachBot(advaitbotLastWrongQ, text);
+    if(learnedMsg === "BLOCKED"){
+      setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. I only learn AdvaitMC / Minecraft stuff.", 'bot', false), 400);
     } else {
-      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype" + getNameTag() + "!\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+      setTimeout(()=>addAdvaitBotMsg(learnedMsg + "\n\nThank you for teaching me! I won't make that mistake again.", 'bot', false), 400);
     }
     return;
   }
-  if(vibe === "hate" && isAboutBot && !isAboutGame){
-    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 No need for that language.\n\nIf I got something wrong, say 'wrong' and teach me - I learn fast!", 'bot', false), 400);
-    return;
-  }
-  // V8.9 FIX: neutral swear is NOT hype - was LETS GOOO before
-  if(hasSwear && vibe === "neutral" && !isAboutGame){
-    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 Keep it clean, AdvaitMC is family-friendly.", 'bot', false), 400);
-    return;
-  }
-  if(hasSwear && isAboutGame && !lowForTarget.includes("what") && !lowForTarget.includes("which") && !lowForTarget.includes("?")){
-    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 Keep it clean, AdvaitMC is family-friendly.", 'bot', false), 400);
-    return;
-  }
+
+  // ---- STEP 3: Passwords / Admin ----
   if(advaitbotWaitingForVersionPassword){
     advaitbotWaitingForVersionPassword = false;
     if(text.trim() === "RTX5090"){
@@ -359,26 +413,39 @@ async function askAdvaitBot(text){
     else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Nice try.", 'bot', false), 400); }
     return;
   }
-  if(advaitbotWaitingForCorrection){
-    advaitbotWaitingForCorrection = false;
-    // V9.0: Teaching about swear - don't block
-    if(isTeachingAboutSwear(text)){
-      setTimeout(()=>addAdvaitBotMsg("Ohhh my bad" + getNameTag() + " 😅 You're right - your last message had that word in it and I missed it.\n\nGot it now, next time I'll warn to keep it clean. Thanks for teaching me!", 'bot', false), 400);
-      return;
-    }
-    let learnedMsg = teachBot(advaitbotLastWrongQ, text);
-    if(learnedMsg === "BLOCKED"){
-      setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. I only learn AdvaitMC / Minecraft stuff.", 'bot', false), 400);
+
+  // ---- STEP 4: Vibe / Swear check ----
+  let vibe = getUserVibe(text);
+  let hasSwear = hasSwearWord(text);
+  let lowForTarget = text.toLowerCase();
+  let isAboutGame = lowForTarget.includes("mob") || lowForTarget.includes("minecraft") || lowForTarget.includes("creeper") || lowForTarget.includes("zombie") || lowForTarget.includes("skeleton") || lowForTarget.includes("villager") || lowForTarget.includes("enderman") || lowForTarget.includes("pig") || lowForTarget.includes("cow") || lowForTarget.includes("what") || lowForTarget.includes("which") || lowForTarget.includes("?");
+  let isAboutBot = lowForTarget.includes("you") || lowForTarget.includes("bot") || lowForTarget.includes("advaitbot") || lowForTarget.includes("advait");
+  if(vibe === "love" && !isAboutGame){
+    if(hasSwear){
+      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype" + getNameTag() + "!\n\nPsst - keep it clean tho, AdvaitMC is family-friendly 😅\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
     } else {
-      setTimeout(()=>addAdvaitBotMsg(learnedMsg + "\n\nThank you for teaching me! I won't make that mistake again.", 'bot', false), 400);
+      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype" + getNameTag() + "!\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
     }
     return;
   }
+  if(vibe === "hate" && isAboutBot && !isAboutGame){
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 No need for that language.\n\nIf I got something wrong, say 'wrong' and teach me - I learn fast!", 'bot', false), 400);
+    return;
+  }
+  if(hasSwear && vibe === "neutral" && !isAboutGame){
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 Keep it clean, AdvaitMC is family-friendly.", 'bot', false), 400);
+    return;
+  }
+  if(hasSwear && isAboutGame && !lowForTarget.includes("what") && !lowForTarget.includes("which") && !lowForTarget.includes("?")){
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 Keep it clean, AdvaitMC is family-friendly.", 'bot', false), 400);
+    return;
+  }
+
+  // ---- STEP 5: Wrong / Learn ----
   let lowText = text.toLowerCase();
   if(lowText.startsWith("wrong ") || lowText.startsWith("wrong,") || lowText === "wrong" || lowText.includes("you're wrong") || lowText.includes("you are wrong") || lowText.includes("that's wrong")){
     if((lowText.startsWith("wrong ") || lowText.startsWith("wrong,")) && text.length > 7){
       let correction = text.slice(6).trim();
-      // V9.0: "wrong my message contained F..." = teaching about swear
       if(isTeachingAboutSwear(correction)){
         setTimeout(()=>addAdvaitBotMsg("Ohhh my bad" + getNameTag() + " 😅 You're right - I missed it.\n\nGot it now, next time I'll warn to keep it clean. Thanks for teaching me!", 'bot', false), 400);
         return;
@@ -393,7 +460,7 @@ async function askAdvaitBot(text){
       return;
     }
     advaitbotWaitingForCorrection = true;
-    advaitbotLastWrongQ = advaitbotLastQA ? advaitbotLastQA.q : "last question";
+    advaitbotLastWrongQ = (advaitbotLastQA && advaitbotLastQA.q) ? advaitbotLastQA.q : "your last message";
     let lastWasHype = getUserVibe(advaitbotLastWrongQ) === "love" || advaitbotLastWrongQ.toLowerCase().includes("lets go") || advaitbotLastWrongQ.toLowerCase().includes("lfg");
     if(lastWasHype){
       advaitbotWaitingForCorrection = false;
@@ -415,13 +482,16 @@ async function askAdvaitBot(text){
       return;
     }
   }
-  // V9.1: Greeting with name
+
+  // ---- STEP 6: Greeting with name ----
   if(lowText === "hi" || lowText === "hello" || lowText === "hey" || lowText === "yo" || lowText === "namaste" || lowText === "hola"){
     if(advaitbotUserName){
       setTimeout(()=>addAdvaitBotMsg("Hey" + getNameTag() + "! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules, or just ask me for a joke!", 'bot', false), 400);
       return;
     }
   }
+
+  // ---- STEP 7: Normal answer / Wiki ----
   let learnedAns = findInLearned(text);
   if(learnedAns){
     advaitbotLastQA = { q: text, a: learnedAns };
@@ -449,4 +519,9 @@ async function askAdvaitBot(text){
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
   }
 }
+// <-------------- AdvaitBot Asks Questions -------------->
+
+// <-------------- AdvaitBot Send -------------->
+// When user presses Send button / Enter, this runs
 function sendAdvaitBot(){ const inp=document.getElementById('advaitbot-input'); const text=inp.value.trim(); if(!text) return; inp.value=''; askAdvaitBot(text); }
+// <-------------- AdvaitBot Send -------------->
