@@ -1,23 +1,46 @@
-<---------- account.html start ---------->
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account - AdvaitMC</title>
-<style>body{background:#10130f;color:#f5f4e9;font-family:sans-serif;text-align:center;padding:60px 20px}img{width:90px;height:90px;border-radius:50%}button{padding:12px 20px;border-radius:10px;border:none;background:#b8f26a;font-weight:800;cursor:pointer;margin:8px}</style>
-</head><body>
-<h1>AdvaitMC Account</h1>
-<div id="info">Loading...</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="login.js"></script>
-<script>
-async function load(){
-  const {data} = await supabaseClient.auth.getUser();
-  const u = data.user;
-  if(!u){ document.getElementById('info').innerHTML = 'Not logged in. <br><a href="/" style="color:#b8f26a">Go Home to Login</a>'; return; }
-  const name = u.user_metadata.full_name || u.user_metadata.name || u.email;
-  const avatar = u.user_metadata.avatar_url || u.user_metadata.picture || '';
-  document.getElementById('info').innerHTML = `<img src="${avatar}"><h2>${name}</h2><p>${u.email}</p><button onclick="logout()">Logout</button> <a href="/"><button>Back Home</button></a>`;
-}
-document.addEventListener('DOMContentLoaded', load);
-</script>
-</body></html>
-<---------- account.html end ---------->
+<style>
+  body{ background:#10130f; color:#f5f4e9; font-family: Inter, sans-serif; text-align:center; padding:60px 20px; margin:0; }
+  .card{ max-width:420px; margin:0 auto; background:#191e18; border:1px solid #354032; border-radius:18px; padding:32px 24px; }
+  img{ width:90px; height:90px; border-radius:50%; object-fit:cover; background:#2a332a; }
+  .avatar-fallback{ width:90px; height:90px; border-radius:50%; background:#2a332a; display:grid; place-items:center; font-size:42px; margin:0 auto; }
+  button{ padding:12px 20px; border-radius:10px; border:none; background:#b8f26a; font-weight:800; cursor:pointer; margin:8px 4px; color:#172010; }
+  button.secondary{ background:transparent; color:#fff; border:1px solid #53604b; }
+  a{ color:#b8f26a; }
+  .muted{ color:#b5b9a8; font-size:14px; }
+</style>
+</head>
+<body>
+  <h1>AdvaitMC Account</h1>
+  <div id="info">Loading...</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="login.js"></script>
+  <script>
+    async function load(){
+      const info = document.getElementById('info');
+      try {
+        const { data } = await supabaseClient.auth.getUser();
+        const u = data.user;
+        if(!u){
+          info.innerHTML = '<div class="card"><p>Not logged in.</p><a href="/">Go Home to Login</a></div>';
+          return;
+        }
+        const name = u.user_metadata.full_name || u.user_metadata.name || u.user_metadata.preferred_username || (u.email ? u.email.split('@')[0] : 'Player');
+        const avatar = u.user_metadata.avatar_url || u.user_metadata.picture || '';
+        const avatarHtml = avatar ? '<img src="' + avatar + '" alt="Profile">' : '<div class="avatar-fallback">👤</div>';
+        info.innerHTML = '<div class="card">' + avatarHtml + '<h2>' + name + '</h2><p class="muted">' + (u.email || '') + '</p><button onclick="logout()">Logout</button><a href="/"><button class="secondary" type="button">Back Home</button></a></div>';
+      } catch(e){
+        info.innerHTML = '<div class="card"><p>Could not load account. Try refreshing.</p><a href="/">Go Home</a></div>';
+      }
+    }
+    load();
+    document.addEventListener('DOMContentLoaded', load);
+  </script>
+</body>
+</html>
