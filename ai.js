@@ -8,7 +8,7 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V6.1";
+let siteVersion = "V7";
 
 const ADVAITBOT_BRAIN = [
   // --- V6.1 FIX: DIAMONDS + NOTCH ---
@@ -73,6 +73,34 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 ];
+// ===== V7: SELF-LEARNING BRAIN =====
+let advaitbotLearned = JSON.parse(localStorage.getItem("advaitbot_learned") || "[]");
+let advaitbotWaitingForCorrection = false;
+let advaitbotLastWrongQ = "";
+
+function saveLearned(){
+  localStorage.setItem("advaitbot_learned", JSON.stringify(advaitbotLearned));
+}
+
+function teachBot(question, answer){
+  // Remove old learning for same question
+  advaitbotLearned = advaitbotLearned.filter(x => x.q.toLowerCase() !== question.toLowerCase());
+  advaitbotLearned.unshift({ q: question, a: answer });
+  if(advaitbotLearned.length > 200) advaitbotLearned.pop(); // Don't grow forever
+  saveLearned();
+  return "✅ Learned! I will remember: '" + question + "' = '" + answer + "'";
+}
+
+// Check learned brain first - this is the "memory"
+function findInLearned(text){
+  let low = text.toLowerCase();
+  for(let item of advaitbotLearned){
+    if(low.includes(item.q.toLowerCase()) || item.q.toLowerCase().includes(low)){
+      return item.a + "\n\n🧠 (I learned this from you!)";
+    }
+  }
+  return null;
+}
 
 const ADVAITBOT_JOKES = [
   "Why did the Minecraft player bring a ladder to the bar? Because he heard the drinks were on the house! 😄",
@@ -216,7 +244,41 @@ async function askAdvaitBot(text){
     else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Nice try.", 'bot', false), 400); }
     return;
   }
+// V7: Are we waiting for a correction?
+if(advaitbotWaitingForCorrection){
+  advaitbotWaitingForCorrection = false;
+  let learnedMsg = teachBot(advaitbotLastWrongQ, text);
+  setTimeout(()=>addAdvaitBotMsg(learnedMsg + "\n\nThank you for teaching me, Advait! I won't make that mistake again.", 'bot', false), 400);
+  return;
+}
 
+// V7: User says bot is wrong
+let lowText = text.toLowerCase();
+if(lowText === "wrong" || lowText.includes("you're wrong") || lowText.includes("you are wrong") || lowText === "no" || lowText.includes("that's wrong")){
+  advaitbotWaitingForCorrection = true;
+  advaitbotLastWrongQ = advaitbotLastQA ? advaitbotLastQA.q : "last question";
+  setTimeout(()=>addAdvaitBotMsg("Oh sorry! 😅 What's the correct answer for '" + advaitbotLastWrongQ + "'? Tell me and I'll learn it.", 'bot', false), 400);
+  return;
+}
+
+// V7: User teaches directly
+if(lowText.startsWith("learn ") || lowText.startsWith("teach ")){
+  // Format: learn question | answer
+  let parts = text.slice(6).split("|");
+  if(parts.length === 2){
+    let msg = teachBot(parts[0].trim(), parts[1].trim());
+    setTimeout(()=>addAdvaitBotMsg(msg, 'bot', false), 400);
+    return;
+  }
+}
+
+// V7: Check LEARNED memory FIRST - before normal BRAIN
+let learnedAns = findInLearned(text);
+if(learnedAns){
+  advaitbotLastQA = { q: text, a: learnedAns };
+  setTimeout(()=>addAdvaitBotMsg(learnedAns,'bot', true),400);
+  return;
+}
   const ans = findAdvaitBotAnswer(text);
   advaitbotLastQA = { q: text, a: ans };
 
