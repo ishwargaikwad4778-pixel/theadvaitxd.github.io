@@ -1,10 +1,14 @@
-// ================= ADVAITBOT v16 - SEPARATE FILE =================
+// ================= ADVAITBOT v17 - SEPARATE FILE =================
 // Lives in DigiPlat htdocs. Edit ONLY this file to teach bot new things.
 // index.html just loads it with <script src="ai.js"></script>
 
-let advaitBotWaitingForPassword = false;
-let advaitBotSelectedReason = null;
-let advaitBotReportQA = {};
+let advaitbotWaitingForPassword = false;
+let advaitbotWaitingForVersionPassword = false;
+let advaitbotAdminUnlocked = false;
+let advaitbotSelectedReason = "";
+let advaitbotLastQA = { q: "", a: "" };
+let advaitbotReportQA = { q: "", a: "", btn: null };
+let siteVersion = "V5";
 
 const ADVAITBOT_BRAIN = [
 // --- ADVAITMC RULES / SAFETY ---
@@ -52,8 +56,6 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["bye", "goodbye", "see you", "gtg"], q: "Bye", a: "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!" },
 { keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules, or just ask me for a joke!" },
 { keywords: ["who are you", "your name", "advaitbot"], q: "Who are you?", a: "I'm AdvaitBot! 🤖\nChill helper for AdvaitMC. I can help you with Minecraft, Discord, Season 2, Team, Events, Rules, Tickets, and Commands. All in easy language." },
-
-// ===== NEW: 1. SINGLE PLAYER =====
 { keywords: ["single player", "survival", "first day", "first night", "how to survive", "beginner", "start minecraft"], q: "Single Player Survival", a: "Single Player Survival - First Day Guide:\n1. Punch trees -> Wood -> Crafting Table\n2. Make Wooden Pickaxe -> Mine Stone\n3. Make Stone Tools + Furnace\n4. Kill sheep / cows for food + bed (3 wool)\n5. Build small house before night\n6. Sleep in bed to skip night\n\nNext: Mine iron -> diamonds (Y -59) -> Nether -> End -> Beat Ender Dragon!" },
 { keywords: ["creative", "creative mode"], q: "Creative", a: "Creative Mode:\n- Unlimited blocks, fly, no health/hunger\n- Perfect for building\n- Command: /gamemode creative\n- You can't die (except /kill or void)" },
 { keywords: ["hardcore", "hard core", "one life"], q: "Hardcore", a: "Hardcore Mode:\n- Same as Survival but you have ONLY 1 life\n- If you die, world is deleted / spectate only\n- Difficulty is locked to Hard" },
@@ -63,15 +65,9 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["diamond", "where to find diamond", "best level diamond", "iron", "where to find iron"], q: "Ores", a: "Where to find ores:\n- Diamonds: Y -59, best with Fortune pickaxe\n- Iron: Y 15 to -20, everywhere\n- Gold: Y -16, also in Nether\n- Lapis: Y 0\n- Ancient Debris (Netherite): Y 15 in Nether" },
 { keywords: ["warden", "deep dark", "ancient city"], q: "Warden", a: "Warden is the strongest mob:\n- Lives in Deep Dark / Ancient City\n- Don't fight it, SNEAK past it\n- It hears sound, not sees you\n- Crouch + don't make noise" },
 { keywords: ["redstone", "redstone farm", "auto farm", "iron farm"], q: "Redstone / Farms", a: "Easy Farms to start:\n- Wheat / Carrot farm - Water + Hoe\n- Iron Farm - Villager + Zombie + Golem spawn\n- XP Farm - Mob spawner + fall damage\n- Redstone is like electricity - Torch + Dust + Lever / Button" },
-
-// ===== NEW: 2. MARKETPLACE =====
 { keywords: ["marketplace", "market place", "minecoin", "minecoins", "buy skin", "buy world"], q: "Marketplace", a: "Marketplace (Bedrock ONLY):\n- It's the official store INSIDE Minecraft Bedrock (Phone / Xbox / PS)\n- You buy with Minecoins (real money)\n- You can buy: Worlds, Skin Packs, Texture Packs, Mashups\n- Java Edition has NO Marketplace - Java uses free Mods instead\n- Tip: Search 'Free' in Marketplace, there are free items every week!" },
 { keywords: ["java vs bedrock", "java or bedrock", "difference java bedrock", "which version"], q: "Java vs Bedrock", a: "Java vs Bedrock:\n- Java: PC only, Free Mods, Better servers, No Marketplace\n- Bedrock: Phone / Xbox / PS / PC, Crossplay, Has Marketplace, Paid addons\n- AdvaitMC supports BOTH!" },
-
-// ===== NEW: 3. SERVERS =====
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
-
-// ===== NEW: 4. REALMS =====
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 ];
 
@@ -81,8 +77,8 @@ const ADVAITBOT_JOKES = [
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
 const WORKER_URL = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
-let advaitbotReportQA = { q: "", a: "", btn: null };
-let advaitbotSelectedReason = "";
+const DISCORD_WEBHOOK_URL = "";
+
 function toggleAdvaitBot(){ const box=document.getElementById('advaitbot-box'); box.classList.toggle('open'); if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){ addAdvaitBotMsg("Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Team, Events, Rules, or just say 'Tell me a joke'!", 'bot', false); } }
 function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
 function addAdvaitBotMsg(text, who, showReport=true){ const div=document.createElement('div'); div.className='ab-msg ab-'+who; const txt=document.createElement('div'); txt.textContent=text; div.appendChild(txt); if(who==='bot' && showReport){ const btn=document.createElement('button'); btn.className='ab-report-btn'; btn.textContent='👎 Report - was this wrong?'; btn.onclick=()=>openAdvaitBotReport(text, btn); div.appendChild(btn); } const box=document.getElementById('advaitbot-messages'); box.appendChild(div); box.scrollTop=box.scrollHeight; return div; }
@@ -104,14 +100,11 @@ function openAdvaitBotReport(botAnswer, btn){
 function selectReportReason(el){ advaitbotSelectedReason = el.getAttribute('data-reason'); document.querySelectorAll('.ab-report-opt').forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
 function closeAdvaitBotReport(){ document.getElementById('advaitbot-report-panel').classList.remove('open'); }
 async function sendAdvaitBotReport(){
-  if(!advaitBotSelectedReason){ alert('Please pick a reason first!'); return; }
+  if(!advaitbotSelectedReason){ alert('Please pick a reason first!'); return; }
   const note = document.getElementById('advaitbot-report-note').value.trim();
-  const payload = `🚨 **Wrong Answer Report**\n**Q:** ${advaitBotReportQA.q || '(unknown)'}\n**Bot said:** ${advaitBotReportQA.a.slice(0,800)}\n**Reason:** ${advaitBotSelectedReason}\n**Note:** ${note || '(none)'}`;
-
-  // Get hCaptcha token
+  const payload = `🚨 **Wrong Answer Report**\n**Q:** ${advaitbotReportQA.q || '(unknown)'}\n**Bot said:** ${advaitbotReportQA.a.slice(0,800)}\n**Reason:** ${advaitbotSelectedReason}\n**Note:** ${note || '(none)'}`;
   const token = window.hcaptcha ? hcaptcha.getResponse() : '';
   if(!token){ alert('Please complete the captcha first!'); return; }
-
   try{
     const res = await fetch(WORKER_URL, {
       method: 'POST',
@@ -121,8 +114,7 @@ async function sendAdvaitBotReport(){
     const data = await res.json();
     if(!data.success){ alert('Captcha failed, try again!'); hcaptcha.reset(); return; }
   }catch(e){ alert('Failed to send report, try again!'); return; }
-
-  if(advaitBotReportQA.btn){ advaitBotReportQA.btn.outerHTML = '<div class="ab-report-done">✅ Thanks! Report sent to Advait.</div>'; }
+  if(advaitbotReportQA.btn){ advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">✅ Thanks! Report sent to Advait.</div>'; }
   closeAdvaitBotReport();
   addAdvaitBotMsg("Thanks for reporting! 🙏 Advait will fix that answer. Try asking in a different way for now.", 'bot', false);
   if(window.hcaptcha) hcaptcha.reset();
@@ -140,7 +132,7 @@ function isTypoMatch(text, keyword) {
 function findAdvaitBotAnswer(input){
   const lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   const clean = lower.replace(/\s+/g," ");
-  if(input.trim() === "/AdvaitMCQuestions"){ advaitbotWaitingForPassword = true; return "🔒 Admin access. Enter password:"; }
+  // REMOVED: /AdvaitMCQuestions - now in Discord
   if(input.trim() === "/AdvaitMCClear" && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
   if(clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
   let best=null, bestScore=0;
@@ -154,23 +146,39 @@ function findAdvaitBotAnswer(input){
     if(score>bestScore){ bestScore=score; best=item; }
   }
   if(best) return best.a;
-  // FIXED: No more "only AdvaitMC" block - now Minecraft questions also work
   try{
     let saved = JSON.parse(localStorage.getItem('advaitbot_saved_questions') || '[]');
     saved.push({ q: input, time: new Date().toLocaleString() });
     localStorage.setItem('advaitbot_saved_questions', JSON.stringify(saved));
   }catch(e){}
   try{
-    fetch(DISCORD_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content: `❓ **New Unanswered Question**\n> ${input}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}` })
-    }).catch(()=>{});
+    if(DISCORD_WEBHOOK_URL){
+      fetch(DISCORD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: `❓ **New Unanswered Question**\n> ${input}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}` })
+      }).catch(()=>{});
+    }
   }catch(e){}
   return "I do not have an appropriate answer for that question tho I have saved your question for improvement and sent it to Advait.\n\nTry asking about: How to Join, Season 2, Team, Events, Giveaways, Rules, Ticket, Mod, Commands, Survival, Nether, Enchanting, Marketplace, Servers, Realms.";
 }
 function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
+  // VERSION CHECK - password RTX5090
+  if(advaitbotWaitingForVersionPassword){
+    advaitbotWaitingForVersionPassword = false;
+    if(text.trim() === "RTX5090"){
+      setTimeout(()=>addAdvaitBotMsg("✅ Access Granted. Current Version: " + siteVersion, 'bot', false), 400);
+    } else {
+      setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Access denied.", 'bot', false), 400);
+    }
+    return;
+  }
+  if(text.trim().toLowerCase() === "/version" || text.trim().toLowerCase() === "/verson"){
+    advaitbotWaitingForVersionPassword = true;
+    setTimeout(()=>addAdvaitBotMsg("Admin access requested. Please give password:", 'bot', false), 400);
+    return;
+  }
   if(advaitbotWaitingForPassword){
     advaitbotWaitingForPassword = false;
     if(text.trim() === "TheAdvaitXD3911"){ advaitbotAdminUnlocked = true; setTimeout(()=>addAdvaitBotMsg("✅ Welcome back, Advait! 👑\n\n" + showSavedQuestions(), 'bot', false), 400); }
