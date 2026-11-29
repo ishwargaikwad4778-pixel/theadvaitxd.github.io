@@ -76,6 +76,35 @@ const ADVAITBOT_JOKES = [
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
+// ===== V6: MINECRAFT WIKI CRAWLER =====
+async function searchMinecraftWiki(query){
+  try{
+    // Search Wiki
+    const searchUrl = "https://minecraft.wiki/api.php?action=query&format=json&origin=*&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=1";
+    const searchRes = await fetch(searchUrl);
+    const searchData = await searchRes.json();
+    if(!searchData.query || !searchData.query.search || searchData.query.search.length === 0) return null;
+
+    const title = searchData.query.search[0].title;
+    const snippet = searchData.query.search[0].snippet.replace(/<[^>]*>/g, "");
+
+    // Get full summary
+    const extractUrl = "https://minecraft.wiki/api.php?action=query&format=json&origin=*&prop=extracts&exintro=1&explaintext=1&titles=" + encodeURIComponent(title);
+    const extractRes = await fetch(extractUrl);
+    const extractData = await extractRes.json();
+    const pages = extractData.query.pages;
+    const firstPage = pages[Object.keys(pages)[0]];
+    let text = firstPage.extract || snippet;
+    if(!text) return null;
+
+    // Cut it short so it doesn't spam chat
+    if(text.length > 600) text = text.slice(0, 600) + "...";
+
+    return "📚 From Minecraft Wiki - " + title + ":\n\n" + text + "\n\nWant the full page? Search '" + title + "' on minecraft.wiki";
+  }catch(e){
+    return null; // Wiki blocked / offline - just fall back to normal
+  }
+}
 const WORKER_URL = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
 const DISCORD_WEBHOOK_URL = "";
 
@@ -162,7 +191,7 @@ function findAdvaitBotAnswer(input){
   }catch(e){}
   return "I do not have an appropriate answer for that question tho I have saved your question for improvement and sent it to Advait.\n\nTry asking about: How to Join, Season 2, Team, Events, Giveaways, Rules, Ticket, Mod, Commands, Survival, Nether, Enchanting, Marketplace, Servers, Realms.";
 }
-function askAdvaitBot(text){
+async function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
   // VERSION CHECK - password RTX5090
   if(advaitbotWaitingForVersionPassword){
@@ -185,8 +214,25 @@ function askAdvaitBot(text){
     else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Nice try.", 'bot', false), 400); }
     return;
   }
-  const ans=findAdvaitBotAnswer(text);
+
+  const ans = findAdvaitBotAnswer(text);
   advaitbotLastQA = { q: text, a: ans };
-  setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
+
+  // If bot already knows it, just send it
+  if(!ans.startsWith("I do not have an appropriate answer")){
+    setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
+    return;
+  }
+
+  // V6: Bot DOESN'T know -> Try Wiki!
+  addAdvaitBotMsg("Hmm, I don't know that one... let me check Minecraft Wiki real quick... 🔍", 'bot', false);
+
+  const wikiAns = await searchMinecraftWiki(text);
+  if(wikiAns){
+    advaitbotLastQA = { q: text, a: wikiAns };
+    setTimeout(()=>addAdvaitBotMsg(wikiAns,'bot', true),400);
+  } else {
+    setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
+  }
 }
 function sendAdvaitBot(){ const inp=document.getElementById('advaitbot-input'); const text=inp.value.trim(); if(!text) return; inp.value=''; askAdvaitBot(text); }
