@@ -1,0 +1,23 @@
+<---------- account.html start ---------->
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account - AdvaitMC</title>
+<style>body{background:#10130f;color:#f5f4e9;font-family:sans-serif;text-align:center;padding:60px 20px}img{width:90px;height:90px;border-radius:50%}button{padding:12px 20px;border-radius:10px;border:none;background:#b8f26a;font-weight:800;cursor:pointer;margin:8px}</style>
+</head><body>
+<h1>AdvaitMC Account</h1>
+<div id="info">Loading...</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="login.js"></script>
+<script>
+async function load(){
+  const {data} = await supabaseClient.auth.getUser();
+  const u = data.user;
+  if(!u){ document.getElementById('info').innerHTML = 'Not logged in. <br><a href="/" style="color:#b8f26a">Go Home to Login</a>'; return; }
+  const name = u.user_metadata.full_name || u.user_metadata.name || u.email;
+  const avatar = u.user_metadata.avatar_url || u.user_metadata.picture || '';
+  document.getElementById('info').innerHTML = `<img src="${avatar}"><h2>${name}</h2><p>${u.email}</p><button onclick="logout()">Logout</button> <a href="/"><button>Back Home</button></a>`;
+}
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body></html>
+<---------- account.html end ---------->
