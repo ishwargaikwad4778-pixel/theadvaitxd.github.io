@@ -1,4 +1,4 @@
-// ================= ADVAITBOT v8.8 - SEPARATE FILE =================
+// ================= ADVAITBOT v9.1 - SEPARATE FILE =================
 // Lives in DigiPlat htdocs. Edit ONLY this file to teach bot new things.
 // index.html just loads it with <script src="ai.js"></script>
 
@@ -8,7 +8,21 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V8.8";
+let siteVersion = "V9.1";
+
+// ===== V9.1: NAME MEMORY (localStorage for now, Supabase later) =====
+let advaitbotUserName = localStorage.getItem("advaitbot_user_name") || "";
+function getNameTag(){
+  return advaitbotUserName ? " " + advaitbotUserName : "";
+}
+function saveUserName(name){
+  name = (name||"").trim().replace(/[^a-zA-Z ]/g,"").split(" ")[0] || "";
+  if(!name || name.length < 2) return false;
+  if(["fuck","shit","bitch","bot","advaitbot","admin"].includes(name.toLowerCase())) return false;
+  advaitbotUserName = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+  localStorage.setItem("advaitbot_user_name", advaitbotUserName);
+  return true;
+}
 
 const ADVAITBOT_BRAIN = [
 { keywords: ["diamonds", "diamond", "what is diamond"], q: "What is diamonds?", a: "💎 Diamonds are a rare ore found deep underground (Y -59 to -16). Mine Diamond Ore with an Iron Pickaxe or better. Used for Diamond Tools, Armor, Enchanting Table, and more!" },
@@ -78,8 +92,6 @@ let advaitbotLearned = JSON.parse(localStorage.getItem("advaitbot_learned") || "
 let advaitbotWaitingForCorrection = false;
 let advaitbotLastWrongQ = "";
 // ===== V8.8 FILTER - FIXED =====
-// Old bug: normalize collapsed "kk" -> "k" so "fucking" became "fuking" and slipped past.
-// New: check RAW text too, plus typo stems. Never collapse before checking.
 function normalizeForFilter(text){
   let s = (text||"").toLowerCase();
   s = s.replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/!/g,"i");
@@ -98,10 +110,8 @@ function hasSwearWord(text){
   let raw = (text||"").toLowerCase().replace(/[^a-z]/g," ");
   let norm = normalizeForFilter(text);
   let combined = raw + " " + norm;
-  // Typo-proof stems - catches fcking, fuking, ficking, fvck, phucking, etc.
   let stems = ["fck","fuk","fick","fvck","phuck","shit","shyt","bitch","btch","sex","porn","nude","rape","horny","onlyfans","penis","vagina","boob","cock","wank","anal","orgasm","masturbate","hentai","slut","whore","bastard","motherf","dick","pussy","asshole"];
   for(let s of stems){ if(combined.includes(s)) return true; }
-  // Also check word-by-word for close matches
   let words = norm.trim().split(" ").filter(Boolean);
   const BANNED = ["fuck","shit","bitch","sex","porn","nude","rape","horny","onlyfans","penis","vagina","boob","cock","wank","anal","orgasm","masturbate","hentai","slut","whore","bastard","motherfucker","dick","pussy"];
   for(let w of words){
@@ -114,6 +124,13 @@ function hasSwearWord(text){
 function isCleanText(text){
   if((text||"").length > 300) return false;
   return !hasSwearWord(text);
+}
+// ===== V9.0: Teaching ABOUT a swear, not USING it =====
+function isTeachingAboutSwear(text){
+  let low = (text||"").toLowerCase();
+  if(!hasSwearWord(text)) return false;
+  let teachingPhrases = ["you were supposed","you should","supposed to warn","contained","my message","my last message","i said","the word","you missed","you didn't","you did not","warn me","correct","not to use","don't use","dont use","you were meant"];
+  return teachingPhrases.some(p => low.includes(p));
 }
 function isSafeToLearn(question, answer){
   let low = (answer||"").toLowerCase();
@@ -129,6 +146,10 @@ function saveLearned(){
   localStorage.setItem("advaitbot_learned", JSON.stringify(advaitbotLearned));
 }
 function teachBot(question, answer){
+  // V9.0: Teaching about swear = learn the RULE, don't block
+  if(isTeachingAboutSwear(answer)){
+    return "✅ Got it! I understand now - if someone says that word, I should warn them to keep it clean. Thanks for teaching me!";
+  }
   if(!isSafeToLearn(question, answer)) return "BLOCKED";
   advaitbotLearned = advaitbotLearned.filter(x => x.q.toLowerCase() !== question.toLowerCase());
   advaitbotLearned.unshift({ q: question, a: answer });
@@ -147,11 +168,14 @@ function findInLearned(text){
 }
 function getUserVibe(text){
   let low = text.toLowerCase();
-  const LOVE_WORDS = ["love","like","liked","loved","awesome","amazing","cool","great","best","fire","lit","op","good","nice","funny","lol","haha","😂","❤️","🔥","w","gg","thanks","thank","lets go","lets goo","lfg","letsgoo","gooo","goo","yess","yesss","lets gooo","hyped","hype"];
-  const HATE_WORDS = ["hate","hated","stupid","dumb","idiot","suck","sucks","trash","worst","bad","boring","lame","shut up","kill","die","noob","useless","annoying"];
+  // V8.9 FIX: removed "w" - it matched ANY word with w. Removed "op" - too short.
+  const LOVE_WORDS = ["love","like","liked","loved","awesome","amazing","cool","great","best","fire","lit","good","nice","funny","lol","haha","😂","❤️","🔥","gg","thanks","thank","lets go","lets goo","lfg","letsgoo","gooo","goo","yess","yesss","lets gooo","hyped","hype"];
+  // V8.9 FIX: added "hat you", "h8", "hates" for typos like "hat"
+  const HATE_WORDS = ["hate","hated","hates","hat you","h8","stupid","dumb","idiot","suck","sucks","trash","worst","bad","boring","lame","shut up","kill","die","noob","useless","annoying"];
   let loveScore = 0, hateScore = 0;
   for(let w of LOVE_WORDS) if(low.includes(w)) loveScore++;
   for(let w of HATE_WORDS) if(low.includes(w)) hateScore++;
+  if(low.includes("hat you") || low.includes("hate you")) hateScore += 3;
   if(loveScore > hateScore) return "love";
   if(hateScore > loveScore) return "hate";
   return "neutral";
@@ -269,30 +293,48 @@ function findAdvaitBotAnswer(input){
 }
 async function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
+  // ===== V9.1: NAME MEMORY - must be BEFORE vibe/filter =====
+  let lowName = text.toLowerCase().trim();
+  let nameMatch = lowName.match(/my name is ([a-z]+)/) || lowName.match(/call me ([a-z]+)/) || lowName.match(/i am ([a-z]+)/) || lowName.match(/i'm ([a-z]+)/);
+  if(nameMatch){
+    if(saveUserName(nameMatch[1])){
+      setTimeout(()=>addAdvaitBotMsg("Nice to meet you" + getNameTag() + "! 🔥 I'll remember you.\n\nNow ask me anything about AdvaitMC!", 'bot', false), 400);
+      return;
+    }
+  }
+  if(lowName.includes("what is my name") || lowName.includes("do you know my name") || lowName.includes("who am i")){
+    if(advaitbotUserName){
+      setTimeout(()=>addAdvaitBotMsg("You're" + getNameTag() + " of course! I remember you 😎", 'bot', false), 400);
+    } else {
+      setTimeout(()=>addAdvaitBotMsg("Hmm I don't know yet! Tell me - what's your name? Just say 'my name is...' and I'll remember it forever.", 'bot', false), 400);
+    }
+    return;
+  }
   let vibe = getUserVibe(text);
   let hasSwear = hasSwearWord(text);
   let lowForTarget = text.toLowerCase();
   let isAboutGame = lowForTarget.includes("mob") || lowForTarget.includes("minecraft") || lowForTarget.includes("creeper") || lowForTarget.includes("zombie") || lowForTarget.includes("skeleton") || lowForTarget.includes("villager") || lowForTarget.includes("enderman") || lowForTarget.includes("pig") || lowForTarget.includes("cow") || lowForTarget.includes("what") || lowForTarget.includes("which") || lowForTarget.includes("?");
   let isAboutBot = lowForTarget.includes("you") || lowForTarget.includes("bot") || lowForTarget.includes("advaitbot") || lowForTarget.includes("advait");
-  // ===== V8.8 VIBE FIRST - vibe wins even if swear is typo'd =====
+  // ===== V9.1 VIBE FIRST =====
   if(vibe === "love" && !isAboutGame){
     if(hasSwear){
-      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype!\n\nPsst - keep it clean tho, AdvaitMC is family-friendly 😅\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype" + getNameTag() + "!\n\nPsst - keep it clean tho, AdvaitMC is family-friendly 😅\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
     } else {
-      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype!\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype" + getNameTag() + "!\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
     }
     return;
   }
   if(vibe === "hate" && isAboutBot && !isAboutGame){
-    setTimeout(()=>addAdvaitBotMsg("Ayo chill 😅 No need for that language.\n\nIf I got something wrong, say 'wrong' and teach me - I learn fast!", 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 No need for that language.\n\nIf I got something wrong, say 'wrong' and teach me - I learn fast!", 'bot', false), 400);
     return;
   }
+  // V8.9 FIX: neutral swear is NOT hype - was LETS GOOO before
   if(hasSwear && vibe === "neutral" && !isAboutGame){
-    setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥\n\nPsst - keep it clean tho 😅", 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 Keep it clean, AdvaitMC is family-friendly.", 'bot', false), 400);
     return;
   }
   if(hasSwear && isAboutGame && !lowForTarget.includes("what") && !lowForTarget.includes("which") && !lowForTarget.includes("?")){
-    setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥\n\nPsst - keep it clean tho 😅", 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill" + getNameTag() + " 😅 Keep it clean, AdvaitMC is family-friendly.", 'bot', false), 400);
     return;
   }
   if(advaitbotWaitingForVersionPassword){
@@ -317,6 +359,11 @@ async function askAdvaitBot(text){
   }
   if(advaitbotWaitingForCorrection){
     advaitbotWaitingForCorrection = false;
+    // V9.0: Teaching about swear - don't block
+    if(isTeachingAboutSwear(text)){
+      setTimeout(()=>addAdvaitBotMsg("Ohhh my bad" + getNameTag() + " 😅 You're right - your last message had that word in it and I missed it.\n\nGot it now, next time I'll warn to keep it clean. Thanks for teaching me!", 'bot', false), 400);
+      return;
+    }
     let learnedMsg = teachBot(advaitbotLastWrongQ, text);
     if(learnedMsg === "BLOCKED"){
       setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. I only learn AdvaitMC / Minecraft stuff.", 'bot', false), 400);
@@ -329,6 +376,11 @@ async function askAdvaitBot(text){
   if(lowText.startsWith("wrong ") || lowText.startsWith("wrong,") || lowText === "wrong" || lowText.includes("you're wrong") || lowText.includes("you are wrong") || lowText.includes("that's wrong")){
     if((lowText.startsWith("wrong ") || lowText.startsWith("wrong,")) && text.length > 7){
       let correction = text.slice(6).trim();
+      // V9.0: "wrong my message contained F..." = teaching about swear
+      if(isTeachingAboutSwear(correction)){
+        setTimeout(()=>addAdvaitBotMsg("Ohhh my bad" + getNameTag() + " 😅 You're right - I missed it.\n\nGot it now, next time I'll warn to keep it clean. Thanks for teaching me!", 'bot', false), 400);
+        return;
+      }
       let q = advaitbotLastQA ? advaitbotLastQA.q : "last question";
       let msg = teachBot(q, correction);
       if(msg === "BLOCKED"){
@@ -346,7 +398,7 @@ async function askAdvaitBot(text){
       setTimeout(()=>addAdvaitBotMsg("My bad my bad 😅 I thought you were asking something, you were just hyped! LETS GOOO 🔥", 'bot', false), 400);
       return;
     }
-    setTimeout(()=>addAdvaitBotMsg("Oh sorry! 😅 What's the correct answer for '" + advaitbotLastWrongQ + "'? Tell me and I'll learn it.", 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg("Oh sorry" + getNameTag() + "! 😅 What's the correct answer for '" + advaitbotLastWrongQ + "'? Tell me and I'll learn it.", 'bot', false), 400);
     return;
   }
   if(lowText.startsWith("learn ") || lowText.startsWith("teach ")){
@@ -358,6 +410,13 @@ async function askAdvaitBot(text){
       } else {
         setTimeout(()=>addAdvaitBotMsg(msg, 'bot', false), 400);
       }
+      return;
+    }
+  }
+  // V9.1: Greeting with name
+  if(lowText === "hi" || lowText === "hello" || lowText === "hey" || lowText === "yo" || lowText === "namaste" || lowText === "hola"){
+    if(advaitbotUserName){
+      setTimeout(()=>addAdvaitBotMsg("Hey" + getNameTag() + "! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules, or just ask me for a joke!", 'bot', false), 400);
       return;
     }
   }
@@ -373,10 +432,9 @@ async function askAdvaitBot(text){
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
     return;
   }
-  // ===== V8.8: Don't Wiki-search insults / hype / non-questions =====
   let looksLikeQuestion = lowText.includes("what") || lowText.includes("how") || lowText.includes("why") || lowText.includes("where") || lowText.includes("who") || lowText.includes("when") || lowText.includes("?") || lowText.includes("minecraft") || lowText.includes("mob") || lowText.includes("diamond") || lowText.includes("nether") || lowText.includes("enchant") || lowText.includes("tell me") || lowText.includes("explain");
   if(!looksLikeQuestion){
-    setTimeout(()=>addAdvaitBotMsg("Haha got you 😅\n\nAsk me something about AdvaitMC - How to Join, Season 2, Team, Rules, or say 'joke'!", 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg("Haha got you" + getNameTag() + " 😅\n\nAsk me something about AdvaitMC - How to Join, Season 2, Team, Rules, or say 'joke'!", 'bot', false), 400);
     return;
   }
   addAdvaitBotMsg("Hmm, I don't know that one... let me check Minecraft Wiki real quick... 🔍", 'bot', false);
