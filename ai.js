@@ -125,10 +125,12 @@ function isCleanText(text){
   if((text||"").length > 300) return false;
   return !hasSwearWord(text);
 }
-// ===== V9.0: Teaching ABOUT a swear, not USING it =====
-function isTeachingAboutSwear(text){
+/function isTeachingAboutSwear(text){
   let low = (text||"").toLowerCase();
-  if(!hasSwearWord(text)) return false;
+  // V9.2: Catch spaced swear too - "F U C K" -> "fuck"
+  let noSpaces = low.replace(/[^a-z]/g,"");
+  let hasSpacedSwear = noSpaces.includes("fuck") || noSpaces.includes("shit") || noSpaces.includes("bitch");
+  if(!hasSwearWord(text) && !hasSpacedSwear) return false;
   let teachingPhrases = ["you were supposed","you should","supposed to warn","contained","my message","my last message","i said","the word","you missed","you didn't","you did not","warn me","correct","not to use","don't use","dont use","you were meant"];
   return teachingPhrases.some(p => low.includes(p));
 }
