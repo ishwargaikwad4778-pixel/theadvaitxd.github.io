@@ -1,4 +1,4 @@
-// ================= ADVAITBOT v17 - SEPARATE FILE =================
+// ================= ADVAITBOT v8.8 - SEPARATE FILE =================
 // Lives in DigiPlat htdocs. Edit ONLY this file to teach bot new things.
 // index.html just loads it with <script src="ai.js"></script>
 
@@ -8,7 +8,7 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V8.7";
+let siteVersion = "V8.8";
 
 const ADVAITBOT_BRAIN = [
 { keywords: ["diamonds", "diamond", "what is diamond"], q: "What is diamonds?", a: "💎 Diamonds are a rare ore found deep underground (Y -59 to -16). Mine Diamond Ore with an Iron Pickaxe or better. Used for Diamond Tools, Armor, Enchanting Table, and more!" },
@@ -77,11 +77,13 @@ const ADVAITBOT_BRAIN = [
 let advaitbotLearned = JSON.parse(localStorage.getItem("advaitbot_learned") || "[]");
 let advaitbotWaitingForCorrection = false;
 let advaitbotLastWrongQ = "";
+// ===== V8.8 FILTER - FIXED =====
+// Old bug: normalize collapsed "kk" -> "k" so "fucking" became "fuking" and slipped past.
+// New: check RAW text too, plus typo stems. Never collapse before checking.
 function normalizeForFilter(text){
   let s = (text||"").toLowerCase();
   s = s.replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/!/g,"i");
   s = s.replace(/[^a-z ]/g," ");
-  s = s.replace(/(.)\1+/g,"$1");
   s = s.replace(/ph/g,"f").replace(/ck/g,"k").replace(/oo/g,"u");
   return " " + s.replace(/\s+/g," ").trim() + " ";
 }
@@ -92,23 +94,26 @@ function isClose(a, b){
   for(let c of a){ if(b.includes(c)) same++; }
   return same >= b.length * 0.8;
 }
-function isCleanText(text){
-  if((text||"").length > 300) return false;
+function hasSwearWord(text){
+  let raw = (text||"").toLowerCase().replace(/[^a-z]/g," ");
   let norm = normalizeForFilter(text);
+  let combined = raw + " " + norm;
+  // Typo-proof stems - catches fcking, fuking, ficking, fvck, phucking, etc.
+  let stems = ["fck","fuk","fick","fvck","phuck","shit","shyt","bitch","btch","sex","porn","nude","rape","horny","onlyfans","penis","vagina","boob","cock","wank","anal","orgasm","masturbate","hentai","slut","whore","bastard","motherf","dick","pussy","asshole"];
+  for(let s of stems){ if(combined.includes(s)) return true; }
+  // Also check word-by-word for close matches
   let words = norm.trim().split(" ").filter(Boolean);
-  const BANNED_EN = ["fuck","shit","bitch","sex","porn","nude","rape","horny","onlyfans","penis","vagina","boob","cock","wank","anal","orgasm","masturbate","hentai","slut","whore","bastard","motherfucker","dick","pussy"];
-  const BANNED_HINGLISH = [];
-  let allBanned = [...BANNED_EN, ...BANNED_HINGLISH];
+  const BANNED = ["fuck","shit","bitch","sex","porn","nude","rape","horny","onlyfans","penis","vagina","boob","cock","wank","anal","orgasm","masturbate","hentai","slut","whore","bastard","motherfucker","dick","pussy"];
   for(let w of words){
-    for(let bad of allBanned){
-      if(w.includes(bad) || isClose(w, bad)) return false;
+    for(let bad of BANNED){
+      if(w.includes(bad) || isClose(w, bad)) return true;
     }
   }
-  let noSpace = norm.replace(/ /g,"");
-  for(let bad of allBanned){
-    if(noSpace.includes(bad)) return false;
-  }
-  return true;
+  return false;
+}
+function isCleanText(text){
+  if((text||"").length > 300) return false;
+  return !hasSwearWord(text);
 }
 function isSafeToLearn(question, answer){
   let low = (answer||"").toLowerCase();
@@ -265,19 +270,28 @@ function findAdvaitBotAnswer(input){
 async function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
   let vibe = getUserVibe(text);
-  let hasSwear = !isCleanText(text);
+  let hasSwear = hasSwearWord(text);
   let lowForTarget = text.toLowerCase();
   let isAboutGame = lowForTarget.includes("mob") || lowForTarget.includes("minecraft") || lowForTarget.includes("creeper") || lowForTarget.includes("zombie") || lowForTarget.includes("skeleton") || lowForTarget.includes("villager") || lowForTarget.includes("enderman") || lowForTarget.includes("pig") || lowForTarget.includes("cow") || lowForTarget.includes("what") || lowForTarget.includes("which") || lowForTarget.includes("?");
   let isAboutBot = lowForTarget.includes("you") || lowForTarget.includes("bot") || lowForTarget.includes("advaitbot") || lowForTarget.includes("advait");
-  if(hasSwear && vibe === "love" && !isAboutGame){
-    setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype!\n\nPsst - keep it clean tho, AdvaitMC is family-friendly 😅\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+  // ===== V8.8 VIBE FIRST - vibe wins even if swear is typo'd =====
+  if(vibe === "love" && !isAboutGame){
+    if(hasSwear){
+      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype!\n\nPsst - keep it clean tho, AdvaitMC is family-friendly 😅\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+    } else {
+      setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype!\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+    }
     return;
   }
-  if(hasSwear && vibe === "hate" && isAboutBot && !isAboutGame){
+  if(vibe === "hate" && isAboutBot && !isAboutGame){
     setTimeout(()=>addAdvaitBotMsg("Ayo chill 😅 No need for that language.\n\nIf I got something wrong, say 'wrong' and teach me - I learn fast!", 'bot', false), 400);
     return;
   }
   if(hasSwear && vibe === "neutral" && !isAboutGame){
+    setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥\n\nPsst - keep it clean tho 😅", 'bot', false), 400);
+    return;
+  }
+  if(hasSwear && isAboutGame && !lowForTarget.includes("what") && !lowForTarget.includes("which") && !lowForTarget.includes("?")){
     setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥\n\nPsst - keep it clean tho 😅", 'bot', false), 400);
     return;
   }
@@ -357,6 +371,12 @@ async function askAdvaitBot(text){
   advaitbotLastQA = { q: text, a: ans };
   if(!ans.startsWith("Sorry I do not know")){
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
+    return;
+  }
+  // ===== V8.8: Don't Wiki-search insults / hype / non-questions =====
+  let looksLikeQuestion = lowText.includes("what") || lowText.includes("how") || lowText.includes("why") || lowText.includes("where") || lowText.includes("who") || lowText.includes("when") || lowText.includes("?") || lowText.includes("minecraft") || lowText.includes("mob") || lowText.includes("diamond") || lowText.includes("nether") || lowText.includes("enchant") || lowText.includes("tell me") || lowText.includes("explain");
+  if(!looksLikeQuestion){
+    setTimeout(()=>addAdvaitBotMsg("Haha got you 😅\n\nAsk me something about AdvaitMC - How to Join, Season 2, Team, Rules, or say 'joke'!", 'bot', false), 400);
     return;
   }
   addAdvaitBotMsg("Hmm, I don't know that one... let me check Minecraft Wiki real quick... 🔍", 'bot', false);
