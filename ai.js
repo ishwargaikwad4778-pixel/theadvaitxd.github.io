@@ -2,6 +2,10 @@
 // Lives in DigiPlat htdocs. Edit ONLY this file to teach bot new things.
 // index.html just loads it with <script src="ai.js"></script>
 
+let advaitBotWaitingForPassword = false;
+let advaitBotSelectedReason = null;
+let advaitBotReportQA = {};
+
 const ADVAITBOT_BRAIN = [
 // --- ADVAITMC RULES / SAFETY ---
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
