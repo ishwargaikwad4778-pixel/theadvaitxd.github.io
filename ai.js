@@ -293,6 +293,7 @@ if(learnedAns){
 
   const wikiAns = await searchMinecraftWiki(text);
   if(wikiAns){
+    teachBot(text, wikiAns);
     advaitbotLastQA = { q: text, a: wikiAns };
     setTimeout(()=>addAdvaitBotMsg(wikiAns,'bot', true),400);
   } else {
