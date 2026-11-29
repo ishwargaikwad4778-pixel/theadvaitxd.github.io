@@ -2,7 +2,7 @@
 // Lives in DigiPlat htdocs. Edit ONLY this file to teach bot new things.
 // index.html just loads it with <script src="ai.js"></script>
 
-let advaitBotWaitingForPassword = flase;
+let advaitBotWaitingForPassword = false;
 let advaitBotSelectedReason = null;
 let advaitBotReportQA = {};
 
