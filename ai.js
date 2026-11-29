@@ -99,14 +99,29 @@ function openAdvaitBotReport(botAnswer, btn){
 }
 function selectReportReason(el){ advaitbotSelectedReason = el.getAttribute('data-reason'); document.querySelectorAll('.ab-report-opt').forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
 function closeAdvaitBotReport(){ document.getElementById('advaitbot-report-panel').classList.remove('open'); }
-function sendAdvaitBotReport(){
-  if(!advaitbotSelectedReason){ alert('Please pick a reason first!'); return; }
+async function sendAdvaitBotReport(){
+  if(!advaitBotSelectedReason){ alert('Please pick a reason first!'); return; }
   const note = document.getElementById('advaitbot-report-note').value.trim();
-  const payload = `🚨 **Wrong Answer Report**\n**Q:** ${advaitbotReportQA.q || '(unknown)'}\n**Bot said:** ${advaitbotReportQA.a.slice(0,800)}\n**Reason:** ${advaitbotSelectedReason}\n**User note:** ${note || 'No extra note'}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
-  try{ fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: payload }) }).catch(()=>{}); }catch(e){}
-  if(advaitbotReportQA.btn){ advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">✅ Thanks! Report sent to Advait.</div>'; }
+  const payload = `🚨 **Wrong Answer Report**\n**Q:** ${advaitBotReportQA.q || '(unknown)'}\n**Bot said:** ${advaitBotReportQA.a.slice(0,800)}\n**Reason:** ${advaitBotSelectedReason}\n**Note:** ${note || '(none)'}`;
+
+  // Get hCaptcha token
+  const token = window.hcaptcha ? hcaptcha.getResponse() : '';
+  if(!token){ alert('Please complete the captcha first!'); return; }
+
+  try{
+    const res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ token: token, report: payload })
+    });
+    const data = await res.json();
+    if(!data.success){ alert('Captcha failed, try again!'); hcaptcha.reset(); return; }
+  }catch(e){ alert('Failed to send report, try again!'); return; }
+
+  if(advaitBotReportQA.btn){ advaitBotReportQA.btn.outerHTML = '<div class="ab-report-done">✅ Thanks! Report sent to Advait.</div>'; }
   closeAdvaitBotReport();
   addAdvaitBotMsg("Thanks for reporting! 🙏 Advait will fix that answer. Try asking in a different way for now.", 'bot', false);
+  if(window.hcaptcha) hcaptcha.reset();
 }
 function isTypoMatch(text, keyword) {
   if (text.includes(" " + keyword + " ")) return true;
