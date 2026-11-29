@@ -8,7 +8,7 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V5";
+let siteVersion = "V6";
 
 const ADVAITBOT_BRAIN = [
 // --- ADVAITMC RULES / SAFETY ---
