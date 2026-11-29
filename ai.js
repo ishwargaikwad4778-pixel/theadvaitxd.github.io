@@ -76,10 +76,7 @@ const ADVAITBOT_JOKES = [
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
-const DISCORD_WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1576216274743197719/PHTjDwEL7UY8efjs5ep6lSByhvvs7pI1Ur4ZxD5dBkASK7DwKylgclkeDdoCPheGvrNa";
-let advaitbotWaitingForPassword = false;
-let advaitbotAdminUnlocked = false;
-let advaitbotLastQA = { q: "", a: "" };
+const WORKER_URL = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
 let advaitbotReportQA = { q: "", a: "", btn: null };
 let advaitbotSelectedReason = "";
 function toggleAdvaitBot(){ const box=document.getElementById('advaitbot-box'); box.classList.toggle('open'); if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){ addAdvaitBotMsg("Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Team, Events, Rules, or just say 'Tell me a joke'!", 'bot', false); } }
