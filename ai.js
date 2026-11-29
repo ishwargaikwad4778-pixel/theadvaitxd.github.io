@@ -8,13 +8,11 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V8.1";
+let siteVersion = "V8.5";
 
 const ADVAITBOT_BRAIN = [
-  // --- V6.1 FIX: DIAMONDS + NOTCH ---
 { keywords: ["diamonds", "diamond", "what is diamond"], q: "What is diamonds?", a: "💎 Diamonds are a rare ore found deep underground (Y -59 to -16). Mine Diamond Ore with an Iron Pickaxe or better. Used for Diamond Tools, Armor, Enchanting Table, and more!" },
 { keywords: ["notch", "noch", "who is notch", "who created minecraft", "creator of minecraft"], q: "Who is Notch?", a: "👑 Notch (Markus Persson) is the creator of Minecraft! He made the first version in 2009 and later sold Mojang to Microsoft." },
-// --- ADVAITMC RULES / SAFETY ---
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
 { keywords: ["rule", "rules", "punishment", "punish", "ban", "mute", "kick", "warn"], q: "What are rules?", a: "Chill, here are the rules 📜\n\n🚫 Spamming / Flooding → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n📢 Unnecessary Pings → 1st: Warn, 2nd: 30m Mute, 3rd: 1d Mute\n🤝 Toxicity / Disrespect → 1st: Warn, 2nd: 1h Mute, 3rd: 1d Mute, 4th: Kick\n🤬 Excessive Swearing → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n🔗 Advertising / Random Links → 1st: Delete + Warn, 2nd: 1h Mute, 3rd: Kick\n🔞 NSFW Content → Instant 1d Mute or Kick, Repeat: Ban\n⚠️ Threats / Harmful Behavior → Instant Ban\n🚨 Self-harm Threats / Jokes → Instant Mute + Staff Review\n🎫 Ticket Spam / Application Spam → 1st: Warn, 2nd: 1h Mute, 3rd: Kick\n⚙️ Bypassing Punishments → Instant Ban\n🚫 No NSFW memes, sexual jokes, explicit or shock content → Delete + Mute → Kick / Ban\n😂 Dark humor is allowed only if it doesn't break other rules!\n📘 Saying 'I never read the rules' is NOT an excuse.\n👑 Staff decisions are final." },
 { keywords: ["discord", "join discord", "invite", "discord link", "info page"], q: "How to join Discord?", a: "No stress, easy one!\nTo join our Discord:\n1. On this website, go to top bar\n2. Click the 4th option 'Info'\n3. Click 'Discord ↗️'\nIt will take you straight to our server." },
@@ -72,24 +70,64 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["java vs bedrock", "java or bedrock", "difference java bedrock", "which version"], q: "Java vs Bedrock", a: "Java vs Bedrock:\n- Java: PC only, Free Mods, Better servers, No Marketplace\n- Bedrock: Phone / Xbox / PS / PC, Crossplay, Has Marketplace, Paid addons\n- AdvaitMC supports BOTH!" },
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
+{ keywords: ["dumbest mob", "dumb mob", "stupid mob", "worst mob", "dumbest", "stupidest mob", "dumbest minecraft mob"], q: "Dumbest mob?", a: "LOL easiest one 😂\n\n🐷 Pig is the dumbest mob - it just walks around, falls in holes, and doesn't even run from you.\n\nClose second: 🐑 Sheep - will literally walk off a cliff if you lead it.\n\nWho do YOU think is dumbest?" },
+{ keywords: ["smartest mob", "smart mob", "clever mob", "best mob"], q: "Smartest mob?", a: "🧠 Smartest mob? Easy - Villager!\n\nThey trade, they have jobs, they run from zombies, they sleep at night, they breed... they basically have a whole economy. More organized than some real servers 😂" },
+{ keywords: ["strongest mob", "most powerful mob", "hardest mob", "scariest mob"], q: "Strongest mob?", a: "💀 Strongest mob is Warden - 500 HP, kills you in 2 hits even in Netherite.\n\nSecond: Wither + Ender Dragon (bosses).\n\nPro tip: Don't fight Warden. Just SNEAK past it. Crouch = survive." },
 ];
-// ===== V7: SELF-LEARNING BRAIN + V8.1 SAFETY FILTER =====
+// ===== V8.5: SELF-LEARNING + FUZZY FILTER + ALLOWLIST + VIBE CHECK =====
 let advaitbotLearned = JSON.parse(localStorage.getItem("advaitbot_learned") || "[]");
 let advaitbotWaitingForCorrection = false;
 let advaitbotLastWrongQ = "";
 
-const ADVAITBOT_BANNED = ["fuck","shit","bitch","dick","pussy","sex","porn","nude","rape","kill yourself","kys","horny","onlyfans","penis","vagina","boob","cock","wank","jerk off","blowjob","handjob","anal","orgasm","masturbate","hentai","xxx","slut","whore","bastard","motherfucker"];
+function normalizeForFilter(text){
+  let s = (text||"").toLowerCase();
+  s = s.replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/!/g,"i");
+  s = s.replace(/[^a-z ]/g," ");
+  s = s.replace(/(.)\1+/g,"$1");
+  s = s.replace(/ph/g,"f").replace(/ck/g,"k").replace(/oo/g,"u");
+  return " " + s.replace(/\s+/g," ").trim() + " ";
+}
+function isClose(a, b){
+  if(a === b) return true;
+  if(Math.abs(a.length - b.length) > 2) return false;
+  let same = 0;
+  for(let c of a){ if(b.includes(c)) same++; }
+  return same >= b.length * 0.8;
+}
 function isCleanText(text){
-  let low = (text||"").toLowerCase();
-  for(let bad of ADVAITBOT_BANNED){ if(low.includes(bad)) return false; }
   if((text||"").length > 300) return false;
+  let norm = normalizeForFilter(text);
+  let words = norm.trim().split(" ").filter(Boolean);
+  const BANNED_EN = ["fuck","shit","bitch","sex","porn","nude","rape","horny","onlyfans","penis","vagina","boob","cock","wank","anal","orgasm","masturbate","hentai","slut","whore","bastard","motherfucker","dick","pussy"];
+  // ADD YOUR HINGLISH / BHOJPURI WORDS HERE - e.g. ["chut","bhenchod"]
+  const BANNED_HINGLISH = [];
+  let allBanned = [...BANNED_EN, ...BANNED_HINGLISH];
+  for(let w of words){
+    for(let bad of allBanned){
+      if(w.includes(bad) || isClose(w, bad)) return false;
+    }
+  }
+  let noSpace = norm.replace(/ /g,"");
+  for(let bad of allBanned){
+    if(noSpace.includes(bad)) return false;
+  }
+  return true;
+}
+function isSafeToLearn(question, answer){
+  let low = (answer||"").toLowerCase();
+  let qlow = (question||"").toLowerCase();
+  const SAFE_TOPICS = ["advait","advaitmc","minecraft","server","discord","season","rank","gem","rule","event","giveaway","team","mod","staff","foxy","liam","leo","dragon","star","survival","lifesteal","skyblock","oneblock","parkour","diamond","nether","enchant","command","shop","ticket","join","play","build","creeper","zombie","villager","owner","manager","moderator","trainee","youtube","info","joke","ip","version","bedrock","java","realm","marketplace","redstone","warden","ender","hardcore","creative","ore","iron","gold","mob","pig","sheep","cow","skeleton","spider","witch","golem"];
+  let hasSafeTopic = SAFE_TOPICS.some(w => low.includes(w) || qlow.includes(w));
+  if(!hasSafeTopic) return false;
+  if(/[\u0400-\u04FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u0600-\u06FF\u0900-\u097F]/.test(answer)) return false;
+  if(!isCleanText(answer) || !isCleanText(question)) return false;
   return true;
 }
 function saveLearned(){
   localStorage.setItem("advaitbot_learned", JSON.stringify(advaitbotLearned));
 }
 function teachBot(question, answer){
-  if(!isCleanText(answer) || !isCleanText(question)) return "BLOCKED";
+  if(!isSafeToLearn(question, answer)) return "BLOCKED";
   advaitbotLearned = advaitbotLearned.filter(x => x.q.toLowerCase() !== question.toLowerCase());
   advaitbotLearned.unshift({ q: question, a: answer });
   if(advaitbotLearned.length > 200) advaitbotLearned.pop();
@@ -105,7 +143,18 @@ function findInLearned(text){
   }
   return null;
 }
-
+// ===== V8.4 + V8.5: VIBE CHECK - Appreciation vs Disrespect vs About Game =====
+function getUserVibe(text){
+  let low = text.toLowerCase();
+  const LOVE_WORDS = ["love","like","liked","loved","awesome","amazing","cool","great","best","fire","lit","op","good","nice","funny","lol","haha","😂","❤️","🔥","w","gg","thanks","thank"];
+  const HATE_WORDS = ["hate","hated","stupid","dumb","idiot","suck","sucks","trash","worst","bad","boring","lame","shut up","kill","die","noob","useless","annoying"];
+  let loveScore = 0, hateScore = 0;
+  for(let w of LOVE_WORDS) if(low.includes(w)) loveScore++;
+  for(let w of HATE_WORDS) if(low.includes(w)) hateScore++;
+  if(loveScore > hateScore) return "love";
+  if(hateScore > loveScore) return "hate";
+  return "neutral";
+}
 const ADVAITBOT_JOKES = [
   "Why did the Minecraft player bring a ladder to the bar? Because he heard the drinks were on the house! 😄",
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
@@ -135,7 +184,6 @@ async function searchMinecraftWiki(query){
 }
 const WORKER_URL = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
 const DISCORD_WEBHOOK_URL = "";
-
 function toggleAdvaitBot(){ const box=document.getElementById('advaitbot-box'); box.classList.toggle('open'); if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){ addAdvaitBotMsg("Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Team, Events, Rules, or just say 'Tell me a joke'!", 'bot', false); } }
 function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
 function addAdvaitBotMsg(text, who, showReport=true){ const div=document.createElement('div'); div.className='ab-msg ab-'+who; const txt=document.createElement('div'); txt.textContent=text; div.appendChild(txt); if(who==='bot' && showReport){ const btn=document.createElement('button'); btn.className='ab-report-btn'; btn.textContent='👎 Report - was this wrong?'; btn.onclick=()=>openAdvaitBotReport(text, btn); div.appendChild(btn); } const box=document.getElementById('advaitbot-messages'); box.appendChild(div); box.scrollTop=box.scrollHeight; return div; }
@@ -216,11 +264,25 @@ function findAdvaitBotAnswer(input){
       }).catch(()=>{});
     }
   }catch(e){}
-  // V8 NEW FALLBACK MESSAGE
   return "Sorry I do not know the answer of your quere tho i have saved your question for improvement, check for typo mistakes in your quere and go to \"AdvaitBot\" page to see instructions on how to use me";
 }
 async function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
+  // ===== V8.5 VIBE CHECK - Only if hate/love is aimed AT bot, not at game/mob =====
+  let vibe = getUserVibe(text);
+  let hasSwear = !isCleanText(text);
+  let lowForTarget = text.toLowerCase();
+  let isAboutGame = lowForTarget.includes("mob") || lowForTarget.includes("minecraft") || lowForTarget.includes("creeper") || lowForTarget.includes("zombie") || lowForTarget.includes("skeleton") || lowForTarget.includes("villager") || lowForTarget.includes("enderman") || lowForTarget.includes("pig") || lowForTarget.includes("cow") || lowForTarget.includes("what") || lowForTarget.includes("which") || lowForTarget.includes("?");
+  let isAboutBot = lowForTarget.includes("you") || lowForTarget.includes("bot") || lowForTarget.includes("advaitbot") || lowForTarget.includes("advait");
+  if(hasSwear && vibe === "love" && !isAboutGame){
+    setTimeout(()=>addAdvaitBotMsg("HAHA I see you 😂🔥\n\nAppreciate the hype! Glad you liked it.\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+    return;
+  }
+  if(hasSwear && vibe === "hate" && isAboutBot && !isAboutGame){
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill 😅\n\nNo need to hate on me, I'm just a bot trying my best.\n\nIf I got something wrong, say 'wrong' and teach me the right answer - I learn fast!", 'bot', false), 400);
+    return;
+  }
+  // If hate is about game/mob, fall through to normal answer below
   if(advaitbotWaitingForVersionPassword){
     advaitbotWaitingForVersionPassword = false;
     if(text.trim() === "RTX5090"){
@@ -241,18 +303,16 @@ async function askAdvaitBot(text){
     else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password. Nice try.", 'bot', false), 400); }
     return;
   }
-  // V7.1 + V8.1: Are we waiting for a correction?
   if(advaitbotWaitingForCorrection){
     advaitbotWaitingForCorrection = false;
     let learnedMsg = teachBot(advaitbotLastWrongQ, text);
     if(learnedMsg === "BLOCKED"){
-      setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. Try a real Minecraft answer.", 'bot', false), 400);
+      setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. I only learn AdvaitMC / Minecraft stuff.", 'bot', false), 400);
     } else {
       setTimeout(()=>addAdvaitBotMsg(learnedMsg + "\n\nThank you for teaching me! I won't make that mistake again.", 'bot', false), 400);
     }
     return;
   }
-  // V7.1: "wrong <correction>" in ONE message + normal "wrong"
   let lowText = text.toLowerCase();
   if(lowText.startsWith("wrong ") || lowText.startsWith("wrong,") || lowText === "wrong" || lowText.includes("you're wrong") || lowText.includes("you are wrong") || lowText.includes("that's wrong")){
     if((lowText.startsWith("wrong ") || lowText.startsWith("wrong,")) && text.length > 7){
@@ -260,7 +320,7 @@ async function askAdvaitBot(text){
       let q = advaitbotLastQA ? advaitbotLastQA.q : "last question";
       let msg = teachBot(q, correction);
       if(msg === "BLOCKED"){
-        setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean.", 'bot', false), 400);
+        setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. I only learn AdvaitMC / Minecraft stuff.", 'bot', false), 400);
       } else {
         setTimeout(()=>addAdvaitBotMsg(msg + "\n\nGot it! Ask me '" + q + "' again to test me.", 'bot', false), 400);
       }
@@ -271,20 +331,18 @@ async function askAdvaitBot(text){
     setTimeout(()=>addAdvaitBotMsg("Oh sorry! 😅 What's the correct answer for '" + advaitbotLastWrongQ + "'? Tell me and I'll learn it.", 'bot', false), 400);
     return;
   }
-  // V7: User teaches directly - learn Q | A
   if(lowText.startsWith("learn ") || lowText.startsWith("teach ")){
     let parts = text.slice(6).split("|");
     if(parts.length === 2){
       let msg = teachBot(parts[0].trim(), parts[1].trim());
       if(msg === "BLOCKED"){
-        setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean.", 'bot', false), 400);
+        setTimeout(()=>addAdvaitBotMsg("Nope, I'm not learning that. 😤 Let's keep AdvaitMC clean. I only learn AdvaitMC / Minecraft stuff.", 'bot', false), 400);
       } else {
         setTimeout(()=>addAdvaitBotMsg(msg, 'bot', false), 400);
       }
       return;
     }
   }
-  // V7: Check LEARNED memory FIRST
   let learnedAns = findInLearned(text);
   if(learnedAns){
     advaitbotLastQA = { q: text, a: learnedAns };
@@ -293,12 +351,10 @@ async function askAdvaitBot(text){
   }
   const ans = findAdvaitBotAnswer(text);
   advaitbotLastQA = { q: text, a: ans };
-  // If bot knows it, send it - V8 fallback starts with "Sorry I do not know"
   if(!ans.startsWith("Sorry I do not know")){
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
     return;
   }
-  // V6: Bot DOESN'T know -> Try Wiki!
   addAdvaitBotMsg("Hmm, I don't know that one... let me check Minecraft Wiki real quick... 🔍", 'bot', false);
   const wikiAns = await searchMinecraftWiki(text);
   if(wikiAns){
