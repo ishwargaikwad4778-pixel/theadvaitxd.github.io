@@ -8,7 +8,7 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V8.5";
+let siteVersion = "V8.7";
 
 const ADVAITBOT_BRAIN = [
 { keywords: ["diamonds", "diamond", "what is diamond"], q: "What is diamonds?", a: "💎 Diamonds are a rare ore found deep underground (Y -59 to -16). Mine Diamond Ore with an Iron Pickaxe or better. Used for Diamond Tools, Armor, Enchanting Table, and more!" },
@@ -74,11 +74,9 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["smartest mob", "smart mob", "clever mob", "best mob"], q: "Smartest mob?", a: "🧠 Smartest mob? Easy - Villager!\n\nThey trade, they have jobs, they run from zombies, they sleep at night, they breed... they basically have a whole economy. More organized than some real servers 😂" },
 { keywords: ["strongest mob", "most powerful mob", "hardest mob", "scariest mob"], q: "Strongest mob?", a: "💀 Strongest mob is Warden - 500 HP, kills you in 2 hits even in Netherite.\n\nSecond: Wither + Ender Dragon (bosses).\n\nPro tip: Don't fight Warden. Just SNEAK past it. Crouch = survive." },
 ];
-// ===== V8.5: SELF-LEARNING + FUZZY FILTER + ALLOWLIST + VIBE CHECK =====
 let advaitbotLearned = JSON.parse(localStorage.getItem("advaitbot_learned") || "[]");
 let advaitbotWaitingForCorrection = false;
 let advaitbotLastWrongQ = "";
-
 function normalizeForFilter(text){
   let s = (text||"").toLowerCase();
   s = s.replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/!/g,"i");
@@ -99,7 +97,6 @@ function isCleanText(text){
   let norm = normalizeForFilter(text);
   let words = norm.trim().split(" ").filter(Boolean);
   const BANNED_EN = ["fuck","shit","bitch","sex","porn","nude","rape","horny","onlyfans","penis","vagina","boob","cock","wank","anal","orgasm","masturbate","hentai","slut","whore","bastard","motherfucker","dick","pussy"];
-  // ADD YOUR HINGLISH / BHOJPURI WORDS HERE - e.g. ["chut","bhenchod"]
   const BANNED_HINGLISH = [];
   let allBanned = [...BANNED_EN, ...BANNED_HINGLISH];
   for(let w of words){
@@ -143,10 +140,9 @@ function findInLearned(text){
   }
   return null;
 }
-// ===== V8.4 + V8.5: VIBE CHECK - Appreciation vs Disrespect vs About Game =====
 function getUserVibe(text){
   let low = text.toLowerCase();
-  const LOVE_WORDS = ["love","like","liked","loved","awesome","amazing","cool","great","best","fire","lit","op","good","nice","funny","lol","haha","😂","❤️","🔥","w","gg","thanks","thank"];
+  const LOVE_WORDS = ["love","like","liked","loved","awesome","amazing","cool","great","best","fire","lit","op","good","nice","funny","lol","haha","😂","❤️","🔥","w","gg","thanks","thank","lets go","lets goo","lfg","letsgoo","gooo","goo","yess","yesss","lets gooo","hyped","hype"];
   const HATE_WORDS = ["hate","hated","stupid","dumb","idiot","suck","sucks","trash","worst","bad","boring","lame","shut up","kill","die","noob","useless","annoying"];
   let loveScore = 0, hateScore = 0;
   for(let w of LOVE_WORDS) if(low.includes(w)) loveScore++;
@@ -268,21 +264,23 @@ function findAdvaitBotAnswer(input){
 }
 async function askAdvaitBot(text){
   addAdvaitBotMsg(text,'user', false);
-  // ===== V8.5 VIBE CHECK - Only if hate/love is aimed AT bot, not at game/mob =====
   let vibe = getUserVibe(text);
   let hasSwear = !isCleanText(text);
   let lowForTarget = text.toLowerCase();
   let isAboutGame = lowForTarget.includes("mob") || lowForTarget.includes("minecraft") || lowForTarget.includes("creeper") || lowForTarget.includes("zombie") || lowForTarget.includes("skeleton") || lowForTarget.includes("villager") || lowForTarget.includes("enderman") || lowForTarget.includes("pig") || lowForTarget.includes("cow") || lowForTarget.includes("what") || lowForTarget.includes("which") || lowForTarget.includes("?");
   let isAboutBot = lowForTarget.includes("you") || lowForTarget.includes("bot") || lowForTarget.includes("advaitbot") || lowForTarget.includes("advait");
   if(hasSwear && vibe === "love" && !isAboutGame){
-    setTimeout(()=>addAdvaitBotMsg("HAHA I see you 😂🔥\n\nAppreciate the hype! Glad you liked it.\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥 Appreciate the hype!\n\nPsst - keep it clean tho, AdvaitMC is family-friendly 😅\n\nWant another joke? Just say 'joke'!", 'bot', false), 400);
     return;
   }
   if(hasSwear && vibe === "hate" && isAboutBot && !isAboutGame){
-    setTimeout(()=>addAdvaitBotMsg("Ayo chill 😅\n\nNo need to hate on me, I'm just a bot trying my best.\n\nIf I got something wrong, say 'wrong' and teach me the right answer - I learn fast!", 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg("Ayo chill 😅 No need for that language.\n\nIf I got something wrong, say 'wrong' and teach me - I learn fast!", 'bot', false), 400);
     return;
   }
-  // If hate is about game/mob, fall through to normal answer below
+  if(hasSwear && vibe === "neutral" && !isAboutGame){
+    setTimeout(()=>addAdvaitBotMsg("LETS GOOO 🔥\n\nPsst - keep it clean tho 😅", 'bot', false), 400);
+    return;
+  }
   if(advaitbotWaitingForVersionPassword){
     advaitbotWaitingForVersionPassword = false;
     if(text.trim() === "RTX5090"){
@@ -328,6 +326,12 @@ async function askAdvaitBot(text){
     }
     advaitbotWaitingForCorrection = true;
     advaitbotLastWrongQ = advaitbotLastQA ? advaitbotLastQA.q : "last question";
+    let lastWasHype = getUserVibe(advaitbotLastWrongQ) === "love" || advaitbotLastWrongQ.toLowerCase().includes("lets go") || advaitbotLastWrongQ.toLowerCase().includes("lfg");
+    if(lastWasHype){
+      advaitbotWaitingForCorrection = false;
+      setTimeout(()=>addAdvaitBotMsg("My bad my bad 😅 I thought you were asking something, you were just hyped! LETS GOOO 🔥", 'bot', false), 400);
+      return;
+    }
     setTimeout(()=>addAdvaitBotMsg("Oh sorry! 😅 What's the correct answer for '" + advaitbotLastWrongQ + "'? Tell me and I'll learn it.", 'bot', false), 400);
     return;
   }
