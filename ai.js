@@ -11,7 +11,7 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V9.2";
+let siteVersion = "V9.3";
 // <-------------- AdvaitBot Config / Version -------------->
 
 // <-------------- AdvaitBot Name Memory -------------->
