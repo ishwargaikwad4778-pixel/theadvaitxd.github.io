@@ -12,6 +12,10 @@
     @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:37px}.world-card{max-width:540px;width:100%;margin:auto}.cards{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}}
     @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 28px))}.nav{height:65px}.menu-button{display:block}.links{display:none;position:absolute;top:65px;left:0;right:0;padding:16px 20px 20px;background:#151913;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:10px 4px}.nav>.button{display:none}.hero{padding:72px 0 59px}h1{font-size:54px}.lead{font-size:16px}.world-card{min-height:305px}.section{padding:65px 0}.cards,.team-grid,.split{grid-template-columns:1fr}.section-head{margin-bottom:22px}.cta{padding:25px}.cta-row,.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    .bot-step{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .bot-step h3{margin-bottom:8px;font-size:18px}
+    .bot-step p{color:var(--muted);font-size:14px;margin-bottom:0}
+    .bot-step code{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:8px;background:#10130f;border:1px solid var(--line);color:var(--green);font-size:13px;word-break:break-all}
   </style>
   <script type="application/ld+json">
 {
@@ -48,7 +52,7 @@
       <a class="brand" href="#home" aria-label="AdvaitMC home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a>
       <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteLinks">Menu</button>
       <nav class="links" id="siteLinks" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#info">Info</a><a href="#terms">TOS</a>
+        <a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#info">Info</a><a href="#advaitbot">AdvaitBot</a><a href="#terms">TOS</a>
       </nav>
       <a class="button small-button" href="#shop">Visit the shop <span aria-hidden="true">↗</span></a>
     </div>
@@ -111,6 +115,21 @@
           <article class="info-box"><h3>Server details</h3><p>This will be filled in and players will be ready to jump in.</p><ul class="info-list"><li><span class="check">✓</span> <span>Game: <b class="placeholder">Add Java, Bedrock, or both</b></span></li><li><span class="check">✓</span> <span>Version: <b class="placeholder">Add supported version</b></span></li><li><span class="check">✓</span> <span>Style: <b class="placeholder">Add your game modes</b></span></li></ul><div class="server-address"><span>SERVER ADDRESS</span><strong class="placeholder">Coming soon</strong></div></article>
           <article class="info-box"><h3>Join the community</h3><p>Get announcements, meet other players, and ask for help in the AdvaitMC Discord.</p><ul class="info-list"><li><span class="check">✓</span> Server news and event updates</li><li><span class="check">✓</span> Community chat and support</li><li><span class="check">✓</span> Meet the staff team</li></ul><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener noreferrer">Join Discord ↗</a><a class="button secondary" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank" rel="noopener noreferrer">YouTube: @AdvaitMC ↗</a></div></article>
         </div>
+      </div>
+    </section>
+    <!-- ===== V8: ADVAITBOT INSTRUCTIONS PAGE ===== -->
+    <section class="section" id="advaitbot" style="background:#141812">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Your helper bot</div><h2>How to use AdvaitBot 🤖</h2></div><p>AdvaitBot knows rules, ranks, events, and Minecraft stuff. Here's how to get the best answer every time.</p></div>
+        <div class="cards">
+          <article class="card bot-step"><div class="card-icon">✏️</div><h3>1. Check for typos</h3><p>If AdvaitBot says he doesn't know, check your spelling first. Try "Who is Advait?" not "Who is Adviat?" He is smart, but not spelling-bee smart.</p></article>
+          <article class="card bot-step"><div class="card-icon">❌</div><h3>2. If he is wrong, correct him</h3><p>Say <b>"wrong"</b> and he will ask "Oh sorry what is the correct answer?" Then tell him the right answer and he will learn it!</p><code>You: wrong Advait is the owner of AdvaitMC</code></article>
+          <article class="card bot-step"><div class="card-icon">📚</div><h3>3. Teach him new stuff</h3><p>Type learn + your question + | + your answer.</p><code>learn Who is Advait? | Advait is the owner of AdvaitMC</code></article>
+          <article class="card bot-step"><div class="card-icon">🚨</div><h3>4. Report using Report button</h3><p>If AdvaitBot is broken, rude, or keeps giving wrong answers, press the <b>👎 Report - was this wrong?</b> button under his message. Pick a reason, add a note, and Advait will fix it.</p></article>
+          <article class="card bot-step"><div class="card-icon">💡</div><h3>5. Ask one thing at a time</h3><p>Use simple words: "What are the rules?" works better than "yo bro what da rules fr". One question = best answer.</p></article>
+          <article class="card bot-step"><div class="card-icon">🧠</div><h3>6. He saves unknown questions</h3><p>If he says he saved your question, it means we will add that answer in the next update. He is still learning!</p></article>
+        </div>
+        <div class="notice" style="margin-top:20px"><strong>Try it now:</strong> Click the 🤖 button bottom-right and ask "Who is Advait?" - then try "wrong" to see him learn!</div>
       </div>
     </section>
     <section class="section" id="terms" style="background:#141812">
@@ -208,7 +227,7 @@
     <button id="advaitbot-send" onclick="sendAdvaitBot()">➤</button>
   </div>
   <div id="advaitbot-resize-hint">↘ Drag bottom-right corner to resize • ⛶ to expand</div>
-</div>=
+</div>
 <script src="ai.js"></script>
   <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 </body>
