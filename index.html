@@ -192,6 +192,8 @@
     <button class="ab-report-opt" data-reason="Outdated info" onclick="selectReportReason(this)">📅 Outdated info</button>
     <button class="ab-report-opt" data-reason="Confusing / Other" onclick="selectReportReason(this)">😕 Confusing / Other</button>
     <input id="advaitbot-report-note" placeholder="What did you actually want? (optional)" />
+    <div class="h-captcha" data-sitekey="c74e48ca-0bae-479e-b254-b5dc1e7e13a0"></div>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
     <div class="ab-report-actions"><button id="ab-report-send" onclick="sendAdvaitBotReport()">Send Report 🚨</button><button id="ab-report-cancel" onclick="closeAdvaitBotReport()">Cancel</button></div>
   </div>
   <div id="advaitbot-quick">
@@ -209,5 +211,6 @@
   <div id="advaitbot-resize-hint">↘ Drag bottom-right corner to resize • ⛶ to expand</div>
 </div>=
 <script src="ai.js"></script>
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 </body>
 </html>
