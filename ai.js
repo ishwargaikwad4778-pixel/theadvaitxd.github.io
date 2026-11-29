@@ -8,9 +8,12 @@ let advaitbotAdminUnlocked = false;
 let advaitbotSelectedReason = "";
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-let siteVersion = "V6";
+let siteVersion = "V6.1";
 
 const ADVAITBOT_BRAIN = [
+  // --- V6.1 FIX: DIAMONDS + NOTCH ---
+{ keywords: ["diamonds", "diamond", "what is diamond"], q: "What is diamonds?", a: "💎 Diamonds are a rare ore found deep underground (Y -59 to -16). Mine Diamond Ore with an Iron Pickaxe or better. Used for Diamond Tools, Armor, Enchanting Table, and more!" },
+{ keywords: ["notch", "noch", "who is notch", "who created minecraft", "creator of minecraft"], q: "Who is Notch?", a: "👑 Notch (Markus Persson) is the creator of Minecraft! He made the first version in 2009 and later sold Mojang to Microsoft." },
 // --- ADVAITMC RULES / SAFETY ---
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
 { keywords: ["rule", "rules", "punishment", "punish", "ban", "mute", "kick", "warn"], q: "What are rules?", a: "Chill, here are the rules 📜\n\n🚫 Spamming / Flooding → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n📢 Unnecessary Pings → 1st: Warn, 2nd: 30m Mute, 3rd: 1d Mute\n🤝 Toxicity / Disrespect → 1st: Warn, 2nd: 1h Mute, 3rd: 1d Mute, 4th: Kick\n🤬 Excessive Swearing → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n🔗 Advertising / Random Links → 1st: Delete + Warn, 2nd: 1h Mute, 3rd: Kick\n🔞 NSFW Content → Instant 1d Mute or Kick, Repeat: Ban\n⚠️ Threats / Harmful Behavior → Instant Ban\n🚨 Self-harm Threats / Jokes → Instant Mute + Staff Review\n🎫 Ticket Spam / Application Spam → 1st: Warn, 2nd: 1h Mute, 3rd: Kick\n⚙️ Bypassing Punishments → Instant Ban\n🚫 No NSFW memes, sexual jokes, explicit or shock content → Delete + Mute → Kick / Ban\n😂 Dark humor is allowed only if it doesn't break other rules!\n📘 Saying 'I never read the rules' is NOT an excuse.\n👑 Staff decisions are final." },
@@ -76,34 +79,33 @@ const ADVAITBOT_JOKES = [
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
-// ===== V6: MINECRAFT WIKI CRAWLER =====
 async function searchMinecraftWiki(query){
-  try{
-    // Search Wiki
-    const searchUrl = "https://minecraft.wiki/api.php?action=query&format=json&origin=*&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=1";
-    const searchRes = await fetch(searchUrl);
-    const searchData = await searchRes.json();
-    if(!searchData.query || !searchData.query.search || searchData.query.search.length === 0) return null;
+  // Try 1: Minecraft Wiki
+  const tries = [
+    "https://minecraft.wiki/api.php?action=query&format=json&origin=*&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=1",
+    "https://minecraft.fandom.com/api.php?action=query&format=json&origin=*&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=1",
+    "https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(query)
+  ];
 
-    const title = searchData.query.search[0].title;
-    const snippet = searchData.query.search[0].snippet.replace(/<[^>]*>/g, "");
+  for(let url of tries){
+    try{
+      console.log("Trying Wiki:", url);
+      const res = await fetch(url);
+      const data = await res.json();
 
-    // Get full summary
-    const extractUrl = "https://minecraft.wiki/api.php?action=query&format=json&origin=*&prop=extracts&exintro=1&explaintext=1&titles=" + encodeURIComponent(title);
-    const extractRes = await fetch(extractUrl);
-    const extractData = await extractRes.json();
-    const pages = extractData.query.pages;
-    const firstPage = pages[Object.keys(pages)[0]];
-    let text = firstPage.extract || snippet;
-    if(!text) return null;
-
-    // Cut it short so it doesn't spam chat
-    if(text.length > 600) text = text.slice(0, 600) + "...";
-
-    return "📚 From Minecraft Wiki - " + title + ":\n\n" + text + "\n\nWant the full page? Search '" + title + "' on minecraft.wiki";
-  }catch(e){
-    return null; // Wiki blocked / offline - just fall back to normal
+      // Fandom / Wiki style
+      if(data.query && data.query.search && data.query.search[0]){
+        let title = data.query.search[0].title;
+        let text = data.query.search[0].snippet.replace(/<[^>]*>/g, "");
+        return "📚 From Minecraft Wiki - " + title + ":\n\n" + text;
+      }
+      // Wikipedia style
+      if(data.extract){
+        return "📚 From Wiki - " + data.title + ":\n\n" + data.extract.slice(0, 600);
+      }
+    }catch(e){ console.log("Wiki try failed", e); continue; }
   }
+  return null;
 }
 const WORKER_URL = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
 const DISCORD_WEBHOOK_URL = "";
