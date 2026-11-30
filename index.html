@@ -162,5 +162,50 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="login.js"></script>
   <!-- SCRIPTS END -->
+  <!-- ADVAITBOT -->
+<style>
+#advaitbot-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#00ff88;border-radius:50%;border:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.4)}
+#advaitbot-box{position:fixed;bottom:90px;right:20px;width:320px;max-width:90vw;height:420px;background:#111;border:2px solid #00ff88;border-radius:15px;display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:Arial}
+#advaitbot-head{background:#00ff88;color:#000;padding:12px;font-weight:bold;display:flex;justify-content:space-between}
+#advaitbot-msgs{flex:1;padding:10px;overflow-y:auto;color:#fff;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.bot-msg{background:#222;padding:8px 10px;border-radius:10px;align-self:flex-start;max-width:85%}
+.user-msg{background:#00ff88;color:#000;padding:8px 10px;border-radius:10px;align-self:flex-end;max-width:85%}
+#advaitbot-input{display:flex;border-top:1px solid #333}
+#advaitbot-input input{flex:1;background:#111;color:#fff;border:none;padding:12px;outline:none}
+#advaitbot-input button{background:#00ff88;border:none;padding:0 15px;font-weight:bold;cursor:pointer}
+</style>
+
+<div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div>
+<div id="advaitbot-box">
+  <div id="advaitbot-head"><span>🤖 AdvaitBot</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></div>
+  <div id="advaitbot-msgs"><div class="bot-msg">Hey! I'm AdvaitBot 🤖 Ask me about IP, rules, ranks, or how to join!</div></div>
+  <div id="advaitbot-input"><input id="advaitbot-text" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendAdvaitBot()"><button onclick="sendAdvaitBot()">Send</button></div>
+</div>
+
+<script>
+function toggleAdvaitBot(){
+  const b=document.getElementById('advaitbot-box');
+  b.style.display = b.style.display==='flex' ? 'none' : 'flex';
+}
+function sendAdvaitBot(){
+  const inp=document.getElementById('advaitbot-text');
+  const txt=inp.value.trim(); if(!txt) return;
+  const msgs=document.getElementById('advaitbot-msgs');
+  msgs.innerHTML += '<div class="user-msg">'+txt+'</div>';
+  inp.value='';
+  const q=txt.toLowerCase();
+  let reply="Hmm, I don't know that yet! Try asking about IP, rules, ranks, or Discord.";
+  if(q.includes('ip')||q.includes('join')||q.includes('play')||q.includes('server')) reply="Join us! IP: play.advaitmc.qd.je<br>Bedrock Port: 19132<br>Version: 1.21+";
+  else if(q.includes('rule')) reply="Rules: 1) No hacking 2) No griefing 3) Respect everyone 4) No spamming";
+  else if(q.includes('rank')||q.includes('vip')||q.includes('buy')) reply="Ranks: VIP, MVP, LEGEND! Check the Store page for prices.";
+  else if(q.includes('discord')) reply="Join our Discord from the top menu! See you there 🎮";
+  else if(q.includes('hi')||q.includes('hello')||q.includes('hey')) reply="Heyy! Welcome to AdvaitMC 🔥 How can I help?";
+  else if(q.includes('owner')||q.includes('advait')) reply="Advait is the Owner 👑 The GOAT of this server!";
+  else if(q.includes('version')||q.includes('bedrock')||q.includes('java')) reply="We support BOTH Java + Bedrock! Java: 1.21+, Bedrock: 19132";
+  setTimeout(()=>{ msgs.innerHTML += '<div class="bot-msg">'+reply+'</div>'; msgs.scrollTop=msgs.scrollHeight; },400);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+</script>
+<!-- END ADVAITBOT -->
 </body>
 </html>
