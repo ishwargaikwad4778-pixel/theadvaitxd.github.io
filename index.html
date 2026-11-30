@@ -161,26 +161,53 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="login.js"></script>
   <!-- SCRIPTS END -->
-<!-- ADVAITBOT - uses ai.js -->
+<!-- ADVAITBOT v16 - matches ai.js -->
 <style>
 #advaitbot-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
-#advaitbot-box{position:fixed;bottom:90px;right:20px;width:330px;max-width:92vw;height:450px;background:#191e18;border:1px solid #354032;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:Inter,Arial}
-#advaitbot-head{background:#b8f26a;color:#172010;padding:13px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-#advaitbot-msgs{flex:1;padding:12px;overflow-y:auto;color:#f5f4e9;font-size:14px;display:flex;flex-direction:column;gap:9px}
-.bot-msg{background:#20271e;padding:9px 11px;border-radius:12px;align-self:flex-start;max-width:88%;line-height:1.4}
-.user-msg{background:#b8f26a;color:#172010;padding:9px 11px;border-radius:12px;align-self:flex-end;max-width:88%;font-weight:700}
-#advaitbot-input{display:flex;border-top:1px solid #354032;background:#10130f}
-#advaitbot-input input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none}
-#advaitbot-input button{background:#b8f26a;color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}
+#advaitbot-box{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;height:480px;background:#191e18;border:1px solid #354032;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:Inter,Arial}
+#advaitbot-box.open{display:flex}
+#advaitbot-box.expanded{width:520px;height:600px}
+#advaitbot-head{background:#b8f26a;color:#172010;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+#advaitbot-messages{flex:1;padding:12px;overflow-y:auto;color:#f5f4e9;font-size:14px;display:flex;flex-direction:column;gap:9px;white-space:pre-line}
+.ab-msg{padding:9px 11px;border-radius:12px;max-width:88%;line-height:1.45}
+.ab-bot{background:#20271e;align-self:flex-start}
+.ab-user{background:#b8f26a;color:#172010;align-self:flex-end;font-weight:700}
+.ab-report-btn{background:none;border:none;color:#b8f26a;font-size:11px;cursor:pointer;margin-top:6px;padding:0;text-align:left}
+.ab-report-done{color:#b8f26a;font-size:12px;margin-top:6px}
+#advaitbot-input-row{display:flex;border-top:1px solid #354032;background:#10130f}
+#advaitbot-input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none}
+#advaitbot-input-row button{background:#b8f26a;color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}
+#advaitbot-report-panel{display:none;padding:10px;border-top:1px solid #354032;background:#141812}
+#advaitbot-report-panel.open{display:block}
+.ab-report-opt{background:#20271e;color:#fff;border:1px solid #354032;border-radius:20px;padding:5px 10px;font-size:12px;cursor:pointer;margin:3px}
+.ab-report-opt.selected{background:#b8f26a;color:#172010}
+#advaitbot-report-note{width:100%;margin-top:8px;padding:8px;background:#10130f;color:#fff;border:1px solid #354032;border-radius:8px;box-sizing:border-box}
 </style>
 
 <div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div>
 <div id="advaitbot-box">
-  <div id="advaitbot-head"><span>🤖 AdvaitBot</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></div>
-  <div id="advaitbot-msgs"></div>
-  <div id="advaitbot-input"><input id="advaitbot-text" placeholder="Ask me anything..."><button onclick="sendAdvaitBot()">Send</button></div>
+  <div id="advaitbot-head">
+    <span>🤖 AdvaitBot</span>
+    <span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span>
+  </div>
+  <div id="advaitbot-messages"></div>
+  <div id="advaitbot-report-panel">
+    <div style="font-size:13px;margin-bottom:6px;color:#f5f4e9">Why was this wrong?</div>
+    <button class="ab-report-opt" data-reason="Wrong info" onclick="selectReportReason(this)">Wrong info</button>
+    <button class="ab-report-opt" data-reason="Outdated" onclick="selectReportReason(this)">Outdated</button>
+    <button class="ab-report-opt" data-reason="Didn't understand" onclick="selectReportReason(this)">Didn't understand</button>
+    <button class="ab-report-opt" data-reason="Other" onclick="selectReportReason(this)">Other</button>
+    <input id="advaitbot-report-note" placeholder="Extra note (optional)">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button onclick="sendAdvaitBotReport()" style="flex:1;background:#b8f26a;border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer">Send Report</button>
+      <button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer">Cancel</button>
+    </div>
+  </div>
+  <div id="advaitbot-input-row"><input id="advaitbot-input" placeholder="Ask me anything..."><button onclick="sendAdvaitBot()">Send</button></div>
 </div>
 <script src="ai.js"></script>
 <!-- END ADVAITBOT -->
+</body>
+</html>
 </body>
 </html>
