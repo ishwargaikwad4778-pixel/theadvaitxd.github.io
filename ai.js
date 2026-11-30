@@ -154,25 +154,64 @@ function addAdvaitBotMsg(text, who, showReport=true){
   return div;
 }
 
-// <--------------- REPORT / FEEDBACK --------------->
+// <--------------- REPORT / FEEDBACK - GOOD + BAD --------------->
+let advaitbotReportType = 'bad'; // default
+let advaitbotReportReason = '';
+
+function setAdvaitBotReportType(type){
+  advaitbotReportType = type;
+  advaitbotReportReason = '';
+  // Show / hide options
+  document.getElementById('report-good-options').style.display = type === 'good' ? 'block' : 'none';
+  document.getElementById('report-bad-options').style.display = type === 'bad' ? 'block' : 'none';
+  // Highlight active button
+  document.getElementById('report-good-btn').style.background = type === 'good' ? '#a3e635' : '#333';
+  document.getElementById('report-bad-btn').style.background = type === 'bad' ? '#ef4444' : '#333';
+}
+
+function selectAdvaitBotReason(btn, reason){
+  advaitbotReportReason = reason;
+  // Remove selected from all buttons in panel
+  document.querySelectorAll('#advaitbot-report-panel button').forEach(b => b.style.outline = '');
+  btn.style.outline = '2px solid #a3e635';
+}
+
 function openAdvaitBotReport(botAnswer, btn){
   advaitbotReportQA = { q: advaitbotLastQA.q, a: botAnswer, btn: btn };
+  advaitbotReportReason = '';
+  const note = document.getElementById('advaitbot-report-note');
+  if(note) note.value = '';
+  setAdvaitBotReportType('bad'); // start on Bad like before, user can switch to Good
   document.getElementById('advaitbot-report-panel').classList.add('open');
 }
-function closeAdvaitBotReport(){ document.getElementById('advaitbot-report-panel').classList.remove('open'); }
-function sendAdvaitBotFeedback(type, reason){
+
+function closeAdvaitBotReport(){
+  document.getElementById('advaitbot-report-panel').classList.remove('open');
+}
+
+function sendAdvaitBotFeedback(){
+  // Get type + reason + note
+  let type = advaitbotReportType; // 'good' or 'bad'
+  let reason = advaitbotReportReason || (type === 'good' ? 'Good' : 'Wrong');
+  let noteEl = document.getElementById('advaitbot-report-note');
+  let note = noteEl ? noteEl.value.trim() : '';
+  if(note) reason += ' | Note: ' + note;
+
   let delta = type === 'good' ? 10 : -10;
   let newScore = saveAdvaitBotScore(advaitbotReportQA.q, advaitbotReportQA.a, delta);
+
   if(DISCORD_WEBHOOK_URL){
-    let emoji = type==='good'?'✅':'🚨';
+    let emoji = type === 'good' ? '✅' : '🚨';
     let extra = newScore <= -90 ? '⛔ BLACKLISTED' : newScore >= 100 ? '⭐ TRUSTED' : '';
     let payload = `${emoji} **${type.toUpperCase()} Review (${newScore}/100)** ${extra}\n**Q:** ${advaitbotReportQA.q}\n**A:** ${advaitbotReportQA.a.slice(0,400)}\n**Reason:** ${reason}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
     try{ fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: payload }) }).catch(()=>{}); }catch(e){}
   }
+
   if(advaitbotReportQA.btn){
     if(newScore <= -90) advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">⛔ Blacklisted (-90). Will not use again.</div>';
     else if(newScore >= 100) advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">⭐ Trusted (+100)! Will use first.</div>';
-    else advaitbotReportQA.btn.outerHTML = `<div class="ab-report-done">Thanks! Score: ${newScore} ${type==='good'?'👍':'👎'}</div>`;
+    else if(type === 'good') advaitbotReportQA.btn.outerHTML = `<div class="ab-report-done">Thanks! Score: ${newScore} 👍 Good noted!</div>`;
+    else advaitbotReportQA.btn.outerHTML = `<div class="ab-report-done">Thanks! Score: ${newScore} 👎 Will fix this.</div>`;
   }
   closeAdvaitBotReport();
 }
