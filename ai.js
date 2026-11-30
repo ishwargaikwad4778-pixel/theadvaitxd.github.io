@@ -250,23 +250,47 @@ function findAdvaitBotAnswer(input){
   return null;
 }
 
-// <--------------- WIKI FALLBACK --------------->
+// <--------------- WIKI FALLBACK - FIXED: REAL ANSWER, NOT JUST LINK --------------->
 async function fetchMinecraftWiki(question){
-  let term = question.toLowerCase().replace(/what is|who is|how to|tell me about|what's|whats|the|a|an|\?/g,'').trim();
+  let term = question.toLowerCase().replace(/what is|who is|how to|tell me about|what's|whats|the|a|an|\?|tell me|explain|what does|what do/g,'').trim();
   if(!term) term = question;
+  // Clean junk words that break search
+  term = term.replace(/minecraft|advaitmc|server|please/g,'').trim();
+  if(!term) return null;
+
   try{
-    const searchUrl = `https://minecraft.fandom.com/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&format=json&origin=*`;
+    // 1. Search on OFFICIAL minecraft.wiki (not Fandom, Fandom gives "...")
+    const searchUrl = `https://minecraft.wiki/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&format=json&origin=*&srlimit=1`;
     const res = await fetch(searchUrl);
     const data = await res.json();
-    if(data.query && data.query.search && data.query.search.length > 0){
-      const top = data.query.search[0];
-      const cleanSnippet = top.snippet.replace(/<[^>]*>/g,'');
-      return `📖 From Minecraft Wiki - ${top.title}:\n\n${cleanSnippet}...\n\nFull page: https://minecraft.fandom.com/wiki/${encodeURIComponent(top.title.replace(/ /g,'_'))}`;
-    }
-  }catch(e){}
-  return null;
-}
+    if(!data.query || !data.query.search || data.query.search.length === 0) return null;
 
+    const title = data.query.search[0].title;
+
+    // 2. Get REAL text extract for that page - first 2-3 sentences
+    const extractUrl = `https://minecraft.wiki/api.php?action=query&prop=extracts&explaintext=1&exsentences=3&titles=${encodeURIComponent(title)}&format=json&origin=*`;
+    const res2 = await fetch(extractUrl);
+    const data2 = await res2.json();
+    const pages = data2.query.pages;
+    const page = pages[Object.keys(pages)[0]];
+    let text = (page.extract || "").trim();
+
+    // 3. Clean it up
+    text = text.replace(/\n+/g, ' ').trim();
+    if(text.length > 600) text = text.slice(0, 600) + "...";
+
+    if(!text) {
+      // Fallback to snippet if extract is empty
+      let snippet = data.query.search[0].snippet.replace(/<[^>]*>/g,'').trim();
+      if(!snippet || snippet === "...") return null;
+      text = snippet;
+    }
+
+    return `📖 ${title}:\n\n${text}\n\nWant more? Full page: https://minecraft.wiki/w/${encodeURIComponent(title.replace(/ /g,'_'))}`;
+  }catch(e){
+    return null;
+  }
+}
 // <--------------- MAIN BRAIN - ASK --------------->
 async function askAdvaitBot(text){
   // <--------------- SECRET /VERSION --------------->
