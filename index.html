@@ -161,7 +161,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="login.js"></script>
   <!-- SCRIPTS END -->
-<!-- ADVAITBOT v16 - matches ai.js -->
+<!-- ADVAITBOT v18 - FIXED -->
 <style>
 #advaitbot-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
 #advaitbot-box{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;height:480px;background:#191e18;border:1px solid #354032;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:Inter,Arial}
@@ -190,36 +190,50 @@
     <span>🤖 AdvaitBot</span>
     <span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span>
   </div>
-  <div id="advaitbot-messages"></div>
-  <!-- <--------------- REPORT PANEL --------------- -->
-<div id="advaitbot-report-panel">
-  <div style="display:flex;gap:8px;margin-bottom:10px;">
-    <button id="report-good-btn" onclick="setAdvaitBotReportType('good')" style="flex:1;background:#333;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👍 Good</button>
-    <button id="report-bad-btn" onclick="setAdvaitBotReportType('bad')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👎 Wrong</button>
-  </div>
 
-  <div id="report-good-options" style="display:none;">
-    <div style="font-size:13px;margin-bottom:6px;color:#f5f4e9;">What was good?</div>
-    <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Helpful')">Helpful</button>
-    <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Correct info')">Correct info</button>
-    <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Funny')">Funny</button>
+  <div id="advaitbot-messages"></div>
+
+  <!-- <--------------- REPORT PANEL --------------- -->
+  <div id="advaitbot-report-panel">
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <button id="report-good-btn" onclick="setAdvaitBotReportType('good')" style="flex:1;background:#333;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👍 Good</button>
+      <button id="report-bad-btn" onclick="setAdvaitBotReportType('bad')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👎 Wrong</button>
+    </div>
+
+    <div id="report-good-options" style="display:none;">
+      <div style="font-size:13px;margin-bottom:6px;color:#f5f4e9;">What was good?</div>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Helpful')">Helpful</button>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Correct info')">Correct info</button>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Funny')">Funny</button>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Fast / Chill')">Fast / Chill</button>
+    </div>
+
+    <div id="report-bad-options">
+      <div style="font-size:13px;margin-bottom:6px;color:#f5f4e9;">Why was this wrong?</div>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Wrong info')">Wrong info</button>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Outdated')">Outdated</button>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Didn\'t understand')">Didn't understand</button>
+      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Other')">Other</button>
+    </div>
+
+    <input id="advaitbot-report-note" placeholder="Extra note (optional)">
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button onclick="sendAdvaitBotFeedback()" style="flex:1;background:#b8f26a;border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer;">Send Report</button>
+      <button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+  <!-- <--------------- REPORT PANEL END --------------- -->
+
+  <!-- <--------------- INPUT + SEND - THIS WAS MISSING --------------- -->
+  <div id="advaitbot-input-row">
+    <input id="advaitbot-input" placeholder="Ask me anything...">
     <button onclick="sendAdvaitBotMsg()">Send</button>
   </div>
+  <!-- <--------------- INPUT END --------------- -->
 
-  <div id="report-bad-options">
-    <div style="font-size:13px;margin-bottom:6px;color:#f5f4e9;">Why was this wrong?</div>
-    <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Wrong info')">Wrong info</button>
-    <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Outdated')">Outdated</button>
-    <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Didn\'t understand')">Didn't understand</button>
-    <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Other')">Other</button>
-  </div>
-
-  <input id="advaitbot-report-note" placeholder="Extra note (optional)">
-  <div style="display:flex;gap:8px;margin-top:8px;">
-    <button onclick="sendAdvaitBotFeedback()" style="flex:1;background:#b8f26a;border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer;">Send Report</button>
-    <button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Cancel</button>
-  </div>
 </div>
+<!-- <--------------- ADVAITBOT BOX END --------------- -->
+
 <script src="ai.js"></script>
 <!-- END ADVAITBOT -->
 </body>
