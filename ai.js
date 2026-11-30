@@ -172,7 +172,12 @@ function setAdvaitBotReportType(type){
   document.getElementById('report-good-options').style.display = type === 'good' ? 'block' : 'none';
   document.getElementById('report-bad-options').style.display = type === 'bad' ? 'block' : 'none';
   // Highlight active button
-  document.getElementById('report-good-btn').style.background = type === 'good' ? '#a3e635' : '#333';
+  let goodBtn = document.getElementById('report-good-btn');
+let badBtn = document.getElementById('report-bad-btn');
+goodBtn.style.background = type === 'good' ? '#a3e635' : '#333';
+goodBtn.style.color = type === 'good' ? '#172010' : '#fff';
+badBtn.style.background = type === 'bad' ? '#ef4444' : '#333';
+badBtn.style.color = '#fff';
   document.getElementById('report-bad-btn').style.background = type === 'bad' ? '#ef4444' : '#333';
 }
 
@@ -232,7 +237,7 @@ function findAdvaitBotAnswer(input){
   if(trusted) return trusted.answer + " ⭐ (Trusted answer)";
   if(clean === "/advaitmcquestions" || clean === "/ advaitmcquestions"){ advaitbotWaitingForPassword = true; return "🔒 Admin access. Enter password:"; }
   if((clean === "/advaitmcclear" || clean === "/ advaitmcclear") && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
-  if(clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
+  if(clean === "joke" || clean === "funny" || clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
   let best=null, bestScore=0;
   for(const item of ADVAITBOT_BRAIN){
     let score=0;
@@ -355,11 +360,14 @@ function sendAdvaitBotMsg(){
 function sendAdvaitBot(){ sendAdvaitBotMsg(); }
 
 // <--------------- ENTER KEY --------------->
-document.addEventListener('DOMContentLoaded', () => {
+function bindAdvaitBotEnter(){
   const inp = document.getElementById('advaitbot-input');
-  if(inp){
+  if(inp && !inp.dataset.bound){
+    inp.dataset.bound = "1";
     inp.addEventListener('keydown', (e) => {
       if(e.key === 'Enter') sendAdvaitBotMsg();
     });
   }
-});
+}
+document.addEventListener('DOMContentLoaded', bindAdvaitBotEnter);
+bindAdvaitBotEnter(); // also try right now, in case DOM is already loaded
