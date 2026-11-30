@@ -1,6 +1,13 @@
-// <--------------- ADVAITBOT v18 - FULL FIXED --------------->
-// Features: Name memory + Marking + Wiki + Brain + Secret /version
+// <--------------- VERSION NUMBERS - UPDATE HERE ONLY --------------->
+// Change these numbers after an update. Don't touch anything below!
+// Example: V1 -> V2, V0 -> V1 when Tebex is ready
 
+const VERSIONS = {
+  advaitbot: "V1",
+  website: "V1",
+  login: "V1",
+  tebex: "V0", // V0 = not ready yet
+};
 // <--------------- BRAIN - ALL ANSWERS --------------->
 const ADVAITBOT_BRAIN = [
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
