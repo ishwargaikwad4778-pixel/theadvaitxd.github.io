@@ -214,6 +214,24 @@ async function fetchMinecraftWiki(question){
 }
 
 async function askAdvaitBot(text){
+  // --- /version SECRET GATE - CHECK FIRST ---
+  if(text.trim().toLowerCase() === "/version"){
+    advaitbotWaitingForVersionPassword = true;
+    addAdvaitBotMsg(text,'user', false);
+    setTimeout(()=>addAdvaitBotMsg("🔒 This is a staff-only command.\nEnter password for /version:", 'bot', false), 400);
+    return;
+  }
+  if(advaitbotWaitingForVersionPassword){
+    advaitbotWaitingForVersionPassword = false;
+    addAdvaitBotMsg(text,'user', false);
+    if(text.trim() === "RTX5090"){
+      setTimeout(()=>addAdvaitBotMsg("✅ Access granted!\n\n🔢 ADVAITMC SECRET VERSION:\n\nJava: 1.21+\nBedrock: Latest\nServer Core: Paper 1.21", 'bot', false), 400);
+    } else {
+      setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400);
+    }
+    return;
+  }
+  // ... rest of your normal code below
   // 0. Check for name
   let detectedName = detectName(text);
   if(detectedName){
