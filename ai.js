@@ -264,23 +264,31 @@ async function fetchMinecraftWiki(question){
 
 // <--------------- MAIN BRAIN - ASK --------------->
 async function askAdvaitBot(text){
-  // SECRET /version - CHECK FIRST
-  if(text.trim().toLowerCase() === "/version"){
-    advaitbotWaitingForVersionPassword = true;
-    addAdvaitBotMsg(text,'user', false);
-    setTimeout(()=>addAdvaitBotMsg("🔒 This is a staff-only command.\nEnter password for /version:", 'bot', false), 400);
-    return;
+  // <--------------- SECRET /VERSION --------------->
+if(text.trim().toLowerCase() === "/version"){
+  advaitbotWaitingForVersionPassword = true;
+  addAdvaitBotMsg(text,'user', false);
+  setTimeout(()=>addAdvaitBotMsg("🔒 This is a staff-only command.\nEnter password for /version:", 'bot', false), 400);
+  return;
+}
+if(advaitbotWaitingForVersionPassword){
+  advaitbotWaitingForVersionPassword = false;
+  addAdvaitBotMsg(text,'user', false);
+  if(text.trim() === "RTX5090"){
+    setTimeout(()=>addAdvaitBotMsg(
+`✅ Access granted!
+
+🔢 ADVAITMC VERSIONS:
+
+🤖 AdvaitBot -> ${VERSIONS.advaitbot}
+🌐 Website -> ${VERSIONS.website}
+🔑 Login -> ${VERSIONS.login}
+🛒 Tebex -> ${VERSIONS.tebex}` + (VERSIONS.tebex === "V0" ? " (not ready yet)" : ""), 'bot', false), 400);
+  } else {
+    setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400);
   }
-  if(advaitbotWaitingForVersionPassword){
-    advaitbotWaitingForVersionPassword = false;
-    addAdvaitBotMsg(text,'user', false);
-    if(text.trim() === "RTX5090"){
-      setTimeout(()=>addAdvaitBotMsg("✅ Access granted!\n\n🔢 ADVAITMC SECRET VERSION:\n\nJava: 1.21+\nBedrock: Latest\nServer Core: Paper 1.21", 'bot', false), 400);
-    } else {
-      setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400);
-    }
-    return;
-  }
+  return;
+}
 
   // NAME DETECT
   let detectedName = detectName(text);
