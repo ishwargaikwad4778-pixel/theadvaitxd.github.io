@@ -1,6 +1,7 @@
-// ================= ADVAITBOT v17 - FULL REBUILD =================
-// Features: Name memory + Marking + Wiki + v16 brain
+// <--------------- ADVAITBOT v18 - FULL FIXED --------------->
+// Features: Name memory + Marking + Wiki + Brain + Secret /version
 
+// <--------------- BRAIN - ALL ANSWERS --------------->
 const ADVAITBOT_BRAIN = [
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
 { keywords: ["rule", "rules", "punishment", "punish", "ban", "mute", "kick", "warn"], q: "What are rules?", a: "Chill, here are the rules 📜\n\n🚫 Spamming / Flooding → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n📢 Unnecessary Pings → 1st: Warn, 2nd: 30m Mute, 3rd: 1d Mute\n🤝 Toxicity / Disrespect → 1st: Warn, 2nd: 1h Mute, 3rd: 1d Mute, 4th: Kick\n🤬 Excessive Swearing → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n🔗 Advertising / Random Links → 1st: Delete + Warn, 2nd: 1h Mute, 3rd: Kick\n🔞 NSFW Content → Instant 1d Mute or Kick, Repeat: Ban\n⚠️ Threats / Harmful Behavior → Instant Ban\n🚨 Self-harm Threats / Jokes → Instant Mute + Staff Review\n🎫 Ticket Spam / Application Spam → 1st: Warn, 2nd: 1h Mute, 3rd: Kick\n⚙️ Bypassing Punishments → Instant Ban\n🚫 No NSFW memes, sexual jokes, explicit or shock content → Delete + Mute → Kick / Ban\n😂 Dark humor is allowed only if it doesn't break other rules!\n📘 Saying 'I never read the rules' is NOT an excuse.\n👑 Staff decisions are final." },
@@ -61,15 +62,16 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 ];
 
+// <--------------- JOKES --------------->
 const ADVAITBOT_JOKES = [
   "Why did the Minecraft player bring a ladder to the bar? Because he heard the drinks were on the house! 😄",
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
 
-const DISCORD_WEBHOOK_URL = ""; // PUT YOUR NEW WEBHOOK HERE - keep it secret!
+const DISCORD_WEBHOOK_URL = "";
 
-// ===== NEW: NAME MEMORY =====
+// <--------------- NAME / MEMORY --------------->
 function getAdvaitMemory(){
   try{ return JSON.parse(localStorage.getItem('advaitbot_memory_v17') || '{"name":"","asked":[]}'); }catch(e){ return {name:"",asked:[]}; }
 }
@@ -83,13 +85,8 @@ function detectName(input){
   if(name.length < 2 || name.length > 16) return null;
   return name;
 }
-function greetWithName(text){
-  let mem = getAdvaitMemory();
-  if(mem.name) return text.replace(/\{name\}/g, mem.name);
-  return text.replace(/\{name\} /g,'').replace(/\{name\}/g,'');
-}
 
-// ===== NEW: MARKING SYSTEM =====
+// <--------------- MARKING / SCORES --------------->
 function getAdvaitBotScores(){
   try{ return JSON.parse(localStorage.getItem('advaitbot_scores') || '{}'); }catch(e){ return {}; }
 }
@@ -116,13 +113,17 @@ function isTrustedAnswer(question){
   return scores[key] && scores[key].score >= 100 ? scores[key] : null;
 }
 
+// <--------------- STATE --------------->
 let advaitbotWaitingForPassword = false;
+let advaitbotWaitingForVersionPassword = false;
 let advaitbotAdminUnlocked = false;
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
 
+// <--------------- UI - OPEN / CLOSE --------------->
 function toggleAdvaitBot(){
   const box=document.getElementById('advaitbot-box');
+  if(!box) return;
   box.classList.toggle('open');
   if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){
     let mem = getAdvaitMemory();
@@ -131,7 +132,11 @@ function toggleAdvaitBot(){
   }
 }
 function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
+
+// <--------------- UI - SHOW MESSAGE --------------->
 function addAdvaitBotMsg(text, who, showReport=true){
+  const box=document.getElementById('advaitbot-messages');
+  if(!box) return;
   const div=document.createElement('div');
   div.className='ab-msg ab-'+who;
   const txt=document.createElement('div');
@@ -144,17 +149,17 @@ function addAdvaitBotMsg(text, who, showReport=true){
     btn.onclick=()=>openAdvaitBotReport(text, btn);
     div.appendChild(btn);
   }
-  const box=document.getElementById('advaitbot-messages');
   box.appendChild(div);
   box.scrollTop=box.scrollHeight;
   return div;
 }
+
+// <--------------- REPORT / FEEDBACK --------------->
 function openAdvaitBotReport(botAnswer, btn){
   advaitbotReportQA = { q: advaitbotLastQA.q, a: botAnswer, btn: btn };
   document.getElementById('advaitbot-report-panel').classList.add('open');
 }
 function closeAdvaitBotReport(){ document.getElementById('advaitbot-report-panel').classList.remove('open'); }
-
 function sendAdvaitBotFeedback(type, reason){
   let delta = type === 'good' ? 10 : -10;
   let newScore = saveAdvaitBotScore(advaitbotReportQA.q, advaitbotReportQA.a, delta);
@@ -172,19 +177,16 @@ function sendAdvaitBotFeedback(type, reason){
   closeAdvaitBotReport();
 }
 
+// <--------------- BRAIN - FIND ANSWER --------------->
 function findAdvaitBotAnswer(input){
   let lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   let clean = lower.replace(/\s+/g," ").trim();
-
-  // Check blacklist / trusted first
-  if(isBlacklisted(input)) return null; // force wiki fallback
+  if(isBlacklisted(input)) return null;
   let trusted = isTrustedAnswer(input);
   if(trusted) return trusted.answer + " ⭐ (Trusted answer)";
-
   if(clean === "/advaitmcquestions" || clean === "/ advaitmcquestions"){ advaitbotWaitingForPassword = true; return "🔒 Admin access. Enter password:"; }
   if((clean === "/advaitmcclear" || clean === "/ advaitmcclear") && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
   if(clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
-
   let best=null, bestScore=0;
   for(const item of ADVAITBOT_BRAIN){
     let score=0;
@@ -197,6 +199,7 @@ function findAdvaitBotAnswer(input){
   return null;
 }
 
+// <--------------- WIKI FALLBACK --------------->
 async function fetchMinecraftWiki(question){
   let term = question.toLowerCase().replace(/what is|who is|how to|tell me about|what's|whats|the|a|an|\?/g,'').trim();
   if(!term) term = question;
@@ -213,8 +216,9 @@ async function fetchMinecraftWiki(question){
   return null;
 }
 
+// <--------------- MAIN BRAIN - ASK --------------->
 async function askAdvaitBot(text){
-  // --- /version SECRET GATE - CHECK FIRST ---
+  // SECRET /version - CHECK FIRST
   if(text.trim().toLowerCase() === "/version"){
     advaitbotWaitingForVersionPassword = true;
     addAdvaitBotMsg(text,'user', false);
@@ -231,20 +235,21 @@ async function askAdvaitBot(text){
     }
     return;
   }
-  // ... rest of your normal code below
-  // 0. Check for name
+
+  // NAME DETECT
   let detectedName = detectName(text);
   if(detectedName){
     let mem = getAdvaitMemory();
     mem.name = detectedName;
     saveAdvaitMemory(mem);
     addAdvaitBotMsg(text,'user', false);
-    setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${detectedName} from now on, {name}! 😎`.replace('{name}', detectedName), 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${detectedName} from now on! 😎`, 'bot', false), 400);
     return;
   }
 
   addAdvaitBotMsg(text,'user', false);
 
+  // ADMIN PASSWORD
   if(advaitbotWaitingForPassword){
     advaitbotWaitingForPassword = false;
     if(text.trim() === "TheAdvaitXD3911"){ advaitbotAdminUnlocked = true; setTimeout(()=>addAdvaitBotMsg("✅ Welcome back, Advait! 👑", 'bot', false), 400); }
@@ -256,16 +261,14 @@ async function askAdvaitBot(text){
   mem.asked.push(text); if(mem.asked.length>20) mem.asked.shift(); saveAdvaitMemory(mem);
 
   let ans = findAdvaitBotAnswer(text);
-
   if(ans){
-    // Use name if we know it
     if(mem.name) ans = `Hey ${mem.name}! ` + ans;
     advaitbotLastQA = { q: text, a: ans };
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
     return;
   }
 
-  // No answer -> Wiki
+  // WIKI
   addAdvaitBotMsg("Hmm, not in my AdvaitMC notes... checking Minecraft Wiki... 🔍", 'bot', false);
   let wikiAns = await fetchMinecraftWiki(text);
   if(wikiAns){
@@ -284,5 +287,25 @@ async function askAdvaitBot(text){
   }
 }
 
-function sendAdvaitBot(){ const inp=document.getElementById('advaitbot-input'); const text=inp.value.trim(); if(!text) return; inp.value=''; askAdvaitBot(text); }
-document.getElementById('advaitbot-input')?.addEventListener('keydown', e=>{ if(e.key==='Enter') sendAdvaitBot(); });
+// <--------------- SEND - THIS WAS MISSING --------------->
+// This is the function your Send button calls!
+function sendAdvaitBotMsg(){
+  const inp = document.getElementById('advaitbot-input');
+  if(!inp) return;
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  askAdvaitBot(text);
+}
+// Old name kept as backup - both work now
+function sendAdvaitBot(){ sendAdvaitBotMsg(); }
+
+// <--------------- ENTER KEY --------------->
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('advaitbot-input');
+  if(inp){
+    inp.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') sendAdvaitBotMsg();
+    });
+  }
+});
