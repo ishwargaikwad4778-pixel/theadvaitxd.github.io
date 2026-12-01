@@ -68,6 +68,25 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 ];
+// <--------------- CREATORS - TOP 15 NO-WIKIPEDIA MINECRAFTERS --------------->
+const ADVAITBOT_CREATORS = {
+  "clownpierce": "🤡 ClownPierce - Lifesteal\n\nKnown as Minecraft's deadliest assassin. Best crystal PvP, never gives up, plays Lifesteal + Kaboodle SMP. Famous for hunting everyone and almost never dying.",
+  "flamefrags": "🔥 FlameFrags - Lifesteal / Unstable SMP\n\nCalled the 'Immortal Demon'. Best PvPer on Lifesteal, protagonist of Unstable Universe. Plays Lifesteal + Unstable SMP. Famous for 1vMany fights and mace / totem plays.",
+  "parrot": "🦜 ParrotX2 / Parrot - Lifesteal / Unstable SMP\n\nCreator / owner of Lifesteal SMP and founder of Unstable Universe. Plays Lifesteal + Unstable SMP. Famous for creating the whole Lifesteal idea and running 1000-player events.",
+  "spoke": "💬 SpokeIsHere / Spoke - Lifesteal / Unstable SMP\n\nLifesteal owner in later seasons, mastermind + storyteller. Plays Lifesteal + Unstable SMP. Famous for big 1000-player simulations like Prison, Civilization, Cold War.",
+  "branzy": "🧠 Branzy - Lifesteal\n\nOG Lifesteal strategist. Plays Lifesteal. Famous for alliances, betrayals and outsmarting everyone. ClownPierce's main rival.",
+  "mapicc": "🗺️ Mapicc - Lifesteal\n\nCo-creator of Lifesteal concept with Parrot. Plays Lifesteal. Famous for smart plays, traps and being the brain behind Lifesteal's start.",
+  "rekrap2": "🦊 Rekrap2 - Lifesteal\n\nCautious / scam king. Plays Lifesteal. Famous for scamming Max Netherite off people and surviving by being too careful to kill.",
+  "princezam": "👑 PrinceZam - Lifesteal\n\nRoyal / lore-heavy player. Plays Lifesteal. Famous for big story arcs, betrayals and royal roleplay.",
+  "ashswag": "⚔️ AshSwag - Lifesteal\n\nOG Lifesteal PvPer. Plays Lifesteal. Famous for aggressive PvP and being an early seasons legend.",
+  "manepear": "🍐 ManePear - Lifesteal / Unstable SMP\n\nFlame's duo. Plays Lifesteal + Unstable SMP. Famous as 'Best Duo on Lifesteal Ever' with FlameFrags.",
+  "minutetech": "⏱️ MinuteTech - Lifesteal\n\nGrinder. Plays Lifesteal. Famous for survival challenges, advancement hunting and hardcore runs.",
+  "jumperwho": "🐰 JumperWho - Lifesteal\n\nHigh-skill PvPer. Plays Lifesteal + Levels SMP. Famous for sneaky plays and clean PvP.",
+  "peentar": "🎯 Peentar / Pentar - Lifesteal\n\nBig fighter. Plays Lifesteal + Levels SMP. Famous for being in Flame's circle and big SMP fights.",
+  "sb737": "🛡️ SB737 - Lifesteal\n\nSurvival legend. Plays Lifesteal. Famous for hardcore / survival content, joined Lifesteal Season 6.",
+  "squiddo": "🦑 Squiddo / TheRealSquiddo - Lifesteal\n\nCreative + PvP. Plays Lifesteal. Famous for joining mid Season 5 and becoming a fan-favourite.",
+  "wemmbu": "💜 Wemmbu - Lifesteal / Unstable SMP\n\nKing of the Mace. Plays Lifesteal + Unstable SMP. Famous for 1000-player events, Purge, hunting entire servers and leading Infused Nation."
+};
 
 // <--------------- JOKES --------------->
 const ADVAITBOT_JOKES = [
