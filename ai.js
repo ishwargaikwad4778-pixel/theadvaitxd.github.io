@@ -257,6 +257,11 @@ function findAdvaitBotAnswer(input){
   if(clean === "/advaitmcquestions" || clean === "/ advaitmcquestions"){ advaitbotWaitingForPassword = true; return "🔒 Admin access. Enter password:"; }
   if((clean === "/advaitmcclear" || clean === "/ advaitmcclear") && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
   if(clean === "joke" || clean === "funny" || clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
+    // CREATORS CHECK - before Brain, before Wiki
+  let cleanName = clean.replace(/who is|what is|tell me about|who's/g,'').trim();
+  for(let key in ADVAITBOT_CREATORS){
+    if(clean.includes(key) || cleanName === key) return ADVAITBOT_CREATORS[key];
+  }
   let best=null, bestScore=0;
   for(const item of ADVAITBOT_BRAIN){
     let score=0;
