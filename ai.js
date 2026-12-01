@@ -3,7 +3,7 @@
 // Example: V1 -> V2, V0 -> V1 when Tebex is ready
 
 const VERSIONS = {
-  advaitbot: "V1",
+  advaitbot: "V3",
   website: "V1",
   login: "V1",
   tebex: "V0", // V0 = not ready yet
@@ -68,7 +68,7 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 ];
-// <--------------- CREATORS - TOP 15 NO-WIKIPEDIA MINECRAFTERS --------------->
+// <--------------- CREATORS - TOP 15 NO-WIKIPEDIA MINECRAFTERS + BIG 3 --------------->
 const ADVAITBOT_CREATORS = {
   "clownpierce": "🤡 ClownPierce - Lifesteal\n\nKnown as Minecraft's deadliest assassin. Best crystal PvP, never gives up, plays Lifesteal + Kaboodle SMP. Famous for hunting everyone and almost never dying.",
   "flamefrags": "🔥 FlameFrags - Lifesteal / Unstable SMP\n\nCalled the 'Immortal Demon'. Best PvPer on Lifesteal, protagonist of Unstable Universe. Plays Lifesteal + Unstable SMP. Famous for 1vMany fights and mace / totem plays.",
@@ -85,7 +85,29 @@ const ADVAITBOT_CREATORS = {
   "peentar": "🎯 Peentar / Pentar - Lifesteal\n\nBig fighter. Plays Lifesteal + Levels SMP. Famous for being in Flame's circle and big SMP fights.",
   "sb737": "🛡️ SB737 - Lifesteal\n\nSurvival legend. Plays Lifesteal. Famous for hardcore / survival content, joined Lifesteal Season 6.",
   "squiddo": "🦑 Squiddo / TheRealSquiddo - Lifesteal\n\nCreative + PvP. Plays Lifesteal. Famous for joining mid Season 5 and becoming a fan-favourite.",
-  "wemmbu": "💜 Wemmbu - Lifesteal / Unstable SMP\n\nKing of the Mace. Plays Lifesteal + Unstable SMP. Famous for 1000-player events, Purge, hunting entire servers and leading Infused Nation."
+  "wemmbu": "💜 Wemmbu - Lifesteal / Unstable SMP\n\nKing of the Mace. Plays Lifesteal + Unstable SMP. Famous for 1000-player events, Purge, hunting entire servers and leading Infused Nation.",
+  "mrbeast": "🤑 MrBeast - Minecraft Challenges / MrBeast Gaming\n\nBiggest YouTuber in the world. Plays Minecraft challenges, survival, hide & seek, 100-player events. Famous for huge cash prize Minecraft videos and MrBeast Gaming channel.",
+  "dream": "💚 Dream - Minecraft Manhunt / Dream SMP\n\nMost famous Minecraft YouTuber of the 2020s. Plays Minecraft Manhunt, Dream SMP, speedruns. Famous for Manhunt vs Hunters and creating Dream SMP.",
+  "technoblade": "🩸 Technoblade - Minecraft PvP / Dream SMP / Hypixel\n\nLegend. Plays Minecraft PvP, Bed Wars, Skyblock, Dream SMP. Famous as 'Technoblade never dies' - best PvPer ever, Blade."
+};
+
+// TYPO / NICKNAME ALIASES - so "Mr Beast" / "clownpearce" still work
+const ADVAITBOT_CREATOR_ALIASES = {
+  "mrbeast": "mrbeast", "mr beast": "mrbeast", "mrbeastgaming": "mrbeast", "jimmy": "mrbeast",
+  "clownpearce": "clownpierce", "clown pierce": "clownpierce", "clown": "clownpierce",
+  "flame": "flamefrags", "flamefrags": "flamefrags",
+  "wembu": "wemmbu", "wembo": "wemmbu", "wemmbu": "wemmbu",
+  "parrotx2": "parrot", "parrot": "parrot",
+  "spokeishere": "spoke", "spoke": "spoke",
+  "techno": "technoblade", "technoblade": "technoblade",
+  "dream": "dream",
+  "mane": "manepear", "manepear": "manepear",
+  "minute": "minutetech", "minutetech": "minutetech",
+  "jumper": "jumperwho", "jumperwho": "jumperwho",
+  "pentar": "peentar", "peentar": "peentar",
+  "sb": "sb737", "sb737": "sb737",
+  "squid": "squiddo", "squiddo": "squiddo",
+  "branzy": "branzy", "mapicc": "mapicc", "rekrap": "rekrap2", "rekrap2": "rekrap2", "zam": "princezam", "princezam": "princezam", "ash": "ashswag", "ashswag": "ashswag"
 };
 
 // <--------------- JOKES --------------->
@@ -187,22 +209,19 @@ let advaitbotReportReason = '';
 function setAdvaitBotReportType(type){
   advaitbotReportType = type;
   advaitbotReportReason = '';
-  // Show / hide options
   document.getElementById('report-good-options').style.display = type === 'good' ? 'block' : 'none';
   document.getElementById('report-bad-options').style.display = type === 'bad' ? 'block' : 'none';
-  // Highlight active button
   let goodBtn = document.getElementById('report-good-btn');
-let badBtn = document.getElementById('report-bad-btn');
-goodBtn.style.background = type === 'good' ? '#a3e635' : '#333';
-goodBtn.style.color = type === 'good' ? '#172010' : '#fff';
-badBtn.style.background = type === 'bad' ? '#ef4444' : '#333';
-badBtn.style.color = '#fff';
+  let badBtn = document.getElementById('report-bad-btn');
+  goodBtn.style.background = type === 'good' ? '#a3e635' : '#333';
+  goodBtn.style.color = type === 'good' ? '#172010' : '#fff';
+  badBtn.style.background = type === 'bad' ? '#ef4444' : '#333';
+  badBtn.style.color = '#fff';
   document.getElementById('report-bad-btn').style.background = type === 'bad' ? '#ef4444' : '#333';
 }
 
 function selectAdvaitBotReason(btn, reason){
   advaitbotReportReason = reason;
-  // Remove selected from all buttons in panel
   document.querySelectorAll('#advaitbot-report-panel button').forEach(b => b.style.outline = '');
   btn.style.outline = '2px solid #a3e635';
 }
@@ -212,7 +231,7 @@ function openAdvaitBotReport(botAnswer, btn){
   advaitbotReportReason = '';
   const note = document.getElementById('advaitbot-report-note');
   if(note) note.value = '';
-  setAdvaitBotReportType('bad'); // start on Bad like before, user can switch to Good
+  setAdvaitBotReportType('bad');
   document.getElementById('advaitbot-report-panel').classList.add('open');
 }
 
@@ -221,23 +240,19 @@ function closeAdvaitBotReport(){
 }
 
 function sendAdvaitBotFeedback(){
-  // Get type + reason + note
-  let type = advaitbotReportType; // 'good' or 'bad'
+  let type = advaitbotReportType;
   let reason = advaitbotReportReason || (type === 'good' ? 'Good' : 'Wrong');
   let noteEl = document.getElementById('advaitbot-report-note');
   let note = noteEl ? noteEl.value.trim() : '';
   if(note) reason += ' | Note: ' + note;
-
   let delta = type === 'good' ? 10 : -10;
   let newScore = saveAdvaitBotScore(advaitbotReportQA.q, advaitbotReportQA.a, delta);
-
   if(DISCORD_WEBHOOK_URL){
     let emoji = type === 'good' ? '✅' : '🚨';
     let extra = newScore <= -90 ? '⛔ BLACKLISTED' : newScore >= 100 ? '⭐ TRUSTED' : '';
     let payload = `${emoji} **${type.toUpperCase()} Review (${newScore}/100)** ${extra}\n**Q:** ${advaitbotReportQA.q}\n**A:** ${advaitbotReportQA.a.slice(0,400)}\n**Reason:** ${reason}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
     try{ fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: payload }) }).catch(()=>{}); }catch(e){}
   }
-
   if(advaitbotReportQA.btn){
     if(newScore <= -90) advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">⛔ Blacklisted (-90). Will not use again.</div>';
     else if(newScore >= 100) advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">⭐ Trusted (+100)! Will use first.</div>';
@@ -257,10 +272,19 @@ function findAdvaitBotAnswer(input){
   if(clean === "/advaitmcquestions" || clean === "/ advaitmcquestions"){ advaitbotWaitingForPassword = true; return "🔒 Admin access. Enter password:"; }
   if((clean === "/advaitmcclear" || clean === "/ advaitmcclear") && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
   if(clean === "joke" || clean === "funny" || clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
-    // CREATORS CHECK - before Brain, before Wiki
+  // CREATORS CHECK - before Brain, before Wiki - FIXED FOR SPACES + TYPOS
   let cleanName = clean.replace(/who is|what is|tell me about|who's/g,'').trim();
+  // 1. Aliases first - handles "Mr Beast", "clownpearce", "wembu", etc.
+  for(let alias in ADVAITBOT_CREATOR_ALIASES){
+    if(cleanName === alias || clean.includes(" " + alias + " ") || cleanName.includes(alias)){
+      let realKey = ADVAITBOT_CREATOR_ALIASES[alias];
+      if(ADVAITBOT_CREATORS[realKey]) return ADVAITBOT_CREATORS[realKey];
+    }
+  }
+  // 2. Direct key check - also with spaces removed ("mrbeast" vs "mr beast")
+  let noSpace = cleanName.replace(/\s+/g,'');
   for(let key in ADVAITBOT_CREATORS){
-    if(clean.includes(key) || cleanName === key) return ADVAITBOT_CREATORS[key];
+    if(clean.includes(key) || cleanName === key || noSpace === key) return ADVAITBOT_CREATORS[key];
   }
   let best=null, bestScore=0;
   for(const item of ADVAITBOT_BRAIN){
@@ -278,57 +302,52 @@ function findAdvaitBotAnswer(input){
 async function fetchMinecraftWiki(question){
   let term = question.toLowerCase().replace(/what is|who is|how to|tell me about|what's|whats|the|a|an|\?|tell me|explain|what does|what do/g,'').trim();
   if(!term) term = question;
-  // Clean junk words that break search
   term = term.replace(/minecraft|advaitmc|server|please/g,'').trim();
   if(!term) return null;
-
   try{
-    // 1. Search on OFFICIAL minecraft.wiki (not Fandom, Fandom gives "...")
     const searchUrl = `https://minecraft.wiki/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&format=json&origin=*&srlimit=1`;
     const res = await fetch(searchUrl);
     const data = await res.json();
     if(!data.query || !data.query.search || data.query.search.length === 0) return null;
-
     const title = data.query.search[0].title;
-
-    // 2. Get REAL text extract for that page - first 2-3 sentences
+    // FIX: Don't trust Wiki if title has nothing to do with what user asked - stops Incredibles bug
+    let firstWord = term.split(' ')[0].replace(/[^a-z0-9]/g,'');
+    if(firstWord.length > 3 && !title.toLowerCase().replace(/[^a-z0-9]/g,'').includes(firstWord) && !title.toLowerCase().includes(firstWord)){
+      // Allow if title is very close, otherwise reject lying Wiki result
+      return null;
+    }
     const extractUrl = `https://minecraft.wiki/api.php?action=query&prop=extracts&explaintext=1&exsentences=3&titles=${encodeURIComponent(title)}&format=json&origin=*`;
     const res2 = await fetch(extractUrl);
     const data2 = await res2.json();
     const pages = data2.query.pages;
     const page = pages[Object.keys(pages)[0]];
     let text = (page.extract || "").trim();
-
-    // 3. Clean it up
     text = text.replace(/\n+/g, ' ').trim();
     if(text.length > 600) text = text.slice(0, 600) + "...";
-
     if(!text) {
-      // Fallback to snippet if extract is empty
       let snippet = data.query.search[0].snippet.replace(/<[^>]*>/g,'').trim();
       if(!snippet || snippet === "...") return null;
       text = snippet;
     }
-
     return `📖 ${title}:\n\n${text}\n\nWant more? Full page: https://minecraft.wiki/w/${encodeURIComponent(title.replace(/ /g,'_'))}`;
   }catch(e){
     return null;
   }
 }
+
 // <--------------- MAIN BRAIN - ASK --------------->
 async function askAdvaitBot(text){
-  // <--------------- SECRET /VERSION --------------->
-if(text.trim().toLowerCase() === "/version"){
-  advaitbotWaitingForVersionPassword = true;
-  addAdvaitBotMsg(text,'user', false);
-  setTimeout(()=>addAdvaitBotMsg("🔒 This is a staff-only command.\nEnter password for /version:", 'bot', false), 400);
-  return;
-}
-if(advaitbotWaitingForVersionPassword){
-  advaitbotWaitingForVersionPassword = false;
-  addAdvaitBotMsg(text,'user', false);
-  if(text.trim() === "RTX5090"){
-    setTimeout(()=>addAdvaitBotMsg(
+  if(text.trim().toLowerCase() === "/version"){
+    advaitbotWaitingForVersionPassword = true;
+    addAdvaitBotMsg(text,'user', false);
+    setTimeout(()=>addAdvaitBotMsg("🔒 This is a staff-only command.\nEnter password for /version:", 'bot', false), 400);
+    return;
+  }
+  if(advaitbotWaitingForVersionPassword){
+    advaitbotWaitingForVersionPassword = false;
+    addAdvaitBotMsg(text,'user', false);
+    if(text.trim() === "RTX5090"){
+      setTimeout(()=>addAdvaitBotMsg(
 `✅ Access granted!
 
 🔢 ADVAITMC VERSIONS:
@@ -337,13 +356,11 @@ if(advaitbotWaitingForVersionPassword){
 🌐 Website -> ${VERSIONS.website}
 🔑 Login -> ${VERSIONS.login}
 🛒 Tebex -> ${VERSIONS.tebex}` + (VERSIONS.tebex === "V0" ? " (not ready yet)" : ""), 'bot', false), 400);
-  } else {
-    setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400);
+    } else {
+      setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400);
+    }
+    return;
   }
-  return;
-}
-
-  // NAME DETECT
   let detectedName = detectName(text);
   if(detectedName){
     let mem = getAdvaitMemory();
@@ -353,20 +370,15 @@ if(advaitbotWaitingForVersionPassword){
     setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${detectedName} from now on! 😎`, 'bot', false), 400);
     return;
   }
-
   addAdvaitBotMsg(text,'user', false);
-
-  // ADMIN PASSWORD
   if(advaitbotWaitingForPassword){
     advaitbotWaitingForPassword = false;
     if(text.trim() === "TheAdvaitXD3911"){ advaitbotAdminUnlocked = true; setTimeout(()=>addAdvaitBotMsg("✅ Welcome back, Advait! 👑", 'bot', false), 400); }
     else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password.", 'bot', false), 400); }
     return;
   }
-
   let mem = getAdvaitMemory();
   mem.asked.push(text); if(mem.asked.length>20) mem.asked.shift(); saveAdvaitMemory(mem);
-
   let ans = findAdvaitBotAnswer(text);
   if(ans){
     if(mem.name) ans = `Hey ${mem.name}! ` + ans;
@@ -374,8 +386,6 @@ if(advaitbotWaitingForVersionPassword){
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
     return;
   }
-
-  // WIKI
   addAdvaitBotMsg("Hmm, not in my AdvaitMC notes... checking Minecraft Wiki... 🔍", 'bot', false);
   let wikiAns = await fetchMinecraftWiki(text);
   if(wikiAns){
@@ -395,7 +405,6 @@ if(advaitbotWaitingForVersionPassword){
 }
 
 // <--------------- SEND - THIS WAS MISSING --------------->
-// This is the function your Send button calls!
 function sendAdvaitBotMsg(){
   const inp = document.getElementById('advaitbot-input');
   if(!inp) return;
@@ -404,7 +413,6 @@ function sendAdvaitBotMsg(){
   inp.value = '';
   askAdvaitBot(text);
 }
-// Old name kept as backup - both work now
 function sendAdvaitBot(){ sendAdvaitBotMsg(); }
 
 // <--------------- ENTER KEY --------------->
@@ -418,4 +426,4 @@ function bindAdvaitBotEnter(){
   }
 }
 document.addEventListener('DOMContentLoaded', bindAdvaitBotEnter);
-bindAdvaitBotEnter(); // also try right now, in case DOM is already loaded
+bindAdvaitBotEnter();
