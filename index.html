@@ -182,9 +182,23 @@
 .ab-report-opt{background:#20271e;color:#fff;border:1px solid #354032;border-radius:20px;padding:5px 10px;font-size:12px;cursor:pointer;margin:3px}
 .ab-report-opt.selected{background:#b8f26a;color:#172010}
 #advaitbot-report-note{width:100%;margin-top:8px;padding:8px;background:#10130f;color:#fff;border:1px solid #354032;border-radius:8px;box-sizing:border-box}
+/* --- ADVAITBOT ARCADE - GAME DOT + HUB --- */
+#advaitbot-game-dot{position:fixed;bottom:28px;right:88px;width:38px;height:38px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
+#advaitbot-game-hub{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;background:#191e18;border:1px solid #b8f26a;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:Inter,Arial;color:#f5f4e9}
+#advaitbot-game-hub.open{display:flex}
+.ab-game-header{background:#b8f26a;color:#172010;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.ab-game-header button{background:#172010;color:#fff;border:none;border-radius:8px;padding:4px 9px;cursor:pointer}
+#ab-game-menu{padding:12px}
+#ab-game-menu button,#ab-game-area button{width:100%;padding:11px;margin:5px 0;background:#20271e;color:#fff;border:1px solid #354032;border-radius:10px;cursor:pointer;font-size:15px;text-align:left}
+#ab-game-menu button:hover,#ab-game-area button:hover{background:#b8f26a;color:#172010}
+#ab-game-area{padding:4px 12px 12px;text-align:center}
+#ab-game-area h3{margin:8px 0}
+#ab-game-back{margin:0 12px 12px;padding:9px;background:#333;color:#fff;border:none;border-radius:10px;cursor:pointer}
 </style>
 
 <div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div>
+<!-- GAME DOT - tiny, beside AdvaitBot -->
+<div id="advaitbot-game-dot" onclick="toggleAdvaitGameHub()" title="Play Games">🎮</div>
 <div id="advaitbot-box">
   <div id="advaitbot-head">
     <span>🤖 AdvaitBot</span>
@@ -234,7 +248,78 @@
 </div>
 <!-- <--------------- ADVAITBOT BOX END --------------- -->
 
+<!-- <--------------- ADVAITBOT ARCADE HUB --------------- -->
+<div id="advaitbot-game-hub">
+  <div class="ab-game-header"><span>🎮 AdvaitBot Arcade</span><button onclick="toggleAdvaitGameHub()">✖</button></div>
+  <div id="ab-game-menu">
+    <button onclick="startAbGame('heart')">❤️ Heart Steal - Steal hearts, dodge skulls</button>
+    <button onclick="startAbGame('diamond')">💎 Diamond Clicker - Tap ore fast!</button>
+    <button onclick="startAbGame('creeper')">💥 Creeper Dodge - Click before BOOM</button>
+    <button onclick="startAbGame('quiz')">🎯 Guess The Creator - Lifesteal Quiz</button>
+    <p style="font-size:12px;opacity:.7;text-align:center">Pick one - 30 sec games!</p>
+  </div>
+  <div id="ab-game-area"></div>
+  <button id="ab-game-back" onclick="showAbGameMenu()" style="display:none">⬅ Back to Games</button>
+</div>
+<!-- <--------------- ARCADE HUB END --------------- -->
+
 <script src="ai.js"></script>
 <!-- END ADVAITBOT -->
+<script>
+// <--------------- ADVAITBOT ARCADE - 4 GAMES --------------->
+let abGameTimer = null;
+function toggleAdvaitGameHub(){ document.getElementById('advaitbot-game-hub').classList.toggle('open'); if(document.getElementById('advaitbot-game-hub').classList.contains('open')) showAbGameMenu(); }
+function showAbGameMenu(){ clearInterval(abGameTimer); document.getElementById('ab-game-menu').style.display='block'; document.getElementById('ab-game-area').innerHTML=''; document.getElementById('ab-game-back').style.display='none'; }
+function startAbGame(type){
+  document.getElementById('ab-game-menu').style.display='none';
+  document.getElementById('ab-game-back').style.display='block';
+  let area = document.getElementById('ab-game-area');
+  if(type==='heart'){
+    let hearts=0, time=30;
+    area.innerHTML=`<h3>❤️ Heart Steal - 30s</h3><p>Click ❤️ = +1 &nbsp; Click 💀 = -1</p><h2 id="ab-heart-score">Hearts: 0 | Time: 30</h2><div id="ab-heart-board" style="font-size:48px;cursor:pointer;height:80px;display:flex;align-items:center;justify-content:center;background:#10130f;border-radius:12px"></div>`;
+    let board=document.getElementById('ab-heart-board');
+    function spawn(){ board.textContent = Math.random()<0.7?'❤️':'💀'; }
+    spawn();
+    board.onclick=()=>{ if(board.textContent==='❤️') hearts++; else hearts=Math.max(0,hearts-1); document.getElementById('ab-heart-score').textContent=`Hearts: ${hearts} | Time: ${time}`; spawn(); };
+    abGameTimer=setInterval(()=>{ time--; let el=document.getElementById('ab-heart-score'); if(el) el.textContent=`Hearts: ${hearts} | Time: ${time}`; if(time<=0){ clearInterval(abGameTimer); area.innerHTML=`<h2>Done! 🎉</h2><p>You stole <b>${hearts} hearts!</b></p><p>${hearts>=20?'INSANE! ClownPierce level! 🔥':hearts>=10?'Nice! FlameFrags would be proud':'Keep grinding! ⛏️'}</p>`; } },1000);
+  }
+  if(type==='diamond'){
+    let d=0, time=20;
+    area.innerHTML=`<h3>💎 Diamond Clicker - 20s</h3><h2 id="ab-d-score">Diamonds: 0 | Time: 20</h2><div id="ab-d-ore" style="font-size:70px;cursor:pointer">💎</div><p>Tap the diamond!</p>`;
+    document.getElementById('ab-d-ore').onclick=()=>{ d++; document.getElementById('ab-d-score').textContent=`Diamonds: ${d} | Time: ${time}`; };
+    abGameTimer=setInterval(()=>{ time--; let el=document.getElementById('ab-d-score'); if(el) el.textContent=`Diamonds: ${d} | Time: ${time}`; if(time<=0){ clearInterval(abGameTimer); area.innerHTML=`<h2>Done! 🎉</h2><p>You mined <b>${d} diamonds!</b></p><p>${d>=50?'SPEED DEMON! ⚡':d>=25?'Good miner!':'Your pickaxe broke? 😂'}</p>`; } },1000);
+  }
+  if(type==='creeper'){
+    let score=0, lives=3, dead=false;
+    area.innerHTML=`<h3>💥 Creeper Dodge</h3><p>Click 💥 before it explodes! 3 lives.</p><h2 id="ab-c-score">Score: 0 | Lives: ❤️❤️❤️</h2><div id="ab-c-board" style="font-size:50px;height:70px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#10130f;border-radius:12px"></div>`;
+    let board=document.getElementById('ab-c-board');
+    function spawnCreeper(){
+      if(dead) return;
+      board.textContent='💥';
+      let clicked=false;
+      board.onclick=()=>{ if(dead) return; clicked=true; score++; let el=document.getElementById('ab-c-score'); if(el) el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`; board.textContent='✅'; };
+      setTimeout(()=>{ if(dead) return; if(!clicked){ lives--; if(lives<=0){ dead=true; area.innerHTML=`<h2>BOOM! 💥</h2><p>Final Score: <b>${score}</b></p><p>Creeper got you!</p>`; return; } let el=document.getElementById('ab-c-score'); if(el) el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`; } if(!dead) spawnCreeper(); },1200);
+    }
+    spawnCreeper();
+  }
+  if(type==='quiz'){
+    let qs=[
+      {q:"Called the 'Immortal Demon', best PvPer on Lifesteal",a:["FlameFrags","ClownPierce","Dream","Wemmbu"],correct:0},
+      {q:"Minecraft's deadliest assassin, best crystal PvP",a:["Branzy","ClownPierce","Parrot","SB737"],correct:1},
+      {q:"King of the Mace, leads Infused Nation",a:["Dream","Technoblade","Wemmbu","Mapicc"],correct:2},
+      {q:"Co-created Lifesteal SMP with Parrot",a:["Mapicc","Rekrap2","AshSwag","PrinceZam"],correct:0},
+      {q:"'Technoblade never dies' - best PvPer ever",a:["Dream","FlameFrags","Technoblade","Spoke"],correct:2},
+    ];
+    let qi=0, qscore=0;
+    function showQ(){
+      if(qi>=qs.length){ area.innerHTML=`<h2>Quiz Done! 🎯</h2><p>You got <b>${qscore}/${qs.length}</b></p><p>${qscore===5?'LIFESTEAL MASTER! 👑':qscore>=3?'Nice! You know your creators':'Watch more Lifesteal! 😂'}</p>`; return; }
+      let cur=qs[qi];
+      area.innerHTML=`<h3>Q${qi+1}/5</h3><p>${cur.q}</p>`+cur.a.map((opt,i)=>`<button onclick="abQuizAnswer(${i})">${opt}</button>`).join('');
+      window.abQuizAnswer=(i)=>{ if(i===cur.correct) qscore++; qi++; showQ(); };
+    }
+    showQ();
+  }
+}
+</script>
 </body>
 </html>
