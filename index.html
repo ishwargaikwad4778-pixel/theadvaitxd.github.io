@@ -12,7 +12,6 @@
     @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:37px}.world-card{max-width:540px;width:100%;margin:auto}.cards{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}}
     @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 28px))}.nav{height:65px}.menu-button{display:block}.links{display:none;position:absolute;top:65px;left:0;right:0;padding:16px 20px 20px;background:#151913;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:10px 4px}.nav>.button{display:none}.hero{padding:72px 0 59px}h1{font-size:54px}.lead{font-size:16px}.world-card{min-height:305px}.section{padding:65px 0}.cards,.team-grid,.split{grid-template-columns:1fr}.section-head{margin-bottom:22px}.cta{padding:25px}.cta-row,.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-    /* --- LOGIN BOX --- */
     #user-info:empty{ display:none; }
     .user-box{ display:flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid #53604b; border-radius:10px; background:#191e18; color:#fff; font-weight:700; font-size:14px; }
     .user-box img{ width:28px; height:28px; border-radius:50%; object-fit:cover; }
@@ -21,147 +20,34 @@
     @media(max-width:620px){ .nav .user-box span{ display:none; } }
   </style>
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "What is AdvaitMC?", "acceptedAnswer": { "@type": "Answer", "text": "AdvaitMC is a Minecraft Bedrock & Java community run by TheAdvaitXD. It is currently paused for Season 2, launching 20 September 2027 at 4:10 PM IST." } },
-    { "@type": "Question", "name": "What is the AdvaitMC server IP?", "acceptedAnswer": { "@type": "Answer", "text": "The server IP is not configured yet. The new IP will be announced on Discord." } },
-    { "@type": "Question", "name": "What is the AdvaitMC Discord?", "acceptedAnswer": { "@type": "Answer", "text": "The official Discord is https://discord.gg/TQhfU3uDR8" } },
-    { "@type": "Question", "name": "What is the official website of AdvaitMC?", "acceptedAnswer": { "@type": "Answer", "text": "The official Link to AdvaitMC's Website is advaitmc.qd.je" } }
-  ]
-}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is AdvaitMC?","acceptedAnswer":{"@type":"Answer","text":"AdvaitMC is a Minecraft Bedrock & Java community run by TheAdvaitXD. It is currently paused for Season 2, launching 20 September 2027 at 4:10 PM IST."}},{"@type":"Question","name":"What is the AdvaitMC server IP?","acceptedAnswer":{"@type":"Answer","text":"The server IP is not configured yet. The new IP will be announced on Discord."}},{"@type":"Question","name":"What is the AdvaitMC Discord?","acceptedAnswer":{"@type":"Answer","text":"The official Discord is https://discord.gg/TQhfU3uDR8"}}]}
 </script>
 </head>
 <body>
-  <!-- HEADER -->
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="AdvaitMC home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a>
       <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteLinks">Menu</button>
-      <nav class="links" id="siteLinks" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#info">Info</a><a href="#terms">TOS</a>
-      </nav>
-      <!-- THIS IS THE BOX YOU ASKED FOR - login.js fills it -->
+      <nav class="links" id="siteLinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#info">Info</a><a href="#terms">TOS</a></nav>
       <div id="user-info" style="display:flex;gap:8px;align-items:center"></div>
       <a class="button small-button" href="#shop">Visit the shop <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <!-- HEADER END -->
   <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div>
-          <h1>Make your mark<br>on <em>AdvaitMC.</em></h1>
-          <p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
-          <div class="actions"><a class="button" href="#info">Explore the server <span aria-hidden="true">→</span></a><a class="button secondary" href="#shop">Browse the shop</a></div>
-          <p class="hero-note">Java / Bedrock details and server address will be added here.</p>
-        </div>
-        <div class="world-card" aria-label="Illustration of a blocky Minecraft-style landscape">
-          <div class="world-top"><span>ADVAITMC · COMMUNITY WORLD</span><span class="live-pill"><span class="dot"></span> THE WORLD AWAITS</span></div>
-          <div class="pixel-scene"><span class="moon"></span><span class="mountain m1"></span><span class="mountain m2"></span><span class="mountain m3"></span><span class="ground"></span><span class="tree one"></span><span class="tree two"></span><span class="block-house"></span><span class="scene-label">Find your people. Build your world.</span></div>
-          <div class="world-foot"><span>PLAY YOUR WAY</span><strong>ADVAITMC</strong></div>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="shop">
-      <div class="wrap">
-        <div class="section-head"><div><div class="kicker">The shop</div><h2>Gems first. Upgrade in-game.</h2></div><p>Buy gems for your account or as a gift. Scout is the starter rank; higher ranks are upgrades in-game, charged by the difference from your current rank.</p></div>
-        <div class="cards">
-          <article class="card"><div class="card-icon">✦</div><h3>299 Gems</h3><p>A small gem pack for a first upgrade or a little extra balance.</p><span class="price">$2.99</span><span class="button secondary small-button" aria-disabled="true">Not on sale yet</span></article>
-          <article class="card"><div class="card-icon">✦</div><h3>599 Gems</h3><p>Enough for the Ranger rank’s full gem value.</p><span class="price">$5.99</span><span class="button secondary small-button" aria-disabled="true">Not on sale yet</span></article>
-          <article class="card"><div class="card-icon">✦</div><h3>999 Gems</h3><p>A larger pack for Champion upgrades and future perks.</p><span class="price">$9.99</span><span class="button secondary small-button" aria-disabled="true">Not on sale yet</span></article>
-          <article class="card"><div class="card-icon">✦</div><h3>1,499 Gems</h3><p>The biggest planned pack, matching Mythic’s full gem value.</p><span class="price">$14.99</span><span class="button secondary small-button" aria-disabled="true">Not on sale yet</span></article>
-          <article class="card"><div class="card-icon">⚔</div><h3>Scout rank</h3><p>The starter rank. Higher ranks are earned by spending only the gem difference in-game.</p><span class="price">$2.99</span><span class="button secondary small-button" aria-disabled="true">Not on sale yet</span></article>
-        </div>
-        <div class="notice"><strong>Rank values:</strong> Scout — 299 gems · Ranger — 599 gems · Champion — 999 gems · Mythic — 1,499 gems. Upgrades charge the difference: Scout → Ranger is 300 gems, Scout → Champion is 700, and Scout → Mythic is 1,200. The server should subtract the value of the rank the player already owns, so they don’t pay for it twice. Each 100 gems is planned to equal $1. No payment checkout is connected yet.</div>
-        <div class="split" style="margin-top:20px">
-          <article class="info-box"><h3>Buy for myself</h3><p>At checkout, enter your exact Minecraft username. After payment is confirmed, the server checks that your account has joined AdvaitMC before and adds the gems or Scout rank. Your purchase is delivered when you next join.</p></article>
-          <article class="info-box"><h3>Gift to a player</h3><p>Choose the gift option and enter the recipient’s exact Minecraft username. The recipient must have joined AdvaitMC at least once. The server delivers the gift to that player on their next login.</p></article>
-        </div>
-        <div class="notice">Store status: this page shows the planned products and delivery steps only. Checkout and automatic Minecraft delivery still need to be connected before anyone can buy.</div>
-      </div>
-    </section>
-    <section class="section" id="team" style="background:#141812">
-      <div class="wrap">
-        <div class="section-head"><div><div class="kicker">The people behind the world</div><h2>Meet the team.</h2></div><p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p></div>
-        <div class="team-grid">
-          <article class="staff"><div class="avatar">👑</div><h3>TheAdvaitXD</h3><div class="role">OWNER</div><p>Leads the AdvaitMC server and Minecraft development.</p></article>
-          <article class="staff"><div class="avatar">🛡️</div><h3>Foxy</h3><div class="role">MANAGER</div><p>Manages the community and Discord development.</p></article>
-          <article class="staff"><div class="avatar">⚔️</div><h3>Position open</h3><div class="role">SENIOR MODERATOR</div><p>No staff member listed for this role yet.</p></article>
-          <article class="staff"><div class="avatar">🔰</div><h3>Liam_larry</h3><div class="role">MODERATOR</div><p>Helps moderate the community and support players.</p></article>
-          <article class="staff"><div class="avatar">🔰</div><h3>Leo</h3><div class="role">MODERATOR</div><p>Helps moderate the community and support players.</p></article>
-          <article class="staff"><div class="avatar">🌱</div><h3>Dragon</h3><div class="role">TRAINEE</div><p>Learning the ropes and helping members.</p></article>
-          <article class="staff"><div class="avatar">🌱</div><h3>Star the Train</h3><div class="role">TRAINEE</div><p>Learning the ropes and helping members.</p></article>
-          <article class="staff"><div class="avatar">✨</div><h3>ChatGPT & Meta AI</h3><div class="role">SITE DEVELOPERS · AI ASSISTANTS</div><p>Helped design and build this AdvaitMC website draft.</p></article>
-        </div>
-        <div class="notice">Developer credits: <strong>Website</strong> — ChatGPT & Meta AI· <strong>Discord</strong> — Foxy · <strong>Minecraft</strong> — TheAdvaitXD</div>
-      </div>
-    </section>
-    <section class="section" id="info">
-      <div class="wrap">
-        <div class="section-head"><div><div class="kicker">Everything you need</div><h2>Get ready to join.</h2></div><p>server address, game edition, supported versions, and community invite here so new players know exactly how to get started.</p></div>
-        <div class="split">
-          <article class="info-box"><h3>Server details</h3><p>This will be filled in and players will be ready to jump in.</p><ul class="info-list"><li><span class="check">✓</span> <span>Game: <b class="placeholder">Add Java, Bedrock, or both</b></span></li><li><span class="check">✓</span> <span>Version: <b class="placeholder">Add supported version</b></span></li><li><span class="check">✓</span> <span>Style: <b class="placeholder">Add your game modes</b></span></li></ul><div class="server-address"><span>SERVER ADDRESS</span><strong class="placeholder">Coming soon</strong></div></article>
-          <article class="info-box"><h3>Join the community</h3><p>Get announcements, meet other players, and ask for help in the AdvaitMC Discord.</p><ul class="info-list"><li><span class="check">✓</span> Server news and event updates</li><li><span class="check">✓</span> Community chat and support</li><li><span class="check">✓</span> Meet the staff team</li></ul><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener noreferrer">Join Discord ↗</a><a class="button secondary" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank" rel="noopener noreferrer">YouTube: @AdvaitMC ↗</a></div></article>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="terms" style="background:#141812">
-      <div class="wrap terms">
-        <div class="section-head"><div><div class="kicker">The rules and platform terms</div><h2>Terms of Service.</h2></div><p>AdvaitMC has its own community rules. Discord, YouTube, and Minecraft also have separate terms for their platforms and services.</p></div>
-        <h3 style="margin:25px 0 12px;color:var(--green)">AdvaitMC TOS</h3>
-        <details open><summary>1. Using AdvaitMC</summary><p>By joining the AdvaitMC server or community, you agree to follow the rules published by the server team. You must not use the service to harass others, cheat, exploit bugs, or disrupt the experience for other players.</p></details>
-        <details><summary>2. Account and community conduct</summary><p>Keep your Minecraft and Discord accounts secure. Do not impersonate staff, share another person’s private information, or evade a moderation action. Staff may act on behavior that harms the community.</p></details>
-        <details><summary>3. Purchases, gems, and rank upgrades</summary><p>Planned store items are digital gems and the Scout starter rank. A player may buy for their own Minecraft username or gift a player who has joined AdvaitMC at least once. Gems are planned at 100 gems per $1. Rank upgrade prices are the difference between the current rank and the selected rank; for example, Scout to Champion costs 700 gems. Orders should only be delivered after payment is confirmed. Add the final prices, delivery timing, eligibility, and refund rules before enabling checkout.</p></details>
-        <details><summary>4. Moderation and availability</summary><p>AdvaitMC may moderate accounts that break the rules and may update, pause, or change server features. Add a clear process for appealing bans and contacting the team.</p></details>
-        <details><summary>5. Contact and changes</summary><p>For questions about these terms, contact the server team through your official Discord or support address. Add the correct contact details and effective date before publishing.</p></details>
-        <h3 style="margin:34px 0 12px;color:var(--green)">Discord TOS</h3>
-        <details><summary>Discord Terms and Community Guidelines</summary><p>Discord’s terms cover accounts, content, conduct, and use of Discord services. Its Community Guidelines and other policies also apply when using Discord. This is a short overview; use Discord’s official pages for the complete, current rules.</p><p><a class="text-link" style="color:var(--green)" href="https://discord.com/terms" target="_blank" rel="noopener noreferrer">Read Discord’s Terms of Service ↗</a> · <a class="text-link" style="color:var(--green)" href="https://discord.com/guidelines" target="_blank" rel="noopener noreferrer">Community Guidelines ↗</a></p></details>
-        <h3 style="margin:34px 0 12px;color:var(--green)">YouTube TOS</h3>
-        <details><summary>YouTube Terms and Community Guidelines</summary><p>YouTube’s terms govern use of its service. YouTube also applies Community Guidelines and additional policies to content, comments, links, and platform features. Check YouTube’s official pages for the complete, current rules.</p><p><a class="text-link" style="color:var(--green)" href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Read YouTube’s Terms of Service ↗</a> · <a class="text-link" style="color:var(--green)" href="https://www.youtube.com/howyoutubeworks/policies/community-guidelines/" target="_blank" rel="noopener noreferrer">Community Guidelines ↗</a></p></details>
-        <h3 style="margin:34px 0 12px;color:var(--green)">Minecraft TOS</h3>
-        <details><summary>Minecraft EULA and Usage Guidelines</summary><p>Minecraft’s End User License Agreement (EULA) and Microsoft Services Agreement apply to Minecraft services. Minecraft also publishes Usage Guidelines and community standards. This is a short overview, not a substitute for those official terms.</p><p><a class="text-link" style="color:var(--green)" href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener noreferrer">Read Minecraft’s EULA ↗</a> · <a class="text-link" style="color:var(--green)" href="https://www.minecraft.net/en-us/usage-guidelines" target="_blank" rel="noopener noreferrer">Usage Guidelines ↗</a></p></details>
-        <div class="terms-alert" style="margin-top:24px"><strong>About this page:</strong> The platform sections are brief summaries with links to the official sources. Discord, YouTube, Microsoft, and Mojang can update their terms at any time; the official pages control.</div>
-      </div>
-    </section>
-    <section class="section" id="contact">
-      <div class="wrap"><div class="cta"><div class="cta-row"><div><h2>Ready to join AdvaitMC?</h2><p></p></div><a class="button" href="#info">Server info <span aria-hidden="true">→</span></a></div></div></div>
-    </section>
+    <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p><div class="actions"><a class="button" href="#info">Explore the server <span aria-hidden="true">→</span></a><a class="button secondary" href="#shop">Browse the shop</a></div><p class="hero-note">Java / Bedrock details and server address will be added here.</p></div><div class="world-card"><div class="world-top"><span>ADVAITMC · COMMUNITY WORLD</span><span class="live-pill"><span class="dot"></span> THE WORLD AWAITS</span></div><div class="pixel-scene"><span class="moon"></span><span class="mountain m1"></span><span class="mountain m2"></span><span class="mountain m3"></span><span class="ground"></span><span class="tree one"></span><span class="tree two"></span><span class="block-house"></span><span class="scene-label">Find your people. Build your world.</span></div><div class="world-foot"><span>PLAY YOUR WAY</span><strong>ADVAITMC</strong></div></div></div></section>
+    <section class="section" id="shop"><div class="wrap"><div class="section-head"><div><div class="kicker">The shop</div><h2>Gems first. Upgrade in-game.</h2></div><p>Buy gems for your account or as a gift. Scout is the starter rank; higher ranks are upgrades in-game, charged by the difference from your current rank.</p></div><div class="cards"><article class="card"><div class="card-icon">✦</div><h3>299 Gems</h3><p>A small gem pack for a first upgrade or a little extra balance.</p><span class="price">$2.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>599 Gems</h3><p>Enough for the Ranger rank’s full gem value.</p><span class="price">$5.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>999 Gems</h3><p>A larger pack for Champion upgrades and future perks.</p><span class="price">$9.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>1,499 Gems</h3><p>The biggest planned pack, matching Mythic’s full gem value.</p><span class="price">$14.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">⚔</div><h3>Scout rank</h3><p>The starter rank. Higher ranks are earned by spending only the gem difference in-game.</p><span class="price">$2.99</span><span class="button secondary small-button">Not on sale yet</span></article></div><div class="notice"><strong>Rank values:</strong> Scout — 299 gems · Ranger — 599 gems · Champion — 999 gems · Mythic — 1,499 gems.</div></div></section>
+    <section class="section" id="team" style="background:#141812"><div class="wrap"><div class="section-head"><div><div class="kicker">The people behind the world</div><h2>Meet the team.</h2></div><p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p></div><div class="team-grid"><article class="staff"><div class="avatar">👑</div><h3>TheAdvaitXD</h3><div class="role">OWNER</div><p>Leads the AdvaitMC server.</p></article><article class="staff"><div class="avatar">🛡️</div><h3>Foxy</h3><div class="role">MANAGER</div><p>Manages the community and Discord.</p></article><article class="staff"><div class="avatar">⚔️</div><h3>Position open</h3><div class="role">SENIOR MODERATOR</div><p>No staff member listed yet.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Liam_larry</h3><div class="role">MODERATOR</div><p>Helps moderate the community.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Leo</h3><div class="role">MODERATOR</div><p>Helps moderate the community.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Dragon</h3><div class="role">TRAINEE</div><p>Learning the ropes.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Star the Train</h3><div class="role">TRAINEE</div><p>Learning the ropes.</p></article><article class="staff"><div class="avatar">✨</div><h3>ChatGPT & Meta AI</h3><div class="role">SITE DEVELOPERS</div><p>Helped build this website draft.</p></article></div></div></section>
+    <section class="section" id="info"><div class="wrap"><div class="section-head"><div><div class="kicker">Everything you need</div><h2>Get ready to join.</h2></div><p>Server address, game edition, and community invite here.</p></div><div class="split"><article class="info-box"><h3>Server details</h3><p>Coming soon.</p><div class="server-address"><span>SERVER ADDRESS</span><strong>Coming soon</strong></div></article><article class="info-box"><h3>Join the community</h3><p>Get announcements in Discord.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener noreferrer">Join Discord ↗</a><a class="button secondary" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank" rel="noopener noreferrer">YouTube: @AdvaitMC ↗</a></div></article></div></div></section>
+    <section class="section" id="terms" style="background:#141812"><div class="wrap terms"><div class="section-head"><div><div class="kicker">The rules</div><h2>Terms of Service.</h2></div><p>AdvaitMC has its own community rules.</p></div><details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details></div></section>
+    <section class="section" id="contact"><div class="wrap"><div class="cta"><div class="cta-row"><div><h2>Ready to join AdvaitMC?</h2><p></p></div><a class="button" href="#info">Server info →</a></div></div></div></section>
   </main>
   <footer><div class="wrap footer-row"><span>© <span id="year">2026</span> AdvaitMC. Made for the community.</span><div class="footer-links"><a href="#terms">TOS</a><a href="#team">Staff</a><a href="#home">Back to top ↑</a></div></div></footer>
-  <script>
-    const menuButton=document.getElementById('menuButton');
-    const siteLinks=document.getElementById('siteLinks');
-    menuButton.addEventListener('click',()=>{const expanded=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!expanded));siteLinks.classList.toggle('open',!expanded)});
-    siteLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{siteLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
-  <!-- ADVAITBOT - keep your existing ai.js, I didn't touch it -->
-
-  <!-- LOGIN MODAL -->
-  <div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this) closeLogin()">
-    <div style="background:#191e18;border:1px solid #354032;border-radius:18px;padding:28px;width:100%;max-width:360px;text-align:center">
-      <h2 style="margin:0 0 6px">Welcome to AdvaitMC</h2>
-      <p style="color:#b5b9a8;margin:0 0 20px;font-size:14px">Choose how to sign in</p>
-      <button onclick="loginWithDiscord()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#5865F2;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">💬 Continue with Discord</button>
-      <button onclick="loginWithGoogle()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:800;cursor:pointer;margin-bottom:18px">G Continue with Google</button>
-      <div style="border-top:1px solid #354032;padding-top:16px">
-        <input id="login-email" type="email" placeholder="Email" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:8px;box-sizing:border-box">
-        <input id="login-pass" type="password" placeholder="Password" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:10px;box-sizing:border-box">
-        <button onclick="loginWithEmail()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#b8f26a;color:#172010;font-weight:800;cursor:pointer">Continue with Email</button>
-      </div>
-      <button onclick="closeLogin()" style="margin-top:14px;background:none;border:none;color:#888;cursor:pointer">Close ✕</button>
-    </div>
-  </div>
-  <!-- LOGIN MODAL END -->
-
-  <!-- SCRIPTS - THIS IS WHAT MAKES THE BOX APPEAR -->
+  <script>const menuButton=document.getElementById('menuButton');const siteLinks=document.getElementById('siteLinks');menuButton.addEventListener('click',()=>{const e=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!e));siteLinks.classList.toggle('open',!e)});document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this) closeLogin()"><div style="background:#191e18;border:1px solid #354032;border-radius:18px;padding:28px;width:100%;max-width:360px;text-align:center"><h2 style="margin:0 0 6px">Welcome to AdvaitMC</h2><p style="color:#b5b9a8;margin:0 0 20px;font-size:14px">Choose how to sign in</p><button onclick="loginWithDiscord()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#5865F2;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">💬 Continue with Discord</button><button onclick="loginWithGoogle()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:800;cursor:pointer;margin-bottom:18px">G Continue with Google</button><div style="border-top:1px solid #354032;padding-top:16px"><input id="login-email" type="email" placeholder="Email" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:8px;box-sizing:border-box"><input id="login-pass" type="password" placeholder="Password" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:10px;box-sizing:border-box"><button onclick="loginWithEmail()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#b8f26a;color:#172010;font-weight:800;cursor:pointer">Continue with Email</button></div><button onclick="closeLogin()" style="margin-top:14px;background:none;border:none;color:#888;cursor:pointer">Close ✕</button></div></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="login.js"></script>
-  <!-- SCRIPTS END -->
-<!-- ADVAITBOT v18 - FIXED -->
+
+<!-- ADVAITBOT + ADVAITMC BREAK -->
 <style>
 #advaitbot-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
 #advaitbot-box{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;height:480px;background:#191e18;border:1px solid #354032;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:Inter,Arial}
@@ -180,144 +66,151 @@
 #advaitbot-report-panel{display:none;padding:10px;border-top:1px solid #354032;background:#141812}
 #advaitbot-report-panel.open{display:block}
 .ab-report-opt{background:#20271e;color:#fff;border:1px solid #354032;border-radius:20px;padding:5px 10px;font-size:12px;cursor:pointer;margin:3px}
-.ab-report-opt.selected{background:#b8f26a;color:#172010}
 #advaitbot-report-note{width:100%;margin-top:8px;padding:8px;background:#10130f;color:#fff;border:1px solid #354032;border-radius:8px;box-sizing:border-box}
-/* --- ADVAITBOT ARCADE - GAME DOT + HUB --- */
-#advaitbot-game-dot{position:fixed;bottom:28px;right:88px;width:38px;height:38px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
-#advaitbot-game-hub{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;background:#191e18;border:1px solid #b8f26a;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:Inter,Arial;color:#f5f4e9}
-#advaitbot-game-hub.open{display:flex}
-.ab-game-header{background:#b8f26a;color:#172010;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.ab-game-header button{background:#172010;color:#fff;border:none;border-radius:8px;padding:4px 9px;cursor:pointer}
-#ab-game-menu{padding:12px}
-#ab-game-menu button,#ab-game-area button{width:100%;padding:11px;margin:5px 0;background:#20271e;color:#fff;border:1px solid #354032;border-radius:10px;cursor:pointer;font-size:15px;text-align:left}
-#ab-game-menu button:hover,#ab-game-area button:hover{background:#b8f26a;color:#172010}
-#ab-game-area{padding:4px 12px 12px;text-align:center}
-#ab-game-area h3{margin:8px 0}
-#ab-game-back{margin:0 12px 12px;padding:9px;background:#333;color:#fff;border:none;border-radius:10px;cursor:pointer}
+/* --- GAME BUTTON - NOW EQUAL 60px --- */
+#advaitbot-game-dot{position:fixed;bottom:20px;right:88px;width:60px;height:60px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
+/* --- ADVAITMC BREAK - WHOLE SITE GAME --- */
+#ab-break-overlay{position:fixed;inset:0;background:rgba(10,15,10,.82);backdrop-filter:blur(2px);z-index:10001;display:none;overflow-y:auto;padding:16px;padding-bottom:110px}
+#ab-break-overlay.open{display:block}
+#ab-break-top{position:sticky;top:0;z-index:5;background:#191e18;border:1px solid #b8f26a;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff}
+#ab-break-top b{color:#b8f26a}
+#ab-break-top button{background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+#ab-break-first-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;color:#fff}
+#ab-break-first{width:160px;height:160px;background:linear-gradient(145deg,#b8f26a,#86c849);border:4px solid #172010;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:abPulse 1s infinite}
+@keyframes abPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#ab-break-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.ab-block{background:#20271e;border:2px solid #354032;border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;color:#fff;transition:.15s;user-select:none}
+.ab-block:hover{transform:translateY(-3px) scale(1.03);border-color:#b8f26a}
+.ab-block .ab-emoji{font-size:36px;display:block}
+.ab-block .ab-label{font-weight:800;font-size:13px;margin-top:6px}
+.ab-block .ab-sub{font-size:11px;color:#b5b9a8}
+.ab-block.broken{opacity:.25;transform:scale(.9);pointer-events:none;text-decoration:line-through}
+#ab-break-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10002;display:none;align-items:center;justify-content:center;padding:20px}
+#ab-break-modal.open{display:flex}
+#ab-break-card{background:#191e18;border:2px solid #b8f26a;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center;color:#fff}
+#ab-break-card button{width:100%;padding:11px;margin-top:8px;background:#b8f26a;color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+#ab-break-card .ab-opt{background:#20271e;color:#fff;border:1px solid #354032}
 </style>
 
 <div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div>
-<!-- GAME DOT - tiny, beside AdvaitBot -->
-<div id="advaitbot-game-dot" onclick="toggleAdvaitGameHub()" title="Play Games">🎮</div>
+<div id="advaitbot-game-dot" onclick="openAbBreak()" title="Break AdvaitMC">🎮</div>
+
 <div id="advaitbot-box">
-  <div id="advaitbot-head">
-    <span>🤖 AdvaitBot</span>
-    <span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span>
-  </div>
-
+  <div id="advaitbot-head"><span>🤖 AdvaitBot</span><span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span></div>
   <div id="advaitbot-messages"></div>
-
-  <!-- <--------------- REPORT PANEL --------------- -->
-  <div id="advaitbot-report-panel">
-    <div style="display:flex;gap:8px;margin-bottom:10px;">
-      <button id="report-good-btn" onclick="setAdvaitBotReportType('good')" style="flex:1;background:#333;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👍 Good</button>
-      <button id="report-bad-btn" onclick="setAdvaitBotReportType('bad')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👎 Wrong</button>
-    </div>
-
-    <div id="report-good-options" style="display:none;">
-      <div style="font-size:13px;margin-bottom:6px;color:#f5f4e9;">What was good?</div>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Helpful')">Helpful</button>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Correct info')">Correct info</button>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Funny')">Funny</button>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Fast / Chill')">Fast / Chill</button>
-    </div>
-
-    <div id="report-bad-options">
-      <div style="font-size:13px;margin-bottom:6px;color:#f5f4e9;">Why was this wrong?</div>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Wrong info')">Wrong info</button>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Outdated')">Outdated</button>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Didn\'t understand')">Didn't understand</button>
-      <button class="ab-report-opt" onclick="selectAdvaitBotReason(this, 'Other')">Other</button>
-    </div>
-
-    <input id="advaitbot-report-note" placeholder="Extra note (optional)">
-    <div style="display:flex;gap:8px;margin-top:8px;">
-      <button onclick="sendAdvaitBotFeedback()" style="flex:1;background:#b8f26a;border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer;">Send Report</button>
-      <button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Cancel</button>
-    </div>
-  </div>
-  <!-- <--------------- REPORT PANEL END --------------- -->
-
-  <!-- <--------------- INPUT + SEND - THIS WAS MISSING --------------- -->
-  <div id="advaitbot-input-row">
-    <input id="advaitbot-input" placeholder="Ask me anything...">
-    <button onclick="sendAdvaitBotMsg()">Send</button>
-  </div>
-  <!-- <--------------- INPUT END --------------- -->
-
+  <div id="advaitbot-report-panel"><div style="display:flex;gap:8px;margin-bottom:10px;"><button id="report-good-btn" onclick="setAdvaitBotReportType('good')" style="flex:1;background:#333;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👍 Good</button><button id="report-bad-btn" onclick="setAdvaitBotReportType('bad')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👎 Wrong</button></div><div id="report-good-options" style="display:none;"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Helpful')">Helpful</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Correct info')">Correct info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Funny')">Funny</button></div><div id="report-bad-options"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Wrong info')">Wrong info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Outdated')">Outdated</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Didn\'t understand')">Didn't understand</button></div><input id="advaitbot-report-note" placeholder="Extra note (optional)"><div style="display:flex;gap:8px;margin-top:8px;"><button onclick="sendAdvaitBotFeedback()" style="flex:1;background:#b8f26a;border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer;">Send Report</button><button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Cancel</button></div></div>
+  <div id="advaitbot-input-row"><input id="advaitbot-input" placeholder="Ask me anything..."><button onclick="sendAdvaitBotMsg()">Send</button></div>
 </div>
-<!-- <--------------- ADVAITBOT BOX END --------------- -->
 
-<!-- <--------------- ADVAITBOT ARCADE HUB --------------- -->
-<div id="advaitbot-game-hub">
-  <div class="ab-game-header"><span>🎮 AdvaitBot Arcade</span><button onclick="toggleAdvaitGameHub()">✖</button></div>
-  <div id="ab-game-menu">
-    <button onclick="startAbGame('heart')">❤️ Heart Steal - Steal hearts, dodge skulls</button>
-    <button onclick="startAbGame('diamond')">💎 Diamond Clicker - Tap ore fast!</button>
-    <button onclick="startAbGame('creeper')">💥 Creeper Dodge - Click before BOOM</button>
-    <button onclick="startAbGame('quiz')">🎯 Guess The Creator - Lifesteal Quiz</button>
-    <p style="font-size:12px;opacity:.7;text-align:center">Pick one - 30 sec games!</p>
+<!-- ADVAITMC BREAK OVERLAY -->
+<div id="ab-break-overlay">
+  <div id="ab-break-top"><span>🧱 <b>ADVAITMC BREAK</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; ❤️ <b id="ab-break-hearts">5</b></span><button onclick="closeAbBreak()">✖ Exit Game</button></div>
+  <div id="ab-break-first-wrap">
+    <div id="ab-break-first" onclick="breakFirstAbBlock()">🧱<span style="font-size:13px;font-weight:800;color:#172010;margin-top:6px">ADVAITMC<br>CLICK TO BREAK!</span></div>
+    <p style="margin-top:16px">Break this first block...<br>then the WHOLE site becomes breakable!</p>
+    <p style="font-size:12px;opacity:.7">Every block is AdvaitMC only - ranks, team, Season 2, games.</p>
   </div>
-  <div id="ab-game-area"></div>
-  <button id="ab-game-back" onclick="showAbGameMenu()" style="display:none">⬅ Back to Games</button>
+  <div id="ab-break-grid" style="display:none"></div>
 </div>
-<!-- <--------------- ARCADE HUB END --------------- -->
+<div id="ab-break-modal"><div id="ab-break-card"></div></div>
 
 <script src="ai.js"></script>
-<!-- END ADVAITBOT -->
 <script>
-// <--------------- ADVAITBOT ARCADE - 4 GAMES --------------->
-let abGameTimer = null;
-function toggleAdvaitGameHub(){ document.getElementById('advaitbot-game-hub').classList.toggle('open'); if(document.getElementById('advaitbot-game-hub').classList.contains('open')) showAbGameMenu(); }
-function showAbGameMenu(){ clearInterval(abGameTimer); document.getElementById('ab-game-menu').style.display='block'; document.getElementById('ab-game-area').innerHTML=''; document.getElementById('ab-game-back').style.display='none'; }
-function startAbGame(type){
-  document.getElementById('ab-game-menu').style.display='none';
-  document.getElementById('ab-game-back').style.display='block';
-  let area = document.getElementById('ab-game-area');
+// <--------------- ADVAITMC BREAK - 100% ADVAITMC, NO GOOGLE / MINECRAFT COPY --------------->
+let abBreakScore=0, abBreakBroken=0, abBreakHearts=5, abBreakTotal=0, abBreakTimer=null;
+const AB_BREAK_BLOCKS=[
+  {e:"🟩",t:"Scout",s:"Starter Rank",info:"Scout = 299 Gems. The starter rank. Upgrade by paying only the difference!",pts:10},
+  {e:"🟦",t:"Ranger",s:"599 Gems",info:"Ranger = 599 Gems. Scout → Ranger = only 300 Gems!",pts:10},
+  {e:"🟪",t:"Champion",s:"999 Gems",info:"Champion = 999 Gems. Scout → Champion = 700 Gems!",pts:15},
+  {e:"🟨",t:"Mythic",s:"1499 Gems",info:"Mythic = 1499 Gems. The BIGGEST rank. Scout → Mythic = 1200 Gems!",pts:20},
+  {e:"👑",t:"Advait",s:"Owner & Founder",info:"Advait (TheAdvaitXD) - Owner & Founder of AdvaitMC Empire. He started everything.",pts:15},
+  {e:"🦊",t:"Foxy",s:"Manager",info:"Foxy - Manager. Most trusted staff. Second in command.",pts:15},
+  {e:"⚔️",t:"Senior Mod",s:"POSITION OPEN!",info:"Senior Moderator role is STILL EMPTY! That could be YOU. Apply in #Apply-for-mod!",pts:20},
+  {e:"🔰",t:"Liam_Larry",s:"Moderator",info:"Liam_Larry - Experienced Moderator. Ask him for help in Discord!",pts:10},
+  {e:"🔰",t:"Leo",s:"Moderator",info:"Leo - Experienced Moderator. Ask him for help in Discord!",pts:10},
+  {e:"🌱",t:"Dragon",s:"Trainee",info:"Dragon - Trainee. New, sharp, learning fast!",pts:10},
+  {e:"🌱",t:"Star",s:"Trainee",info:"Star - Trainee. New, sharp, learning fast!",pts:10},
+  {e:"🚀",t:"Season 2",s:"20/09/2027 - 4:10 PM",info:"SEASON 2 LAUNCH: 20/09/2027 at 4:10 PM! Mark your calendar. Join Discord for Day 1!",pts:25},
+  {e:"💬",t:"Discord",s:"Join the Community",info:"Join Discord from Info page on this website. Announcements, giveaways, events - all there!",pts:10},
+  {e:"📺",t:"YouTube",s:"@AdvaitMC",info:"YouTube: @AdvaitMC - Go to Info page, top bar, 4th option!",pts:10},
+  {e:"❤️",t:"Lifesteal",s:"MINI-GAME!",game:"heart",pts:0},
+  {e:"💎",t:"Diamond",s:"MINI-GAME!",game:"diamond",pts:0},
+  {e:"💥",t:"Creeper",s:"MINI-GAME!",game:"creeper",pts:0},
+  {e:"🎯",t:"Quiz",s:"MINI-GAME!",game:"quiz",pts:0},
+  {e:"🎁",t:"Giveaway",s:"#Giveaway Channel",info:"Giveaways live in #Giveaway in Discord. All info to enter is there. Good luck!",pts:10},
+  {e:"📜",t:"Rules",s:"Read Them!",info:"Rules: No NSFW, No Threats, No Spam, No Toxicity. Staff decisions are final. Type 'rules' in AdvaitBot!",pts:10}
+];
+function openAbBreak(){
+  document.getElementById('ab-break-overlay').classList.add('open');
+  document.getElementById('ab-break-first-wrap').style.display='flex';
+  document.getElementById('ab-break-grid').style.display='none';
+  abBreakScore=0; abBreakBroken=0; abBreakHearts=5; updateAbBreakTop();
+}
+function closeAbBreak(){ document.getElementById('ab-break-overlay').classList.remove('open'); closeAbBreakModal(); clearInterval(abBreakTimer); }
+function updateAbBreakTop(){ document.getElementById('ab-break-count').textContent=abBreakBroken; document.getElementById('ab-break-total').textContent=abBreakTotal; document.getElementById('ab-break-score').textContent=abBreakScore; document.getElementById('ab-break-hearts').textContent=abBreakHearts; }
+function breakFirstAbBlock(){
+  document.getElementById('ab-break-first-wrap').style.display='none';
+  let grid=document.getElementById('ab-break-grid'); grid.style.display='grid'; grid.innerHTML='';
+  abBreakTotal=AB_BREAK_BLOCKS.length; abBreakBroken=0; updateAbBreakTop();
+  AB_BREAK_BLOCKS.forEach((b,i)=>{
+    let d=document.createElement('div'); d.className='ab-block'; d.innerHTML=`<span class="ab-emoji">${b.e}</span><div class="ab-label">${b.t}</div><div class="ab-sub">${b.s}</div><div style="font-size:11px;margin-top:6px;color:#b8f26a">Tap to Break!</div>`;
+    d.onclick=()=>breakAbBlock(d,b);
+    grid.appendChild(d);
+  });
+  showAbBreakModal(`💥 BOOM!`,`You broke the first block!<br><br>Now <b>${abBreakTotal} AdvaitMC blocks</b> appeared!<br>Break them ALL. Some hide mini-games!`,`Let's Go!`);
+}
+function breakAbBlock(el,b){
+  if(el.classList.contains('broken')) return;
+  el.classList.add('broken'); abBreakBroken++; abBreakScore+=b.pts||10; updateAbBreakTop();
+  if(b.game){ playAbBreakGame(b.game, b); }
+  else { showAbBreakModal(`${b.e} ${b.t}`, b.info + `<br><br><b>+${b.pts} Score</b>`, `Nice! Keep Breaking!`); }
+  if(abBreakBroken>=abBreakTotal){ setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`, `You broke ALL ${abBreakTotal} blocks!<br>Final Score: <b>${abBreakScore}</b> ❤️ Hearts left: ${abBreakHearts}<br><br>You are now OFFICIALLY ready for Season 2! 🚀`, `Play Again`), 600); }
+}
+function showAbBreakModal(title, body, btn){
+  let m=document.getElementById('ab-break-modal'); let c=document.getElementById('ab-break-card');
+  c.innerHTML=`<h2 style="margin:0 0 8px">${title}</h2><p style="color:#b5b9a8">${body}</p><button onclick="closeAbBreakModal()">${btn||'Continue'}</button>`;
+  m.classList.add('open');
+}
+function closeAbBreakModal(){ document.getElementById('ab-break-modal').classList.remove('open'); }
+function playAbBreakGame(type, b){
+  let card=document.getElementById('ab-break-card'); let modal=document.getElementById('ab-break-modal');
   if(type==='heart'){
-    let hearts=0, time=30;
-    area.innerHTML=`<h3>❤️ Heart Steal - 30s</h3><p>Click ❤️ = +1 &nbsp; Click 💀 = -1</p><h2 id="ab-heart-score">Hearts: 0 | Time: 30</h2><div id="ab-heart-board" style="font-size:48px;cursor:pointer;height:80px;display:flex;align-items:center;justify-content:center;background:#10130f;border-radius:12px"></div>`;
-    let board=document.getElementById('ab-heart-board');
-    function spawn(){ board.textContent = Math.random()<0.7?'❤️':'💀'; }
-    spawn();
-    board.onclick=()=>{ if(board.textContent==='❤️') hearts++; else hearts=Math.max(0,hearts-1); document.getElementById('ab-heart-score').textContent=`Hearts: ${hearts} | Time: ${time}`; spawn(); };
-    abGameTimer=setInterval(()=>{ time--; let el=document.getElementById('ab-heart-score'); if(el) el.textContent=`Hearts: ${hearts} | Time: ${time}`; if(time<=0){ clearInterval(abGameTimer); area.innerHTML=`<h2>Done! 🎉</h2><p>You stole <b>${hearts} hearts!</b></p><p>${hearts>=20?'INSANE! ClownPierce level! 🔥':hearts>=10?'Nice! FlameFrags would be proud':'Keep grinding! ⛏️'}</p>`; } },1000);
+    let hearts=0, time=10;
+    card.innerHTML=`<h2>❤️ Heart Steal - 10s</h2><p>Tap ❤️ = +1 &nbsp; Tap 💀 = -1</p><h2 id="ab-mini-score">Hearts: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">❤️</div><button onclick="closeAbBreakModal()">Give Up</button>`;
+    modal.classList.add('open');
+    let board=document.getElementById('ab-mini-board');
+    board.onclick=()=>{ if(board.textContent==='❤️') hearts++; else hearts=Math.max(0,hearts-1); document.getElementById('ab-mini-score').textContent=`Hearts: ${hearts} | ${time}s`; board.textContent=Math.random()<0.7?'❤️':'💀'; };
+    clearInterval(abBreakTimer);
+    abBreakTimer=setInterval(()=>{ time--; let el=document.getElementById('ab-mini-score'); if(el) el.textContent=`Hearts: ${hearts} | ${time}s`; if(time<=0){ clearInterval(abBreakTimer); abBreakScore+=hearts*5; abBreakHearts+=hearts>5?1:0; updateAbBreakTop(); card.innerHTML=`<h2>Done! ❤️</h2><p>You stole <b>${hearts} hearts</b>! +${hearts*5} Score</p><button onclick="closeAbBreakModal()">Back to Breaking!</button>`; } },1000);
   }
   if(type==='diamond'){
-    let d=0, time=20;
-    area.innerHTML=`<h3>💎 Diamond Clicker - 20s</h3><h2 id="ab-d-score">Diamonds: 0 | Time: 20</h2><div id="ab-d-ore" style="font-size:70px;cursor:pointer">💎</div><p>Tap the diamond!</p>`;
-    document.getElementById('ab-d-ore').onclick=()=>{ d++; document.getElementById('ab-d-score').textContent=`Diamonds: ${d} | Time: ${time}`; };
-    abGameTimer=setInterval(()=>{ time--; let el=document.getElementById('ab-d-score'); if(el) el.textContent=`Diamonds: ${d} | Time: ${time}`; if(time<=0){ clearInterval(abGameTimer); area.innerHTML=`<h2>Done! 🎉</h2><p>You mined <b>${d} diamonds!</b></p><p>${d>=50?'SPEED DEMON! ⚡':d>=25?'Good miner!':'Your pickaxe broke? 😂'}</p>`; } },1000);
+    let d=0, time=10;
+    card.innerHTML=`<h2>💎 Diamond Clicker - 10s</h2><h2 id="ab-mini-score">Diamonds: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:64px;cursor:pointer">💎</div><p>Tap the diamond FAST!</p><button onclick="closeAbBreakModal()">Give Up</button>`;
+    modal.classList.add('open');
+    document.getElementById('ab-mini-board').onclick=()=>{ d++; document.getElementById('ab-mini-score').textContent=`Diamonds: ${d} | ${time}s`; };
+    clearInterval(abBreakTimer);
+    abBreakTimer=setInterval(()=>{ time--; let el=document.getElementById('ab-mini-score'); if(el) el.textContent=`Diamonds: ${d} | ${time}s`; if(time<=0){ clearInterval(abBreakTimer); abBreakScore+=d*2; updateAbBreakTop(); card.innerHTML=`<h2>Done! 💎</h2><p>You mined <b>${d} diamonds</b>! +${d*2} Score</p><button onclick="closeAbBreakModal()">Back to Breaking!</button>`; } },1000);
   }
   if(type==='creeper'){
     let score=0, lives=3, dead=false;
-    area.innerHTML=`<h3>💥 Creeper Dodge</h3><p>Click 💥 before it explodes! 3 lives.</p><h2 id="ab-c-score">Score: 0 | Lives: ❤️❤️❤️</h2><div id="ab-c-board" style="font-size:50px;height:70px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#10130f;border-radius:12px"></div>`;
-    let board=document.getElementById('ab-c-board');
-    function spawnCreeper(){
-      if(dead) return;
-      board.textContent='💥';
-      let clicked=false;
-      board.onclick=()=>{ if(dead) return; clicked=true; score++; let el=document.getElementById('ab-c-score'); if(el) el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`; board.textContent='✅'; };
-      setTimeout(()=>{ if(dead) return; if(!clicked){ lives--; if(lives<=0){ dead=true; area.innerHTML=`<h2>BOOM! 💥</h2><p>Final Score: <b>${score}</b></p><p>Creeper got you!</p>`; return; } let el=document.getElementById('ab-c-score'); if(el) el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`; } if(!dead) spawnCreeper(); },1200);
+    card.innerHTML=`<h2>💥 Creeper Dodge</h2><p>Click 💥 fast or lose a life!</p><h2 id="ab-mini-score">Score: 0 | Lives: ❤️❤️❤️</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">💥</div>`;
+    modal.classList.add('open');
+    function spawn(){
+      if(dead) return; let board=document.getElementById('ab-mini-board'); if(!board) return; board.textContent='💥'; let clicked=false;
+      board.onclick=()=>{ if(dead) return; clicked=true; score++; let el=document.getElementById('ab-mini-score'); if(el) el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`; board.textContent='✅'; };
+      setTimeout(()=>{ if(dead) return; if(!clicked){ lives--; if(lives<=0){ dead=true; abBreakScore+=score*5; updateAbBreakTop(); card.innerHTML=`<h2>BOOM! 💥</h2><p>Final Score: ${score} | +${score*5} Score</p><button onclick="closeAbBreakModal()">Back to Breaking!</button>`; return; } let el=document.getElementById('ab-mini-score'); if(el) el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`; } spawn(); },1100);
     }
-    spawnCreeper();
+    spawn();
   }
   if(type==='quiz'){
-    let qs=[
-      {q:"Called the 'Immortal Demon', best PvPer on Lifesteal",a:["FlameFrags","ClownPierce","Dream","Wemmbu"],correct:0},
-      {q:"Minecraft's deadliest assassin, best crystal PvP",a:["Branzy","ClownPierce","Parrot","SB737"],correct:1},
-      {q:"King of the Mace, leads Infused Nation",a:["Dream","Technoblade","Wemmbu","Mapicc"],correct:2},
-      {q:"Co-created Lifesteal SMP with Parrot",a:["Mapicc","Rekrap2","AshSwag","PrinceZam"],correct:0},
-      {q:"'Technoblade never dies' - best PvPer ever",a:["Dream","FlameFrags","Technoblade","Spoke"],correct:2},
-    ];
-    let qi=0, qscore=0;
+    let qs=[{q:"Called the 'Immortal Demon'?",a:["FlameFrags","ClownPierce","Dream"],c:0},{q:"Minecraft's deadliest assassin?",a:["Branzy","ClownPierce","Parrot"],c:1},{q:"King of the Mace?",a:["Dream","Technoblade","Wemmbu"],c:2}];
+    let qi=0, qsScore=0;
     function showQ(){
-      if(qi>=qs.length){ area.innerHTML=`<h2>Quiz Done! 🎯</h2><p>You got <b>${qscore}/${qs.length}</b></p><p>${qscore===5?'LIFESTEAL MASTER! 👑':qscore>=3?'Nice! You know your creators':'Watch more Lifesteal! 😂'}</p>`; return; }
-      let cur=qs[qi];
-      area.innerHTML=`<h3>Q${qi+1}/5</h3><p>${cur.q}</p>`+cur.a.map((opt,i)=>`<button onclick="abQuizAnswer(${i})">${opt}</button>`).join('');
-      window.abQuizAnswer=(i)=>{ if(i===cur.correct) qscore++; qi++; showQ(); };
+      if(qi>=qs.length){ abBreakScore+=qsScore*10; updateAbBreakTop(); card.innerHTML=`<h2>Quiz Done! 🎯</h2><p>You got <b>${qsScore}/${qs.length}</b>! +${qsScore*10} Score</p><button onclick="closeAbBreakModal()">Back to Breaking!</button>`; return; }
+      let cur=qs[qi]; card.innerHTML=`<h2>🎯 Q${qi+1}/3</h2><p>${cur.q}</p>`+cur.a.map((o,i)=>`<button class="ab-opt" onclick="abBreakQuiz(${i})">${o}</button>`).join('');
+      window.abBreakQuiz=(i)=>{ if(i===cur.c) qsScore++; qi++; showQ(); };
     }
-    showQ();
+    modal.classList.add('open'); showQ();
   }
 }
 </script>
