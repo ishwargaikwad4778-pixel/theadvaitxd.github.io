@@ -13,11 +13,15 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 #user-info:empty{display:none}.user-box{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #53604b;border-radius:10px;background:#191e18;color:#fff;font-weight:700;font-size:14px}.user-box img{width:28px;height:28px;border-radius:50%;object-fit:cover}.signin-btn{padding:10px 18px;border-radius:10px;background:#b8f26a;color:#172010;border:none;font-weight:800;cursor:pointer;font-size:14px}.signin-btn:hover{background:#c9fb8a}
 @media(max-width:620px){.nav .user-box span{display:none}}
-/* --- WEBSITE DESTRUCTION --- */
-.ab-destruct{transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .6s}
+/* --- DESTRUCTION + STICKY NOTES - NO SHRINK FIX --- */
+.ab-destruct{position:relative;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .6s;min-height:40px}
 .ab-hanging{transform:rotate(6deg) translateY(6px)!important;transform-origin:top center;animation:abHang 1s ease-in-out infinite}
 @keyframes abHang{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
-.ab-falling{transform:translateY(900px) rotate(35deg)!important;opacity:0!important;pointer-events:none}
+.ab-falling{transform:translateY(120px) rotate(25deg)!important;opacity:0!important;visibility:hidden}
+.ab-ghost{visibility:hidden!important;opacity:0!important;pointer-events:none}
+.ab-sticky-note{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:18px;line-height:1.2;z-index:1;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.4);transform:rotate(-3deg)}
+.ab-sticky-note.show{display:flex;animation:abNotePop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes abNotePop{from{transform:scale(.5) rotate(-10deg)}to{transform:scale(1) rotate(-3deg)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is AdvaitMC?","acceptedAnswer":{"@type":"Answer","text":"AdvaitMC is a Minecraft Bedrock & Java community run by TheAdvaitXD. It is currently paused for Season 2, launching 20 September 2027 at 4:10 PM IST."}}]}</script>
 </head>
@@ -46,20 +50,18 @@
 #advaitbot-input-row{display:flex;border-top:1px solid #354032;background:#10130f}#advaitbot-input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none}#advaitbot-input-row button{background:#b8f26a;color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}
 #advaitbot-report-panel{display:none;padding:10px;border-top:1px solid #354032;background:#141812}#advaitbot-report-panel.open{display:block}.ab-report-opt{background:#20271e;color:#fff;border:1px solid #354032;border-radius:20px;padding:5px 10px;font-size:12px;cursor:pointer;margin:3px}#advaitbot-report-note{width:100%;margin-top:8px;padding:8px;background:#10130f;color:#fff;border:1px solid #354032;border-radius:8px;box-sizing:border-box}
 #advaitbot-game-dot{position:fixed;bottom:20px;right:88px;width:60px;height:60px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
-/* BREAK - PHYSICS PLAYGROUND - NO BLUR */
 #ab-break-overlay{position:fixed;inset:0;background:transparent;z-index:10001;display:none;overflow:hidden;pointer-events:none}
 #ab-break-overlay.open{display:block}
 #ab-break-top{position:absolute;top:12px;left:12px;right:12px;z-index:5;background:rgba(25,30,24,.92);border:1px solid #b8f26a;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;pointer-events:auto}
 #ab-break-top b{color:#b8f26a}#ab-break-top button{background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+#ab-break-top button.reset-btn{background:#b8f26a;color:#172010;font-weight:800}
 #ab-break-first-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;color:#fff;pointer-events:auto}
 #ab-break-first{width:160px;height:160px;background:linear-gradient(145deg,#b8f26a,#86c849);border:4px solid #172010;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:abPulse 1s infinite}
 @keyframes abPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 #ab-break-layer{position:absolute;inset:0;pointer-events:none}
 .ab-block{position:absolute;width:120px;min-height:110px;background:#20271e;border:2px solid #b8f26a;border-radius:14px;padding:12px 8px;text-align:center;cursor:grab;color:#fff;user-select:none;pointer-events:auto;box-shadow:0 10px 25px rgba(0,0,0,.5);touch-action:none}
-.ab-block:active{cursor:grabbing}
-.ab-block.selected{border-color:#fff;box-shadow:0 0 0 3px #b8f26a,0 10px 25px rgba(0,0,0,.5)}
-.ab-block .ab-emoji{font-size:36px;display:block}.ab-block .ab-label{font-weight:800;font-size:13px;margin-top:6px}.ab-block .ab-sub{font-size:11px;color:#b5b9a8}.ab-block .ab-prop{font-size:11px;color:#b8f26a;font-weight:800;margin-top:4px}
-.ab-block.broken{opacity:.15;pointer-events:none}
+.ab-block:active{cursor:grabbing}.ab-block.selected{border-color:#fff;box-shadow:0 0 0 3px #b8f26a,0 10px 25px rgba(0,0,0,.5)}
+.ab-block .ab-emoji{font-size:36px;display:block}.ab-block .ab-label{font-weight:800;font-size:13px;margin-top:6px}.ab-block .ab-sub{font-size:11px;color:#b5b9a8}.ab-block .ab-prop{font-size:11px;color:#b8f26a;font-weight:800;margin-top:4px}.ab-block.broken{opacity:.15;pointer-events:none}
 #ab-break-controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:6;display:none;gap:8px;background:rgba(25,30,24,.95);border:1px solid #b8f26a;border-radius:99px;padding:8px;pointer-events:auto}
 #ab-break-controls button{background:#b8f26a;color:#172010;border:none;padding:8px 14px;border-radius:99px;font-weight:800;cursor:pointer;font-size:13px}
 #ab-break-hint{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;white-space:nowrap;pointer-events:none}
@@ -68,7 +70,7 @@
 <div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div><div id="advaitbot-game-dot" onclick="openAbBreak()">🎮</div>
 <div id="advaitbot-box"><div id="advaitbot-head"><span>🤖 AdvaitBot</span><span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span></div><div id="advaitbot-messages"></div><div id="advaitbot-report-panel"><div style="display:flex;gap:8px;margin-bottom:10px;"><button onclick="setAdvaitBotReportType('good')" style="flex:1;background:#333;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👍 Good</button><button onclick="setAdvaitBotReportType('bad')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👎 Wrong</button></div><div id="report-good-options" style="display:none;"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Helpful')">Helpful</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Correct info')">Correct info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Funny')">Funny</button></div><div id="report-bad-options"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Wrong info')">Wrong info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Outdated')">Outdated</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Didn\'t understand')">Didn't understand</button></div><input id="advaitbot-report-note" placeholder="Extra note (optional)"><div style="display:flex;gap:8px;margin-top:8px;"><button onclick="sendAdvaitBotFeedback()" style="flex:1;background:#b8f26a;border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer;">Send Report</button><button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Cancel</button></div></div><div id="advaitbot-input-row"><input id="advaitbot-input" placeholder="Ask me anything..."><button onclick="sendAdvaitBotMsg()">Send</button></div></div>
 <div id="ab-break-overlay">
-<div id="ab-break-top"><span>🧱 <b>DESTROY MODE</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; 💥 Destroyed: <b id="ab-break-destroyed">0</b></span><button onclick="closeAbBreak()">✖ Exit - Reset Website</button></div>
+<div id="ab-break-top"><span>🧱 <b>DESTROY MODE</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; 💥 Destroyed: <b id="ab-break-destroyed">0</b></span><span style="display:flex;gap:8px"><button onclick="closeAbBreak()">✖ Exit - Keep My Art</button><button class="reset-btn" onclick="resetWebsiteFull()">↺ Reset Website</button></span></div>
 <div id="ab-break-first-wrap"><div id="ab-break-first" onclick="breakFirstAbBlock()">🧱<span style="font-size:13px;font-weight:800;color:#172010;margin-top:6px">ADVAITMC<br>CLICK TO BREAK!</span></div><p style="margin-top:16px">Break it... then HOLD + DRAG blocks<br>FLICK to SHOOT the website!</p><p style="font-size:12px;opacity:.8">Hold = Grab • Flick = Throw • Double-tap = Flip • Buttons = Rotate / Bounce</p></div>
 <div id="ab-break-layer"></div>
 <div id="ab-break-hint">Hold a block, drag, FLICK it at the title!</div>
@@ -88,10 +90,23 @@ const AB_PROPS=[
 {id:"light",label:"🪶 LIGHT",grav:.12,bounce:.3,desc:"Floats down slow..."},
 {id:"float",label:"👻 FLOATING",grav:0,bounce:.5,desc:"Floats in VOID. No gravity!"}
 ];
+const AB_NOTES=[
+{txt:"did you just brake that?",bg:"#fff59d",color:"#172010"},
+{txt:"not again...",bg:"#ffb3ba",color:"#172010"},
+{txt:"DESTRUCTION!",bg:"#ff8a80",color:"#fff"},
+{txt:"Ooo...",bg:"#b8f26a",color:"#172010"},
+{txt:"Advait is gonna be mad",bg:"#ffcc80",color:"#172010"},
+{txt:"RIP 💀",bg:"#cfd8dc",color:"#172010"},
+{txt:"oops.",bg:"#ffecb3",color:"#172010"},
+{txt:"that was expensive",bg:"#f1cb75",color:"#172010"},
+{txt:"WHY?!",bg:"#ffab91",color:"#172010"},
+{txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}
+];
 function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakScore=0;abBreakBroken=0;abBreakHearts=5;abDestroyed=0;updateAbBreakTop();markDestructibles();}
-function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice').forEach(el=>el.classList.add('ab-destruct'));}
-function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling');el.style.opacity='';el.style.transform='';el.dataset.hits=0;});}
-function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);resetWebsite();document.getElementById('ab-break-layer').innerHTML='';}
+function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice').forEach(el=>{if(!el.classList.contains('ab-destruct')){el.classList.add('ab-destruct');} if(!el.querySelector('.ab-sticky-note')){let n=AB_NOTES[Math.floor(Math.random()*AB_NOTES.length)];let s=document.createElement('div');s.className='ab-sticky-note';s.textContent=n.txt;s.style.background=n.bg;s.style.color=n.color;s.style.transform=`rotate(${(Math.random()*10-5).toFixed(1)}deg)`;el.appendChild(s);}});}
+function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;let n=el.querySelector('.ab-sticky-note');if(n)n.classList.remove('show');});abDestroyed=0;updateAbBreakTop();}
+function resetWebsiteFull(){resetWebsite();closeAbBreak();}
+function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';}
 function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;}
 function breakFirstAbBlock(){
 document.getElementById('ab-break-first-wrap').style.display='none';
@@ -104,8 +119,7 @@ let prop=AB_PROPS[Math.floor(Math.random()*AB_PROPS.length)];
 d.dataset.prop=prop.id;d.dataset.info=b.t;d.dataset.pts=b.pts||10;d.dataset.game=b.game||'';
 d.dataset.rot=(Math.random()*24-12).toFixed(1);d.dataset.flip=1;d.dataset.x=20+Math.random()*(window.innerWidth-160);d.dataset.y=110+Math.random()*(window.innerHeight*0.6);
 d.innerHTML=`<span class="ab-emoji">🧱</span><div class="ab-label">???</div><div class="ab-sub">HOLD TO GRAB</div><div class="ab-prop" style="display:none">${prop.label}</div>`;
-d.style.left=d.dataset.x+'px';d.style.top=d.dataset.y+'px';
-d.style.transform=`rotate(${d.dataset.rot}deg)`;
+d.style.left=d.dataset.x+'px';d.style.top=d.dataset.y+'px';d.style.transform=`rotate(${d.dataset.rot}deg)`;
 makeDraggable(d,b,prop);layer.appendChild(d);
 });
 showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Each has a secret power: Bouncy / Sticky / Heavy / Light / Floating<br><br><b>HOLD</b> to grab, <b>FLICK</b> to shoot the website!`,`Let's Destroy!`);
@@ -114,40 +128,28 @@ function abApplyTransform(el){let r=parseFloat(el.dataset.rot||0),f=parseFloat(e
 function abSelect(el){document.querySelectorAll('.ab-block').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');abSelected=el;document.getElementById('ab-break-controls').style.display='flex';let p=el.querySelector('.ab-prop');if(p)p.style.display='block';}
 function abRotateSelected(){if(!abSelected)return;abSelected.dataset.rot=parseFloat(abSelected.dataset.rot||0)+45;abApplyTransform(abSelected);}
 function abFlipSelected(){if(!abSelected)return;abSelected.dataset.flip=parseFloat(abSelected.dataset.flip||1)*-1;abApplyTransform(abSelected);}
-function abBounceSelected(){if(!abSelected)return;throwBlock(abSelected, (Math.random()*10-5), -14, true);}
-function abRevealSelected(){if(!abSelected)return;let b={t:abSelected.dataset.info};abSelected.querySelector('.ab-label').textContent=abSelected.dataset.info;abSelected.querySelector('.ab-sub').textContent='Tap to break!';}
+function abBounceSelected(){if(!abSelected)return;throwBlock(abSelected,(Math.random()*10-5),-14,true);}
+function abRevealSelected(){if(!abSelected)return;abSelected.querySelector('.ab-label').textContent=abSelected.dataset.info;abSelected.querySelector('.ab-sub').textContent='Tap to break!';}
 function makeDraggable(el,b,prop){
 let dragging=false,startX=0,startY=0,lastX=0,lastY=0,vx=0,vy=0,lastT=0,holdTimer=null,longPress=false;
-el.addEventListener('pointerdown',e=>{abSelect(el);dragging=true;longPress=false;startX=e.clientX-parseFloat(el.dataset.x);startY=e.clientY-parseFloat(el.dataset.y);lastX=e.clientX;lastY=e.clientY;lastT=Date.now();el.setPointerCapture(e.pointerId);
-holdTimer=setTimeout(()=>{longPress=true;el.style.scale='1.1';},250);
-});
+el.addEventListener('pointerdown',e=>{abSelect(el);dragging=true;longPress=false;startX=e.clientX-parseFloat(el.dataset.x);startY=e.clientY-parseFloat(el.dataset.y);lastX=e.clientX;lastY=e.clientY;lastT=Date.now();el.setPointerCapture(e.pointerId);holdTimer=setTimeout(()=>{longPress=true;el.style.scale='1.1';},250);});
 el.addEventListener('pointermove',e=>{if(!dragging)return;let now=Date.now(),dt=Math.max(1,now-lastT);vx=(e.clientX-lastX)/dt*16;vy=(e.clientY-lastY)/dt*16;lastX=e.clientX;lastY=e.clientY;lastT=now;let nx=e.clientX-startX,ny=e.clientY-startY;el.dataset.x=nx;el.dataset.y=ny;el.style.left=nx+'px';el.style.top=ny+'px';});
-el.addEventListener('pointerup',e=>{clearTimeout(holdTimer);el.style.scale='1';if(!dragging)return;dragging=false;
-if(Math.abs(vx)>4||Math.abs(vy)>4){throwBlock(el,vx,vy);}else if(!longPress){ // tap = break / reveal
-if(el.classList.contains('broken'))return;el.classList.add('broken');abBreakBroken++;abBreakScore+=parseInt(el.dataset.pts||10);updateAbBreakTop();
-if(b.game){playAbBreakGame(b.game,b);}else{showAbBreakModal(`${b.e} ${b.t}`,`${b.info}<br><b>Power:</b> ${prop.label} - ${prop.desc}<br><b>+${b.pts} Score</b>`,`Nice!`);}
-if(abBreakBroken>=abBreakTotal)setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`,`All ${abBreakTotal} broken! Score: ${abBreakScore}`,`Play Again`),600);
-}});
+el.addEventListener('pointerup',e=>{clearTimeout(holdTimer);el.style.scale='1';if(!dragging)return;dragging=false;if(Math.abs(vx)>4||Math.abs(vy)>4){throwBlock(el,vx,vy);}else if(!longPress){if(el.classList.contains('broken'))return;el.classList.add('broken');abBreakBroken++;abBreakScore+=parseInt(el.dataset.pts||10);updateAbBreakTop();if(b.game){playAbBreakGame(b.game,b);}else{showAbBreakModal(`${b.e} ${b.t}`,`${b.info}<br><b>Power:</b> ${prop.label} - ${prop.desc}<br><b>+${b.pts} Score</b>`,`Nice!`);}if(abBreakBroken>=abBreakTotal)setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`,`All ${abBreakTotal} broken! Score: ${abBreakScore}`,`Play Again`),600);}});
 el.addEventListener('dblclick',e=>{e.preventDefault();el.dataset.flip=parseFloat(el.dataset.flip||1)*-1;abApplyTransform(el);});
 }
 function throwBlock(el,vx,vy,forceBounce){
 let prop=AB_PROPS.find(p=>p.id===el.dataset.prop)||AB_PROPS[0];
 let x=parseFloat(el.dataset.x),y=parseFloat(el.dataset.y),vX=vx,vY=vy;
-let stuck=false;
 function step(){
 if(!document.body.contains(el))return;
-if(prop.id==='float'){ // void - drifts, no gravity, slow
-vX*=.98;vY*=.98;x+=vX;y+=vY;el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+2;abApplyTransform(el);checkHit(el);if(Math.abs(vX)<.2&&Math.abs(vY)<.2)return;requestAnimationFrame(step);return;
-}
-vY+=prop.grav; x+=vX; y+=vY; vX*=.99;
+if(prop.id==='float'){vX*=.98;vY*=.98;x+=vX;y+=vY;el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+2;abApplyTransform(el);checkHit(el);if(Math.abs(vX)<.2&&Math.abs(vY)<.2)return;requestAnimationFrame(step);return;}
+vY+=prop.grav;x+=vX;y+=vY;vX*=.99;
 let ground=window.innerHeight-120;
-if(y>=ground){y=ground; if(prop.id==='sticky'){stuck=true;el.style.borderColor='#fff';return;} if(prop.id==='bouncy'||forceBounce){vY*=-prop.bounce;vX*=.85; if(Math.abs(vY)<2)vY=0;}else{vY=0;vX*=.8;}}
-if(x<0){x=0;vX*=-prop.bounce;} if(x>window.innerWidth-120){x=window.innerWidth-120;vX*=-prop.bounce;}
+if(y>=ground){y=ground;if(prop.id==='sticky'){el.style.borderColor='#fff';return;}if(prop.id==='bouncy'||forceBounce){vY*=-prop.bounce;vX*=.85;if(Math.abs(vY)<2)vY=0;}else{vY=0;vX*=.8;}}
+if(x<0){x=0;vX*=-prop.bounce;}if(x>window.innerWidth-120){x=window.innerWidth-120;vX*=-prop.bounce;}
 el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+vX*.5;abApplyTransform(el);checkHit(el);
-if(Math.abs(vX)<.3&&Math.abs(vY)<.3&&y>=ground)return;
-requestAnimationFrame(step);
-}
-requestAnimationFrame(step);
+if(Math.abs(vX)<.3&&Math.abs(vY)<.3&&y>=ground)return;requestAnimationFrame(step);
+}requestAnimationFrame(step);
 }
 function checkHit(block){
 let br=block.getBoundingClientRect();
@@ -157,7 +159,7 @@ let overlap=!(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom
 if(!overlap)return;
 let hits=parseInt(el.dataset.hits||0)+1;el.dataset.hits=hits;
 if(hits===1){el.classList.add('ab-hanging');abDestroyed++;updateAbBreakTop();}
-else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');setTimeout(()=>{el.style.display='none';},700);}
+else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');let note=el.querySelector('.ab-sticky-note');setTimeout(()=>{el.classList.add('ab-ghost');if(note)note.classList.add('show');},600);}
 });
 }
 function showAbBreakModal(t,body,btn){let m=document.getElementById('ab-break-modal');let c=document.getElementById('ab-break-card');c.innerHTML=`<h2 style="margin:0 0 8px">${t}</h2><p style="color:#b5b9a8">${body}</p><button onclick="closeAbBreakModal()">${btn||'Continue'}</button>`;m.classList.add('open');}
