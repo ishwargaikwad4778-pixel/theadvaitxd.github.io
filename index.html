@@ -44,12 +44,12 @@
 #ab-fallen-floor{display:none}
 #ab-trash-bin{display:none;background:#141812;border-top:2px dashed var(--green);padding:16px;margin-top:20px}
 body.ab-bin-open #ab-trash-bin{display:block}
-#ab-bin-grid{display:flex;flex-wrap:wrap;gap:10px;max-height:280px;overflow-y:auto;padding:6px}
-.ab-bin-chip{flex:0 0 auto;width:170px;background:#20271e;border:1px solid var(--green);border-radius:12px;padding:10px;cursor:grab;user-select:none;touch-action:none}
-.ab-bin-chip:active{cursor:grabbing}
-.ab-bin-chip b{display:block;font-size:13px;line-height:1.3}
-.ab-bin-chip span{font-size:11px;color:#b5b9a8}
-.ab-bin-chip .ab-bin-emoji{font-size:28px}
+#ab-bin-grid{display:none !important}
+#ab-bin-pile{position:relative;height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, #1c2a1e 0%, #0f130f 70%);border:2px solid var(--green);border-radius:18px;margin:10px 6px 0}
+#ab-bin-pile::before{content:'🗑️ TRASH BIN — broken stuff piles up here like balls';position:absolute;top:8px;left:0;right:0;text-align:center;color:#8aa08a;font-size:12px;z-index:1;pointer-events:none}
+.ab-piled{position:absolute !important;cursor:grab !important;pointer-events:auto !important;box-shadow:0 12px 28px rgba(0,0,0,.55) !important;touch-action:none;transform-origin:center center}
+.ab-piled:active{cursor:grabbing !important;z-index:999 !important}
+.ab-piled.ab-dragging{transition:none !important;z-index:1000 !important}
 .ab-fallen{position:fixed !important;z-index:10003 !important;cursor:grab !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;box-shadow:0 15px 35px rgba(0,0,0,.6) !important}
 .ab-fallen.ab-dragging{transition:none !important}
 .ab-sticky-note{max-width:180px !important;max-height:70px !important;font-size:13px !important;padding:8px !important}
@@ -86,7 +86,7 @@ body.ab-bin-open #ab-trash-bin{display:block}
 <section class="section" id="info"><div class="wrap"><div class="section-head"><div><div class="kicker">Everything you need</div><h2>Get ready to join.</h2></div><p>Server address, game edition, and community invite here.</p></div><div class="split"><article class="info-box"><h3>Server details</h3><p>Coming soon.</p><div class="server-address"><span>SERVER ADDRESS</span><strong>Coming soon</strong></div></article><article class="info-box"><h3>Join the community</h3><p>Get announcements in Discord.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank">Join Discord ↗</a><a class="button secondary" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank">YouTube: @AdvaitMC ↗</a></div></article></div></div></section>
 <section class="section" id="terms" style="background:#141812"><div class="wrap terms"><div class="section-head"><div><div class="kicker">The rules</div><h2>Terms of Service.</h2></div><p>AdvaitMC has its own community rules.</p></div><details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="cta"><div class="cta-row"><div><h2>Ready to join AdvaitMC?</h2><p></p></div><a class="button" href="#info">Server info →</a></div></div></div></section>
-<section id="ab-trash-bin" style="border-top:2px dashed var(--green);padding:14px;text-align:center;color:#b5b9a8;font-size:13px">TRASH BIN - Broken pieces fall in here, screen stays clean. Grab a chip and drag it UP out of the bin to bring it back. Double-click chip = Flip. Hold + drag sideways = Rotate. No buttons.</section><div id="ab-bin-grid"></div><div id="ab-fallen-floor"></div>
+<section id="ab-trash-bin" style="border-top:2px dashed var(--green);padding:14px;text-align:center;color:#b5b9a8;font-size:13px">TRASH BIN — Real pieces fall in here and pile up like balls, all different sizes. Grab any piece and drag it out. Double-click = Flip. Hold + drag sideways = Rotate. No buttons, no chips.</section><div id="ab-bin-pile"></div><div id="ab-bin-grid"></div><div id="ab-fallen-floor"></div>
 </main>
 <footer><div class="wrap footer-row"><span>© <span id="year">2026</span> AdvaitMC. Made for the community.</span><div class="footer-links"><a href="#terms">TOS</a><a href="#team">Staff</a><a href="#elections">Elections</a><a href="#home">Back to top ↑</a></div></div></footer>
 <script>const menuButton=document.getElementById('menuButton');const siteLinks=document.getElementById('siteLinks');menuButton.addEventListener('click',()=>{const e=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!e));siteLinks.classList.toggle('open',!e)});document.getElementById('year').textContent=new Date().getFullYear();</script>
@@ -181,7 +181,7 @@ function openAbBreak(){try{
 }
 function openAbBreak_OLD_UNUSED(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbGearUI();abStartBossClocks();abBin=[];try{abRenderBin();}catch(e){}abHideBin();}
 function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,.ab-cd-box').forEach(el=>{el.classList.add('ab-destruct');});}
-function resetWebsite(){document.querySelectorAll('.ab-fallen').forEach(el=>{el.classList.remove('ab-fallen','ab-hanging','ab-falling','ab-ghost');el.style.position='';el.style.left='';el.style.top='';el.style.width='';el.style.margin='';el.style.transform='';el.dataset.flip=1;});document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;el.dataset.noteDone='';el.dataset.inBin='';});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;abBin=[];try{abRenderBin();}catch(e){}abHideBin();updateAbBreakTop();abPlaySound('click');}
+function resetWebsite(){document.querySelectorAll('.ab-piled').forEach(el=>{el.classList.remove('ab-piled');el.style.position='';el.style.left='';el.style.top='';el.style.bottom='';el.style.width='';el.style.transform='';});document.querySelectorAll('.ab-fallen').forEach(el=>{el.classList.remove('ab-fallen','ab-hanging','ab-falling','ab-ghost');el.style.position='';el.style.left='';el.style.top='';el.style.width='';el.style.margin='';el.style.transform='';el.dataset.flip=1;});document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;el.dataset.noteDone='';el.dataset.inBin='';});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;abBin=[];try{abRenderBin();}catch(e){}abHideBin();updateAbBreakTop();abPlaySound('click');}
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
 function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();closeAbShop();clearInterval(abBreakTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);if(abBossClock)clearInterval(abBossClock);abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abHideBin();abSaveAll();}
 function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;updateAbGearUI();abSaveAll();}
@@ -199,71 +199,99 @@ function checkHit(block){let br=block.getBoundingClientRect();let boss=document.
 function showAbBreakModal(t,body,btn){let m=document.getElementById('ab-break-modal');let c=document.getElementById('ab-break-card');c.innerHTML=`<h2 style="margin:0 0 8px">${t}</h2><p style="color:#b5b9a8">${body}</p><button onclick="closeAbBreakModal()">${btn||'Continue'}</button>`;m.classList.add('open');abPlaySound('bot');}
 function closeAbBreakModal(){document.getElementById('ab-break-modal').classList.remove('open');}
 function playAbBreakGame(type,b){let card=document.getElementById('ab-break-card');let modal=document.getElementById('ab-break-modal');if(type==='heart'){let hearts=0,time=10;card.innerHTML=`<h2>❤ Heart Steal - 10s</h2><h2 id="ab-mini-score">Hearts: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">❤</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');let board=document.getElementById('ab-mini-board');board.onclick=()=>{abPlaySound('click');if(board.textContent==='❤')hearts++;else hearts=Math.max(0,hearts-1);document.getElementById('ab-mini-score').textContent=`Hearts: ${hearts} | ${time}s`;board.textContent=Math.random()<0.7?'❤':'💀';};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Hearts: ${hearts} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=5;abSaveAll();updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Done! ❤</h2><p>You stole <b>${hearts} hearts</b>! +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}if(type==='diamond'){let d=0,time=10;card.innerHTML=`<h2>💎 Diamond Clicker - 10s</h2><h2 id="ab-mini-score">Diamonds: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:64px;cursor:pointer">💎</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');document.getElementById('ab-mini-board').onclick=()=>{abPlaySound('click');d++;document.getElementById('ab-mini-score').textContent=`Diamonds: ${d} | ${time}s`;};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Diamonds: ${d} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=5;abSaveAll();updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Done! 💎</h2><p>You mined <b>${d}</b>! +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}if(type==='creeper'){let score=0,lives=3,dead=false;card.innerHTML=`<h2>💥 Creeper Dodge</h2><h2 id="ab-mini-score">Score: 0 | Lives: ❤❤❤</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">💥</div>`;modal.classList.add('open');function spawn(){if(dead)return;let board=document.getElementById('ab-mini-board');if(!board)return;board.textContent='💥';let clicked=false;board.onclick=()=>{if(dead)return;abPlaySound('click');clicked=true;score++;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤'.repeat(lives)}`;board.textContent='✅';};setTimeout(()=>{if(dead)return;if(!clicked){lives--;abPlaySound('hit');if(lives<=0){dead=true;abBreakScore+=5;abSaveAll();updateAbBreakTop();card.innerHTML=`<h2>BOOM! 💥</h2><p>Score: ${score} | +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤'.repeat(lives)}`;}spawn();},1100);}spawn();}if(type==='quiz'){let qs=[{q:"Called the 'Immortal Demon'?",a:["FlameFrags","ClownPierce","Dream"],c:0},{q:"Minecraft's deadliest assassin?",a:["Branzy","ClownPierce","Parrot"],c:1},{q:"King of the Mace?",a:["Dream","Technoblade","Wemmbu"],c:2}];let qi=0,qsScore=0;function showQ(){if(qi>=qs.length){abBreakScore+=5;abSaveAll();updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Quiz Done! 🎯</h2><p>You got <b>${qsScore}/${qs.length}</b>! +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let cur=qs[qi];card.innerHTML=`<h2>🎯 Q${qi+1}/3</h2><p>${cur.q}</p>`+cur.a.map((o,i)=>`<button class="ab-opt" onclick="abBreakQuiz(${i})">${o}</button>`).join('');window.abBreakQuiz=(i)=>{abPlaySound('click');if(i===cur.c)qsScore++;qi++;showQ();};}modal.classList.add('open');showQ();}}
-// === TRASH BIN 5.0 - FALL INTO BIN, SCREEN STAYS CLEAN ===
+// === TRASH BIN 6.0 - BALL PILE: REAL ELEMENTS, DIFFERENT SIZES, FALL + STACK + DRAG ===
 let abBin=[];
 function abShowBin(){document.body.classList.add('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='block';}
 function abHideBin(){document.body.classList.remove('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='none';}
-function abRenderBin(){let grid=document.getElementById('ab-bin-grid');if(!grid)return;if(abBin.length===0){grid.innerHTML='<p style="color:#888;font-size:13px">Bin is empty. Go break something.</p>';return;}grid.innerHTML='';abBin.forEach((item,idx)=>{let d=document.createElement('div');d.className='ab-bin-chip';d.dataset.idx=idx;d.innerHTML='<div class="ab-bin-emoji">'+(item.emoji||'🧱')+'</div><b>'+item.title+'</b><span>Drag UP out of bin to bring back</span>';makeBinChipDraggable(d,item);grid.appendChild(d);});}
+function abRenderBin(){let c=document.getElementById('ab-bin-count');if(c)c.textContent=abBin.length;}
+function abPileSpot(el){
+  let pile=document.getElementById('ab-bin-pile'); if(!pile) return {left:20,bottom:10,scale:.7,rot:0};
+  let n=abBin.length;
+  // Like balls: bottom row fills first, then stack higher, random X, random size/tilt
+  let row=Math.floor(n/4), col=n%4;
+  let bottom=10 + row*52 + Math.random()*22;
+  let left=Math.max(4, col*22 + Math.random()*28);
+  let scale=0.45 + Math.random()*0.5; // 0.45 - 0.95 different sizes!
+  let rot=(Math.random()*50-25).toFixed(1);
+  return {left:Math.min(72,left), bottom:Math.min(380,bottom), scale:scale, rot:rot};
+}
 function abFallToBottom(el){
   if(el.dataset.inBin==='1')return; el.dataset.inBin='1';
-  let title=(el.querySelector('h1,h2,h3')?.innerText||el.innerText||'Block').trim().slice(0,40)||'Block';
-  let emoji=(el.querySelector('.card-icon, .avatar')?.innerText||'🧱').trim().slice(0,4)||'🧱';
+  // Remember where it lived so Reset can put it back
+  if(!el.dataset.origParent){ let par=el.parentNode; el.dataset.origParentTag=par.tagName; el.dataset.origParentId=par.id||''; el.dataset.origParentClass=par.className||''; el.dataset.origNext = el.nextElementSibling ? (el.nextElementSibling.className||'') : ''; }
   let r=el.getBoundingClientRect();
-  // Animate the REAL element falling down, then tuck it into the bin (not left on screen)
+  let origW=r.width;
   el.classList.remove('ab-hanging','ab-falling','ab-ghost');
-  el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px'; el.style.width=Math.min(r.width,320)+'px'; el.style.margin='0'; el.style.zIndex='10003';
-  el.style.transition='top .65s cubic-bezier(.3,1,.4,1), left .65s, transform .65s, opacity .65s';
-  requestAnimationFrame(()=>{requestAnimationFrame(()=>{
-    let bin=document.getElementById('ab-trash-bin'); let br=bin?bin.getBoundingClientRect():{left:20,top:window.innerHeight-120};
-    // Fall toward the bin at the bottom of the page (scroll there if needed)
-    el.style.left=(br.left+20+(abBin.length*8%80))+'px'; el.style.top=Math.min(window.innerHeight-160, br.top+20)+'px'; el.style.transform='rotate(12deg) scale(.85)'; el.style.opacity='0.85';
-  });});
-  setTimeout(()=>{
-    // Now tuck away: hide original, store it, show small chip in bin grid
-    el.style.display='none'; el.style.position=''; el.style.left=''; el.style.top=''; el.style.width=''; el.style.margin=''; el.style.transform=''; el.style.opacity=''; el.style.transition=''; el.style.zIndex='';
-    abBin.push({el:el,title:title,emoji:emoji}); abRenderBin(); abShowBin();
-    let bin=document.getElementById('ab-trash-bin'); if(bin) bin.scrollIntoView({behavior:'smooth',block:'end'});
-    abPlaySound('break');
-    let pop=document.getElementById('ab-combo'); if(pop){pop.textContent='Fell into Trash Bin!'; pop.style.display='block'; setTimeout(()=>pop.style.display='none',1000);}
-  },700);
+  abShowBin();
+  let bin=document.getElementById('ab-trash-bin'); if(bin) bin.scrollIntoView({behavior:'smooth',block:'end'});
+  // Step 1: freeze in place as fixed, then REAL FALL with gravity + bounce
+  el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px'; el.style.width=Math.min(origW,340)+'px'; el.style.margin='0'; el.style.zIndex='10003'; el.style.transition='none'; el.style.pointerEvents='none';
+  abPlaySound('break');
+  let y=r.top, vy=2, rot=0, vrot=(Math.random()*6-3);
+  let pile=document.getElementById('ab-bin-pile');
+  function fallStep(){
+    vy+=1.6; y+=vy; rot+=vrot; // gravity
+    let targetY=window.innerHeight-140;
+    if(pile){ let pr=pile.getBoundingClientRect(); if(pr.top>0 && pr.top<window.innerHeight) targetY=pr.top + pr.height - 110; }
+    el.style.top=y+'px'; el.style.transform='rotate('+rot+'deg)';
+    if(y<targetY){ requestAnimationFrame(fallStep); return; }
+    // One bounce, like a ball
+    if(vy>8){ vy=-vy*0.35; y=targetY-10; requestAnimationFrame(fallStep); return; }
+    // Step 2: LAND IN THE PILE - real element, NOT a chip, different size/tilt
+    let spot=abPileSpot(el);
+    el.style.position='absolute'; el.style.pointerEvents='auto'; el.style.transition='all .35s cubic-bezier(.3,1.4,.4,1)';
+    el.style.left=spot.left+'%'; el.style.bottom=spot.bottom+'px'; el.style.top='auto'; el.style.zIndex=10+abBin.length;
+    el.style.width=Math.max(150, Math.min(origW,320))+'px';
+    el.style.transform='rotate('+spot.rot+'deg) scale('+spot.scale+')';
+    if(pile) pile.appendChild(el);
+    el.classList.add('ab-piled');
+    el.dataset.pileScale=spot.scale; el.dataset.pileRot=spot.rot;
+    abBin.push(el); abRenderBin(); makePiledDraggable(el);
+    setTimeout(()=>{el.style.transition='';},400);
+    let pop=document.getElementById('ab-combo'); if(pop){pop.textContent='It fell in the bin!'; pop.style.display='block'; setTimeout(()=>pop.style.display='none',900);}
+  }
+  requestAnimationFrame(fallStep);
 }
-function makeBinChipDraggable(chip,item){
-  let dragging=false, offX=0, offY=0, longTimer=null, rotating=false, startRot=0, lastTap=0, ghost=null, startY=0;
-  chip.addEventListener('pointerdown',e=>{
-    dragging=true; startY=e.clientY; let r=chip.getBoundingClientRect(); offX=e.clientX-r.left; offY=e.clientY-r.top;
-    // Show the real element as a ghost following your finger/mouse
-    ghost=item.el; ghost.style.display='block'; ghost.style.position='fixed'; ghost.style.left=(e.clientX-offX)+'px'; ghost.style.top=(e.clientY-offY)+'px'; ghost.style.width=Math.min(320,window.innerWidth-40)+'px'; ghost.style.margin='0'; ghost.style.zIndex='10008'; ghost.style.transition='none'; ghost.style.pointerEvents='none'; ghost.style.opacity='0.95';
-    chip.style.opacity='0.3';
-    longTimer=setTimeout(()=>{rotating=true;},450);
-    try{chip.setPointerCapture(e.pointerId);}catch(err){}
+function makePiledDraggable(el){
+  if(el.dataset.piledBound==='1')return; el.dataset.piledBound='1';
+  let dragging=false, offX=0, offY=0, lastX=0, longTimer=null, rotating=false, startRot=0, lastTap=0, startY=0;
+  el.addEventListener('pointerdown',e=>{
+    dragging=true; startY=e.clientY; el.classList.add('ab-dragging');
+    let r=el.getBoundingClientRect(); offX=e.clientX-r.left; offY=e.clientY-r.top; lastX=e.clientX;
+    // Lift it out of the pile: become fixed, follow finger
+    el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px'; el.style.bottom='auto'; el.style.zIndex='10008';
+    longTimer=setTimeout(()=>{rotating=true; let m=/rotate\((-?[0-9.]+)deg\)/.exec(el.style.transform||''); startRot=m?parseFloat(m[1]):0;},450);
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
   });
-  chip.addEventListener('pointermove',e=>{
-    if(!dragging||!ghost)return;
-    if(rotating){ let m=/rotate\((-?[0-9.]+)deg\)/.exec(ghost.style.transform||''); let cur=m?parseFloat(m[1]):0; ghost.style.transform='rotate('+(cur+1.5)+'deg)'; return; }
-    ghost.style.left=(e.clientX-offX)+'px'; ghost.style.top=(e.clientY-offY)+'px';
+  el.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    if(rotating){ let dx=e.clientX-lastX; lastX=e.clientX; startRot+=dx*0.6; let sc=el.dataset.pileScale||1; el.style.transform='rotate('+startRot+'deg) scale('+sc+')'; return; }
+    el.style.left=(e.clientX-offX)+'px'; el.style.top=(e.clientY-offY)+'px';
   });
   function endDrag(e){
-    if(!dragging)return; dragging=false; clearTimeout(longTimer); rotating=false; chip.style.opacity='1';
-    if(!ghost)return;
-    // If you dragged it UP out of the bin, it stays where you dropped it = placed!
-    // If you barely moved it, it goes back into the bin.
-    let moved=Math.abs(e.clientY-startY);
-    if(moved<40){
-      ghost.style.display='none'; ghost.style.position=''; ghost.style.left=''; ghost.style.top=''; ghost.style.width=''; ghost.style.transform=''; ghost.style.opacity=''; ghost.style.pointerEvents=''; ghost.style.zIndex=''; ghost.style.transition='';
+    if(!dragging)return; dragging=false; clearTimeout(longTimer); el.classList.remove('ab-dragging'); rotating=false;
+    let bin=document.getElementById('ab-trash-bin'); let br=bin?bin.getBoundingClientRect():{top:9999,bottom:9999};
+    let droppedY=e.clientY;
+    if(droppedY>br.top && droppedY<br.bottom){
+      // Dropped back INSIDE the bin -> re-pile it with a NEW random size/spot
+      let idx=abBin.indexOf(el); if(idx>-1) abBin.splice(idx,1);
+      let spot=abPileSpot(el); abBin.push(el);
+      let pile=document.getElementById('ab-bin-pile'); if(pile) pile.appendChild(el);
+      el.style.position='absolute'; el.style.left=spot.left+'%'; el.style.bottom=spot.bottom+'px'; el.style.top='auto'; el.style.zIndex=10+abBin.length;
+      el.style.transform='rotate('+spot.rot+'deg) scale('+spot.scale+')'; el.dataset.pileScale=spot.scale; el.dataset.pileRot=spot.rot;
     } else {
-      ghost.style.pointerEvents='auto'; ghost.style.transition=''; ghost.style.opacity='1';
-      // It is now back on the page at your drop spot, remove from bin
-      let idx=abBin.indexOf(item); if(idx>-1) abBin.splice(idx,1);
-      item.el.dataset.inBin=''; item.el.dataset.hits=0;
-      makeFallenDraggable(item.el);
-      abRenderBin(); if(abBin.length===0) abHideBin();
+      // Dropped OUTSIDE the bin -> it stays where you dropped it, placed! Remove from bin.
+      let idx=abBin.indexOf(el); if(idx>-1) abBin.splice(idx,1);
+      el.dataset.inBin=''; el.dataset.hits=0; el.classList.remove('ab-piled');
+      el.style.transform='rotate(0deg) scale(1)'; el.dataset.pileScale=1;
+      makeFallenDraggable(el);
     }
-    ghost=null; abPlaySound('click');
+    abRenderBin(); if(abBin.length===0) abHideBin(); abPlaySound('click');
   }
-  chip.addEventListener('pointerup',endDrag); chip.addEventListener('pointercancel',endDrag);
-  function doFlip(){ let cur=parseFloat(item.el.dataset.flip||1)*-1; item.el.dataset.flip=cur; let m=/rotate\((-?[0-9.]+)deg\)/.exec(item.el.style.transform||''); let rot=m?m[1]:0; item.el.style.transform='rotate('+rot+'deg) scaleX('+cur+')'; }
-  chip.addEventListener('dblclick',e=>{e.preventDefault(); doFlip();});
-  chip.addEventListener('click',e=>{let now=Date.now(); if(now-lastTap<350) doFlip(); lastTap=now;});
+  el.addEventListener('pointerup',endDrag); el.addEventListener('pointercancel',endDrag);
+  function doFlip(){ let cur=parseFloat(el.dataset.flip||1)*-1; el.dataset.flip=cur; let m=/rotate\((-?[0-9.]+)deg\)/.exec(el.style.transform||''); let rot=m?m[1]:0; let sc=el.dataset.pileScale||1; el.style.transform='rotate('+rot+'deg) scale('+sc+') scaleX('+cur+')'; }
+  el.addEventListener('dblclick',e=>{e.preventDefault(); doFlip();});
+  el.addEventListener('click',e=>{let now=Date.now(); if(now-lastTap<350) doFlip(); lastTap=now;});
 }
 function makeFallenDraggable(el){
   if(el.dataset.fallenBound==='1')return; el.dataset.fallenBound='1';
@@ -278,15 +306,22 @@ function makeFallenDraggable(el){
   function endDrag(){ if(!dragging)return; dragging=false; clearTimeout(longTimer); el.classList.remove('ab-dragging'); rotating=false; abPlaySound('click'); }
   el.addEventListener('pointerup',endDrag); el.addEventListener('pointercancel',endDrag);
 }
-function abPutBackFromBin(i){ if(abBin[i]) abRestoreOne(abBin[i].el); }
+function abPutBackFromBin(i){ if(abBin[i]) abRestoreOne(abBin[i]); }
 function abRestoreOne(el){
-  el.classList.remove('ab-fallen','ab-hanging','ab-falling','ab-ghost');
-  el.style.display=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.width=''; el.style.margin=''; el.style.transform=''; el.style.opacity=''; el.style.transition=''; el.style.pointerEvents=''; el.style.zIndex='';
-  el.dataset.hits=0; el.dataset.inBin=''; el.dataset.noteDone=''; el.dataset.flip=1;
-  let idx=abBin.findIndex(x=>x.el===el); if(idx>-1) abBin.splice(idx,1); abRenderBin();
+  el.classList.remove('ab-fallen','ab-piled','ab-hanging','ab-falling','ab-ghost');
+  el.style.display=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.bottom=''; el.style.width=''; el.style.margin=''; el.style.transform=''; el.style.opacity=''; el.style.transition=''; el.style.pointerEvents=''; el.style.zIndex='';
+  el.dataset.hits=0; el.dataset.inBin=''; el.dataset.noteDone=''; el.dataset.flip=1; el.dataset.pileScale=1;
+  let idx=abBin.indexOf(el); if(idx>-1) abBin.splice(idx,1); abRenderBin();
+  // Put it back where it originally lived, if we can find that parent
+  try{
+    let par=null;
+    if(el.dataset.origParentId) par=document.getElementById(el.dataset.origParentId);
+    if(!par && el.dataset.origParentClass){ par=document.querySelector('.'+el.dataset.origParentClass.split(' ')[0]); }
+    if(par && par!==el.parentNode) par.appendChild(el);
+  }catch(err){}
 }
-function abPlaceBinAtTop(i){ if(abBin[i]) abRestoreOne(abBin[i].el); }
-function abRestoreAllFromBin(){ while(abBin.length>0) abRestoreOne(abBin[0].el); abHideBin(); }
+function abPlaceBinAtTop(i){ if(abBin[i]) abRestoreOne(abBin[i]); }
+function abRestoreAllFromBin(){ while(abBin.length>0) abRestoreOne(abBin[0]); abHideBin(); }
 function toggleAdvaitBot(){let b=document.getElementById('advaitbot-box');b.classList.toggle('open');}
 function toggleAdvaitBotExpand(e){e.stopPropagation();document.getElementById('advaitbot-box').classList.toggle('expanded');}
 function sendAdvaitBotMsg(){let inp=document.getElementById('advaitbot-input');let v=inp.value.trim();if(!v)return;let m=document.getElementById('advaitbot-messages');m.innerHTML+=`<div class="ab-msg ab-user">${v}</div>`;inp.value='';if(typeof window.advaitBotReply==='function'){window.advaitBotReply(v);}else{m.innerHTML+=`<div class="ab-msg ab-bot">Bot is in ai.js — make sure ai.js is loaded! 🤖</div>`;}m.scrollTop=m.scrollHeight;}
