@@ -58,6 +58,30 @@ body{position:relative}
 #team .staff h3{font-size:22px !important;margin:14px 0 6px}
 #team .staff .role{font-size:13px;letter-spacing:.12em}
 #team .staff p{font-size:15px;line-height:1.5}
+/* TRASH BIN 6.4 - PEACEFUL EDIT + BALL PILE + ABSOLUTE + FULL RESET + TEAM + TOOLBAR */
+body{position:relative}
+#ab-trash-bin{display:block !important}
+#ab-bin-pile{position:relative;height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, #1c2a1e 0%, #0f130f 70%);border:2px solid var(--green);border-radius:18px;margin:12px 0 0}
+#ab-bin-pile::before{content:'TRASH BIN - always here, even without the game. Drag pieces in/out peacefully.';position:absolute;top:8px;left:0;right:0;text-align:center;color:#8aa08a;font-size:12px;z-index:1;pointer-events:none}
+.ab-piled{position:absolute !important;cursor:grab !important;pointer-events:auto !important;box-shadow:0 12px 28px rgba(0,0,0,.55) !important;touch-action:none;transform-origin:center center}
+.ab-placed{position:absolute !important;z-index:10002 !important;cursor:grab !important}
+.ab-selected-outline{outline:3px solid var(--green) !important;outline-offset:3px}
+#ab-selected-toolbar{position:fixed;z-index:10020;display:none;gap:8px;background:#141812;border:2px solid var(--green);border-radius:99px;padding:6px;box-shadow:0 10px 25px rgba(0,0,0,.6);align-items:center;flex-wrap:wrap;max-width:92vw}
+#ab-selected-toolbar button{border:none;border-radius:99px;padding:8px 14px;font-weight:800;cursor:pointer;background:var(--green);color:#172010;font-size:13px;touch-action:none;user-select:none;-webkit-user-select:none}
+#ab-selected-toolbar button:active{transform:scale(.95)}
+#ab-selected-toolbar .ab-tb-turn{background:#f1cb75;color:#000}
+#ab-selected-toolbar .ab-tb-trash{background:#ef4444;color:#fff}
+#ab-selected-toolbar .ab-tb-close{background:#333;color:#fff;padding:8px 10px}
+body.ab-peaceful .ab-destruct{cursor:grab}
+#ab-peaceful-btn.ab-on{background:#f1cb75 !important;color:#000 !important}
+#ab-peaceful-banner{display:none;background:#f1cb75;color:#000;text-align:center;padding:8px;font-weight:800;font-size:13px}
+body.ab-peaceful #ab-peaceful-banner{display:block}
+#team .team-grid{gap:18px}
+#team .staff{padding:28px 24px !important;min-height:260px;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-start}
+#team .staff .avatar{width:64px !important;height:64px !important;font-size:32px !important;border-radius:16px;display:flex;align-items:center;justify-content:center}
+#team .staff h3{font-size:22px !important;margin:14px 0 6px}
+#team .staff .role{font-size:13px;letter-spacing:.12em}
+#team .staff p{font-size:15px;line-height:1.5}
 /* TRASH BIN 3.0 - LAZY MODE */
 #ab-trash-bin{display:none;margin:0 12px 20px;border:2px dashed var(--green);border-radius:18px;background:#141812;padding:16px}
 body.ab-bin-open #ab-trash-bin{display:block}
@@ -68,7 +92,7 @@ body.ab-bin-open #ab-trash-bin{display:block}
 .ab-falling-chip{position:fixed;z-index:10006;pointer-events:none;background:#20271e;border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.5);transition:all .7s cubic-bezier(.3,1.4,.5,1)}
 </style>
 </head>
-<body>
+<body><div id="ab-peaceful-banner">✏️ PEACEFUL EDIT MODE — No creepers, no dragon, no chaos. Drag cards, click to Flip / Turn / Trash. Click Edit Site again to stop.</div>
 <div id="ab-combo"></div><div id="ab-boss-banner">⚠ BOSS APPEARED! ⚠</div>
 <div id="ab-player-hp-wrap"><span>❤ YOU</span><div id="ab-player-hp-bar"><div id="ab-player-hp-fill"></div></div><span id="ab-player-hp-text">100</span><span id="ab-player-gear">🗡 Lv0 🛡 Lv0 ❤x3</span><button onclick="openAbShop()" style="background:var(--green);border:none;border-radius:99px;padding:4px 10px;font-weight:800;cursor:pointer">🛒 SHOP</button><button onclick="toggleAbPlayerColor()" style="background:var(--player-color);border:none;border-radius:99px;padding:4px 8px;font-weight:800;cursor:pointer">🎨</button></div>
 <div id="ab-player">😀</div>
@@ -77,7 +101,7 @@ body.ab-bin-open #ab-trash-bin{display:block}
 <div id="ab-dragon" onclick="abHitDragon()"><div id="ab-dragon-face">🐉</div><div id="ab-boss-hp"><div id="ab-boss-hp-fill" style="background:#a78bfa"></div></div><div id="ab-boss-label">ENDER DRAGON - 60 HP</div></div>
 <div id="ab-secret"><div id="ab-secret-card"><h2>🔓 SECRET PAGE</h2><p style="color:#b5b9a8">You typed <b>advait</b> + Enter.<br><br>👑 <b>Hidden Lore:</b><br>AdvaitMC was started in a bedroom with one laptop and a dream. No team. No money. Just Advait + Foxy believing.<br><br>Season 2 is the revenge arc.<br><br><b>Secret Code:</b> <span style="color:var(--green)">ADVAITMC-LEGEND</span></p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
 <div id="ab-shop"><div id="ab-shop-card"></div></div>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a><button id="ab-peaceful-btn" onclick="toggleAbPeaceful()" style="background:var(--green);border:none;border-radius:99px;padding:8px 14px;font-weight:800;cursor:pointer">✏️ Edit Site</button></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
 <div id="ab-countdown-wrap" style="margin-top:22px;padding:16px;border:1px solid #62734e;border-radius:14px;background:rgba(25,30,24,.7)"><div style="font-size:12px;font-weight:850;color:var(--green)">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#b5b9a8">Countdown is in YOUR timezone. Try to destroy it! 🎮</div></div>
@@ -204,14 +228,13 @@ function playAbBreakGame(type,b){let card=document.getElementById('ab-break-card
 let abBin=[];
 let abBinOriginalParent=new Map();
 function abShowBin(){document.body.classList.add('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='block';}
-function abHideBin(){document.body.classList.remove('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='none';}
+function abHideBin(){ if(abPeaceful) return; document.body.classList.remove('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='none'; }
 abBin=[];
 function abRenderBin(){let c=document.getElementById('ab-bin-count');if(c)c.textContent=abBin.length;}
 function abPileSpot(){
   let n=abBin.length, row=Math.floor(n/4), col=n%4;
   return {left:Math.min(72, Math.max(4, col*22 + Math.random()*28)), bottom:Math.min(380, 10 + row*52 + Math.random()*22), scale:0.45 + Math.random()*0.5, rot:(Math.random()*50-25).toFixed(1)};
 }
-// === SELECT TOOLBAR: click to select, Flip / HOLD Turn, drag NEVER rotates/flips ===
 let abSelectedEl=null, abTurnTimer=null;
 function abApplySelectedTransform(el){
   let rot=parseFloat(el.dataset.rot||0), flip=parseFloat(el.dataset.flip||1), sc=parseFloat(el.dataset.pileScale||1);
@@ -221,7 +244,7 @@ function abEnsureToolbar(){
   let tb=document.getElementById('ab-selected-toolbar');
   if(tb) return tb;
   tb=document.createElement('div'); tb.id='ab-selected-toolbar';
-  tb.innerHTML='<button class="ab-tb-flip">↔ Flip</button><button class="ab-tb-turn">⟳ Hold to Turn</button><button class="ab-tb-close">✕</button>';
+  tb.innerHTML='<button class="ab-tb-flip">↔ Flip</button><button class="ab-tb-turn">⟳ Hold to Turn</button><button class="ab-tb-trash">🗑️ Trash</button><button class="ab-tb-close">✕</button>';
   document.body.appendChild(tb);
   tb.querySelector('.ab-tb-flip').addEventListener('click',e=>{ e.stopPropagation(); if(!abSelectedEl) return; abSelectedEl.dataset.flip=parseFloat(abSelectedEl.dataset.flip||1)*-1; abApplySelectedTransform(abSelectedEl); abPlaySound('click'); abPositionToolbar(abSelectedEl); });
   let turnBtn=tb.querySelector('.ab-tb-turn');
@@ -229,19 +252,17 @@ function abEnsureToolbar(){
   function stopTurn(){ if(abTurnTimer){clearInterval(abTurnTimer); abTurnTimer=null;} }
   turnBtn.addEventListener('pointerdown', startTurn);
   turnBtn.addEventListener('pointerup', stopTurn); turnBtn.addEventListener('pointerleave', stopTurn); turnBtn.addEventListener('pointercancel', stopTurn);
+  tb.querySelector('.ab-tb-trash').addEventListener('click',e=>{ e.stopPropagation(); if(!abSelectedEl) return; let el=abSelectedEl; abDeselect(); abFallToBottom(el); });
   tb.querySelector('.ab-tb-close').addEventListener('click',e=>{ e.stopPropagation(); abDeselect(); });
   return tb;
 }
 function abPositionToolbar(el){
   let tb=abEnsureToolbar(); let r=el.getBoundingClientRect();
   tb.style.display='flex';
-  tb.style.left=Math.max(8, Math.min(window.innerWidth-230, r.left))+'px';
+  tb.style.left=Math.max(8, Math.min(window.innerWidth-280, r.left))+'px';
   tb.style.top=Math.max(8, r.top-52)+'px';
 }
-function abSelectEl(el){
-  abDeselect();
-  abSelectedEl=el; el.classList.add('ab-selected-outline'); abPositionToolbar(el);
-}
+function abSelectEl(el){ abDeselect(); abSelectedEl=el; el.classList.add('ab-selected-outline'); abPositionToolbar(el); }
 function abDeselect(){
   if(abTurnTimer){clearInterval(abTurnTimer); abTurnTimer=null;}
   if(abSelectedEl) abSelectedEl.classList.remove('ab-selected-outline');
@@ -249,17 +270,17 @@ function abDeselect(){
   let tb=document.getElementById('ab-selected-toolbar'); if(tb) tb.style.display='none';
 }
 document.addEventListener('pointerdown',e=>{
-  if(e.target.closest && (e.target.closest('#ab-selected-toolbar') || e.target.closest('.ab-piled') || e.target.closest('.ab-placed'))) return;
+  if(e.target.closest && (e.target.closest('#ab-selected-toolbar') || e.target.closest('.ab-piled') || e.target.closest('.ab-placed') || e.target.closest('.ab-destruct'))) return;
   abDeselect();
 });
 function abFallToBottom(el){
   if(el.dataset.inBin==='1')return; el.dataset.inBin='1';
   let r=el.getBoundingClientRect(), origW=r.width;
-  el.classList.remove('ab-hanging','ab-falling','ab-ghost');
+  el.classList.remove('ab-hanging','ab-falling','ab-ghost','ab-placed');
   abShowBin();
   let bin=document.getElementById('ab-trash-bin'); if(bin) bin.scrollIntoView({behavior:'smooth',block:'end'});
   el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px'; el.style.width=Math.min(origW,340)+'px'; el.style.margin='0'; el.style.zIndex='10003'; el.style.transition='none'; el.style.pointerEvents='none'; el.style.visibility='visible'; el.style.opacity='1';
-  abPlaySound('break');
+  try{abPlaySound('break');}catch(e){}
   let y=r.top, vy=2, rot=0, vrot=(Math.random()*6-3);
   let pile=document.getElementById('ab-bin-pile');
   function fallStep(){
@@ -300,7 +321,6 @@ function makePiledDraggable(el){
   });
   function endDrag(e){
     if(!dragging)return; dragging=false;
-    // CLICK (no drag) = SELECT, show Flip / Turn buttons. DRAG = just place, no flip/rotate ever.
     if(!moved){ el.style.position='absolute'; let pile=document.getElementById('ab-bin-pile'); if(pile && el.parentNode!==pile) pile.appendChild(el); el.style.left=''; el.style.bottom=''; el.style.top=''; el.style.zIndex=''; abSelectEl(el); return; }
     let bin=document.getElementById('ab-trash-bin'); let br=bin?bin.getBoundingClientRect():{top:9999,bottom:9999};
     if(e.clientY>br.top && e.clientY<br.bottom){
@@ -320,7 +340,7 @@ function makePiledDraggable(el){
       el.dataset.rot=0; el.dataset.pileScale=1; abApplySelectedTransform(el);
       makeFallenDraggable(el);
     }
-    abRenderBin(); if(abBin.length===0) abHideBin(); abPlaySound('click');
+    abRenderBin(); if(abBin.length===0) abHideBin(); try{abPlaySound('click');}catch(e){}
     abSelectEl(el);
   }
   el.addEventListener('pointerup',endDrag); el.addEventListener('pointercancel',endDrag);
@@ -329,7 +349,8 @@ function makeFallenDraggable(el){
   if(el.dataset.fallenBound==='1')return; el.dataset.fallenBound='1';
   let dragging=false, moved=false, offX=0, offY=0, startX=0, startY=0;
   el.addEventListener('pointerdown',e=>{
-    if(el.dataset.inBin==='1')return; dragging=true; moved=false; startX=e.clientX; startY=e.clientY; abDeselect();
+    if(el.dataset.inBin==='1')return; if(!abPeaceful && !el.classList.contains('ab-placed')) return;
+    dragging=true; moved=false; startX=e.clientX; startY=e.clientY; abDeselect();
     let r=el.getBoundingClientRect(); offX=e.clientX-r.left; offY=e.clientY-r.top;
     el.style.position='absolute';
     try{el.setPointerCapture(e.pointerId);}catch(err){}
@@ -341,8 +362,7 @@ function makeFallenDraggable(el){
     el.style.left=(e.clientX-offX+window.scrollX)+'px'; el.style.top=(e.clientY-offY+window.scrollY)+'px';
   });
   function endDrag(e){
-    if(!dragging)return; dragging=false; abPlaySound('click');
-    // Click = select, Drag = just move. Never auto-flip/rotate.
+    if(!dragging)return; dragging=false; try{abPlaySound('click');}catch(err){}
     abSelectEl(el);
   }
   el.addEventListener('pointerup',endDrag); el.addEventListener('pointercancel',endDrag);
