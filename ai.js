@@ -469,3 +469,9 @@ function bindAdvaitBotEnter(){
 }
 document.addEventListener('DOMContentLoaded', bindAdvaitBotEnter);
 bindAdvaitBotEnter();
+
+// --- FIX: index.html used to look for window.advaitBotReply, but ai.js called it askAdvaitBot --
+// Paste these 3 lines at the VERY END of ai.js so both names work:
+window.advaitBotReply = askAdvaitBot;
+window.advaitBotReplyAsync = askAdvaitBot;
+console.log('AdvaitBot loaded from ai.js ✅');
