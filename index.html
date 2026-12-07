@@ -20,7 +20,6 @@
 .ab-ghost{visibility:hidden!important;opacity:0!important;pointer-events:none;transform:none!important}
 .ab-sticky-note{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:18px;line-height:1.2;z-index:1;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.4);pointer-events:none;animation:abNotePop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes abNotePop{from{transform:scale(.5) rotate(-10deg)}to{transform:scale(1) rotate(-3deg)}}
-/* --- NEW: SUN/MOON CYCLE + COUNTDOWN + SOUND --- */
 #ab-sky{position:fixed;top:84px;right:14px;z-index:9990;width:92px;height:92px;pointer-events:none}
 #ab-sky-circle{position:relative;width:100%;height:100%;border-radius:50%;border:1px dashed rgba(184,242,106,.35);background:rgba(16,19,15,.55);backdrop-filter:blur(4px)}
 #ab-sun,#ab-moon{position:absolute;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:18px;transition:all .5s}
@@ -37,14 +36,10 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton" aria-expanded="false">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a></div></header>
-
-<!-- SUN / MOON - uses YOUR device timezone automatically -->
 <div id="ab-sky"><div id="ab-sky-circle"><div id="ab-sun">☀️</div><div id="ab-moon">🌙</div></div><div id="ab-sky-label">LOADING...</div></div>
-
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
-<!-- SEASON 2 COUNTDOWN -->
-<div style="margin-top:22px;padding:16px;border:1px solid #62734e;border-radius:14px;background:rgba(25,30,24,.7)"><div style="font-size:12px;font-weight:850;letter-spacing:.14em;color:#b8f26a">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#b5b9a8">Countdown is in YOUR timezone. Launch is 20 Sep 2027, 4:10 PM IST.</div></div>
+<div id="ab-countdown-wrap" style="margin-top:22px;padding:16px;border:1px solid #62734e;border-radius:14px;background:rgba(25,30,24,.7)"><div style="font-size:12px;font-weight:850;letter-spacing:.14em;color:#b8f26a">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#b5b9a8">Countdown is in YOUR timezone. Launch is 20 Sep 2027, 4:10 PM IST. Try to destroy it! 🎮</div></div>
 <div class="actions"><a class="button" href="#info">Explore the server →</a><a class="button" href="#shop">Browse the shop</a></div><p class="hero-note">Java / Bedrock details and server address will be added here.</p></div><div class="world-card"><div class="world-top"><span>ADVAITMC · COMMUNITY WORLD</span><span class="live-pill"><span class="dot"></span> THE WORLD AWAITS</span></div><div class="pixel-scene"><span class="moon"></span><span class="mountain m1"></span><span class="mountain m2"></span><span class="mountain m3"></span><span class="ground"></span><span class="tree one"></span><span class="tree two"></span><span class="block-house"></span><span class="scene-label">Find your people. Build your world.</span></div><div class="world-foot"><span>PLAY YOUR WAY</span><strong>ADVAITMC</strong></div></div></div></section>
 <section class="section" id="shop"><div class="wrap"><div class="section-head"><div><div class="kicker">The shop</div><h2>Gems first. Upgrade in-game.</h2></div><p>Buy gems for your account or as a gift. Scout is the starter rank; higher ranks are upgrades in-game, charged by the difference from your current rank.</p></div><div class="cards"><article class="card"><div class="card-icon">✦</div><h3>299 Gems</h3><p>A small gem pack.</p><span class="price">$2.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>599 Gems</h3><p>Enough for Ranger.</p><span class="price">$5.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>999 Gems</h3><p>For Champion.</p><span class="price">$9.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>1,499 Gems</h3><p>For Mythic.</p><span class="price">$14.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">⚔</div><h3>Scout rank</h3><p>Starter rank.</p><span class="price">$2.99</span><span class="button secondary small-button">Not on sale yet</span></article></div><div class="notice"><strong>Rank values:</strong> Scout — 299 gems · Ranger — 599 gems · Champion — 999 gems · Mythic — 1,499 gems.</div></div></section>
 <section class="section" id="team" style="background:#141812"><div class="wrap"><div class="section-head"><div><div class="kicker">The people behind the world</div><h2>Meet the team.</h2></div><p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p></div><div class="team-grid"><article class="staff"><div class="avatar">👑</div><h3>TheAdvaitXD</h3><div class="role">OWNER</div><p>Leads the server.</p></article><article class="staff"><div class="avatar">🛡️</div><h3>Foxy</h3><div class="role">MANAGER</div><p>Manages community.</p></article><article class="staff"><div class="avatar">⚔️</div><h3>Position open</h3><div class="role">SENIOR MODERATOR</div><p>No staff yet.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Liam_larry</h3><div class="role">MODERATOR</div><p>Helps moderate.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Leo</h3><div class="role">MODERATOR</div><p>Helps moderate.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Dragon</h3><div class="role">TRAINEE</div><p>Learning.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Star the Train</h3><div class="role">TRAINEE</div><p>Learning.</p></article><article class="staff"><div class="avatar">✨</div><h3>ChatGPT & Meta AI</h3><div class="role">SITE DEVELOPERS</div><p>Helped build this.</p></article></div></div></section>
@@ -100,7 +95,6 @@
 <div id="ab-break-modal"><div id="ab-break-card"></div></div>
 <script src="ai.js"></script>
 <script>
-// ============ SOUND FOR EVERYTHING - No files, pure WebAudio ============
 let abSoundOn = localStorage.getItem('ab_sound') !== 'off';
 let abAudioCtx = null;
 function abPlaySound(type){
@@ -112,7 +106,7 @@ function abPlaySound(type){
     o.connect(g); g.connect(abAudioCtx.destination);
     let now = abAudioCtx.currentTime;
     if(type==='click'){ o.type='square'; o.frequency.setValueAtTime(600,now); o.frequency.exponentialRampToValueAtTime(300,now+0.08); g.gain.setValueAtTime(0.08,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.08); o.start(now); o.stop(now+0.09); }
-    if(type==='break'){ o.type='sawtooth'; o.frequency.setValueAtTime(200,now); o.frequency.exponentialRampToValueAtTime(40,now+0.25); g.gain.setValueAtTime(0.18,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.25); o.start(now); o.stop(now+0.26); let n=abAudioCtx.createBufferSource(); }
+    if(type==='break'){ o.type='sawtooth'; o.frequency.setValueAtTime(200,now); o.frequency.exponentialRampToValueAtTime(40,now+0.25); g.gain.setValueAtTime(0.18,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.25); o.start(now); o.stop(now+0.26); }
     if(type==='throw'){ o.type='sine'; o.frequency.setValueAtTime(300,now); o.frequency.exponentialRampToValueAtTime(900,now+0.15); g.gain.setValueAtTime(0.07,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.15); o.start(now); o.stop(now+0.16); }
     if(type==='hit'){ o.type='triangle'; o.frequency.setValueAtTime(150,now); o.frequency.exponentialRampToValueAtTime(60,now+0.12); g.gain.setValueAtTime(0.15,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.12); o.start(now); o.stop(now+0.13); }
     if(type==='sticky'){ o.type='sine'; o.frequency.setValueAtTime(800,now); o.frequency.setValueAtTime(1200,now+0.08); g.gain.setValueAtTime(0.08,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.15); o.start(now); o.stop(now+0.16); }
@@ -123,33 +117,15 @@ function abPlaySound(type){
 function toggleAbSound(){ abSoundOn=!abSoundOn; localStorage.setItem('ab_sound', abSoundOn?'on':'off'); document.getElementById('ab-sound-btn').textContent = abSoundOn?'🔊':'🔇'; if(abSoundOn) abPlaySound('click'); }
 document.getElementById('ab-sound-btn').textContent = abSoundOn?'🔊':'🔇';
 document.addEventListener('click', e=>{ if(e.target.closest('a,button,.card,.staff')) abPlaySound('click'); }, true);
-
-// ============ SUN / MOON - YOUR TIMEZONE, AUTO ============
 function updateAbSky(){
-  let now = new Date(); // uses visitor's device timezone - Africa / Australia / Asia / Europe all correct
-  let h = now.getHours() + now.getMinutes()/60;
-  let isDay = h >= 6 && h < 18;
+  let now = new Date(); let h = now.getHours() + now.getMinutes()/60; let isDay = h >= 6 && h < 18;
   let sun = document.getElementById('ab-sun'), moon = document.getElementById('ab-moon'), label = document.getElementById('ab-sky-label');
-  // Angle: 6am = left horizon, 12pm = top, 6pm = right horizon
-  let dayProgress = (h - 6) / 12; // 0 to 1 in day
-  let nightProgress = h < 6 ? (h+24-18)/12 : (h-18)/12;
-  let cx=46, cy=46, r=32;
-  if(isDay){
-    let a = Math.PI * (1 - dayProgress); // left to right over top
-    sun.style.left = (cx + r*Math.cos(a) - 15)+'px'; sun.style.top = (cy - r*Math.sin(a) - 15)+'px'; sun.style.opacity='1'; sun.style.transform='scale(1)';
-    moon.style.opacity='0.15'; moon.style.left='8px'; moon.style.top='58px'; moon.style.transform='scale(0.7)';
-    label.textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) + ' • DAY ☀️';
-  } else {
-    let a = Math.PI * (1 - nightProgress);
-    moon.style.left = (cx + r*Math.cos(a) - 15)+'px'; moon.style.top = (cy - r*Math.sin(a) - 15)+'px'; moon.style.opacity='1'; moon.style.transform='scale(1)';
-    sun.style.opacity='0.15'; sun.style.left='58px'; sun.style.top='58px'; sun.style.transform='scale(0.7)';
-    label.textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) + ' • NIGHT 🌙';
-  }
+  let dayProgress = (h - 6) / 12; let nightProgress = h < 6 ? (h+24-18)/12 : (h-18)/12; let cx=46, cy=46, r=32;
+  if(isDay){ let a = Math.PI * (1 - dayProgress); sun.style.left = (cx + r*Math.cos(a) - 15)+'px'; sun.style.top = (cy - r*Math.sin(a) - 15)+'px'; sun.style.opacity='1'; sun.style.transform='scale(1)'; moon.style.opacity='0.15'; moon.style.left='8px'; moon.style.top='58px'; moon.style.transform='scale(0.7)'; label.textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) + ' • DAY ☀️'; }
+  else { let a = Math.PI * (1 - nightProgress); moon.style.left = (cx + r*Math.cos(a) - 15)+'px'; moon.style.top = (cy - r*Math.sin(a) - 15)+'px'; moon.style.opacity='1'; moon.style.transform='scale(1)'; sun.style.opacity='0.15'; sun.style.left='58px'; sun.style.top='58px'; sun.style.transform='scale(0.7)'; label.textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) + ' • NIGHT 🌙'; }
 }
 updateAbSky(); setInterval(updateAbSky, 30000);
-
-// ============ SEASON 2 COUNTDOWN ============
-const AB_LAUNCH = new Date('2027-09-20T16:10:00+05:30'); // 4:10 PM IST, converts to visitor timezone automatically
+const AB_LAUNCH = new Date('2027-09-20T16:10:00+05:30');
 function updateCountdown(){
   let diff = AB_LAUNCH - new Date();
   if(diff<=0){ document.getElementById('ab-countdown-note').textContent='🚀 SEASON 2 IS LIVE!'; return; }
@@ -157,20 +133,9 @@ function updateCountdown(){
   document.getElementById('cd-d').textContent=d; document.getElementById('cd-h').textContent=String(h).padStart(2,'0'); document.getElementById('cd-m').textContent=String(m).padStart(2,'0'); document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
 }
 updateCountdown(); setInterval(updateCountdown, 1000);
-
-// ============ LEADERBOARD - local only, safe ============
 function getAbLeader(){ try{ return JSON.parse(localStorage.getItem('ab_leader')||'[]'); }catch(e){ return []; } }
-function saveAbScore(score){
-  if(score<=0) return;
-  let arr=getAbLeader(); arr.push({score:score, date:new Date().toLocaleDateString('en-IN')}); arr.sort((a,b)=>b.score-a.score); arr=arr.slice(0,3); localStorage.setItem('ab_leader', JSON.stringify(arr)); updateAbLeaderUI();
-}
-function updateAbLeaderUI(){
-  let arr=getAbLeader();
-  let best = arr.length?arr[0].score:0;
-  let bestEl=document.getElementById('ab-break-best'); if(bestEl) bestEl.textContent=best;
-  let txt=document.getElementById('ab-leader-text');
-  if(txt) txt.innerHTML = arr.length ? arr.map((x,i)=>`${i+1}. ${x.score} pts - ${x.date}`).join('<br>') : 'No scores yet - be the first!';
-}
+function saveAbScore(score){ if(score<=0) return; let arr=getAbLeader(); arr.push({score:score, date:new Date().toLocaleDateString('en-IN')}); arr.sort((a,b)=>b.score-a.score); arr=arr.slice(0,3); localStorage.setItem('ab_leader', JSON.stringify(arr)); updateAbLeaderUI(); }
+function updateAbLeaderUI(){ let arr=getAbLeader(); let best = arr.length?arr[0].score:0; let bestEl=document.getElementById('ab-break-best'); if(bestEl) bestEl.textContent=best; let txt=document.getElementById('ab-leader-text'); if(txt) txt.innerHTML = arr.length ? arr.map((x,i)=>`${i+1}. ${x.score} pts - ${x.date}`).join('<br>') : 'No scores yet - be the first!'; }
 updateAbLeaderUI();
 </script>
 <script>
@@ -198,8 +163,9 @@ const AB_NOTES=[
 {txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}
 ];
 function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakScore=0;abBreakBroken=0;abBreakHearts=5;abDestroyed=0;updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbLeaderUI();}
-function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice').forEach(el=>{el.classList.add('ab-destruct');});}
-function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;updateAbBreakTop();abPlaySound('click');}
+// FIX: COUNTDOWN ADDED HERE - THIS WAS MISSING BEFORE
+function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,.ab-cd-box').forEach(el=>{el.classList.add('ab-destruct');});}
+function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;el.dataset.noteDone='';});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;updateAbBreakTop();abPlaySound('click');}
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
 function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';saveAbScore(abBreakScore);}
 function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;updateAbLeaderUI();}
