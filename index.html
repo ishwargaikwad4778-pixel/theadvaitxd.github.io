@@ -54,24 +54,30 @@
 #ab-secret.open{display:flex}
 #ab-secret-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:26px;max-width:440px;width:100%;text-align:center;color:#fff}
 #ab-secret-card button{width:100%;padding:11px;margin-top:10px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}
-/* PLAYER */
 #ab-player{position:fixed;width:38px;height:38px;border-radius:50%;background:var(--player-color);border:3px solid #fff;box-shadow:0 0 18px var(--player-color);z-index:10006;display:none;align-items:center;justify-content:center;font-size:20px;pointer-events:none}
-#ab-player-hp-wrap{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(320px,80vw);background:rgba(0,0,0,.7);border:1px solid var(--player-color);border-radius:99px;padding:6px 10px;z-index:10006;display:none;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:800}
+#ab-player-hp-wrap{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(420px,90vw);background:rgba(0,0,0,.7);border:1px solid var(--player-color);border-radius:99px;padding:6px 10px;z-index:10006;display:none;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:800}
 #ab-player-hp-bar{flex:1;height:12px;background:#222;border-radius:99px;overflow:hidden}
 #ab-player-hp-fill{height:100%;width:100%;background:var(--player-color);transition:width .3s}
 #ab-player-color{position:fixed;bottom:90px;right:230px;background:#191e18;border:1px solid var(--green);border-radius:12px;padding:8px;z-index:9999;display:none;flex-direction:column;gap:6px;color:#fff;font-size:12px;font-weight:700}
 #ab-player-color input{width:100%;height:32px;border:none;background:none;cursor:pointer}
+#ab-shop{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10007;display:none;align-items:center;justify-content:center;padding:20px}
+#ab-shop.open{display:flex}
+#ab-shop-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:22px;max-width:520px;width:100%;color:#fff;max-height:90vh;overflow-y:auto}
+#ab-shop-card button{width:100%;padding:11px;margin-top:8px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+#ab-shop-card button:disabled{background:#333;color:#888;cursor:not-allowed}
+.ab-shop-item{border:1px solid #354032;border-radius:12px;padding:12px;margin-top:10px;background:#20271e}
 </style>
 </head>
 <body>
 <div id="ab-combo"></div>
 <div id="ab-boss-banner">⚠️ BOSS APPEARED! ⚠️</div>
-<div id="ab-player-hp-wrap"><span>❤️ YOU</span><div id="ab-player-hp-bar"><div id="ab-player-hp-fill"></div></div><span id="ab-player-hp-text">100</span><button onclick="toggleAbPlayerColor()" style="background:var(--player-color);border:none;border-radius:99px;padding:4px 8px;font-weight:800;cursor:pointer">🎨</button></div>
+<div id="ab-player-hp-wrap"><span>❤️ YOU</span><div id="ab-player-hp-bar"><div id="ab-player-hp-fill"></div></div><span id="ab-player-hp-text">100</span><span id="ab-player-gear" style="white-space:nowrap">🗡️ Lv0 🛡️ Lv0</span><button onclick="openAbShop()" style="background:var(--green);border:none;border-radius:99px;padding:4px 10px;font-weight:800;cursor:pointer">🛒 SHOP</button><button onclick="toggleAbPlayerColor()" style="background:var(--player-color);border:none;border-radius:99px;padding:4px 8px;font-weight:800;cursor:pointer">🎨</button></div>
 <div id="ab-player">😀</div>
 <div id="ab-player-color"><span>🎨 YOUR COLOR</span><input type="color" id="ab-player-color-input" value="#b8f26a" oninput="setAbPlayerColor(this.value)"><button onclick="toggleAbPlayerColor()" style="background:#333;color:#fff;border:none;padding:6px;border-radius:8px;cursor:pointer">Done</button></div>
 <div id="ab-boss" onclick="abHitBoss()"><div id="ab-boss-face"><div class="ab-creeper-eye left"></div><div class="ab-creeper-eye right"></div><div class="ab-creeper-mouth"></div></div><div id="ab-boss-hp"><div id="ab-boss-hp-fill"></div></div><div id="ab-boss-label">CREEPER BOSS - 30 HP - CLICK / THROW!</div></div>
 <div id="ab-dragon" onclick="abHitDragon()"><div id="ab-dragon-face">🐉</div><div id="ab-boss-hp"><div id="ab-boss-hp-fill" style="background:#a78bfa"></div></div><div id="ab-boss-label">ENDER DRAGON - 60 HP - CLICK!</div></div>
 <div id="ab-secret"><div id="ab-secret-card"><h2 style="margin:0 0 8px">🔓 SECRET PAGE</h2><p style="color:#b5b9a8">You found it. You typed <b>advait</b> + Enter.<br><br>👑 <b>Hidden Lore:</b><br>AdvaitMC was started in a bedroom with one laptop and a dream. No team. No money. Just Advait + Foxy believing.<br><br>Season 2 is the revenge arc.<br><br><b>Secret Code:</b> <span style="color:var(--green)">ADVAITMC-LEGEND</span><br>Show this to Advait in Discord for a secret role 👀</p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
+<div id="ab-shop"><div id="ab-shop-card"></div></div>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton" aria-expanded="false">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
@@ -124,7 +130,7 @@
 <div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div><div id="advaitbot-game-dot" onclick="openAbBreak()">🎮</div>
 <div id="advaitbot-box"><div id="advaitbot-head"><span>🤖 AdvaitBot</span><span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span></div><div id="advaitbot-messages"></div><div id="advaitbot-report-panel"><div style="display:flex;gap:8px;margin-bottom:10px;"><button id="report-good-btn" onclick="setAdvaitBotReportType('good')" style="flex:1;background:#333;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👍 Good</button><button id="report-bad-btn" onclick="setAdvaitBotReportType('bad')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👎 Wrong</button></div><div id="report-good-options" style="display:none;"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Helpful')">Helpful</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Correct info')">Correct info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Funny')">Funny</button></div><div id="report-bad-options"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Wrong info')">Wrong info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Outdated')">Outdated</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Didn\'t understand')">Didn't understand</button></div><input id="advaitbot-report-note" placeholder="Extra note (optional)"><div style="display:flex;gap:8px;margin-top:8px;"><button onclick="sendAdvaitBotFeedback()" style="flex:1;background:var(--green);border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer;">Send Report</button><button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Cancel</button></div></div><div id="advaitbot-input-row"><input id="advaitbot-input" placeholder="Ask me anything..."><button onclick="sendAdvaitBotMsg()">Send</button></div></div>
 <div id="ab-break-overlay">
-<div id="ab-break-top"><span>🧱 <b>DESTROY MODE</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; 💥 Destroyed: <b id="ab-break-destroyed">0</b> &nbsp; 🏆 Best: <b id="ab-break-best">0</b> &nbsp; 🔥 Combo: <b id="ab-combo-count">x1</b></span><span style="display:flex;gap:8px"><button onclick="closeAbBreak()">✖ Exit - Keep My Art</button><button class="reset-btn" onclick="resetWebsiteFull()">↺ Reset Website</button></span></div>
+<div id="ab-break-top"><span>🧱 <b>DESTROY MODE</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; 💥 Destroyed: <b id="ab-break-destroyed">0</b> &nbsp; 🏆 Best: <b id="ab-break-best">0</b> &nbsp; 🔥 Combo: <b id="ab-combo-count">x1</b></span><span style="display:flex;gap:8px"><button onclick="openAbShop()" style="background:var(--gold)!important;color:#000!important">🛒 SHOP</button><button onclick="closeAbBreak()">✖ Exit - Keep My Art</button><button class="reset-btn" onclick="resetWebsiteFull()">↺ Reset Website</button></span></div>
 <div id="ab-break-first-wrap"><div id="ab-break-first" onclick="breakFirstAbBlock()">🧱<span style="font-size:13px;font-weight:800;color:#172010;margin-top:6px">ADVAITMC<br>CLICK TO BREAK!</span></div><p style="margin-top:16px">Break it... then HOLD + DRAG blocks<br>FLICK to SHOOT the website!</p><p style="font-size:12px;opacity:.8">Hold = Grab • Flick = Throw • Double-tap = Flip • Shake phone = Boom!</p><div id="ab-leader">🏆 <b>LEADERBOARD (This Device)</b><br><span id="ab-leader-text">No scores yet - be the first!</span></div></div>
 <div id="ab-break-layer"></div>
 <div id="ab-break-hint">Hold a block, drag, FLICK it at the title! DODGE fireballs - you have HP now!</div>
@@ -142,15 +148,55 @@ let abPlayerColor = localStorage.getItem('ab_player_color')||'#b8f26a';
 document.documentElement.style.setProperty('--player-color',abPlayerColor);
 function toggleAbPlayerColor(){let p=document.getElementById('ab-player-color');p.style.display=p.style.display==='flex'?'none':'flex';let inp=document.getElementById('ab-player-color-input');if(inp)inp.value=abPlayerColor;}
 function setAbPlayerColor(c){abPlayerColor=c;localStorage.setItem('ab_player_color',c);document.documentElement.style.setProperty('--player-color',c);}
+// === SHOP - SWORD + SHIELD ===
+const AB_SHOP_COSTS=[10000,20000,30000,40000,50000]; // Lv1..Lv5
+const AB_SWORD_DMG=[1,2,3,5,8,12]; // Lv0..Lv5
+const AB_SHIELD_TAKEN=[10,8,6,4,2,1]; // damage you take per fireball
+let abSwordLevel = parseInt(localStorage.getItem('ab_sword')||'0');
+let abShieldLevel = parseInt(localStorage.getItem('ab_shield')||'0');
+let abWarriorShown = localStorage.getItem('ab_warrior')==='1';
+function abSaveGear(){ localStorage.setItem('ab_sword',abSwordLevel); localStorage.setItem('ab_shield',abShieldLevel); updateAbGearUI(); }
+function updateAbGearUI(){ let g=document.getElementById('ab-player-gear'); if(g) g.textContent=`🗡️ Lv${abSwordLevel} (${AB_SWORD_DMG[abSwordLevel]} dmg) 🛡️ Lv${abShieldLevel} (-${10-AB_SHIELD_TAKEN[abShieldLevel]} dmg)`; }
+function openAbShop(){
+  let card=document.getElementById('ab-shop-card');
+  let swordNext = abSwordLevel<5 ? AB_SHOP_COSTS[abSwordLevel] : null;
+  let shieldNext = abShieldLevel<5 ? AB_SHOP_COSTS[abShieldLevel] : null;
+  card.innerHTML=`
+  <h2 style="margin:0">🛒 WARRIOR SHOP</h2>
+  <p style="color:#b5b9a8">Your Points: <b style="color:var(--green)">${abBreakScore}</b> | Total saved gear is kept forever (localStorage)</p>
+  <div class="ab-shop-item"><div style="font-size:32px">🗡️</div><h3 style="margin:4px 0">Sword - Lv${abSwordLevel}/5</h3><p style="color:#b5b9a8;margin:0">Damage: <b>${AB_SWORD_DMG[abSwordLevel]}</b> per hit ${abSwordLevel<5 ? `→ Next: <b>${AB_SWORD_DMG[abSwordLevel+1]}</b>` : '→ MAX!'}</p><p style="font-size:12px;color:#f1cb75">${swordNext ? `Next upgrade: ${swordNext} points` : 'MAXED 👑'}</p><button onclick="buyAbSword()" ${!swordNext ? 'disabled' : ''}>${swordNext ? `Buy / Upgrade - ${swordNext} pts` : 'MAXED'}</button></div>
+  <div class="ab-shop-item"><div style="font-size:32px">🛡️</div><h3 style="margin:4px 0">Shield - Lv${abShieldLevel}/5</h3><p style="color:#b5b9a8;margin:0">You take: <b>${AB_SHIELD_TAKEN[abShieldLevel]}</b> dmg per fireball ${abShieldLevel<5 ? `→ Next: <b>${AB_SHIELD_TAKEN[abShieldLevel+1]}</b>` : '→ MAX!'}</p><p style="font-size:12px;color:#f1cb75">${shieldNext ? `Next upgrade: ${shieldNext} points` : 'MAXED 👑'}</p><button onclick="buyAbShield()" ${!shieldNext ? 'disabled' : ''}>${shieldNext ? `Buy / Upgrade - ${shieldNext} pts` : 'MAXED'}</button></div>
+  <p style="font-size:12px;color:#b5b9a8">Costs: Lv1 10k • Lv2 20k • Lv3 30k • Lv4 40k • Lv5 50k<br>Max BOTH = YOU ARE A WARRIOR!<br><br>🔮 FUTURE EVENT (coming soon): 1,000,000 pts = redeem 100 gems FREE - limited time!</p>
+  <button onclick="closeAbShop()" style="background:#333!important;color:#fff!important">Close Shop ✖</button>`;
+  document.getElementById('ab-shop').classList.add('open'); abPlaySound('click');
+}
+function closeAbShop(){ document.getElementById('ab-shop').classList.remove('open'); }
+function buyAbSword(){
+  if(abSwordLevel>=5) return;
+  let cost=AB_SHOP_COSTS[abSwordLevel];
+  if(abBreakScore<cost){ abPlaySound('hit'); alert(`Need ${cost} pts! You have ${abBreakScore}. Go break more stuff!`); return; }
+  abBreakScore-=cost; abSwordLevel++; abSaveGear(); updateAbBreakTop(); abPlaySound('win'); openAbShop(); checkAbWarrior();
+}
+function buyAbShield(){
+  if(abShieldLevel>=5) return;
+  let cost=AB_SHOP_COSTS[abShieldLevel];
+  if(abBreakScore<cost){ abPlaySound('hit'); alert(`Need ${cost} pts! You have ${abBreakScore}. Go break more stuff!`); return; }
+  abBreakScore-=cost; abShieldLevel++; abSaveGear(); updateAbBreakTop(); abPlaySound('win'); openAbShop(); checkAbWarrior();
+}
+function checkAbWarrior(){
+  if(abSwordLevel===5 && abShieldLevel===5 && !abWarriorShown){
+    abWarriorShown=true; localStorage.setItem('ab_warrior','1');
+    setTimeout(()=>{ showAbBreakModal('👑 YOU ARE A WARRIOR!', 'You MAXED Sword + Shield!<br><br><b>YOU ARE A WARRIOR! YOU ARE READY FOR ADVAITMC!</b><br><br>Creeper + Dragon = easy now 😤', 'LETS GOOO'); }, 500);
+  }
+}
 // === PLAYER HP ===
 let abPlayerHp=100, abPlayerX=window.innerWidth/2, abPlayerY=window.innerHeight-200, abPlayerDead=false;
 function updateAbPlayerHp(){document.getElementById('ab-player-hp-fill').style.width=abPlayerHp+'%';document.getElementById('ab-player-hp-text').textContent=abPlayerHp;}
-function abPlayerTakeDamage(dmg){
-  if(abPlayerDead) return; abPlayerHp=Math.max(0,abPlayerHp-dmg); updateAbPlayerHp(); abPlaySound('hit');
+function abPlayerTakeDamage(){
+  if(abPlayerDead) return; let dmg = AB_SHIELD_TAKEN[abShieldLevel]; abPlayerHp=Math.max(0,abPlayerHp-dmg); updateAbPlayerHp(); abPlaySound('hit');
   let p=document.getElementById('ab-player'); p.style.transform='scale(1.3)'; setTimeout(()=>p.style.transform='scale(1)',200);
-  if(abPlayerHp<=0){ abPlayerDead=true; abBossActive=false; abDragonActive=false; clearInterval(abBossAttackTimer); document.getElementById('ab-boss').style.display='none'; document.getElementById('ab-dragon').style.display='none'; abPlaySound('break'); showAbBreakModal('💀 YOU DIED!','Boss killed you! Your HP hit 0.<br>Tip: Move your mouse / finger to dodge fireballs!','Try Again'); }
+  if(abPlayerHp<=0){ abPlayerDead=true; abBossActive=false; abDragonActive=false; clearInterval(abBossAttackTimer); document.getElementById('ab-boss').style.display='none'; document.getElementById('ab-dragon').style.display='none'; abPlaySound('break'); showAbBreakModal('💀 YOU DIED!','Boss killed you! Your HP hit 0.<br>Tip: Buy a Shield in SHOP to take less damage, and move to dodge!', 'Try Again'); }
 }
-// Player follows mouse / touch
 document.addEventListener('pointermove',e=>{ if(!document.getElementById('ab-break-overlay').classList.contains('open')) return; abPlayerX=e.clientX; abPlayerY=e.clientY; let p=document.getElementById('ab-player'); if(p){p.style.left=(abPlayerX-19)+'px'; p.style.top=(abPlayerY-19)+'px';} });
 // === SOUND PACK ===
 let abSoundPack = localStorage.getItem('ab_sound_pack')||'classic';
@@ -171,13 +217,13 @@ function abShakeBreak(){abPlaySound('break');document.querySelectorAll('.ab-bloc
 // === COMBO ===
 let abCombo=1, abComboHits=[], abComboTimer=null;
 function abAddCombo(){let now=Date.now();abComboHits.push(now);abComboHits=abComboHits.filter(t=>now-t<2000);abCombo=abComboHits.length;let el=document.getElementById('ab-combo-count');if(el)el.textContent='x'+Math.max(1,abCombo);if(abCombo>=3){let pop=document.getElementById('ab-combo');pop.textContent=`🔥 COMBO x${abCombo}! +${abCombo*10}`;pop.style.display='block';abBreakScore+=abCombo*10;updateAbBreakTop();abPlaySound('win');clearTimeout(abComboTimer);abComboTimer=setTimeout(()=>{pop.style.display='none';abComboHits=[];if(el)el.textContent='x1';},1200);}}
-// === BOSS - BUFFED + FIRES PLAYER ===
+// === BOSS ===
 let abBossHp=30, abBossMax=30, abBossActive=false, abBossTimer=null, abBossAttackTimer=null, abBossLastHit=0;
 let abDragonHp=60, abDragonMax=60, abDragonActive=false, abDragonLastHit=0;
 function spawnAbBossSudden(){
   if(abBossActive||abDragonActive) return;
   if(!document.getElementById('ab-break-overlay').classList.contains('open')) return;
-  abBossHp=30;abBossMax=30;abBossActive=true; abPlayerHp=100; abPlayerDead=false; updateAbPlayerHp();
+  abBossHp=30;abBossMax=30;abBossActive=true; abPlayerHp=100; abPlayerDead=false; updateAbPlayerHp(); updateAbGearUI();
   document.getElementById('ab-player').style.display='flex'; document.getElementById('ab-player-hp-wrap').style.display='flex';
   let b=document.getElementById('ab-boss');b.style.display='flex';document.getElementById('ab-boss-hp-fill').style.width='100%';
   let banner=document.getElementById('ab-boss-banner');banner.textContent='⚠️ BOSS APPEARED! 30 HP! DODGE!';banner.style.display='block';setTimeout(()=>banner.style.display='none',2500);
@@ -185,15 +231,12 @@ function spawnAbBossSudden(){
   abBossAttackTimer=setInterval(()=>{if(!abBossActive){clearInterval(abBossAttackTimer);return;} abBossShoot();},1800);
 }
 function abBossShoot(){
-  // FIRES AT PLAYER, not blocks!
   let boss=document.getElementById('ab-boss'); let br=boss.getBoundingClientRect();
   let fb=document.createElement('div');fb.className='ab-fireball';fb.style.left=(br.left+br.width/2)+'px';fb.style.top=(br.top+br.height)+'px';document.body.appendChild(fb);
   let sx=br.left+br.width/2, sy=br.top+br.height, steps=32, i=0;
-  let iv=setInterval(()=>{ i++; let tx=abPlayerX, ty=abPlayerY; // track player live!
-    fb.style.left=(sx+(tx-sx)*i/steps)+'px'; fb.style.top=(sy+(ty-sy)*i/steps)+'px';
-    if(i>=steps){ clearInterval(iv); fb.remove(); let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX), dy=Math.abs(parseFloat(fb.style.top)-abPlayerY); if(dx<35 && dy<35){ abPlayerTakeDamage(10); } } },28);
+  let iv=setInterval(()=>{ i++; let tx=abPlayerX, ty=abPlayerY; fb.style.left=(sx+(tx-sx)*i/steps)+'px'; fb.style.top=(sy+(ty-sy)*i/steps)+'px'; if(i>=steps){ clearInterval(iv); fb.remove(); let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX), dy=Math.abs(parseFloat(fb.style.top)-abPlayerY); if(dx<35 && dy<35){ abPlayerTakeDamage(); } } },28);
 }
-function abHitBoss(){if(!abBossActive)return; let now=Date.now(); if(now-abBossLastHit<500) return; abBossLastHit=now; abBossHp--;document.getElementById('ab-boss-hp-fill').style.width=(abBossHp/abBossMax*100)+'%';abPlaySound('hit');abAddCombo();let b=document.getElementById('ab-boss');b.classList.add('shaking');setTimeout(()=>b.classList.remove('shaking'),300);if(abBossHp<=0){abBossActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-boss').style.display='none';abBreakScore+=200;updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 CREEPER DEFEATED! +200 - DRAGON INCOMING!';pop.style.display='block';setTimeout(()=>{pop.style.display='none';spawnAbDragon();},2000);}}
+function abHitBoss(){if(!abBossActive)return; let now=Date.now(); if(now-abBossLastHit<500) return; abBossLastHit=now; let dmg=AB_SWORD_DMG[abSwordLevel]; abBossHp=Math.max(0,abBossHp-dmg);document.getElementById('ab-boss-hp-fill').style.width=(abBossHp/abBossMax*100)+'%';abPlaySound('hit');abAddCombo();let b=document.getElementById('ab-boss');b.classList.add('shaking');setTimeout(()=>b.classList.remove('shaking'),300);let pop=document.getElementById('ab-combo');pop.textContent=`🗡️ -${dmg} HP!`;pop.style.display='block';setTimeout(()=>pop.style.display='none',600);if(abBossHp<=0){abBossActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-boss').style.display='none';abBreakScore+=200;updateAbBreakTop();abPlaySound('win');let pop2=document.getElementById('ab-combo');pop2.textContent='👑 CREEPER DEFEATED! +200 - DRAGON INCOMING!';pop2.style.display='block';setTimeout(()=>{pop2.style.display='none';spawnAbDragon();},2000);}}
 function spawnAbDragon(){
   abDragonHp=60;abDragonMax=60;abDragonActive=true; abPlayerHp=100; abPlayerDead=false; updateAbPlayerHp();
   let d=document.getElementById('ab-dragon');d.style.display='flex';d.classList.add('flying');
@@ -207,11 +250,11 @@ function abDragonShoot(){
   for(let k=0;k<2;k++){
     let fb=document.createElement('div');fb.className='ab-fireball';fb.style.background='radial-gradient(circle,#e9d5ff,#7c3aed)';fb.style.left=(br.left+br.width/2+k*20)+'px';fb.style.top=(br.top+br.height)+'px';document.body.appendChild(fb);
     let sx=br.left+br.width/2+k*20, sy=br.top+br.height, steps=32, i=0;
-    let iv=setInterval(()=>{ i++; let tx=abPlayerX, ty=abPlayerY; fb.style.left=(sx+(tx-sx)*i/steps)+'px'; fb.style.top=(sy+(ty-sy)*i/steps)+'px'; if(i>=steps){ clearInterval(iv); fb.remove(); let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX), dy=Math.abs(parseFloat(fb.style.top)-abPlayerY); if(dx<35 && dy<35){ abPlayerTakeDamage(10); } } },28);
+    let iv=setInterval(()=>{ i++; let tx=abPlayerX, ty=abPlayerY; fb.style.left=(sx+(tx-sx)*i/steps)+'px'; fb.style.top=(sy+(ty-sy)*i/steps)+'px'; if(i>=steps){ clearInterval(iv); fb.remove(); let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX), dy=Math.abs(parseFloat(fb.style.top)-abPlayerY); if(dx<35 && dy<35){ abPlayerTakeDamage(); } } },28);
   }
   abPlaySound('hit');
 }
-function abHitDragon(){if(!abDragonActive)return; let now=Date.now(); if(now-abDragonLastHit<500) return; abDragonLastHit=now; abDragonHp--;let fill=document.getElementById('ab-dragon').querySelector('#ab-boss-hp-fill');if(fill)fill.style.width=(abDragonHp/abDragonMax*100)+'%';abPlaySound('hit');abAddCombo();if(abDragonHp<=0){abDragonActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';abBreakScore+=500;updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 DRAGON DEFEATED! +500 LEGEND!';pop.style.display='block';setTimeout(()=>pop.style.display='none',2500);}}
+function abHitDragon(){if(!abDragonActive)return; let now=Date.now(); if(now-abDragonLastHit<500) return; abDragonLastHit=now; let dmg=AB_SWORD_DMG[abSwordLevel]; abDragonHp=Math.max(0,abDragonHp-dmg);let fill=document.getElementById('ab-dragon').querySelector('#ab-boss-hp-fill');if(fill)fill.style.width=(abDragonHp/abDragonMax*100)+'%';abPlaySound('hit');abAddCombo();let pop=document.getElementById('ab-combo');pop.textContent=`🗡️ -${dmg} HP!`;pop.style.display='block';setTimeout(()=>pop.style.display='none',600);if(abDragonHp<=0){abDragonActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';abBreakScore+=500;updateAbBreakTop();abPlaySound('win');let pop2=document.getElementById('ab-combo');pop2.textContent='👑 DRAGON DEFEATED! +500 LEGEND!';pop2.style.display='block';setTimeout(()=>pop2.style.display='none',2500);}}
 </script>
 <script>
 let abSoundOn = localStorage.getItem('ab_sound') !== 'off';
@@ -248,7 +291,7 @@ updateCountdown(); setInterval(updateCountdown, 1000);
 function getAbLeader(){ try{ return JSON.parse(localStorage.getItem('ab_leader')||'[]'); }catch(e){ return []; } }
 function saveAbScore(score){ if(score<=0) return; let arr=getAbLeader(); arr.push({score:score, date:new Date().toLocaleDateString('en-IN')}); arr.sort((a,b)=>b.score-a.score); arr=arr.slice(0,3); localStorage.setItem('ab_leader', JSON.stringify(arr)); updateAbLeaderUI(); }
 function updateAbLeaderUI(){ let arr=getAbLeader(); let best = arr.length?arr[0].score:0; let bestEl=document.getElementById('ab-break-best'); if(bestEl) bestEl.textContent=best; let txt=document.getElementById('ab-leader-text'); if(txt) txt.innerHTML = arr.length ? arr.map((x,i)=>`${i+1}. ${x.score} pts - ${x.date}`).join('<br>') : 'No scores yet - be the first!'; }
-updateAbLeaderUI();
+updateAbLeaderUI(); updateAbGearUI();
 </script>
 <script>
 let abBreakScore=0,abBreakBroken=0,abBreakHearts=5,abBreakTotal=0,abBreakTimer=null,abSelected=null,abDestroyed=0;
@@ -278,7 +321,7 @@ function openAbBreak(){document.getElementById('ab-break-overlay').classList.add
 function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,.ab-cd-box').forEach(el=>{el.classList.add('ab-destruct');});}
 function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;el.dataset.noteDone='';});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;updateAbBreakTop();abPlaySound('click');}
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
-function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);if(abBossTimer)clearTimeout(abBossTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';saveAbScore(abBreakScore);}
+function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();closeAbShop();clearInterval(abBreakTimer);if(abBossTimer)clearTimeout(abBossTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';saveAbScore(abBreakScore);}
 function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;updateAbLeaderUI();}
 function breakFirstAbBlock(){
 document.getElementById('ab-break-first-wrap').style.display='none';
@@ -295,7 +338,7 @@ d.style.left=d.dataset.x+'px';d.style.top=d.dataset.y+'px';d.style.transform=`ro
 makeDraggable(d,b,prop);layer.appendChild(d);
 });
 abPlaySound('break');
-showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Each has a secret power: Bouncy / Sticky / Heavy / Light / Floating<br><br><b>HOLD</b> to grab, <b>FLICK</b> to shoot the website!<br><br><span style="color:#ff9a9a">⚠️ Something is lurking... it might appear anytime... and it fires at YOU now!</span>`,`Let's Destroy!`);
+showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Each has a secret power: Bouncy / Sticky / Heavy / Light / Floating<br><br><b>HOLD</b> to grab, <b>FLICK</b> to shoot the website!<br><br>🛒 <b>NEW: SHOP!</b> Break stuff → earn points → buy Sword + Shield!<br><span style="color:#ff9a9a">⚠️ Boss fires at YOU now!</span>`,`Let's Destroy!`);
 if(abBossTimer)clearTimeout(abBossTimer);
 abBossTimer=setTimeout(()=>{spawnAbBossSudden();},12000+Math.random()*10000);
 }
@@ -317,7 +360,6 @@ let prop=AB_PROPS.find(p=>p.id===el.dataset.prop)||AB_PROPS[0];
 let x=parseFloat(el.dataset.x),y=parseFloat(el.dataset.y),vX=vx,vY=vy;
 function step(){
 if(!document.body.contains(el))return;
-// BOUNDARIES - bounce off walls, never escape
 if(prop.id==='float'){vX*=.98;vY*=.98;x+=vX;y+=vY; if(x<0){x=0;vX*=-1;} if(x>window.innerWidth-120){x=window.innerWidth-120;vX*=-1;} if(y<100){y=100;vY*=-1;} if(y>window.innerHeight-120){y=window.innerHeight-120;vY*=-1;} el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+2;abApplyTransform(el);checkHit(el);if(Math.abs(vX)<.2&&Math.abs(vY)<.2)return;requestAnimationFrame(step);return;}
 vY+=prop.grav;x+=vX;y+=vY;vX*=.99;
 let ground=window.innerHeight-120;
