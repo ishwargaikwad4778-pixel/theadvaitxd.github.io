@@ -20,13 +20,32 @@
 .ab-ghost{visibility:hidden!important;opacity:0!important;pointer-events:none;transform:none!important}
 .ab-sticky-note{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:18px;line-height:1.2;z-index:1;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.4);pointer-events:none;animation:abNotePop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes abNotePop{from{transform:scale(.5) rotate(-10deg)}to{transform:scale(1) rotate(-3deg)}}
+/* --- NEW: SUN/MOON CYCLE + COUNTDOWN + SOUND --- */
+#ab-sky{position:fixed;top:84px;right:14px;z-index:9990;width:92px;height:92px;pointer-events:none}
+#ab-sky-circle{position:relative;width:100%;height:100%;border-radius:50%;border:1px dashed rgba(184,242,106,.35);background:rgba(16,19,15,.55);backdrop-filter:blur(4px)}
+#ab-sun,#ab-moon{position:absolute;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:18px;transition:all .5s}
+#ab-sun{background:radial-gradient(circle,#fff59d,#ffca28);box-shadow:0 0 18px #ffca28}
+#ab-moon{background:radial-gradient(circle,#e8eaf6,#9fa8da);box-shadow:0 0 14px #c5cae9}
+#ab-sky-label{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;letter-spacing:.08em;color:#b5b9a8;white-space:nowrap}
+#ab-sound-btn{position:fixed;bottom:20px;right:158px;width:60px;height:60px;background:#191e18;border:2px solid #b8f26a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
+#ab-countdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ab-cd-box{background:#10130f;border:1px solid #354032;border-radius:12px;padding:10px 14px;text-align:center;min-width:76px}
+.ab-cd-box b{display:block;font-size:26px;line-height:1;color:#b8f26a}
+.ab-cd-box span{font-size:11px;letter-spacing:.1em;color:#b5b9a8}
+#ab-leader{margin-top:12px;padding:10px 12px;border:1px dashed #56634a;border-radius:10px;font-size:13px;color:#d9ddcf}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is AdvaitMC?","acceptedAnswer":{"@type":"Answer","text":"AdvaitMC is a Minecraft Bedrock & Java community run by TheAdvaitXD. It is currently paused for Season 2, launching 20 September 2027 at 4:10 PM IST."}}]}</script>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton" aria-expanded="false">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a></div></header>
+
+<!-- SUN / MOON - uses YOUR device timezone automatically -->
+<div id="ab-sky"><div id="ab-sky-circle"><div id="ab-sun">☀️</div><div id="ab-moon">🌙</div></div><div id="ab-sky-label">LOADING...</div></div>
+
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p><div class="actions"><a class="button" href="#info">Explore the server →</a><a class="button secondary" href="#shop">Browse the shop</a></div><p class="hero-note">Java / Bedrock details and server address will be added here.</p></div><div class="world-card"><div class="world-top"><span>ADVAITMC · COMMUNITY WORLD</span><span class="live-pill"><span class="dot"></span> THE WORLD AWAITS</span></div><div class="pixel-scene"><span class="moon"></span><span class="mountain m1"></span><span class="mountain m2"></span><span class="mountain m3"></span><span class="ground"></span><span class="tree one"></span><span class="tree two"></span><span class="block-house"></span><span class="scene-label">Find your people. Build your world.</span></div><div class="world-foot"><span>PLAY YOUR WAY</span><strong>ADVAITMC</strong></div></div></div></section>
+<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
+<!-- SEASON 2 COUNTDOWN -->
+<div style="margin-top:22px;padding:16px;border:1px solid #62734e;border-radius:14px;background:rgba(25,30,24,.7)"><div style="font-size:12px;font-weight:850;letter-spacing:.14em;color:#b8f26a">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#b5b9a8">Countdown is in YOUR timezone. Launch is 20 Sep 2027, 4:10 PM IST.</div></div>
+<div class="actions"><a class="button" href="#info">Explore the server →</a><a class="button" href="#shop">Browse the shop</a></div><p class="hero-note">Java / Bedrock details and server address will be added here.</p></div><div class="world-card"><div class="world-top"><span>ADVAITMC · COMMUNITY WORLD</span><span class="live-pill"><span class="dot"></span> THE WORLD AWAITS</span></div><div class="pixel-scene"><span class="moon"></span><span class="mountain m1"></span><span class="mountain m2"></span><span class="mountain m3"></span><span class="ground"></span><span class="tree one"></span><span class="tree two"></span><span class="block-house"></span><span class="scene-label">Find your people. Build your world.</span></div><div class="world-foot"><span>PLAY YOUR WAY</span><strong>ADVAITMC</strong></div></div></div></section>
 <section class="section" id="shop"><div class="wrap"><div class="section-head"><div><div class="kicker">The shop</div><h2>Gems first. Upgrade in-game.</h2></div><p>Buy gems for your account or as a gift. Scout is the starter rank; higher ranks are upgrades in-game, charged by the difference from your current rank.</p></div><div class="cards"><article class="card"><div class="card-icon">✦</div><h3>299 Gems</h3><p>A small gem pack.</p><span class="price">$2.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>599 Gems</h3><p>Enough for Ranger.</p><span class="price">$5.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>999 Gems</h3><p>For Champion.</p><span class="price">$9.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">✦</div><h3>1,499 Gems</h3><p>For Mythic.</p><span class="price">$14.99</span><span class="button secondary small-button">Not on sale yet</span></article><article class="card"><div class="card-icon">⚔</div><h3>Scout rank</h3><p>Starter rank.</p><span class="price">$2.99</span><span class="button secondary small-button">Not on sale yet</span></article></div><div class="notice"><strong>Rank values:</strong> Scout — 299 gems · Ranger — 599 gems · Champion — 999 gems · Mythic — 1,499 gems.</div></div></section>
 <section class="section" id="team" style="background:#141812"><div class="wrap"><div class="section-head"><div><div class="kicker">The people behind the world</div><h2>Meet the team.</h2></div><p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p></div><div class="team-grid"><article class="staff"><div class="avatar">👑</div><h3>TheAdvaitXD</h3><div class="role">OWNER</div><p>Leads the server.</p></article><article class="staff"><div class="avatar">🛡️</div><h3>Foxy</h3><div class="role">MANAGER</div><p>Manages community.</p></article><article class="staff"><div class="avatar">⚔️</div><h3>Position open</h3><div class="role">SENIOR MODERATOR</div><p>No staff yet.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Liam_larry</h3><div class="role">MODERATOR</div><p>Helps moderate.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Leo</h3><div class="role">MODERATOR</div><p>Helps moderate.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Dragon</h3><div class="role">TRAINEE</div><p>Learning.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Star the Train</h3><div class="role">TRAINEE</div><p>Learning.</p></article><article class="staff"><div class="avatar">✨</div><h3>ChatGPT & Meta AI</h3><div class="role">SITE DEVELOPERS</div><p>Helped build this.</p></article></div></div></section>
 <section class="section" id="elections" style="background:#141812"><div class="wrap"><div class="section-head"><div><div class="kicker">AdvaitMC Constitution</div><h2>Elections. Mayor. Power to the players.</h2></div><p>AdvaitMC is not run on one person's mood. It runs on the Constitution. Every week, YOU elect the Mayor.</p></div><div class="cards"><article class="card"><div class="card-icon">👑</div><h3>Current Mayor</h3><p>No Mayor yet. Season 2 elections start soon.</p><span class="price">Coming Soon</span></article><article class="card"><div class="card-icon">🗳️</div><h3>How Elections Work</h3><p>Monday: Campaign. Friday: Voting. Saturday: New Mayor.</p><span class="price">Weekly</span></article><article class="card"><div class="card-icon">📜</div><h3>Constitution</h3><p>Mayor can ask for updates with proof. Owner veto only for safety.</p><span class="price">Rule #1</span></article><article class="card"><div class="card-icon">📊</div><h3>Mayor Polls</h3><p>No proof = No update. Needs 20+ votes + 60% YES.</p><span class="price">60% to Pass</span></article><article class="card"><div class="card-icon">⚖️</div><h3>Anti-Vote</h3><p>If Mayor does nothing for 3 days, remove him. 60% YES + 15 votes.</p><span class="price">After Day 3</span></article><article class="card"><div class="card-icon">🚫</div><h3>Red Lines</h3><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p><span class="price">Never</span></article></div><div class="notice"><strong>Mayor Admin Rule:</strong> ❌ "Admin mute this guy" ✔️ "Admin please mute this guy + proof".</div></div></section>
@@ -68,17 +87,92 @@
 #ab-break-hint{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;white-space:nowrap;pointer-events:none}
 #ab-break-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10002;display:none;align-items:center;justify-content:center;padding:20px}#ab-break-modal.open{display:flex}#ab-break-card{background:#191e18;border:2px solid #b8f26a;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center;color:#fff}#ab-break-card button{width:100%;padding:11px;margin-top:8px;background:#b8f26a;color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}#ab-break-card .ab-opt{background:#20271e;color:#fff;border:1px solid #354032}
 </style>
+<div id="ab-sound-btn" onclick="toggleAbSound()" title="Toggle Sound">🔊</div>
 <div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div><div id="advaitbot-game-dot" onclick="openAbBreak()">🎮</div>
 <div id="advaitbot-box"><div id="advaitbot-head"><span>🤖 AdvaitBot</span><span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span></div><div id="advaitbot-messages"></div><div id="advaitbot-report-panel"><div style="display:flex;gap:8px;margin-bottom:10px;"><button id="report-good-btn" onclick="setAdvaitBotReportType('good')" style="flex:1;background:#333;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👍 Good</button><button id="report-bad-btn" onclick="setAdvaitBotReportType('bad')" style="flex:1;background:#ef4444;color:#fff;border:none;padding:8px;border-radius:8px;cursor:pointer;">👎 Wrong</button></div><div id="report-good-options" style="display:none;"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Helpful')">Helpful</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Correct info')">Correct info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Funny')">Funny</button></div><div id="report-bad-options"><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Wrong info')">Wrong info</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Outdated')">Outdated</button><button class="ab-report-opt" onclick="selectAdvaitBotReason(this,'Didn\'t understand')">Didn't understand</button></div><input id="advaitbot-report-note" placeholder="Extra note (optional)"><div style="display:flex;gap:8px;margin-top:8px;"><button onclick="sendAdvaitBotFeedback()" style="flex:1;background:#b8f26a;border:none;padding:8px;border-radius:8px;font-weight:800;cursor:pointer;">Send Report</button><button onclick="closeAdvaitBotReport()" style="background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Cancel</button></div></div><div id="advaitbot-input-row"><input id="advaitbot-input" placeholder="Ask me anything..."><button onclick="sendAdvaitBotMsg()">Send</button></div></div>
 <div id="ab-break-overlay">
-<div id="ab-break-top"><span>🧱 <b>DESTROY MODE</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; 💥 Destroyed: <b id="ab-break-destroyed">0</b></span><span style="display:flex;gap:8px"><button onclick="closeAbBreak()">✖ Exit - Keep My Art</button><button class="reset-btn" onclick="resetWebsiteFull()">↺ Reset Website</button></span></div>
-<div id="ab-break-first-wrap"><div id="ab-break-first" onclick="breakFirstAbBlock()">🧱<span style="font-size:13px;font-weight:800;color:#172010;margin-top:6px">ADVAITMC<br>CLICK TO BREAK!</span></div><p style="margin-top:16px">Break it... then HOLD + DRAG blocks<br>FLICK to SHOOT the website!</p><p style="font-size:12px;opacity:.8">Hold = Grab • Flick = Throw • Double-tap = Flip • Buttons = Rotate / Bounce</p></div>
+<div id="ab-break-top"><span>🧱 <b>DESTROY MODE</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; 💥 Destroyed: <b id="ab-break-destroyed">0</b> &nbsp; 🏆 Best: <b id="ab-break-best">0</b></span><span style="display:flex;gap:8px"><button onclick="closeAbBreak()">✖ Exit - Keep My Art</button><button class="reset-btn" onclick="resetWebsiteFull()">↺ Reset Website</button></span></div>
+<div id="ab-break-first-wrap"><div id="ab-break-first" onclick="breakFirstAbBlock()">🧱<span style="font-size:13px;font-weight:800;color:#172010;margin-top:6px">ADVAITMC<br>CLICK TO BREAK!</span></div><p style="margin-top:16px">Break it... then HOLD + DRAG blocks<br>FLICK to SHOOT the website!</p><p style="font-size:12px;opacity:.8">Hold = Grab • Flick = Throw • Double-tap = Flip • Buttons = Rotate / Bounce</p><div id="ab-leader">🏆 <b>LEADERBOARD (This Device)</b><br><span id="ab-leader-text">No scores yet - be the first!</span></div></div>
 <div id="ab-break-layer"></div>
 <div id="ab-break-hint">Hold a block, drag, FLICK it at the title!</div>
 <div id="ab-break-controls"><button onclick="abRotateSelected()">⟳ Rotate</button><button onclick="abFlipSelected()">⇋ Flip</button><button onclick="abBounceSelected()">🏀 Bounce</button><button onclick="abRevealSelected()">👁️ Reveal</button></div>
 </div>
 <div id="ab-break-modal"><div id="ab-break-card"></div></div>
 <script src="ai.js"></script>
+<script>
+// ============ SOUND FOR EVERYTHING - No files, pure WebAudio ============
+let abSoundOn = localStorage.getItem('ab_sound') !== 'off';
+let abAudioCtx = null;
+function abPlaySound(type){
+  if(!abSoundOn) return;
+  try{
+    if(!abAudioCtx) abAudioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(abAudioCtx.state==='suspended') abAudioCtx.resume();
+    let o = abAudioCtx.createOscillator(), g = abAudioCtx.createGain();
+    o.connect(g); g.connect(abAudioCtx.destination);
+    let now = abAudioCtx.currentTime;
+    if(type==='click'){ o.type='square'; o.frequency.setValueAtTime(600,now); o.frequency.exponentialRampToValueAtTime(300,now+0.08); g.gain.setValueAtTime(0.08,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.08); o.start(now); o.stop(now+0.09); }
+    if(type==='break'){ o.type='sawtooth'; o.frequency.setValueAtTime(200,now); o.frequency.exponentialRampToValueAtTime(40,now+0.25); g.gain.setValueAtTime(0.18,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.25); o.start(now); o.stop(now+0.26); let n=abAudioCtx.createBufferSource(); }
+    if(type==='throw'){ o.type='sine'; o.frequency.setValueAtTime(300,now); o.frequency.exponentialRampToValueAtTime(900,now+0.15); g.gain.setValueAtTime(0.07,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.15); o.start(now); o.stop(now+0.16); }
+    if(type==='hit'){ o.type='triangle'; o.frequency.setValueAtTime(150,now); o.frequency.exponentialRampToValueAtTime(60,now+0.12); g.gain.setValueAtTime(0.15,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.12); o.start(now); o.stop(now+0.13); }
+    if(type==='sticky'){ o.type='sine'; o.frequency.setValueAtTime(800,now); o.frequency.setValueAtTime(1200,now+0.08); g.gain.setValueAtTime(0.08,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.15); o.start(now); o.stop(now+0.16); }
+    if(type==='win'){ [523,659,784,1046].forEach((f,i)=>{ let o2=abAudioCtx.createOscillator(), g2=abAudioCtx.createGain(); o2.connect(g2); g2.connect(abAudioCtx.destination); o2.type='sine'; o2.frequency.value=f; let t=abAudioCtx.currentTime+i*0.12; g2.gain.setValueAtTime(0.1,t); g2.gain.exponentialRampToValueAtTime(0.001,t+0.3); o2.start(t); o2.stop(t+0.3); }); }
+    if(type==='bot'){ o.type='sine'; o.frequency.setValueAtTime(500,now); o.frequency.exponentialRampToValueAtTime(700,now+0.07); g.gain.setValueAtTime(0.05,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.08); o.start(now); o.stop(now+0.09); }
+  }catch(e){}
+}
+function toggleAbSound(){ abSoundOn=!abSoundOn; localStorage.setItem('ab_sound', abSoundOn?'on':'off'); document.getElementById('ab-sound-btn').textContent = abSoundOn?'🔊':'🔇'; if(abSoundOn) abPlaySound('click'); }
+document.getElementById('ab-sound-btn').textContent = abSoundOn?'🔊':'🔇';
+document.addEventListener('click', e=>{ if(e.target.closest('a,button,.card,.staff')) abPlaySound('click'); }, true);
+
+// ============ SUN / MOON - YOUR TIMEZONE, AUTO ============
+function updateAbSky(){
+  let now = new Date(); // uses visitor's device timezone - Africa / Australia / Asia / Europe all correct
+  let h = now.getHours() + now.getMinutes()/60;
+  let isDay = h >= 6 && h < 18;
+  let sun = document.getElementById('ab-sun'), moon = document.getElementById('ab-moon'), label = document.getElementById('ab-sky-label');
+  // Angle: 6am = left horizon, 12pm = top, 6pm = right horizon
+  let dayProgress = (h - 6) / 12; // 0 to 1 in day
+  let nightProgress = h < 6 ? (h+24-18)/12 : (h-18)/12;
+  let cx=46, cy=46, r=32;
+  if(isDay){
+    let a = Math.PI * (1 - dayProgress); // left to right over top
+    sun.style.left = (cx + r*Math.cos(a) - 15)+'px'; sun.style.top = (cy - r*Math.sin(a) - 15)+'px'; sun.style.opacity='1'; sun.style.transform='scale(1)';
+    moon.style.opacity='0.15'; moon.style.left='8px'; moon.style.top='58px'; moon.style.transform='scale(0.7)';
+    label.textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) + ' • DAY ☀️';
+  } else {
+    let a = Math.PI * (1 - nightProgress);
+    moon.style.left = (cx + r*Math.cos(a) - 15)+'px'; moon.style.top = (cy - r*Math.sin(a) - 15)+'px'; moon.style.opacity='1'; moon.style.transform='scale(1)';
+    sun.style.opacity='0.15'; sun.style.left='58px'; sun.style.top='58px'; sun.style.transform='scale(0.7)';
+    label.textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) + ' • NIGHT 🌙';
+  }
+}
+updateAbSky(); setInterval(updateAbSky, 30000);
+
+// ============ SEASON 2 COUNTDOWN ============
+const AB_LAUNCH = new Date('2027-09-20T16:10:00+05:30'); // 4:10 PM IST, converts to visitor timezone automatically
+function updateCountdown(){
+  let diff = AB_LAUNCH - new Date();
+  if(diff<=0){ document.getElementById('ab-countdown-note').textContent='🚀 SEASON 2 IS LIVE!'; return; }
+  let d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+  document.getElementById('cd-d').textContent=d; document.getElementById('cd-h').textContent=String(h).padStart(2,'0'); document.getElementById('cd-m').textContent=String(m).padStart(2,'0'); document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown, 1000);
+
+// ============ LEADERBOARD - local only, safe ============
+function getAbLeader(){ try{ return JSON.parse(localStorage.getItem('ab_leader')||'[]'); }catch(e){ return []; } }
+function saveAbScore(score){
+  if(score<=0) return;
+  let arr=getAbLeader(); arr.push({score:score, date:new Date().toLocaleDateString('en-IN')}); arr.sort((a,b)=>b.score-a.score); arr=arr.slice(0,3); localStorage.setItem('ab_leader', JSON.stringify(arr)); updateAbLeaderUI();
+}
+function updateAbLeaderUI(){
+  let arr=getAbLeader();
+  let best = arr.length?arr[0].score:0;
+  let bestEl=document.getElementById('ab-break-best'); if(bestEl) bestEl.textContent=best;
+  let txt=document.getElementById('ab-leader-text');
+  if(txt) txt.innerHTML = arr.length ? arr.map((x,i)=>`${i+1}. ${x.score} pts - ${x.date}`).join('<br>') : 'No scores yet - be the first!';
+}
+updateAbLeaderUI();
+</script>
 <script>
 let abBreakScore=0,abBreakBroken=0,abBreakHearts=5,abBreakTotal=0,abBreakTimer=null,abSelected=null,abDestroyed=0;
 const AB_BREAK_BLOCKS=[
@@ -103,12 +197,12 @@ const AB_NOTES=[
 {txt:"WHY?!",bg:"#ffab91",color:"#172010"},
 {txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}
 ];
-function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakScore=0;abBreakBroken=0;abBreakHearts=5;abDestroyed=0;updateAbBreakTop();markDestructibles();}
+function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakScore=0;abBreakBroken=0;abBreakHearts=5;abDestroyed=0;updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbLeaderUI();}
 function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice').forEach(el=>{el.classList.add('ab-destruct');});}
-function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;updateAbBreakTop();}
+function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;updateAbBreakTop();abPlaySound('click');}
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
-function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';}
-function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;}
+function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';saveAbScore(abBreakScore);}
+function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;updateAbLeaderUI();}
 function breakFirstAbBlock(){
 document.getElementById('ab-break-first-wrap').style.display='none';
 let layer=document.getElementById('ab-break-layer');layer.innerHTML='';
@@ -123,20 +217,21 @@ d.innerHTML=`<span class="ab-emoji">🧱</span><div class="ab-label">???</div><d
 d.style.left=d.dataset.x+'px';d.style.top=d.dataset.y+'px';d.style.transform=`rotate(${d.dataset.rot}deg)`;
 makeDraggable(d,b,prop);layer.appendChild(d);
 });
+abPlaySound('break');
 showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Each has a secret power: Bouncy / Sticky / Heavy / Light / Floating<br><br><b>HOLD</b> to grab, <b>FLICK</b> to shoot the website!`,`Let's Destroy!`);
 }
 function abApplyTransform(el){let r=parseFloat(el.dataset.rot||0),f=parseFloat(el.dataset.flip||1);el.style.transform=`rotate(${r}deg) scaleX(${f})`;}
-function abSelect(el){document.querySelectorAll('.ab-block').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');abSelected=el;document.getElementById('ab-break-controls').style.display='flex';let p=el.querySelector('.ab-prop');if(p)p.style.display='block';}
-function abRotateSelected(){if(!abSelected)return;abSelected.dataset.rot=parseFloat(abSelected.dataset.rot||0)+45;abApplyTransform(abSelected);}
-function abFlipSelected(){if(!abSelected)return;abSelected.dataset.flip=parseFloat(abSelected.dataset.flip||1)*-1;abApplyTransform(abSelected);}
-function abBounceSelected(){if(!abSelected)return;throwBlock(abSelected,(Math.random()*10-5),-14,true);}
-function abRevealSelected(){if(!abSelected)return;abSelected.querySelector('.ab-label').textContent=abSelected.dataset.info;abSelected.querySelector('.ab-sub').textContent='Tap to break!';}
+function abSelect(el){document.querySelectorAll('.ab-block').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');abSelected=el;document.getElementById('ab-break-controls').style.display='flex';let p=el.querySelector('.ab-prop');if(p)p.style.display='block';abPlaySound('click');}
+function abRotateSelected(){if(!abSelected)return;abSelected.dataset.rot=parseFloat(abSelected.dataset.rot||0)+45;abApplyTransform(abSelected);abPlaySound('click');}
+function abFlipSelected(){if(!abSelected)return;abSelected.dataset.flip=parseFloat(abSelected.dataset.flip||1)*-1;abApplyTransform(abSelected);abPlaySound('click');}
+function abBounceSelected(){if(!abSelected)return;throwBlock(abSelected,(Math.random()*10-5),-14,true);abPlaySound('throw');}
+function abRevealSelected(){if(!abSelected)return;abSelected.querySelector('.ab-label').textContent=abSelected.dataset.info;abSelected.querySelector('.ab-sub').textContent='Tap to break!';abPlaySound('bot');}
 function makeDraggable(el,b,prop){
 let dragging=false,startX=0,startY=0,lastX=0,lastY=0,vx=0,vy=0,lastT=0,holdTimer=null,longPress=false;
 el.addEventListener('pointerdown',e=>{abSelect(el);dragging=true;longPress=false;startX=e.clientX-parseFloat(el.dataset.x);startY=e.clientY-parseFloat(el.dataset.y);lastX=e.clientX;lastY=e.clientY;lastT=Date.now();el.setPointerCapture(e.pointerId);holdTimer=setTimeout(()=>{longPress=true;el.style.scale='1.1';},250);});
 el.addEventListener('pointermove',e=>{if(!dragging)return;let now=Date.now(),dt=Math.max(1,now-lastT);vx=(e.clientX-lastX)/dt*16;vy=(e.clientY-lastY)/dt*16;lastX=e.clientX;lastY=e.clientY;lastT=now;let nx=e.clientX-startX,ny=e.clientY-startY;el.dataset.x=nx;el.dataset.y=ny;el.style.left=nx+'px';el.style.top=ny+'px';});
-el.addEventListener('pointerup',e=>{clearTimeout(holdTimer);el.style.scale='1';if(!dragging)return;dragging=false;if(Math.abs(vx)>4||Math.abs(vy)>4){throwBlock(el,vx,vy);}else if(!longPress){if(el.classList.contains('broken'))return;el.classList.add('broken');abBreakBroken++;abBreakScore+=parseInt(el.dataset.pts||10);updateAbBreakTop();if(b.game){playAbBreakGame(b.game,b);}else{showAbBreakModal(`${b.e} ${b.t}`,`${b.info}<br><b>Power:</b> ${prop.label} - ${prop.desc}<br><b>+${b.pts} Score</b>`,`Nice!`);}if(abBreakBroken>=abBreakTotal)setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`,`All ${abBreakTotal} broken! Score: ${abBreakScore}`,`Play Again`),600);}});
-el.addEventListener('dblclick',e=>{e.preventDefault();el.dataset.flip=parseFloat(el.dataset.flip||1)*-1;abApplyTransform(el);});
+el.addEventListener('pointerup',e=>{clearTimeout(holdTimer);el.style.scale='1';if(!dragging)return;dragging=false;if(Math.abs(vx)>4||Math.abs(vy)>4){throwBlock(el,vx,vy);abPlaySound('throw');}else if(!longPress){if(el.classList.contains('broken'))return;el.classList.add('broken');abBreakBroken++;abBreakScore+=parseInt(el.dataset.pts||10);updateAbBreakTop();abPlaySound('break');if(b.game){playAbBreakGame(b.game,b);}else{showAbBreakModal(`${b.e} ${b.t}`,`${b.info}<br><b>Power:</b> ${prop.label} - ${prop.desc}<br><b>+${b.pts} Score</b>`,`Nice!`);}if(abBreakBroken>=abBreakTotal){abPlaySound('win');saveAbScore(abBreakScore);setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`,`All ${abBreakTotal} broken! Score: ${abBreakScore}`,`Play Again`),600);}}});
+el.addEventListener('dblclick',e=>{e.preventDefault();el.dataset.flip=parseFloat(el.dataset.flip||1)*-1;abApplyTransform(el);abPlaySound('click');});
 }
 function throwBlock(el,vx,vy,forceBounce){
 let prop=AB_PROPS.find(p=>p.id===el.dataset.prop)||AB_PROPS[0];
@@ -161,7 +256,7 @@ s.style.background=n.bg; s.style.color=n.color;
 s.style.left=(r.left+window.scrollX+10)+'px'; s.style.top=(r.top+window.scrollY+10)+'px';
 s.style.width=Math.max(120,r.width-20)+'px'; s.style.height=Math.max(60,Math.min(120,r.height-20))+'px';
 s.style.transform=`rotate(${(Math.random()*10-5).toFixed(1)}deg)`;
-document.body.appendChild(s);
+document.body.appendChild(s); abPlaySound('sticky');
 el.dataset.noteId='1';
 }
 function checkHit(block){
@@ -171,18 +266,18 @@ let r=el.getBoundingClientRect();
 let overlap=!(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom);
 if(!overlap)return;
 let hits=parseInt(el.dataset.hits||0)+1;el.dataset.hits=hits;
-if(hits===1){el.classList.add('ab-hanging');abDestroyed++;updateAbBreakTop();}
-else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');setTimeout(()=>{el.classList.add('ab-ghost');spawnStickyNoteFor(el);},600);}
+if(hits===1){el.classList.add('ab-hanging');abDestroyed++;updateAbBreakTop();abPlaySound('hit');}
+else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');abPlaySound('hit');setTimeout(()=>{el.classList.add('ab-ghost');spawnStickyNoteFor(el);},600);}
 });
 }
-function showAbBreakModal(t,body,btn){let m=document.getElementById('ab-break-modal');let c=document.getElementById('ab-break-card');c.innerHTML=`<h2 style="margin:0 0 8px">${t}</h2><p style="color:#b5b9a8">${body}</p><button onclick="closeAbBreakModal()">${btn||'Continue'}</button>`;m.classList.add('open');}
+function showAbBreakModal(t,body,btn){let m=document.getElementById('ab-break-modal');let c=document.getElementById('ab-break-card');c.innerHTML=`<h2 style="margin:0 0 8px">${t}</h2><p style="color:#b5b9a8">${body}</p><button onclick="closeAbBreakModal()">${btn||'Continue'}</button>`;m.classList.add('open');abPlaySound('bot');}
 function closeAbBreakModal(){document.getElementById('ab-break-modal').classList.remove('open');}
 function playAbBreakGame(type,b){
 let card=document.getElementById('ab-break-card');let modal=document.getElementById('ab-break-modal');
-if(type==='heart'){let hearts=0,time=10;card.innerHTML=`<h2>❤️ Heart Steal - 10s</h2><h2 id="ab-mini-score">Hearts: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">❤️</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');let board=document.getElementById('ab-mini-board');board.onclick=()=>{if(board.textContent==='❤️')hearts++;else hearts=Math.max(0,hearts-1);document.getElementById('ab-mini-score').textContent=`Hearts: ${hearts} | ${time}s`;board.textContent=Math.random()<0.7?'❤️':'💀';};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Hearts: ${hearts} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=hearts*5;updateAbBreakTop();card.innerHTML=`<h2>Done! ❤️</h2><p>You stole <b>${hearts} hearts</b>! +${hearts*5}</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}
-if(type==='diamond'){let d=0,time=10;card.innerHTML=`<h2>💎 Diamond Clicker - 10s</h2><h2 id="ab-mini-score">Diamonds: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:64px;cursor:pointer">💎</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');document.getElementById('ab-mini-board').onclick=()=>{d++;document.getElementById('ab-mini-score').textContent=`Diamonds: ${d} | ${time}s`;};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Diamonds: ${d} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=d*2;updateAbBreakTop();card.innerHTML=`<h2>Done! 💎</h2><p>You mined <b>${d}</b>! +${d*2}</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}
-if(type==='creeper'){let score=0,lives=3,dead=false;card.innerHTML=`<h2>💥 Creeper Dodge</h2><h2 id="ab-mini-score">Score: 0 | Lives: ❤️❤️❤️</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">💥</div>`;modal.classList.add('open');function spawn(){if(dead)return;let board=document.getElementById('ab-mini-board');if(!board)return;board.textContent='💥';let clicked=false;board.onclick=()=>{if(dead)return;clicked=true;score++;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`;board.textContent='✅';};setTimeout(()=>{if(dead)return;if(!clicked){lives--;if(lives<=0){dead=true;abBreakScore+=score*5;updateAbBreakTop();card.innerHTML=`<h2>BOOM! 💥</h2><p>Score: ${score} | +${score*5}</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`;}spawn();},1100);}spawn();}
-if(type==='quiz'){let qs=[{q:"Called the 'Immortal Demon'?",a:["FlameFrags","ClownPierce","Dream"],c:0},{q:"Minecraft's deadliest assassin?",a:["Branzy","ClownPierce","Parrot"],c:1},{q:"King of the Mace?",a:["Dream","Technoblade","Wemmbu"],c:2}];let qi=0,qsScore=0;function showQ(){if(qi>=qs.length){abBreakScore+=qsScore*10;updateAbBreakTop();card.innerHTML=`<h2>Quiz Done! 🎯</h2><p>You got <b>${qsScore}/${qs.length}</b>! +${qsScore*10}</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let cur=qs[qi];card.innerHTML=`<h2>🎯 Q${qi+1}/3</h2><p>${cur.q}</p>`+cur.a.map((o,i)=>`<button class="ab-opt" onclick="abBreakQuiz(${i})">${o}</button>`).join('');window.abBreakQuiz=(i)=>{if(i===cur.c)qsScore++;qi++;showQ();};}modal.classList.add('open');showQ();}
+if(type==='heart'){let hearts=0,time=10;card.innerHTML=`<h2>❤️ Heart Steal - 10s</h2><h2 id="ab-mini-score">Hearts: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">❤️</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');let board=document.getElementById('ab-mini-board');board.onclick=()=>{abPlaySound('click');if(board.textContent==='❤️')hearts++;else hearts=Math.max(0,hearts-1);document.getElementById('ab-mini-score').textContent=`Hearts: ${hearts} | ${time}s`;board.textContent=Math.random()<0.7?'❤️':'💀';};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Hearts: ${hearts} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=hearts*5;updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Done! ❤️</h2><p>You stole <b>${hearts} hearts</b>! +${hearts*5}</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}
+if(type==='diamond'){let d=0,time=10;card.innerHTML=`<h2>💎 Diamond Clicker - 10s</h2><h2 id="ab-mini-score">Diamonds: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:64px;cursor:pointer">💎</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');document.getElementById('ab-mini-board').onclick=()=>{abPlaySound('click');d++;document.getElementById('ab-mini-score').textContent=`Diamonds: ${d} | ${time}s`;};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Diamonds: ${d} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=d*2;updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Done! 💎</h2><p>You mined <b>${d}</b>! +${d*2}</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}
+if(type==='creeper'){let score=0,lives=3,dead=false;card.innerHTML=`<h2>💥 Creeper Dodge</h2><h2 id="ab-mini-score">Score: 0 | Lives: ❤️❤️❤️</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">💥</div>`;modal.classList.add('open');function spawn(){if(dead)return;let board=document.getElementById('ab-mini-board');if(!board)return;board.textContent='💥';let clicked=false;board.onclick=()=>{if(dead)return;abPlaySound('click');clicked=true;score++;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`;board.textContent='✅';};setTimeout(()=>{if(dead)return;if(!clicked){lives--;abPlaySound('hit');if(lives<=0){dead=true;abBreakScore+=score*5;updateAbBreakTop();abPlaySound('break');card.innerHTML=`<h2>BOOM! 💥</h2><p>Score: ${score} | +${score*5}</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤️'.repeat(lives)}`;}spawn();},1100);}spawn();}
+if(type==='quiz'){let qs=[{q:"Called the 'Immortal Demon'?",a:["FlameFrags","ClownPierce","Dream"],c:0},{q:"Minecraft's deadliest assassin?",a:["Branzy","ClownPierce","Parrot"],c:1},{q:"King of the Mace?",a:["Dream","Technoblade","Wemmbu"],c:2}];let qi=0,qsScore=0;function showQ(){if(qi>=qs.length){abBreakScore+=qsScore*10;updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Quiz Done! 🎯</h2><p>You got <b>${qsScore}/${qs.length}</b>! +${qsScore*10}</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let cur=qs[qi];card.innerHTML=`<h2>🎯 Q${qi+1}/3</h2><p>${cur.q}</p>`+cur.a.map((o,i)=>`<button class="ab-opt" onclick="abBreakQuiz(${i})">${o}</button>`).join('');window.abBreakQuiz=(i)=>{abPlaySound('click');if(i===cur.c)qsScore++;qi++;showQ();};}modal.classList.add('open');showQ();}
 }
 </script>
 </body>
