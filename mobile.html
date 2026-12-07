@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10130f">
+<title>AdvaitMC — Shop</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:#b8f26a}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden;padding-bottom:76px}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:rgba(16,19,15,.95);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:20px;letter-spacing:.5px;text-decoration:none}
+.brand b{color:var(--green)}
+.topnav{display:flex;gap:8px}
+.topnav a{font-size:13px;font-weight:800;text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+.wrap{padding:0 14px}
+.hero{padding:22px 0 8px}
+.eyebrow{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px}
+h1{font-size:38px;line-height:1.05;margin:10px 0 8px}
+h1 em{color:var(--green);font-style:normal}
+.lead{color:var(--muted);font-size:15px;line-height:1.5;margin:0}
+.cd{margin-top:16px;background:var(--panel);border:1px solid #62734e;border-radius:14px;padding:14px}
+.cd small{font-size:11px;font-weight:800;color:var(--green)}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cd-box{background:#10130f;border:1px solid var(--line);border-radius:12px;padding:12px 4px;text-align:center}
+.cd-box b{display:block;font-size:26px;line-height:1}
+.cd-box span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.cd-note{font-size:12px;color:var(--muted);margin-top:8px}
+h2{font-size:26px;margin:0}
+.kicker{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px}
+.sec{padding:26px 0 4px}
+.sec p{color:var(--muted);font-size:14px;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card.hot{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.card .icon{font-size:28px}
+.card h3{font-size:22px;margin:10px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.price{font-size:26px;font-weight:900}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:14px;border-radius:12px;border:none;cursor:pointer}
+.btn-green{background:var(--green);color:#172010}
+.btn-ghost{background:#20271e;color:#fff;border:1px solid var(--line)}
+.btn-discord{background:#5865F2;color:#fff}
+.mini{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.notice{background:#20271e;border:1px solid #62734e;border-radius:14px;padding:14px;font-size:14px;line-height:1.5;margin-top:14px}
+.notice b{color:var(--green)}
+.ranks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rank{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rank b{display:block;font-size:16px}
+.rank span{font-size:13px;color:var(--muted)}
+.split{display:grid;gap:14px;margin-top:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{margin:0 0 6px;font-size:19px}
+.box p{margin:0;color:var(--muted);font-size:14px}
+.addr{margin-top:14px;background:#10130f;border:1px solid var(--line);border-radius:12px;padding:12px}
+.addr span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.addr strong{display:block;font-size:17px;margin-top:2px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.member{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.member .av{font-size:26px}
+.member b{display:block;margin-top:6px;font-size:15px}
+.member span{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.5px}
+.member p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.item b{display:block;font-size:16px}
+.item p{margin:4px 0 0;font-size:13px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+details summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);font-size:14px}
+footer{padding:26px 14px 10px;color:var(--muted);font-size:12px;text-align:center}
+footer a{color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(16,19,15,.97);border-top:1px solid var(--line)}
+.sticky a{flex:1}
+.bot-fab{position:fixed;right:14px;bottom:88px;z-index:61;width:56px;height:56px;border-radius:50%;border:2px solid var(--green);background:#191e18;font-size:26px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#bot-box{display:none;position:fixed;left:12px;right:12px;bottom:150px;z-index:62;background:#191e18;border:2px solid var(--green);border-radius:18px;padding:14px}
+#bot-box.open{display:block}
+#bot-msgs{max-height:220px;overflow-y:auto;display:grid;gap:8px;margin:10px 0}
+.msg{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4}
+.msg.u{background:#20271e;margin-left:30px}
+.msg.b{background:#10130f;border:1px solid var(--line)}
+.bot-row{display:flex;gap:8px}
+.bot-row input{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-size:15px}
+.bot-row button{padding:12px 14px;border:none;border-radius:10px;background:var(--green);font-weight:800}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top">ADVAIT<b>MC</b></a>
+  <nav class="topnav"><a href="#shop">🛒 Shop</a><a href="#join">▶ Join</a></nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="eyebrow">● YOUR NEXT ADVENTURE STARTS HERE</div>
+    <h1>Make your mark on <em>AdvaitMC.</em></h1>
+    <p class="lead">A place to build, explore, and play together. Grab gems, get your rank, jump into the world.</p>
+    <div class="cd">
+      <small>🚀 SEASON 2 — 20/09/2027 • 4:10 PM IST</small>
+      <div class="cd-grid">
+        <div class="cd-box"><b id="cd-d">--</b><span>DAYS</span></div>
+        <div class="cd-box"><b id="cd-h">--</b><span>HOURS</span></div>
+        <div class="cd-box"><b id="cd-m">--</b><span>MINS</span></div>
+        <div class="cd-box"><b id="cd-s">--</b><span>SECS</span></div>
+      </div>
+      <div class="cd-note">Countdown is in YOUR timezone.</div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="shop">
+    <div class="kicker">THE SHOP</div>
+    <h2>Gems first. Upgrade in-game.</h2>
+    <p>Buy gems for your account or as a gift. Scout is the starter rank; higher ranks are upgrades in-game.</p>
+    <div class="cards">
+      <article class="card hot"><div class="icon">✦</div><h3>299 Gems</h3><p>A small gem pack.</p><div class="row"><span class="price">$2.99</span></div><p class="mini">Not on sale yet</p></article>
+      <article class="card"><div class="icon">✦</div><h3>599 Gems</h3><p>Enough for Ranger.</p><div class="row"><span class="price">$5.99</span></div><p class="mini">Not on sale yet</p></article>
+      <article class="card"><div class="icon">✦</div><h3>999 Gems</h3><p>For Champion.</p><div class="row"><span class="price">$9.99</span></div><p class="mini">Not on sale yet</p></article>
+      <article class="card"><div class="icon">✦</div><h3>1,499 Gems</h3><p>For Mythic.</p><div class="row"><span class="price">$14.99</span></div><p class="mini">Not on sale yet</p></article>
+    </div>
+    <div class="notice"><b>Rank values:</b><br>Scout — 299 gems · Ranger — 599 gems · Champion — 999 gems · Mythic — 1,499 gems.</div>
+    <div class="ranks">
+      <div class="rank"><b>⚔ Scout</b><span>Starter rank · 299 gems</span></div>
+      <div class="rank"><b>🏹 Ranger</b><span>599 gems</span></div>
+      <div class="rank"><b>👑 Champion</b><span>999 gems</span></div>
+      <div class="rank"><b>💎 Mythic</b><span>1,499 gems</span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="join">
+    <div class="kicker">EVERYTHING YOU NEED</div>
+    <h2>Get ready to join.</h2>
+    <div class="split">
+      <article class="box"><h3>Server details</h3><p>Coming soon.</p>
+        <div class="addr"><span>SERVER ADDRESS</span><strong>Coming soon</strong></div>
+      </article>
+      <article class="box"><h3>Join the community</h3><p>Get announcements in Discord.</p>
+        <div style="display:grid;gap:10px;margin-top:14px"><a class="btn btn-discord" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Join Discord ↗</a><a class="btn btn-ghost" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank" rel="noopener">YouTube: @AdvaitMC ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="team">
+    <div class="kicker">THE PEOPLE BEHIND THE WORLD</div>
+    <h2>Meet the team.</h2>
+    <p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p>
+    <div class="team">
+      <div class="member"><div class="av">👑</div><b>TheAdvaitXD</b><span>OWNER</span><p>Leads the server.</p></div>
+      <div class="member"><div class="av">🛡</div><b>Foxy</b><span>MANAGER</span><p>Manages community.</p></div>
+      <div class="member"><div class="av">⚔</div><b>Position open</b><span>SENIOR MODERATOR</span><p>No staff yet.</p></div>
+      <div class="member"><div class="av">🔰</div><b>Liam_larry</b><span>MODERATOR</span><p>Helps moderate.</p></div>
+      <div class="member"><div class="av">🔰</div><b>Leo</b><span>MODERATOR</span><p>Helps moderate.</p></div>
+      <div class="member"><div class="av">🌱</div><b>Dragon</b><span>TRAINEE</span><p>Learning.</p></div>
+      <div class="member"><div class="av">🌱</div><b>Star the Train</b><span>TRAINEE</span><p>Learning.</p></div>
+      <div class="member"><div class="av">✨</div><b>ChatGPT &amp; Meta AI</b><span>SITE DEVELOPERS</span><p>Helped build this.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="elections">
+    <div class="kicker">ADVAITMC CONSTITUTION</div>
+    <h2>Elections. Mayor. Power to the players.</h2>
+    <p>Every week, YOU elect the Mayor.</p>
+    <div class="list">
+      <div class="item"><b>👑 Current Mayor</b><p>No Mayor yet. Season 2 elections start soon.</p></div>
+      <div class="item"><b>🗳 How Elections Work</b><p>Monday: Campaign. Friday: Voting. Saturday: New Mayor.</p></div>
+      <div class="item"><b>📜 Constitution</b><p>Mayor can ask for updates with proof. Owner veto only for safety.</p></div>
+      <div class="item"><b>📊 Mayor Polls</b><p>No proof = No update. Needs 20+ votes + 60% YES.</p></div>
+      <div class="item"><b>⚖ Anti-Vote</b><p>If Mayor does nothing for 3 days, remove him. 60% YES + 15 votes.</p></div>
+      <div class="item"><b>🚫 Red Lines</b><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="terms">
+    <div class="kicker">THE RULES</div>
+    <h2>Terms of Service.</h2>
+    <details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details>
+  </section>
+
+  <footer>
+    © <span id="year">2026</span> AdvaitMC. Made for the community.<br><br>
+    <a href="index.html?desktop=1" onclick="try{localStorage.setItem('ab_desktop','1')}catch(e){}">View desktop site ↗</a> · Full game + editing lives on desktop.
+  </footer>
+</main>
+
+<nav class="sticky"><a class="btn btn-green" href="#shop">🛒 Shop</a><a class="btn btn-discord" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">▶ Join Server</a></nav>
+
+<button class="bot-fab" onclick="document.getElementById('bot-box').classList.toggle('open')" aria-label="AdvaitBot">🤖</button>
+<div id="bot-box">
+  <b>AdvaitBot 🤖</b> <span style="color:var(--muted);font-size:12px">Ask about gems, ranks, joining</span>
+  <div id="bot-msgs"><div class="msg b">Hey! Ask me about gems, ranks, or how to join AdvaitMC 👇</div></div>
+  <div class="bot-row"><input id="bot-input" placeholder="Ask AdvaitBot…" autocomplete="off"><button onclick="sendMbot()">Send</button></div>
+</div>
+
+<script src="ai.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+var target = new Date('2027-09-20T10:40:00Z').getTime();
+function tick(){
+  var diff = Math.max(0, target - Date.now());
+  var d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+function sendMbot(){
+  var inp = document.getElementById('bot-input'); var v = inp.value.trim(); if(!v) return;
+  var box = document.getElementById('bot-msgs');
+  var u = document.createElement('div'); u.className='msg u'; u.textContent = v; box.appendChild(u);
+  inp.value=''; box.scrollTop = box.scrollHeight;
+  if(typeof window.advaitBotReply === 'function'){ try{ window.advaitBotReply(v); }catch(e){} }
+  else { var b=document.createElement('div'); b.className='msg b'; b.textContent='Bot lives in ai.js — it answers on the desktop site too 🤖'; box.appendChild(b); }
+}
+document.getElementById('bot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendMbot(); });
+</script>
+
+<script>
+(function(){
+  function abShouldBeDesktop(){ try{ if(/mobile=1/.test(location.search)) return false; return window.innerWidth>760; }catch(e){ return window.innerWidth>760; } }
+  function abGoDesktop(){ if(abShouldBeDesktop()) location.replace('index.html'); }
+  abGoDesktop();
+  var abT=null;
+  function abOnResize(){ clearTimeout(abT); abT=setTimeout(abGoDesktop, 300); }
+  window.addEventListener('resize', abOnResize);
+  window.addEventListener('orientationchange', abOnResize);
+})();
+</script>
+</body>
+</html>
