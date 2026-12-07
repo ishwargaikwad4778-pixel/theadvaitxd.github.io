@@ -4,7 +4,7 @@
 
 const VERSIONS = {
   advaitbot: "V3",
-  website: "V2",
+  website: "V3",
   login: "V1",
   tebex: "V0", // V0 = not ready yet
 };
