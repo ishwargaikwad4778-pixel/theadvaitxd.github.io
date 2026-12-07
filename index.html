@@ -59,6 +59,7 @@ body.ab-peaceful{padding-top:28px}
 #ab-countdown-wrap .ab-cd-box{pointer-events:none}
 #ab-edit-btn{background:#f1cb75 !important;color:#000 !important;border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
 body.ab-peaceful #ab-edit-btn{background:#4ade80 !important}
+.ab-placeholder{visibility:hidden !important;pointer-events:none !important;background:transparent !important;border:0 !important;box-shadow:none !important;outline:none !important;flex:0 0 auto;min-width:0}
 </style>
 </head>
 <body><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="ab-peaceful-banner">✏️ PEACEFUL EDIT MODE — No creepers, no dragon. Drag cards, click to Flip / Turn / Trash. Click Done Editing to stop.</div><div id="ab-selected-toolbar"><button onclick="abFlipPeace()" style="background:#60a5fa;color:#fff">↔ Flip</button><button id="ab-turn-btn" style="background:#f1cb75;color:#000">↻ Hold to Turn</button><button onclick="abTrashPeace()" style="background:#ef4444;color:#fff">🗑 Trash</button><button onclick="abDeselect()" style="background:#333;color:#fff">✖</button></div>
@@ -154,12 +155,13 @@ const AB_PROPS=[{id:"bouncy",label:"🏀 BOUNCY",grav:.45,bounce:.85,desc:"Bounc
 const AB_NOTES=[{txt:"did you just brake that?",bg:"#fff59d",color:"#172010"},{txt:"not again...",bg:"#ffb3ba",color:"#172010"},{txt:"DESTRUCTION!",bg:"#ff8a80",color:"#fff"},{txt:"Ooo...",bg:"#b8f26a",color:"#172010"},{txt:"Advait is gonna be mad",bg:"#ffcc80",color:"#172010"},{txt:"RIP 💀",bg:"#cfd8dc",color:"#172010"},{txt:"oops.",bg:"#ffecb3",color:"#172010"},{txt:"that was expensive",bg:"#f1cb75",color:"#172010"},{txt:"WHY?!",bg:"#ffab91",color:"#172010"},{txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}];
 function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbGearUI();abStartBossClocks();abBin=[];abRenderBin();abHideBin();}
 function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap').forEach(el=>{el.classList.add('ab-destruct');});}
-function resetWebsite(){ document.querySelectorAll('.ab-destruct').forEach(el=>{
+function resetWebsite(){ document.querySelectorAll('.ab-placeholder').forEach(n=>n.remove());
+  document.querySelectorAll('.ab-destruct').forEach(el=>{
   let orig=abBinOriginalParent.get(el);
   if(el.dataset.inBin==='1' && orig && orig.parent){ try{ if(orig.next&&orig.next.parentNode===orig.parent) orig.parent.insertBefore(el,orig.next); else orig.parent.appendChild(el); }catch(e){} }
   el.classList.remove('ab-hanging','ab-falling','ab-ghost','ab-piled');
   el.style.opacity=''; el.style.visibility=''; el.style.transform=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.width=''; el.style.height=''; el.style.margin=''; el.style.zIndex=''; el.style.pointerEvents='';
-  el.dataset.hits=0; el.dataset.noteDone=''; el.dataset.inBin=''; el.dataset.abRot='0'; el.dataset.abFlip='1'; delete el.dataset.abOrigW; delete el.dataset.abOrigH;
+  el.dataset.hits=0; el.dataset.noteDone=''; el.dataset.inBin=''; el.dataset.abRot='0'; el.dataset.abFlip='1'; el.dataset.abPh=''; delete el.dataset.abOrigW; delete el.dataset.abOrigH;
 });
 document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove()); abDestroyed=0; abBin=[]; abRenderBin(); abHideBin(); updateAbBreakTop(); abPlaySound('click'); }
 
@@ -185,11 +187,30 @@ let abBin=[];
 let abBinOriginalParent=new Map();
 function abShowBin(){document.body.classList.add('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b){b.style.display='block';b.scrollIntoView({behavior:'smooth',block:'end'});}}
 function abHideBin(){document.body.classList.remove('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='none';}
+
+let abUidCounter=0;
+function abEnsurePlaceholder(el, par, nxt){
+  if(el.dataset.abPh==='1') return;
+  if(!el.dataset.abUid) el.dataset.abUid='ab'+(++abUidCounter);
+  let ph=document.createElement('div'); ph.className='ab-placeholder';
+  ph.dataset.abPhFor=el.dataset.abUid;
+  // EXACT original size, so the spot never collapses / site never gets short
+  ph.style.width=(el.dataset.abOrigW||el.getBoundingClientRect().width)+'px';
+  ph.style.height=(el.dataset.abOrigH||el.getBoundingClientRect().height)+'px';
+  try{ if(par && nxt && nxt.parentNode===par) par.insertBefore(ph, nxt); else if(par) par.appendChild(ph); else el.parentNode.insertBefore(ph, el.nextSibling); }catch(e){}
+  el.dataset.abPh='1';
+}
+function abRemovePlaceholder(el){
+  if(!el.dataset.abUid) return;
+  let ph=document.querySelector('.ab-placeholder[data-ab-ph-for="'+el.dataset.abUid+'"]');
+  if(ph) ph.remove(); el.dataset.abPh='';
+}
 function abCollectToBin(el){ if(el.dataset.inBin==='1')return; el.dataset.inBin='1';
   let title=(el.querySelector('h1,h2,h3')?.innerText||el.innerText||'Block').trim().slice(0,40)||'Block';
   if(!abBinOriginalParent.has(el)) abBinOriginalParent.set(el,{parent:el.parentNode,next:el.nextSibling});
   let r=el.getBoundingClientRect();
   if(!el.dataset.abOrigW){ el.dataset.abOrigW=Math.round(r.width); el.dataset.abOrigH=Math.round(r.height); }
+  let _op=abBinOriginalParent.get(el); abEnsurePlaceholder(el, _op? _op.parent:null, _op? _op.next:null);
   el.classList.remove('ab-hanging','ab-falling','ab-ghost');
   el.style.opacity=''; el.style.visibility='visible';
   let pile=document.getElementById('ab-bin-pile'); if(pile) pile.appendChild(el);
@@ -206,6 +227,7 @@ function abPutBackFromBin(i){ let item=abBin[i]; if(!item) return; let el=item.e
   el.style.opacity=''; el.style.visibility=''; el.style.transform=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.width=''; el.style.height=''; el.style.margin=''; el.style.zIndex='';
   el.dataset.hits=0; el.dataset.inBin=''; el.dataset.noteDone=''; el.dataset.abRot='0'; el.dataset.abFlip='1';
   if(orig&&orig.parent){ if(orig.next&&orig.next.parentNode===orig.parent) orig.parent.insertBefore(el,orig.next); else orig.parent.appendChild(el); }
+  abRemovePlaceholder(el);
   abBin.splice(i,1); abRenderBin(); abPlaySound('click'); if(abBin.length===0) abHideBin(); }
 
 function abPlaceBinAtTop(i){ let item=abBin[i]; if(!item) return; let el=item.el;
@@ -243,7 +265,12 @@ function abBindPeaceful(el){ if(el.dataset.abPeaceBound==='1') return; el.datase
     let r=el.getBoundingClientRect();
     if(!el.dataset.abOrigW){ el.dataset.abOrigW=Math.round(r.width); el.dataset.abOrigH=Math.round(r.height); }
     if(!el.dataset.abRot) el.dataset.abRot='0'; if(!el.dataset.abFlip) el.dataset.abFlip='1';
-    if(el.parentNode!==document.body){ if(!abBinOriginalParent.has(el)) abBinOriginalParent.set(el,{parent:el.parentNode,next:el.nextSibling}); document.body.appendChild(el); }
+    // PLACEHOLDER: leave invisible ghost in original spot BEFORE moving, so site never shrinks / crops
+    if(el.parentNode!==document.body){
+      if(!abBinOriginalParent.has(el)) abBinOriginalParent.set(el,{parent:el.parentNode,next:el.nextSibling});
+      let _op=abBinOriginalParent.get(el); abEnsurePlaceholder(el, _op.parent, _op.next);
+      document.body.appendChild(el);
+    }
     el.classList.add('ab-picked');
     el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px';
     el.style.width=el.dataset.abOrigW+'px'; el.style.height=el.dataset.abOrigH+'px';
