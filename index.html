@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10130f">
-<meta name="description" content="The official AdvaitMC community site. Explore the server, meet the team, and browse the store.">
 <title>AdvaitMC — Build your next story</title>
 <style>
-:root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:#b8f26a;--green2:#86c849;--green-light:#c9fb8a;--green-glow:rgba(184,242,106,.35);--green-soft:rgba(184,242,106,.12);--gold:#f1cb75;--max:1160px}
+:root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:#b8f26a;--green2:#86c849;--green-light:#c9fb8a;--green-glow:rgba(184,242,106,.35);--green-soft:rgba(184,242,106,.12);--gold:#f1cb75;--max:1160px;--player-color:#b8f26a}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:rgba(16,19,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.02em}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--green);border-radius:11px;background:linear-gradient(145deg,var(--green-light),var(--green2));color:#172011;font-size:21px;box-shadow:0 0 22px var(--green-glow)}.brand span:last-child{font-size:19px}.links{display:flex;align-items:center;gap:27px;color:#d1d4c9;font-size:14px}.links a:hover,.text-link:hover{color:var(--green)}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 19px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:#172010;font-weight:800;cursor:pointer;transition:.2s transform,.2s background}.button:hover{transform:translateY(-2px);background:var(--green-light)}.button.secondary{background:transparent;color:var(--text);border-color:#53604b}.button.secondary:hover{border-color:var(--green);color:var(--green)}.menu-button{display:none;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 11px}.hero{position:relative;overflow:hidden;padding:100px 0 84px;border-bottom:1px solid rgba(255,255,255,.06);background:radial-gradient(ellipse at 77% 36%,var(--green-glow),transparent 36%),radial-gradient(ellipse at 15% 90%,var(--green-glow),transparent 42%)}.hero:after{content:"";position:absolute;right:-40px;top:52px;width:420px;height:420px;opacity:.17;background-image:linear-gradient(135deg,transparent 48%,var(--green) 49%,var(--green) 51%,transparent 52%),linear-gradient(45deg,transparent 48%,var(--green) 49%,var(--green) 51%,transparent 52%);background-size:54px 54px;mask-image:radial-gradient(circle,#000,transparent 70%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:54px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1,h2,h3,p{margin-top:0}h1{max-width:700px;margin:17px 0 19px;font-size:clamp(48px,7.2vw,82px);line-height:.98;letter-spacing:-.065em}h1 em{font-style:normal;color:var(--green)}.lead{max-width:570px;color:var(--muted);font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero-note{margin:17px 0 0;color:#8f9885;font-size:12px}.world-card{position:relative;min-height:350px;padding:21px;border:1px solid #59634d;border-radius:20px;background:linear-gradient(150deg,#313e2a,#182019 65%);box-shadow:0 25px 80px #0008;transform:rotate(1deg)}.world-top{display:flex;justify-content:space-between;align-items:center;color:#d9e9c8;font-size:12px}.live-pill{display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid var(--green-glow);border-radius:99px;background:var(--green-soft);color:var(--green-light);font-size:11px}.pixel-scene{position:absolute;inset:70px 18px 65px;overflow:hidden;border:1px solid #ffffff13;border-radius:13px;background:linear-gradient(#192a30 0%,#31494b 54%,#52673f 55%,#384b2d 100%)}.moon{position:absolute;top:28px;right:43px;width:48px;height:48px;border-radius:50%;background:#d8eea4;box-shadow:0 0 42px #d8eea477}.mountain{position:absolute;bottom:36%;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:145px solid #344d3d}.mountain.m2{left:18%;transform:scale(.8);border-bottom-color:#253c34}.mountain.m3{left:48%;transform:scale(1.12);border-bottom-color:#415643}.ground{position:absolute;bottom:0;width:100%;height:36%;background:repeating-linear-gradient(0deg,#3b512e 0 24px,#435b32 24px 48px)}.block-house{position:absolute;z-index:2;bottom:31%;left:43%;width:88px;height:86px;background:#986d48;border:8px solid #6a4d38;box-shadow:inset -17px -12px #815d40}.block-house:before{content:"";position:absolute;left:-16px;top:-26px;width:100px;height:23px;background:#58783c;transform:skewY(-22deg);border:5px solid #3d592f}.block-house:after{content:"";position:absolute;bottom:0;left:28px;width:22px;height:41px;background:#26362b}.tree{position:absolute;z-index:3;bottom:31%;width:19px;height:70px;background:#62472d}.tree:before{content:"";position:absolute;left:-20px;top:-31px;width:58px;height:48px;background:#638949;box-shadow:0 -17px #729a52,14px 7px #4e713d}.tree.one{left:24%}.tree.two{right:17%;transform:scale(.8)}.scene-label{position:absolute;left:19px;bottom:14px;z-index:4;color:#e4edd6;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.world-foot{position:absolute;bottom:18px;left:22px;right:22px;display:flex;justify-content:space-between;color:#c4c9bc;font-size:12px}.world-foot strong{color:var(--green)}.section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:31px}.section-head h2{margin:8px 0 0;font-size:clamp(32px,4vw,46px);line-height:1.06;letter-spacing:-.045em}.section-head p{max-width:430px;margin:0;color:var(--muted)}.kicker{color:var(--green);font-size:12px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:23px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel),#151913);transition:.2s transform,.2s border-color}.card:hover{transform:translateY(-3px);border-color:#73845e}.card-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:19px;border:1px solid var(--green-glow);border-radius:12px;background:var(--green-soft);font-size:21px}.card h3{margin-bottom:7px;font-size:18px}.card p{margin-bottom:0;color:var(--muted);font-size:14px}.price{display:block;margin:17px 0;color:var(--green);font-size:22px;font-weight:850}.small-button{min-height:38px;padding:0 13px;font-size:13px}.notice{margin-top:17px;padding:13px 16px;border:1px dashed #56634a;border-radius:10px;color:#aeb6a4;font-size:13px}.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.staff{padding:19px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.avatar{display:grid;place-items:center;width:56px;height:56px;margin-bottom:15px;border-radius:15px;background:linear-gradient(145deg,#34472b,#20291e);font-size:26px}.staff h3{margin-bottom:2px;font-size:16px}.role{color:var(--green);font-size:12px;font-weight:750}.staff p{margin:9px 0 0;color:var(--muted);font-size:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.info-box{padding:27px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.info-box h3{font-size:21px}.info-box p{color:var(--muted)}.info-list{display:grid;gap:11px;margin:19px 0 0;padding:0;list-style:none}.info-list li{display:flex;gap:10px;color:#d9ddcf}.check{color:var(--green);font-weight:900}.server-address{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#10130f;color:var(--muted);font-size:13px}.server-address strong{color:var(--text)}.terms{max-width:850px}.terms details{border-top:1px solid var(--line);padding:17px 0}.terms details:last-child{border-bottom:1px solid var(--line)}.terms summary{cursor:pointer;font-weight:750}.terms details p{margin:12px 0 0;color:var(--muted);font-size:14px}.terms-alert{margin:21px 0;padding:15px;border:1px solid #6a5936;border-radius:10px;background:#d2a84a0c;color:#e9d59f;font-size:13px}.cta{padding:35px;border:1px solid #62734e;border-radius:18px;background:radial-gradient(ellipse at 90% 5%,var(--green-soft),transparent 45%),var(--panel)}.cta-row{display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{margin:0 0 6px;font-size:30px;letter-spacing:-.04em}.cta p{margin:0;color:var(--muted)}footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#93998b;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:18px}.footer-links{display:flex;gap:18px}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:37px}.world-card{max-width:540px;width:100%;margin:auto}.cards{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 28px))}.nav{height:65px}.menu-button{display:block}.links{display:none;position:absolute;top:65px;left:0;right:0;padding:16px 20px 20px;background:#151913;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:10px 4px}.nav>.button{display:none}.hero{padding:72px 0 59px}h1{font-size:54px}.lead{font-size:16px}.world-card{min-height:305px}.section{padding:65px 0}.cards,.team-grid,.split{grid-template-columns:1fr}.section-head{margin-bottom:22px}.cta{padding:25px}.cta-row,.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
@@ -55,13 +54,23 @@
 #ab-secret.open{display:flex}
 #ab-secret-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:26px;max-width:440px;width:100%;text-align:center;color:#fff}
 #ab-secret-card button{width:100%;padding:11px;margin-top:10px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+/* PLAYER */
+#ab-player{position:fixed;width:38px;height:38px;border-radius:50%;background:var(--player-color);border:3px solid #fff;box-shadow:0 0 18px var(--player-color);z-index:10006;display:none;align-items:center;justify-content:center;font-size:20px;pointer-events:none}
+#ab-player-hp-wrap{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(320px,80vw);background:rgba(0,0,0,.7);border:1px solid var(--player-color);border-radius:99px;padding:6px 10px;z-index:10006;display:none;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:800}
+#ab-player-hp-bar{flex:1;height:12px;background:#222;border-radius:99px;overflow:hidden}
+#ab-player-hp-fill{height:100%;width:100%;background:var(--player-color);transition:width .3s}
+#ab-player-color{position:fixed;bottom:90px;right:230px;background:#191e18;border:1px solid var(--green);border-radius:12px;padding:8px;z-index:9999;display:none;flex-direction:column;gap:6px;color:#fff;font-size:12px;font-weight:700}
+#ab-player-color input{width:100%;height:32px;border:none;background:none;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="ab-combo"></div>
 <div id="ab-boss-banner">⚠️ BOSS APPEARED! ⚠️</div>
-<div id="ab-boss" onclick="abHitBoss()"><div id="ab-boss-face"><div class="ab-creeper-eye left"></div><div class="ab-creeper-eye right"></div><div class="ab-creeper-mouth"></div></div><div id="ab-boss-hp"><div id="ab-boss-hp-fill"></div></div><div id="ab-boss-label">CREEPER BOSS - CLICK / THROW!</div></div>
-<div id="ab-dragon" onclick="abHitDragon()"><div id="ab-dragon-face">🐉</div><div id="ab-boss-hp"><div id="ab-boss-hp-fill" style="background:#a78bfa"></div></div><div id="ab-boss-label">ENDER DRAGON - 20 HP - CLICK!</div></div>
+<div id="ab-player-hp-wrap"><span>❤️ YOU</span><div id="ab-player-hp-bar"><div id="ab-player-hp-fill"></div></div><span id="ab-player-hp-text">100</span><button onclick="toggleAbPlayerColor()" style="background:var(--player-color);border:none;border-radius:99px;padding:4px 8px;font-weight:800;cursor:pointer">🎨</button></div>
+<div id="ab-player">😀</div>
+<div id="ab-player-color"><span>🎨 YOUR COLOR</span><input type="color" id="ab-player-color-input" value="#b8f26a" oninput="setAbPlayerColor(this.value)"><button onclick="toggleAbPlayerColor()" style="background:#333;color:#fff;border:none;padding:6px;border-radius:8px;cursor:pointer">Done</button></div>
+<div id="ab-boss" onclick="abHitBoss()"><div id="ab-boss-face"><div class="ab-creeper-eye left"></div><div class="ab-creeper-eye right"></div><div class="ab-creeper-mouth"></div></div><div id="ab-boss-hp"><div id="ab-boss-hp-fill"></div></div><div id="ab-boss-label">CREEPER BOSS - 30 HP - CLICK / THROW!</div></div>
+<div id="ab-dragon" onclick="abHitDragon()"><div id="ab-dragon-face">🐉</div><div id="ab-boss-hp"><div id="ab-boss-hp-fill" style="background:#a78bfa"></div></div><div id="ab-boss-label">ENDER DRAGON - 60 HP - CLICK!</div></div>
 <div id="ab-secret"><div id="ab-secret-card"><h2 style="margin:0 0 8px">🔓 SECRET PAGE</h2><p style="color:#b5b9a8">You found it. You typed <b>advait</b> + Enter.<br><br>👑 <b>Hidden Lore:</b><br>AdvaitMC was started in a bedroom with one laptop and a dream. No team. No money. Just Advait + Foxy believing.<br><br>Season 2 is the revenge arc.<br><br><b>Secret Code:</b> <span style="color:var(--green)">ADVAITMC-LEGEND</span><br>Show this to Advait in Discord for a secret role 👀</p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton" aria-expanded="false">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a></div></header>
 <main>
@@ -95,7 +104,7 @@
 #advaitbot-game-dot{position:fixed;bottom:20px;right:88px;width:60px;height:60px;background:var(--green);border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
 #ab-break-overlay{position:fixed;inset:0;background:transparent;z-index:10001;display:none;overflow:hidden;pointer-events:none}
 #ab-break-overlay.open{display:block}
-#ab-break-top{position:absolute;top:12px;left:12px;right:12px;z-index:5;background:rgba(25,30,24,.92);border:1px solid var(--green);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;pointer-events:auto}
+#ab-break-top{position:absolute;top:60px;left:12px;right:12px;z-index:5;background:rgba(25,30,24,.92);border:1px solid var(--green);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;pointer-events:auto}
 #ab-break-top b{color:var(--green)}#ab-break-top button{background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
 #ab-break-top button.reset-btn{background:var(--green);color:#172010;font-weight:800}
 #ab-break-first-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;color:#fff;pointer-events:auto}
@@ -104,7 +113,7 @@
 #ab-break-layer{position:absolute;inset:0;pointer-events:none}
 .ab-block{position:absolute;width:120px;min-height:110px;background:#20271e;border:2px solid var(--green);border-radius:14px;padding:12px 8px;text-align:center;cursor:grab;color:#fff;user-select:none;pointer-events:auto;box-shadow:0 10px 25px rgba(0,0,0,.5);touch-action:none}
 .ab-block:active{cursor:grabbing}.ab-block.selected{border-color:#fff;box-shadow:0 0 0 3px var(--green),0 10px 25px rgba(0,0,0,.5)}
-.ab-block .ab-emoji{font-size:36px;display:block}.ab-block .ab-label{font-weight:800;font-size:13px;margin-top:6px}.ab-block .ab-sub{font-size:11px;color:#b5b9a8}.ab-block .ab-prop{font-size:11px;color:var(--green);font-weight:800;margin-top:4px}.ab-block.broken{opacity:.15;pointer-events:none}
+.ab-block .ab-emoji{font-size:36px;display:block}.ab-block .ab-label{font-weight:800;font-size:13px;margin-top:6px}.ab-block .ab-sub{font-size:11px;color:#b5b9a8}.ab-block .ab-prop{font-size:11px;color:var(--green);font-weight:800;margin-top:4px}
 #ab-break-controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:6;display:none;gap:8px;background:rgba(25,30,24,.95);border:1px solid var(--green);border-radius:99px;padding:8px;pointer-events:auto}
 #ab-break-controls button{background:var(--green);color:#172010;border:none;padding:8px 14px;border-radius:99px;font-weight:800;cursor:pointer;font-size:13px}
 #ab-break-hint{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;white-space:nowrap;pointer-events:none}
@@ -118,7 +127,7 @@
 <div id="ab-break-top"><span>🧱 <b>DESTROY MODE</b> &nbsp; Broken: <b id="ab-break-count">0</b> / <span id="ab-break-total">0</span> &nbsp; Score: <b id="ab-break-score">0</b> &nbsp; 💥 Destroyed: <b id="ab-break-destroyed">0</b> &nbsp; 🏆 Best: <b id="ab-break-best">0</b> &nbsp; 🔥 Combo: <b id="ab-combo-count">x1</b></span><span style="display:flex;gap:8px"><button onclick="closeAbBreak()">✖ Exit - Keep My Art</button><button class="reset-btn" onclick="resetWebsiteFull()">↺ Reset Website</button></span></div>
 <div id="ab-break-first-wrap"><div id="ab-break-first" onclick="breakFirstAbBlock()">🧱<span style="font-size:13px;font-weight:800;color:#172010;margin-top:6px">ADVAITMC<br>CLICK TO BREAK!</span></div><p style="margin-top:16px">Break it... then HOLD + DRAG blocks<br>FLICK to SHOOT the website!</p><p style="font-size:12px;opacity:.8">Hold = Grab • Flick = Throw • Double-tap = Flip • Shake phone = Boom!</p><div id="ab-leader">🏆 <b>LEADERBOARD (This Device)</b><br><span id="ab-leader-text">No scores yet - be the first!</span></div></div>
 <div id="ab-break-layer"></div>
-<div id="ab-break-hint">Hold a block, drag, FLICK it at the title!</div>
+<div id="ab-break-hint">Hold a block, drag, FLICK it at the title! DODGE fireballs - you have HP now!</div>
 <div id="ab-break-controls"><button onclick="abRotateSelected()">⟳ Rotate</button><button onclick="abFlipSelected()">⇋ Flip</button><button onclick="abBounceSelected()">🏀 Bounce</button><button onclick="abRevealSelected()">👁️ Reveal</button></div>
 </div>
 <div id="ab-break-modal"><div id="ab-break-card"></div></div>
@@ -128,6 +137,21 @@
 const AB_THEMES={green:{green:'#b8f26a',green2:'#86c849',light:'#c9fb8a',glow:'rgba(184,242,106,.35)',soft:'rgba(184,242,106,.12)'},red:{green:'#ff6b6b',green2:'#ee5253',light:'#ff9a9a',glow:'rgba(255,107,107,.35)',soft:'rgba(255,107,107,.12)'},blue:{green:'#60a5fa',green2:'#3b82f6',light:'#93c5fd',glow:'rgba(96,165,250,.35)',soft:'rgba(96,165,250,.12)'},pink:{green:'#f472b6',green2:'#ec4899',light:'#f9a8d4',glow:'rgba(244,114,182,.35)',soft:'rgba(244,114,182,.12)'},gold:{green:'#f1cb75',green2:'#f59e0b',light:'#fde68a',glow:'rgba(241,203,117,.35)',soft:'rgba(241,203,117,.12)'}};
 function setAbTheme(name){let t=AB_THEMES[name]||AB_THEMES.green;let r=document.documentElement.style;r.setProperty('--green',t.green);r.setProperty('--green2',t.green2);r.setProperty('--green-light',t.light);r.setProperty('--green-glow',t.glow);r.setProperty('--green-soft',t.soft);localStorage.setItem('ab_theme',name);if(typeof abPlaySound==='function')abPlaySound('click');}
 let savedTheme=localStorage.getItem('ab_theme'); if(savedTheme) setAbTheme(savedTheme);
+// === PLAYER COLOR ===
+let abPlayerColor = localStorage.getItem('ab_player_color')||'#b8f26a';
+document.documentElement.style.setProperty('--player-color',abPlayerColor);
+function toggleAbPlayerColor(){let p=document.getElementById('ab-player-color');p.style.display=p.style.display==='flex'?'none':'flex';let inp=document.getElementById('ab-player-color-input');if(inp)inp.value=abPlayerColor;}
+function setAbPlayerColor(c){abPlayerColor=c;localStorage.setItem('ab_player_color',c);document.documentElement.style.setProperty('--player-color',c);}
+// === PLAYER HP ===
+let abPlayerHp=100, abPlayerX=window.innerWidth/2, abPlayerY=window.innerHeight-200, abPlayerDead=false;
+function updateAbPlayerHp(){document.getElementById('ab-player-hp-fill').style.width=abPlayerHp+'%';document.getElementById('ab-player-hp-text').textContent=abPlayerHp;}
+function abPlayerTakeDamage(dmg){
+  if(abPlayerDead) return; abPlayerHp=Math.max(0,abPlayerHp-dmg); updateAbPlayerHp(); abPlaySound('hit');
+  let p=document.getElementById('ab-player'); p.style.transform='scale(1.3)'; setTimeout(()=>p.style.transform='scale(1)',200);
+  if(abPlayerHp<=0){ abPlayerDead=true; abBossActive=false; abDragonActive=false; clearInterval(abBossAttackTimer); document.getElementById('ab-boss').style.display='none'; document.getElementById('ab-dragon').style.display='none'; abPlaySound('break'); showAbBreakModal('💀 YOU DIED!','Boss killed you! Your HP hit 0.<br>Tip: Move your mouse / finger to dodge fireballs!','Try Again'); }
+}
+// Player follows mouse / touch
+document.addEventListener('pointermove',e=>{ if(!document.getElementById('ab-break-overlay').classList.contains('open')) return; abPlayerX=e.clientX; abPlayerY=e.clientY; let p=document.getElementById('ab-player'); if(p){p.style.left=(abPlayerX-19)+'px'; p.style.top=(abPlayerY-19)+'px';} });
 // === SOUND PACK ===
 let abSoundPack = localStorage.getItem('ab_sound_pack')||'classic';
 function toggleAbSoundPack(){let p=document.getElementById('ab-sound-pack');p.style.display = p.style.display==='flex' ? 'none' : 'flex';}
@@ -135,63 +159,59 @@ function setAbSoundPack(pack,btn){abSoundPack=pack;localStorage.setItem('ab_soun
 // === CURSOR TRAIL ===
 let lastTrail=0;
 document.addEventListener('mousemove',e=>{let now=Date.now();if(now-lastTrail<40)return;lastTrail=now;let s=document.createElement('div');s.className='ab-trail';s.style.background=getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#b8f26a';s.style.left=(e.clientX-5)+'px';s.style.top=(e.clientY-5)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),650);});
-// === SECRET PAGE - type advait + ENTER ===
+// === SECRET ===
 let abTyped='';
 function openAbSecret(){document.getElementById('ab-secret').classList.add('open');abPlaySound('win');}
 function closeAbSecret(){document.getElementById('ab-secret').classList.remove('open');}
-document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'){ if(abTyped.slice(-6)==='advait'){abTyped='';openAbSecret();return;} abTyped=''; return; }
-  if(e.key.length!==1) return; abTyped=(abTyped+e.key.toLowerCase()).slice(-6);
-});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(abTyped.slice(-6)==='advait'){abTyped='';openAbSecret();return;} abTyped=''; return; } if(e.key.length!==1) return; abTyped=(abTyped+e.key.toLowerCase()).slice(-6); });
 // === SHAKE ===
 let lastShake=0, lastAcc={x:0,y:0,z:0};
 window.addEventListener('devicemotion',e=>{let a=e.accelerationIncludingGravity;if(!a)return;let dx=Math.abs(a.x-lastAcc.x),dy=Math.abs(a.y-lastAcc.y);lastAcc={x:a.x,y:a.y,z:a.z};if((dx+dy)>45 && Date.now()-lastShake>2000){lastShake=Date.now();if(document.getElementById('ab-break-overlay').classList.contains('open')){abShakeBreak();}}});
-function abShakeBreak(){abPlaySound('break');document.querySelectorAll('.ab-block:not(.broken)').forEach((b,i)=>{setTimeout(()=>{b.style.transform=`translate(${(Math.random()*200-100)}px,${(Math.random()*100-200)}px) rotate(${Math.random()*360}deg)`;},i*60);});showAbBreakModal('📱 SHAKE!','You shook your phone! Blocks went flying!','Nice!');}
+function abShakeBreak(){abPlaySound('break');document.querySelectorAll('.ab-block').forEach((b,i)=>{setTimeout(()=>{b.style.transform=`translate(${(Math.random()*200-100)}px,${(Math.random()*100-200)}px) rotate(${Math.random()*360}deg)`;},i*60);});showAbBreakModal('📱 SHAKE!','You shook your phone! Blocks went flying!','Nice!');}
 // === COMBO ===
 let abCombo=1, abComboHits=[], abComboTimer=null;
 function abAddCombo(){let now=Date.now();abComboHits.push(now);abComboHits=abComboHits.filter(t=>now-t<2000);abCombo=abComboHits.length;let el=document.getElementById('ab-combo-count');if(el)el.textContent='x'+Math.max(1,abCombo);if(abCombo>=3){let pop=document.getElementById('ab-combo');pop.textContent=`🔥 COMBO x${abCombo}! +${abCombo*10}`;pop.style.display='block';abBreakScore+=abCombo*10;updateAbBreakTop();abPlaySound('win');clearTimeout(abComboTimer);abComboTimer=setTimeout(()=>{pop.style.display='none';abComboHits=[];if(el)el.textContent='x1';},1200);}}
-// === BOSS 1 + 2 + ATTACKS ===
-let abBossHp=10, abBossActive=false, abBossTimer=null, abBossAttackTimer=null;
-let abDragonHp=20, abDragonActive=false;
+// === BOSS - BUFFED + FIRES PLAYER ===
+let abBossHp=30, abBossMax=30, abBossActive=false, abBossTimer=null, abBossAttackTimer=null, abBossLastHit=0;
+let abDragonHp=60, abDragonMax=60, abDragonActive=false, abDragonLastHit=0;
 function spawnAbBossSudden(){
   if(abBossActive||abDragonActive) return;
   if(!document.getElementById('ab-break-overlay').classList.contains('open')) return;
-  abBossHp=10;abBossActive=true;
+  abBossHp=30;abBossMax=30;abBossActive=true; abPlayerHp=100; abPlayerDead=false; updateAbPlayerHp();
+  document.getElementById('ab-player').style.display='flex'; document.getElementById('ab-player-hp-wrap').style.display='flex';
   let b=document.getElementById('ab-boss');b.style.display='flex';document.getElementById('ab-boss-hp-fill').style.width='100%';
-  let banner=document.getElementById('ab-boss-banner');banner.textContent='⚠️ BOSS APPEARED! ⚠️';banner.style.display='block';setTimeout(()=>banner.style.display='none',2500);
+  let banner=document.getElementById('ab-boss-banner');banner.textContent='⚠️ BOSS APPEARED! 30 HP! DODGE!';banner.style.display='block';setTimeout(()=>banner.style.display='none',2500);
   abPlaySound('break');
-  // ATTACKS: every 2.5s shoot fireball at a random block
-  abBossAttackTimer=setInterval(()=>{if(!abBossActive){clearInterval(abBossAttackTimer);return;} abBossShoot();},2500);
+  abBossAttackTimer=setInterval(()=>{if(!abBossActive){clearInterval(abBossAttackTimer);return;} abBossShoot();},1800);
 }
 function abBossShoot(){
-  let blocks=document.querySelectorAll('.ab-block:not(.broken)');
-  if(!blocks.length) return;
-  let target=blocks[Math.floor(Math.random()*blocks.length)];
-  let tr=target.getBoundingClientRect(); let boss=document.getElementById('ab-boss'); let br=boss.getBoundingClientRect();
+  // FIRES AT PLAYER, not blocks!
+  let boss=document.getElementById('ab-boss'); let br=boss.getBoundingClientRect();
   let fb=document.createElement('div');fb.className='ab-fireball';fb.style.left=(br.left+br.width/2)+'px';fb.style.top=(br.top+br.height)+'px';document.body.appendChild(fb);
-  let sx=br.left+br.width/2, sy=br.top+br.height, ex=tr.left+tr.width/2, ey=tr.top+tr.height/2, steps=30, i=0;
-  let iv=setInterval(()=>{i++;fb.style.left=(sx+(ex-sx)*i/steps)+'px';fb.style.top=(sy+(ey-sy)*i/steps)+'px';if(i>=steps){clearInterval(iv);fb.remove();abPlaySound('hit');target.style.transform=`translate(${(Math.random()*80-40)}px,${(Math.random()*60-30)}px) rotate(${Math.random()*40-20}deg)`;let pop=document.getElementById('ab-combo');pop.textContent='🔥 BOSS HIT YOUR BLOCK!';pop.style.display='block';setTimeout(()=>pop.style.display='none',1200);}},30);
+  let sx=br.left+br.width/2, sy=br.top+br.height, steps=32, i=0;
+  let iv=setInterval(()=>{ i++; let tx=abPlayerX, ty=abPlayerY; // track player live!
+    fb.style.left=(sx+(tx-sx)*i/steps)+'px'; fb.style.top=(sy+(ty-sy)*i/steps)+'px';
+    if(i>=steps){ clearInterval(iv); fb.remove(); let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX), dy=Math.abs(parseFloat(fb.style.top)-abPlayerY); if(dx<35 && dy<35){ abPlayerTakeDamage(10); } } },28);
 }
-function abHitBoss(){if(!abBossActive)return;abBossHp--;document.getElementById('ab-boss-hp-fill').style.width=(abBossHp*10)+'%';abPlaySound('hit');abAddCombo();let b=document.getElementById('ab-boss');b.classList.add('shaking');setTimeout(()=>b.classList.remove('shaking'),300);if(abBossHp<=0){abBossActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-boss').style.display='none';abBreakScore+=200;updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 CREEPER DEFEATED! +200 - DRAGON INCOMING!';pop.style.display='block';setTimeout(()=>{pop.style.display='none';spawnAbDragon();},2000);}}
+function abHitBoss(){if(!abBossActive)return; let now=Date.now(); if(now-abBossLastHit<500) return; abBossLastHit=now; abBossHp--;document.getElementById('ab-boss-hp-fill').style.width=(abBossHp/abBossMax*100)+'%';abPlaySound('hit');abAddCombo();let b=document.getElementById('ab-boss');b.classList.add('shaking');setTimeout(()=>b.classList.remove('shaking'),300);if(abBossHp<=0){abBossActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-boss').style.display='none';abBreakScore+=200;updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 CREEPER DEFEATED! +200 - DRAGON INCOMING!';pop.style.display='block';setTimeout(()=>{pop.style.display='none';spawnAbDragon();},2000);}}
 function spawnAbDragon(){
-  abDragonHp=20;abDragonActive=true;
+  abDragonHp=60;abDragonMax=60;abDragonActive=true; abPlayerHp=100; abPlayerDead=false; updateAbPlayerHp();
   let d=document.getElementById('ab-dragon');d.style.display='flex';d.classList.add('flying');
   let fill=d.querySelector('#ab-boss-hp-fill'); if(fill) fill.style.width='100%';
-  let banner=document.getElementById('ab-boss-banner');banner.textContent='🐉 ENDER DRAGON APPEARED! 20 HP!';banner.style.display='block';setTimeout(()=>banner.style.display='none',3000);
+  let banner=document.getElementById('ab-boss-banner');banner.textContent='🐉 ENDER DRAGON! 60 HP! DODGE!';banner.style.display='block';setTimeout(()=>banner.style.display='none',3000);
   abPlaySound('break');
-  abBossAttackTimer=setInterval(()=>{if(!abDragonActive){clearInterval(abBossAttackTimer);return;} abDragonShoot();},2000);
+  abBossAttackTimer=setInterval(()=>{if(!abDragonActive){clearInterval(abBossAttackTimer);return;} abDragonShoot();},1400);
 }
 function abDragonShoot(){
-  let blocks=document.querySelectorAll('.ab-block:not(.broken)'); if(!blocks.length) return;
-  let target=blocks[Math.floor(Math.random()*blocks.length)]; let tr=target.getBoundingClientRect(); let dr=document.getElementById('ab-dragon'); let br=dr.getBoundingClientRect();
+  let dr=document.getElementById('ab-dragon'); let br=dr.getBoundingClientRect();
   for(let k=0;k<2;k++){
     let fb=document.createElement('div');fb.className='ab-fireball';fb.style.background='radial-gradient(circle,#e9d5ff,#7c3aed)';fb.style.left=(br.left+br.width/2+k*20)+'px';fb.style.top=(br.top+br.height)+'px';document.body.appendChild(fb);
-    let sx=br.left+br.width/2, sy=br.top+br.height, ex=tr.left+tr.width/2, ey=tr.top+tr.height/2, steps=30, i=0;
-    let iv=setInterval(()=>{i++;fb.style.left=(sx+(ex-sx)*i/steps)+'px';fb.style.top=(sy+(ey-sy)*i/steps)+'px';if(i>=steps){clearInterval(iv);fb.remove();}},30);
+    let sx=br.left+br.width/2+k*20, sy=br.top+br.height, steps=32, i=0;
+    let iv=setInterval(()=>{ i++; let tx=abPlayerX, ty=abPlayerY; fb.style.left=(sx+(tx-sx)*i/steps)+'px'; fb.style.top=(sy+(ty-sy)*i/steps)+'px'; if(i>=steps){ clearInterval(iv); fb.remove(); let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX), dy=Math.abs(parseFloat(fb.style.top)-abPlayerY); if(dx<35 && dy<35){ abPlayerTakeDamage(10); } } },28);
   }
   abPlaySound('hit');
 }
-function abHitDragon(){if(!abDragonActive)return;abDragonHp--;let fill=document.getElementById('ab-dragon').querySelector('#ab-boss-hp-fill');if(fill)fill.style.width=(abDragonHp*5)+'%';abPlaySound('hit');abAddCombo();if(abDragonHp<=0){abDragonActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-dragon').style.display='none';abBreakScore+=500;updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 DRAGON DEFEATED! +500 LEGEND!';pop.style.display='block';setTimeout(()=>pop.style.display='none',2500);}}
+function abHitDragon(){if(!abDragonActive)return; let now=Date.now(); if(now-abDragonLastHit<500) return; abDragonLastHit=now; abDragonHp--;let fill=document.getElementById('ab-dragon').querySelector('#ab-boss-hp-fill');if(fill)fill.style.width=(abDragonHp/abDragonMax*100)+'%';abPlaySound('hit');abAddCombo();if(abDragonHp<=0){abDragonActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';abBreakScore+=500;updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 DRAGON DEFEATED! +500 LEGEND!';pop.style.display='block';setTimeout(()=>pop.style.display='none',2500);}}
 </script>
 <script>
 let abSoundOn = localStorage.getItem('ab_sound') !== 'off';
@@ -204,7 +224,6 @@ function abPlaySound(type){
     let o = abAudioCtx.createOscillator(), g = abAudioCtx.createGain();
     o.connect(g); g.connect(abAudioCtx.destination);
     let now = abAudioCtx.currentTime;
-    // SOUND PACKS: classic / minecraft (lower, chunky) / meme (high, squeaky)
     let mult = abSoundPack==='minecraft' ? 0.6 : abSoundPack==='meme' ? 1.8 : 1;
     if(type==='click'){ o.type='square'; o.frequency.setValueAtTime(600*mult,now); o.frequency.exponentialRampToValueAtTime(300*mult,now+0.08); g.gain.setValueAtTime(0.08,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.08); o.start(now); o.stop(now+0.09); }
     if(type==='break'){ o.type='sawtooth'; o.frequency.setValueAtTime(200*mult,now); o.frequency.exponentialRampToValueAtTime(40*mult,now+0.25); g.gain.setValueAtTime(0.18,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.25); o.start(now); o.stop(now+0.26); }
@@ -218,7 +237,6 @@ function abPlaySound(type){
 function toggleAbSound(){ abSoundOn=!abSoundOn; localStorage.setItem('ab_sound', abSoundOn?'on':'off'); document.getElementById('ab-sound-btn').textContent = abSoundOn?'🔊':'🔇'; if(abSoundOn) abPlaySound('click'); }
 document.getElementById('ab-sound-btn').textContent = abSoundOn?'🔊':'🔇';
 document.addEventListener('click', e=>{ if(e.target.closest('a,button,.card,.staff')) abPlaySound('click'); }, true);
-// DAY/NIGHT REMOVED - no more sky widget
 const AB_LAUNCH = new Date('2027-09-20T16:10:00+05:30');
 function updateCountdown(){
   let diff = AB_LAUNCH - new Date();
@@ -256,11 +274,11 @@ const AB_NOTES=[
 {txt:"WHY?!",bg:"#ffab91",color:"#172010"},
 {txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}
 ];
-function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakScore=0;abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';if(abBossTimer)clearTimeout(abBossTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbLeaderUI();}
+function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakScore=0;abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';if(abBossTimer)clearTimeout(abBossTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbLeaderUI();}
 function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,.ab-cd-box').forEach(el=>{el.classList.add('ab-destruct');});}
 function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;el.dataset.noteDone='';});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;updateAbBreakTop();abPlaySound('click');}
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
-function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);if(abBossTimer)clearTimeout(abBossTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';saveAbScore(abBreakScore);}
+function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);if(abBossTimer)clearTimeout(abBossTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';saveAbScore(abBreakScore);}
 function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;updateAbLeaderUI();}
 function breakFirstAbBlock(){
 document.getElementById('ab-break-first-wrap').style.display='none';
@@ -277,7 +295,7 @@ d.style.left=d.dataset.x+'px';d.style.top=d.dataset.y+'px';d.style.transform=`ro
 makeDraggable(d,b,prop);layer.appendChild(d);
 });
 abPlaySound('break');
-showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Each has a secret power: Bouncy / Sticky / Heavy / Light / Floating<br><br><b>HOLD</b> to grab, <b>FLICK</b> to shoot the website!<br><br><span style="color:#ff9a9a">⚠️ Something is lurking... it might appear anytime...</span>`,`Let's Destroy!`);
+showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Each has a secret power: Bouncy / Sticky / Heavy / Light / Floating<br><br><b>HOLD</b> to grab, <b>FLICK</b> to shoot the website!<br><br><span style="color:#ff9a9a">⚠️ Something is lurking... it might appear anytime... and it fires at YOU now!</span>`,`Let's Destroy!`);
 if(abBossTimer)clearTimeout(abBossTimer);
 abBossTimer=setTimeout(()=>{spawnAbBossSudden();},12000+Math.random()*10000);
 }
@@ -290,8 +308,8 @@ function abRevealSelected(){if(!abSelected)return;abSelected.querySelector('.ab-
 function makeDraggable(el,b,prop){
 let dragging=false,startX=0,startY=0,lastX=0,lastY=0,vx=0,vy=0,lastT=0,holdTimer=null,longPress=false;
 el.addEventListener('pointerdown',e=>{abSelect(el);dragging=true;longPress=false;startX=e.clientX-parseFloat(el.dataset.x);startY=e.clientY-parseFloat(el.dataset.y);lastX=e.clientX;lastY=e.clientY;lastT=Date.now();el.setPointerCapture(e.pointerId);holdTimer=setTimeout(()=>{longPress=true;el.style.scale='1.1';},250);});
-el.addEventListener('pointermove',e=>{if(!dragging)return;let now=Date.now(),dt=Math.max(1,now-lastT);vx=(e.clientX-lastX)/dt*16;vy=(e.clientY-lastY)/dt*16;lastX=e.clientX;lastY=e.clientY;lastT=now;let nx=e.clientX-startX,ny=e.clientY-startY;el.dataset.x=nx;el.dataset.y=ny;el.style.left=nx+'px';el.style.top=ny+'px';});
-el.addEventListener('pointerup',e=>{clearTimeout(holdTimer);el.style.scale='1';if(!dragging)return;dragging=false;if(Math.abs(vx)>4||Math.abs(vy)>4){throwBlock(el,vx,vy);abPlaySound('throw');}else if(!longPress){if(el.classList.contains('broken'))return;el.classList.add('broken');abBreakBroken++;abBreakScore+=parseInt(el.dataset.pts||10);updateAbBreakTop();abPlaySound('break');abAddCombo();if(b.game){playAbBreakGame(b.game,b);}else{showAbBreakModal(`${b.e} ${b.t}`,`${b.info}<br><b>Power:</b> ${prop.label} - ${prop.desc}<br><b>+${b.pts} Score</b>`,`Nice!`);}if(abBreakBroken>=abBreakTotal){abPlaySound('win');saveAbScore(abBreakScore);setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`,`All ${abBreakTotal} broken! Score: ${abBreakScore}`,`Play Again`),600);}}});
+el.addEventListener('pointermove',e=>{if(!dragging)return;let now=Date.now(),dt=Math.max(1,now-lastT);vx=(e.clientX-lastX)/dt*16;vy=(e.clientY-lastY)/dt*16;lastX=e.clientX;lastY=e.clientY;lastT=now;let nx=e.clientX-startX,ny=e.clientY-startY;nx=Math.max(0,Math.min(window.innerWidth-120,nx));ny=Math.max(100,Math.min(window.innerHeight-120,ny));el.dataset.x=nx;el.dataset.y=ny;el.style.left=nx+'px';el.style.top=ny+'px';});
+el.addEventListener('pointerup',e=>{clearTimeout(holdTimer);el.style.scale='1';if(!dragging)return;dragging=false;if(Math.abs(vx)>4||Math.abs(vy)>4){throwBlock(el,vx,vy);abPlaySound('throw');}else if(!longPress){abBreakBroken++;abBreakScore+=parseInt(el.dataset.pts||10);updateAbBreakTop();abPlaySound('break');abAddCombo();if(b.game){playAbBreakGame(b.game,b);}else{showAbBreakModal(`${b.e} ${b.t}`,`${b.info}<br><b>Power:</b> ${prop.label} - ${prop.desc}<br><b>+${b.pts} Score</b>`,`Nice!`);}if(abBreakBroken>=abBreakTotal){abPlaySound('win');saveAbScore(abBreakScore);setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`,`All ${abBreakTotal} broken! Score: ${abBreakScore}`,`Play Again`),600);}}});
 el.addEventListener('dblclick',e=>{e.preventDefault();el.dataset.flip=parseFloat(el.dataset.flip||1)*-1;abApplyTransform(el);abPlaySound('click');});
 }
 function throwBlock(el,vx,vy,forceBounce){
@@ -299,10 +317,12 @@ let prop=AB_PROPS.find(p=>p.id===el.dataset.prop)||AB_PROPS[0];
 let x=parseFloat(el.dataset.x),y=parseFloat(el.dataset.y),vX=vx,vY=vy;
 function step(){
 if(!document.body.contains(el))return;
-if(prop.id==='float'){vX*=.98;vY*=.98;x+=vX;y+=vY;el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+2;abApplyTransform(el);checkHit(el);if(Math.abs(vX)<.2&&Math.abs(vY)<.2)return;requestAnimationFrame(step);return;}
+// BOUNDARIES - bounce off walls, never escape
+if(prop.id==='float'){vX*=.98;vY*=.98;x+=vX;y+=vY; if(x<0){x=0;vX*=-1;} if(x>window.innerWidth-120){x=window.innerWidth-120;vX*=-1;} if(y<100){y=100;vY*=-1;} if(y>window.innerHeight-120){y=window.innerHeight-120;vY*=-1;} el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+2;abApplyTransform(el);checkHit(el);if(Math.abs(vX)<.2&&Math.abs(vY)<.2)return;requestAnimationFrame(step);return;}
 vY+=prop.grav;x+=vX;y+=vY;vX*=.99;
 let ground=window.innerHeight-120;
-if(y>=ground){y=ground;if(prop.id==='sticky'){el.style.borderColor='#fff';return;}if(prop.id==='bouncy'||forceBounce){vY*=-prop.bounce;vX*=.85;if(Math.abs(vY)<2)vY=0;}else{vY=0;vX*=.8;}}
+if(y>=ground){y=ground;if(prop.id==='sticky'){return;}if(prop.id==='bouncy'||forceBounce){vY*=-prop.bounce;vX*=.85;if(Math.abs(vY)<2)vY=0;}else{vY=0;vX*=.8;}}
+if(y<100){y=100;vY*=-prop.bounce;}
 if(x<0){x=0;vX*=-prop.bounce;}if(x>window.innerWidth-120){x=window.innerWidth-120;vX*=-prop.bounce;}
 el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+vX*.5;abApplyTransform(el);checkHit(el);
 if(Math.abs(vX)<.3&&Math.abs(vY)<.3&&y>=ground)return;requestAnimationFrame(step);
