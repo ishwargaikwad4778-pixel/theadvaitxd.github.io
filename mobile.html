@@ -77,15 +77,16 @@ footer a{color:var(--muted)}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(16,19,15,.97);border-top:1px solid var(--line)}
 .sticky a{flex:1}
 .bot-fab{position:fixed;right:14px;bottom:88px;z-index:61;width:56px;height:56px;border-radius:50%;border:2px solid var(--green);background:#191e18;font-size:26px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-#bot-box{display:none;position:fixed;left:12px;right:12px;bottom:150px;z-index:62;background:#191e18;border:2px solid var(--green);border-radius:18px;padding:14px}
-#bot-box.open{display:block}
-#bot-msgs{max-height:220px;overflow-y:auto;display:grid;gap:8px;margin:10px 0}
-.msg{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4}
-.msg.u{background:#20271e;margin-left:30px}
-.msg.b{background:#10130f;border:1px solid var(--line)}
-.bot-row{display:flex;gap:8px}
-.bot-row input{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-size:15px}
-.bot-row button{padding:12px 14px;border:none;border-radius:10px;background:var(--green);font-weight:800}
+#advaitbot-box{display:none;position:fixed;left:12px;right:12px;bottom:150px;z-index:62;background:#191e18;border:2px solid var(--green);border-radius:18px;padding:0;overflow:hidden}
+#advaitbot-box.open{display:block}
+#advaitbot-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#20271e;font-weight:800}
+#advaitbot-messages{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:12px;white-space:pre-line}
+.ab-msg{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4;max-width:88%}
+.ab-bot{background:#20271e;align-self:flex-start}
+.ab-user{background:var(--green);color:#172010;align-self:flex-end;font-weight:700}
+#advaitbot-input-row{display:flex;border-top:1px solid var(--line);background:#10130f}
+#advaitbot-input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none;font-size:15px}
+#advaitbot-input-row button{background:var(--green);color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -187,11 +188,11 @@ footer a{color:var(--muted)}
 
 <nav class="sticky"><a class="btn btn-green" href="#shop">🛒 Shop</a><a class="btn btn-discord" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">▶ Join Server</a></nav>
 
-<button class="bot-fab" onclick="document.getElementById('bot-box').classList.toggle('open')" aria-label="AdvaitBot">🤖</button>
-<div id="bot-box">
-  <b>AdvaitBot 🤖</b> <span style="color:var(--muted);font-size:12px">Ask about gems, ranks, joining</span>
-  <div id="bot-msgs"><div class="msg b">Hey! Ask me about gems, ranks, or how to join AdvaitMC 👇</div></div>
-  <div class="bot-row"><input id="bot-input" placeholder="Ask AdvaitBot…" autocomplete="off"><button onclick="sendMbot()">Send</button></div>
+<button class="bot-fab" onclick="toggleAdvaitBot()" aria-label="AdvaitBot">🤖</button>
+<div id="advaitbot-box">
+  <div id="advaitbot-head"><span>🤖 AdvaitBot</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></div>
+  <div id="advaitbot-messages"><div class="ab-msg ab-bot">Hey! Ask me about gems, ranks, or how to join AdvaitMC 👇</div></div>
+  <div id="advaitbot-input-row"><input id="advaitbot-input" placeholder="Ask me anything..." autocomplete="off"><button onclick="sendAdvaitBotMsg()">Send</button></div>
 </div>
 
 <script src="ai.js"></script>
@@ -207,15 +208,42 @@ function tick(){
   document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
 }
 tick(); setInterval(tick, 1000);
-function sendMbot(){
-  var inp = document.getElementById('bot-input'); var v = inp.value.trim(); if(!v) return;
-  var box = document.getElementById('bot-msgs');
-  var u = document.createElement('div'); u.className='msg u'; u.textContent = v; box.appendChild(u);
-  inp.value=''; box.scrollTop = box.scrollHeight;
-  if(typeof window.advaitBotReply === 'function'){ try{ window.advaitBotReply(v); }catch(e){} }
-  else { var b=document.createElement('div'); b.className='msg b'; b.textContent='Bot lives in ai.js — it answers on the desktop site too 🤖'; box.appendChild(b); }
+function toggleAdvaitBot(){ document.getElementById('advaitbot-box').classList.toggle('open'); }
+// Alias shim: ai.js defines askAdvaitBot, index.html expects window.advaitBotReply.
+// If the 3-line fix was never added to ai.js, this makes both names work on mobile.
+if(typeof window.advaitBotReply !== 'function' && typeof window.askAdvaitBot === 'function'){ window.advaitBotReply = window.askAdvaitBot; }
+function abMobileFallback(v){
+  var q = v.toLowerCase();
+  if(q.includes('gem') || q.includes('price') || q.includes('cost') || q.includes('buy')) return 'Gems: 299 = $2.99 · 599 = $5.99 · 999 = $9.99 · 1,499 = $14.99 💎 Shop is at the top of this page!';
+  if(q.includes('rank') || q.includes('scout') || q.includes('ranger') || q.includes('champion') || q.includes('mythic')) return 'Ranks: Scout = 299 gems · Ranger = 599 · Champion = 999 · Mythic = 1,499 ⚔️ Scout is the starter rank, higher ranks are upgrades in-game.';
+  if(q.includes('join') || q.includes('play') || q.includes('server') || q.includes('ip') || q.includes('address')) return 'Server address is Coming Soon ⏳ Join the Discord from the Join section below for announcements the second it drops!';
+  if(q.includes('mayor') || q.includes('election') || q.includes('vote')) return 'Elections: Monday = Campaign, Friday = Voting, Saturday = New Mayor 🗳 Mayor polls need 20+ votes + 60% YES.';
+  if(q.includes('season')) return 'Season 2 drops 20/09/2027 at 4:10 PM IST 🚀 Check the countdown at the top!';
+  if(q.includes('hi') || q.includes('hello') || q.includes('hey')) return 'Heyy! 👋 Ask me about gems, ranks, joining, or elections!';
+  return 'Good question! 🤖 Ask me about gems, ranks, how to join, elections, or Season 2 — or hop in Discord and ask the team!';
 }
-document.getElementById('bot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendMbot(); });
+function sendAdvaitBotMsg(){
+  var inp = document.getElementById('advaitbot-input');
+  var v = inp.value.trim(); if(!v) return;
+  var m = document.getElementById('advaitbot-messages');
+  var before = m.children.length;
+  var u = document.createElement('div'); u.className='ab-msg ab-user'; u.textContent = v; m.appendChild(u);
+  inp.value=''; m.scrollTop = m.scrollHeight;
+  var answered = false;
+  try{
+    if(typeof window.askAdvaitBot === 'function'){ window.askAdvaitBot(v); answered = true; }
+    else if(typeof window.advaitBotReply === 'function'){ window.advaitBotReply(v); answered = true; }
+  }catch(e){}
+  // Safety net: if ai.js didn't put a reply in within 1.2s (wrong IDs, missing alias, ai.js not loaded),
+  // answer locally so the bot NEVER goes silent on mobile again.
+  setTimeout(function(){
+    if(m.children.length <= before + 1){
+      var b = document.createElement('div'); b.className='ab-msg ab-bot'; b.textContent = abMobileFallback(v); m.appendChild(b);
+    }
+    m.scrollTop = m.scrollHeight;
+  }, 1200);
+}
+document.getElementById('advaitbot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendAdvaitBotMsg(); });
 </script>
 
 <script>
