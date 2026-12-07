@@ -40,21 +40,24 @@
 #ab-player-hp-bar{flex:1;height:12px;background:#222;border-radius:99px;overflow:hidden;min-width:80px}#ab-player-hp-fill{height:100%;width:100%;background:var(--player-color);transition:width .3s}
 #ab-player-color{position:fixed;bottom:90px;right:230px;background:#191e18;border:1px solid var(--green);border-radius:12px;padding:8px;z-index:9999;display:none;flex-direction:column;gap:6px;color:#fff;font-size:12px;font-weight:700}
 #ab-shop{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10007;display:none;align-items:center;justify-content:center;padding:20px}#ab-shop.open{display:flex}#ab-shop-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:22px;max-width:540px;width:100%;color:#fff;max-height:90vh;overflow-y:auto}#ab-shop-card button{width:100%;padding:11px;margin-top:8px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}#ab-shop-card button:disabled{background:#333;color:#888}#ab-shop-card button.sell-btn{background:#f1cb75!important;color:#000!important}.ab-shop-item{border:1px solid #354032;border-radius:12px;padding:12px;margin-top:10px;background:#20271e}
-/* TRASH BIN 4.0 - REAL FALL + DRAG & PLACE, NO BUTTONS */
-#ab-fallen-floor{display:none}
-#ab-trash-bin{display:none;background:#141812;border-top:2px dashed var(--green);padding:16px;margin-top:20px}
-body.ab-bin-open #ab-trash-bin{display:block}
-#ab-bin-grid{display:none !important}
-#ab-bin-pile{position:relative;height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, #1c2a1e 0%, #0f130f 70%);border:2px solid var(--green);border-radius:18px;margin:10px 6px 0}
-#ab-bin-pile::before{content:'🗑️ TRASH BIN — broken stuff piles up here like balls';position:absolute;top:8px;left:0;right:0;text-align:center;color:#8aa08a;font-size:12px;z-index:1;pointer-events:none}
+/* TRASH BIN 6.3 - BALL PILE + ABSOLUTE + FULL RESET + TEAM BIGGER + SELECT TOOLBAR */
+body{position:relative}
+#ab-bin-pile{position:relative;height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%, #1c2a1e 0%, #0f130f 70%);border:2px solid var(--green);border-radius:18px;margin:12px 0 0}
+#ab-bin-pile::before{content:'TRASH BIN - real pieces pile up here like balls, different sizes';position:absolute;top:8px;left:0;right:0;text-align:center;color:#8aa08a;font-size:12px;z-index:1;pointer-events:none}
 .ab-piled{position:absolute !important;cursor:grab !important;pointer-events:auto !important;box-shadow:0 12px 28px rgba(0,0,0,.55) !important;touch-action:none;transform-origin:center center}
-.ab-piled:active{cursor:grabbing !important;z-index:999 !important}
-.ab-piled.ab-dragging{transition:none !important;z-index:1000 !important}
-.ab-fallen{position:fixed !important;z-index:10003 !important;cursor:grab !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;box-shadow:0 15px 35px rgba(0,0,0,.6) !important}
-.ab-fallen.ab-dragging{transition:none !important}
-.ab-sticky-note{max-width:180px !important;max-height:70px !important;font-size:13px !important;padding:8px !important}
-#ab-break-controls{display:none !important}
-.ab-trash-item{display:none !important}
+.ab-placed{position:absolute !important;z-index:10002 !important;cursor:grab !important}
+.ab-selected-outline{outline:3px solid var(--green) !important;outline-offset:3px}
+#ab-selected-toolbar{position:fixed;z-index:10020;display:none;gap:8px;background:#141812;border:2px solid var(--green);border-radius:99px;padding:6px;box-shadow:0 10px 25px rgba(0,0,0,.6);align-items:center}
+#ab-selected-toolbar button{border:none;border-radius:99px;padding:8px 14px;font-weight:800;cursor:pointer;background:var(--green);color:#172010;font-size:13px;touch-action:none;user-select:none;-webkit-user-select:none}
+#ab-selected-toolbar button:active{transform:scale(.95)}
+#ab-selected-toolbar .ab-tb-turn{background:#f1cb75;color:#000}
+#ab-selected-toolbar .ab-tb-close{background:#333;color:#fff;padding:8px 10px}
+#team .team-grid{gap:18px}
+#team .staff{padding:28px 24px !important;min-height:260px;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-start}
+#team .staff .avatar{width:64px !important;height:64px !important;font-size:32px !important;border-radius:16px;display:flex;align-items:center;justify-content:center}
+#team .staff h3{font-size:22px !important;margin:14px 0 6px}
+#team .staff .role{font-size:13px;letter-spacing:.12em}
+#team .staff p{font-size:15px;line-height:1.5}
 /* TRASH BIN 3.0 - LAZY MODE */
 #ab-trash-bin{display:none;margin:0 12px 20px;border:2px dashed var(--green);border-radius:18px;background:#141812;padding:16px}
 body.ab-bin-open #ab-trash-bin{display:block}
@@ -86,7 +89,7 @@ body.ab-bin-open #ab-trash-bin{display:block}
 <section class="section" id="info"><div class="wrap"><div class="section-head"><div><div class="kicker">Everything you need</div><h2>Get ready to join.</h2></div><p>Server address, game edition, and community invite here.</p></div><div class="split"><article class="info-box"><h3>Server details</h3><p>Coming soon.</p><div class="server-address"><span>SERVER ADDRESS</span><strong>Coming soon</strong></div></article><article class="info-box"><h3>Join the community</h3><p>Get announcements in Discord.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank">Join Discord ↗</a><a class="button secondary" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank">YouTube: @AdvaitMC ↗</a></div></article></div></div></section>
 <section class="section" id="terms" style="background:#141812"><div class="wrap terms"><div class="section-head"><div><div class="kicker">The rules</div><h2>Terms of Service.</h2></div><p>AdvaitMC has its own community rules.</p></div><details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="cta"><div class="cta-row"><div><h2>Ready to join AdvaitMC?</h2><p></p></div><a class="button" href="#info">Server info →</a></div></div></div></section>
-<section id="ab-trash-bin" style="border-top:2px dashed var(--green);padding:14px;text-align:center;color:#b5b9a8;font-size:13px">TRASH BIN — Real pieces fall in here and pile up like balls, all different sizes. Grab any piece and drag it out. Double-click = Flip. Hold + drag sideways = Rotate. No buttons, no chips.</section><div id="ab-bin-pile"></div><div id="ab-bin-grid"></div><div id="ab-fallen-floor"></div>
+<section id="ab-trash-bin"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2>🗑️ TRASH BIN — <span id="ab-bin-count">0</span> collected</h2><p style="margin:0;color:#b5b9a8;font-size:13px">Broken stuff falls here and piles up like balls, different sizes. Grab any piece and drag it out. Only visible in Destroy Mode.</p></div><div style="display:flex;gap:8px"><button onclick="abRestoreAllFromBin()" style="background:var(--green);border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer">↩ Restore All</button><button onclick="resetWebsiteFull()" style="background:#ef4444;color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer">↺ Reset Website</button></div></div><div id="ab-bin-pile"></div><p style="font-size:12px;color:#888;margin:10px 0 0">TIP: Drag = just drag. Click a piece once to select it, then use Flip / Hold Turn. No double-click, no hold-to-rotate.</p></section>
 </main>
 <footer><div class="wrap footer-row"><span>© <span id="year">2026</span> AdvaitMC. Made for the community.</span><div class="footer-links"><a href="#terms">TOS</a><a href="#team">Staff</a><a href="#elections">Elections</a><a href="#home">Back to top ↑</a></div></div></footer>
 <script>const menuButton=document.getElementById('menuButton');const siteLinks=document.getElementById('siteLinks');menuButton.addEventListener('click',()=>{const e=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!e));siteLinks.classList.toggle('open',!e)});document.getElementById('year').textContent=new Date().getFullYear();</script>
@@ -111,7 +114,7 @@ function abLoadSave(){try{let s=JSON.parse(localStorage.getItem('ab_save_v2')||'
 let _save=abLoadSave(); let abHearts=_save.hearts; let abSwordLevel=_save.sword; let abShieldLevel=_save.shield; let abWarriorShown=_save.warrior===1;
 function abSaveAll(){localStorage.setItem('ab_save_v2',JSON.stringify({points:abBreakScore,hearts:abHearts,sword:abSwordLevel,shield:abShieldLevel,warrior:abWarriorShown?1:0}));}
 const AB_SHOP_COSTS=[100,200,300,400,500]; const AB_SWORD_DMG=[1,2,3,5,8,12]; const AB_SHIELD_TAKEN=[10,8,6,4,2,1]; const AB_HEART_COST=100;
-function updateAbGearUI(){try{let pts=(typeof abBreakScore!=='undefined'?abBreakScore:(_save? _save.points:0));let g=document.getElementById('ab-player-gear'); if(g) g.textContent=`🗡 Lv${abSwordLevel} (${AB_SWORD_DMG[abSwordLevel]} dmg) 🛡 Lv${abShieldLevel} ❤x${abHearts}`; let l=document.getElementById('ab-leader-text'); if(l) l.innerHTML=`Points: <b>${pts}</b> • Sword Lv${abSwordLevel} • Shield Lv${abShieldLevel} • Hearts: ${abHearts} • SAVED FOREVER 💾`;}catch(e){}}
+function updateAbGearUI(){let g=document.getElementById('ab-player-gear'); if(g) g.textContent=`🗡 Lv${abSwordLevel} (${AB_SWORD_DMG[abSwordLevel]} dmg) 🛡 Lv${abShieldLevel} ❤x${abHearts}`; let l=document.getElementById('ab-leader-text'); if(l) l.innerHTML=`Points: <b>${abBreakScore}</b> • Sword Lv${abSwordLevel} • Shield Lv${abShieldLevel} • Hearts: ${abHearts} • SAVED FOREVER 💾`;}
 function openAbShop(){let card=document.getElementById('ab-shop-card'); let swordNext=abSwordLevel<5?AB_SHOP_COSTS[abSwordLevel]:null; let shieldNext=abShieldLevel<5?AB_SHOP_COSTS[abShieldLevel]:null; let swordSell=abSwordLevel>0?Math.floor(AB_SHOP_COSTS[abSwordLevel-1]*0.5):0; let shieldSell=abShieldLevel>0?Math.floor(AB_SHOP_COSTS[abShieldLevel-1]*0.5):0; card.innerHTML=`<h2>🛒 WARRIOR SHOP - SAVED FOREVER</h2><p>Your Points: <b>${abBreakScore}</b> | Hearts: ❤x${abHearts}</p><div class="ab-shop-item"><h3>🗡 Sword Lv${abSwordLevel}/5 - Dmg ${AB_SWORD_DMG[abSwordLevel]}</h3><p>${swordNext?`Next: ${swordNext} pts`:'MAXED 👑'} ${abSwordLevel>0?`| Sell for ${swordSell}`:''}</p><button onclick="buyAbSword()" ${!swordNext?'disabled':''}>${swordNext?`Buy - ${swordNext} pts`:'MAXED'}</button>${abSwordLevel>0?`<button class="sell-btn" onclick="sellAbSword()">💰 Sell - Get ${swordSell}</button>`:''}</div><div class="ab-shop-item"><h3>🛡 Shield Lv${abShieldLevel}/5 - You take ${AB_SHIELD_TAKEN[abShieldLevel]} dmg</h3><p>${shieldNext?`Next: ${shieldNext} pts`:'MAXED 👑'} ${abShieldLevel>0?`| Sell for ${shieldSell}`:''}</p><button onclick="buyAbShield()" ${!shieldNext?'disabled':''}>${shieldNext?`Buy - ${shieldNext} pts`:'MAXED'}</button>${abShieldLevel>0?`<button class="sell-btn" onclick="sellAbShield()">💰 Sell - Get ${shieldSell}</button>`:''}</div><div class="ab-shop-item"><h3>❤ Heart - You have ${abHearts}</h3><p>Revive once when HP hits 0. Hearts NEVER reset.</p><button onclick="buyAbHeart()">Buy Heart - 100 pts</button>${abHearts>0?`<button class="sell-btn" onclick="sellAbHeart()">💰 Sell Heart - 50 pts</button>`:''}</div><p style="font-size:12px;color:#b5b9a8">Costs: 100 • 200 • 300 • 400 • 500<br>🔮 FUTURE: 1,000,000 pts = 100 gems FREE!</p><button onclick="closeAbShop()" style="background:#333!important;color:#fff!important">Close Shop ✖</button>`; document.getElementById('ab-shop').classList.add('open'); abPlaySound('click');}
 function closeAbShop(){document.getElementById('ab-shop').classList.remove('open');}
 function buyAbSword(){if(abSwordLevel>=5)return;let c=AB_SHOP_COSTS[abSwordLevel];if(abBreakScore<c){alert(`Need ${c} pts!`);return;}abBreakScore-=c;abSwordLevel++;abSaveAll();updateAbBreakTop();abPlaySound('win');openAbShop();checkAbWarrior();}
@@ -128,7 +131,7 @@ document.addEventListener('pointermove',e=>{if(!document.getElementById('ab-brea
 let abSoundPack=localStorage.getItem('ab_sound_pack')||'classic';
 function toggleAbSoundPack(){let p=document.getElementById('ab-sound-pack');p.style.display=p.style.display==='flex'?'none':'flex';}
 function setAbSoundPack(pack,btn){abSoundPack=pack;localStorage.setItem('ab_sound_pack',pack);document.querySelectorAll('#ab-sound-pack button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');abPlaySound('click');}
-let lastTrail=0; document.addEventListener('mousemove',e=>{let now=Date.now();if(now-lastTrail<40)return;lastTrail=now;let s=document.createElement('div');s.className='ab-trail';s.style.background=getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#b8f26a';s.style.left=(e.clientX-5)+'px';s.style.top=(e.clientY-5)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),650);});
+let lastTrail=0; document.addEventListener('mousemove',e=>{let now=Date.now();if(now-lastTrail<40)return;lastTrail=now;let s=document.createElement('div');s.className='ab-trail';s.style.background='#b8f26a';s.style.left=(e.clientX-5)+'px';s.style.top=(e.clientY-5)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),650);});
 let abTyped=''; function openAbSecret(){document.getElementById('ab-secret').classList.add('open');abPlaySound('win');} function closeAbSecret(){document.getElementById('ab-secret').classList.remove('open');}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(abTyped.slice(-6)==='advait'){abTyped='';openAbSecret();return;}abTyped='';return;}if(e.key.length!==1)return;abTyped=(abTyped+e.key.toLowerCase()).slice(-6);});
 let abCombo=1,abComboHits=[],abComboTimer=null;
@@ -152,173 +155,206 @@ function updateCountdown(){let diff=AB_LAUNCH-new Date();if(diff<=0){document.ge
 updateCountdown(); setInterval(updateCountdown,1000); updateAbGearUI();
 </script>
 <script>
-var abBreakScore=_save.points, abBreakBroken=0, abBreakHearts=5, abBreakTotal=0, abBreakTimer=null, abSelected=null, abDestroyed=0;
+let abBreakScore=_save.points, abBreakBroken=0, abBreakHearts=5, abBreakTotal=0, abBreakTimer=null, abSelected=null, abDestroyed=0;
 const AB_BREAK_BLOCKS=[{e:"🟩",t:"Scout",s:"Starter Rank",info:"Scout = 299 Gems.",pts:1},{e:"🟦",t:"Ranger",s:"599 Gems",info:"Ranger = 599 Gems.",pts:1},{e:"🟪",t:"Champion",s:"999 Gems",info:"Champion = 999 Gems.",pts:1},{e:"🟨",t:"Mythic",s:"1499 Gems",info:"Mythic = 1499 Gems.",pts:1},{e:"👑",t:"Advait",s:"Owner",info:"Advait - Owner.",pts:1},{e:"🦊",t:"Foxy",s:"Manager",info:"Foxy - Manager.",pts:1},{e:"⚔",t:"Senior Mod",s:"POSITION OPEN!",info:"Senior Mod is EMPTY!",pts:1},{e:"🔰",t:"Liam_Larry",s:"Moderator",info:"Liam_Larry - Mod.",pts:1},{e:"🔰",t:"Leo",s:"Moderator",info:"Leo - Mod.",pts:1},{e:"🌱",t:"Dragon",s:"Trainee",info:"Dragon - Trainee.",pts:1},{e:"🌱",t:"Star",s:"Trainee",info:"Star - Trainee.",pts:1},{e:"🚀",t:"Season 2",s:"20/09/2027",info:"SEASON 2: 20/09/2027!",pts:1},{e:"💬",t:"Discord",s:"Join",info:"Join Discord.",pts:1},{e:"📺",t:"YouTube",s:"@AdvaitMC",info:"YouTube: @AdvaitMC",pts:1},{e:"❤",t:"Lifesteal",s:"MINI-GAME!",game:"heart",pts:1},{e:"💎",t:"Diamond",s:"MINI-GAME!",game:"diamond",pts:1},{e:"💥",t:"Creeper",s:"MINI-GAME!",game:"creeper",pts:1},{e:"🎯",t:"Quiz",s:"MINI-GAME!",game:"quiz",pts:1},{e:"🎁",t:"Giveaway",s:"#Giveaway",info:"Giveaways.",pts:1},{e:"📜",t:"Rules",s:"Read Them!",info:"Rules: No NSFW, No Threats.",pts:1}];
 const AB_PROPS=[{id:"bouncy",label:"🏀 BOUNCY",grav:.45,bounce:.85,desc:"Bounces like crazy!"},{id:"sticky",label:"🧲 STICKY",grav:.35,bounce:0,desc:"Sticks!"},{id:"heavy",label:"🧱 HEAVY",grav:.9,bounce:.1,desc:"Falls FAST!"},{id:"light",label:"🪶 LIGHT",grav:.12,bounce:.3,desc:"Floats slow..."},{id:"float",label:"👻 FLOATING",grav:0,bounce:.5,desc:"Floats in VOID!"}];
 const AB_NOTES=[{txt:"did you just brake that?",bg:"#fff59d",color:"#172010"},{txt:"not again...",bg:"#ffb3ba",color:"#172010"},{txt:"DESTRUCTION!",bg:"#ff8a80",color:"#fff"},{txt:"Ooo...",bg:"#b8f26a",color:"#172010"},{txt:"Advait is gonna be mad",bg:"#ffcc80",color:"#172010"},{txt:"RIP 💀",bg:"#cfd8dc",color:"#172010"},{txt:"oops.",bg:"#ffecb3",color:"#172010"},{txt:"that was expensive",bg:"#f1cb75",color:"#172010"},{txt:"WHY?!",bg:"#ffab91",color:"#172010"},{txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}];
-function openAbBreak(){try{
-  // ALWAYS open first, even if something below crashes
-  var ov=document.getElementById('ab-break-overlay'); if(ov) ov.classList.add('open');
-  var fw=document.getElementById('ab-break-first-wrap'); if(fw) fw.style.display='flex';
-  try{updateAbBreakTop();}catch(e){}
-  try{markDestructibles();}catch(e){}
-  try{abStartBossClocks();}catch(e){}
-  try{updateAbGearUI();}catch(e){}
-  try{abPlaySound('click');}catch(e){}
-  try{abBin=[];try{abRenderBin();}catch(e){}abHideBin();}catch(e){}
-  // rest of original setup (safe)
-  var layer=document.getElementById('ab-break-layer'); if(layer) layer.innerHTML='';
-  var ctrl=document.getElementById('ab-break-controls'); if(ctrl) ctrl.style.display='none';
-  abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;
-  var b=document.getElementById('ab-boss'); if(b) b.style.display='none';
-  var d=document.getElementById('ab-dragon'); if(d) d.style.display='none';
-  var pl=document.getElementById('ab-player'); if(pl) pl.style.display='none';
-  var hp=document.getElementById('ab-player-hp-wrap'); if(hp) hp.style.display='none';
-  if(typeof abBossAttackTimer!=='undefined' && abBossAttackTimer) clearInterval(abBossAttackTimer);
-  if(typeof abDragonAttackTimer!=='undefined' && abDragonAttackTimer) clearInterval(abDragonAttackTimer);
-  return;
-}catch(e){ var ov2=document.getElementById('ab-break-overlay'); if(ov2) ov2.classList.add('open'); }
+function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbGearUI();abStartBossClocks();abBin=[];abRenderBin();abHideBin();}
+let abOrigPos=new Map();
+function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,.ab-cd-box').forEach(el=>{el.classList.add('ab-destruct'); if(!abOrigPos.has(el)){ let par=el.parentNode; let idx=Array.prototype.indexOf.call(par.childNodes, el); abOrigPos.set(el,{parent:par,next:el.nextSibling,idx:idx}); } });}
+function abCleanElement(el){
+  el.classList.remove('ab-hanging','ab-falling','ab-ghost','ab-piled','ab-placed','ab-dragging','ab-selected-outline');
+  el.style.position=''; el.style.left=''; el.style.top=''; el.style.bottom=''; el.style.right=''; el.style.width=''; el.style.height=''; el.style.margin=''; el.style.transform=''; el.style.opacity=''; el.style.visibility=''; el.style.transition=''; el.style.pointerEvents=''; el.style.zIndex=''; el.style.display='';
+  el.dataset.hits=0; el.dataset.noteDone=''; el.dataset.inBin=''; el.dataset.flip=1; el.dataset.pileScale=1; el.dataset.rot=0;
 }
-function openAbBreak_OLD_UNUSED(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbGearUI();abStartBossClocks();abBin=[];try{abRenderBin();}catch(e){}abHideBin();}
-function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,.ab-cd-box').forEach(el=>{el.classList.add('ab-destruct');});}
-function resetWebsite(){document.querySelectorAll('.ab-piled').forEach(el=>{el.classList.remove('ab-piled');el.style.position='';el.style.left='';el.style.top='';el.style.bottom='';el.style.width='';el.style.transform='';});document.querySelectorAll('.ab-fallen').forEach(el=>{el.classList.remove('ab-fallen','ab-hanging','ab-falling','ab-ghost');el.style.position='';el.style.left='';el.style.top='';el.style.width='';el.style.margin='';el.style.transform='';el.dataset.flip=1;});document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;el.dataset.noteDone='';el.dataset.inBin='';});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;abBin=[];try{abRenderBin();}catch(e){}abHideBin();updateAbBreakTop();abPlaySound('click');}
+function resetWebsite(){
+  abDeselect();
+  let stuck=new Set();
+  document.querySelectorAll('.ab-destruct,.ab-placed,.ab-piled').forEach(el=>stuck.add(el));
+  document.querySelectorAll('#ab-bin-pile > *').forEach(el=>stuck.add(el));
+  try{ abBin.forEach(item=>{ if(item && item.el) stuck.add(item.el); else if(item && item.nodeType===1) stuck.add(item); }); }catch(e){}
+  let byParent=new Map();
+  stuck.forEach(el=>{ abCleanElement(el); let o=abOrigPos.get(el); if(o){ if(!byParent.has(o.parent)) byParent.set(o.parent,[]); byParent.get(o.parent).push({el:el,idx:o.idx,next:o.next}); } });
+  byParent.forEach((list,par)=>{
+    list.sort((a,b)=>a.idx-b.idx);
+    list.forEach(item=>{ try{ if(item.next && item.next.parentNode===par && item.next!==item.el) par.insertBefore(item.el, item.next); else if(item.el.parentNode!==par) par.appendChild(item.el); }catch(e){ try{par.appendChild(item.el);}catch(e2){} } });
+    try{ let inParent=list.filter(x=>x.el.parentNode===par); if(inParent.length>1){ inParent.sort((a,b)=>a.idx-b.idx); inParent.forEach(x=>par.appendChild(x.el)); } }catch(e){}
+  });
+  document.querySelectorAll('.ab-falling-chip,.ab-sticky-note').forEach(n=>n.remove());
+  abDestroyed=0; abBin=[]; try{abRenderBin();}catch(e){} abHideBin(); updateAbBreakTop(); abPlaySound('click'); window.scrollTo({top:0,behavior:'smooth'});
+}
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
 function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();closeAbShop();clearInterval(abBreakTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);if(abBossClock)clearInterval(abBossClock);abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abHideBin();abSaveAll();}
 function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;updateAbGearUI();abSaveAll();}
-function breakFirstAbBlock(){document.getElementById('ab-break-first-wrap').style.display='none';let layer=document.getElementById('ab-break-layer');layer.innerHTML='';abBreakTotal=AB_BREAK_BLOCKS.length;abBreakBroken=0;updateAbBreakTop();let shuffled=[...AB_BREAK_BLOCKS].sort(()=>Math.random()-0.5);shuffled.forEach((b,i)=>{let d=document.createElement('div');d.className='ab-block';let prop=AB_PROPS[Math.floor(Math.random()*AB_PROPS.length)];d.dataset.prop=prop.id;d.dataset.info=b.t;d.dataset.pts=b.pts||1;d.dataset.game=b.game||'';d.dataset.rot=(Math.random()*24-12).toFixed(1);d.dataset.flip=1;d.dataset.x=20+Math.random()*(window.innerWidth-160);d.dataset.y=110+Math.random()*(window.innerHeight*0.6);d.innerHTML=`<span class="ab-emoji">🧱</span><div class="ab-label">???</div><div class="ab-sub">HOLD TO GRAB</div><div class="ab-prop" style="display:none">${prop.label}</div>`;d.style.left=d.dataset.x+'px';d.style.top=d.dataset.y+'px';d.style.transform=`rotate(${d.dataset.rot}deg)`;makeDraggable(d,b,prop);layer.appendChild(d);});abPlaySound('break');showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Points SAVED FOREVER 💾<br>1 block = 1 pt • Combo x3 = 3 pts • Mini-game = 5 pts<br>Creeper every 2 min (100) • Dragon every 5 min (250)<br><br>🗑️ NEW: Broken website pieces FALL into TRASH BIN at bottom!`,'Lets Destroy!');}
+function breakFirstAbBlock(){document.getElementById('ab-break-first-wrap').style.display='none';let layer=document.getElementById('ab-break-layer');layer.innerHTML='';abBreakTotal=AB_BREAK_BLOCKS.length;abBreakBroken=0;updateAbBreakTop();let shuffled=[...AB_BREAK_BLOCKS].sort(()=>Math.random()-0.5);shuffled.forEach((b,i)=>{let d=document.createElement('div');d.className='ab-block';let prop=AB_PROPS[Math.floor(Math.random()*AB_PROPS.length)];d.dataset.prop=prop.id;d.dataset.info=b.t;d.dataset.pts=b.pts||1;d.dataset.game=b.game||'';d.dataset.rot=(Math.random()*24-12).toFixed(1);d.dataset.flip=1;d.dataset.x=20+Math.random()*(window.innerWidth-160);d.dataset.y=110+Math.random()*(window.innerHeight*0.6);d.innerHTML=`<span class="ab-emoji">🧱</span><div class="ab-label">???</div><div class="ab-sub">HOLD TO GRAB</div><div class="ab-prop" style="display:none">${prop.label}</div>`;d.style.left=d.dataset.x+'px';d.style.top=d.dataset.y+'px';d.style.transform=`rotate(${d.dataset.rot}deg)`;makeDraggable(d,b,prop);layer.appendChild(d);});abPlaySound('break');showAbBreakModal(`💥 BOOM!`,`<b>${abBreakTotal} MYSTERY blocks</b> scattered!<br>Points SAVED FOREVER 💾<br>1 block = 1 pt • Combo x3 = 3 pts • Mini-game = 5 pts<br>Creeper every 2 min (100) • Dragon every 5 min (250)<br><br>🗑️ NEW: Broken website pieces FALL into TRASH BIN at bottom!`,"Let's Destroy!");}
 function abApplyTransform(el){let r=parseFloat(el.dataset.rot||0),f=parseFloat(el.dataset.flip||1);el.style.transform=`rotate(${r}deg) scaleX(${f})`;}
-function abSelect(el){document.querySelectorAll('.ab-block').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');abSelected=el;/* 4.0: no controls bar */let p=el.querySelector('.ab-prop');if(p)p.style.display='block';abPlaySound('click');}
+function abSelect(el){document.querySelectorAll('.ab-block').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');abSelected=el;document.getElementById('ab-break-controls').style.display='flex';let p=el.querySelector('.ab-prop');if(p)p.style.display='block';abPlaySound('click');}
 function abRotateSelected(){if(!abSelected)return;abSelected.dataset.rot=parseFloat(abSelected.dataset.rot||0)+45;abApplyTransform(abSelected);abPlaySound('click');}
 function abFlipSelected(){if(!abSelected)return;abSelected.dataset.flip=parseFloat(abSelected.dataset.flip||1)*-1;abApplyTransform(abSelected);abPlaySound('click');}
 function abBounceSelected(){if(!abSelected)return;throwBlock(abSelected,(Math.random()*10-5),-14,true);abPlaySound('throw');}
 function abRevealSelected(){if(!abSelected)return;abSelected.querySelector('.ab-label').textContent=abSelected.dataset.info;abSelected.querySelector('.ab-sub').textContent='Tap to break!';abPlaySound('bot');}
 function makeDraggable(el,b,prop){let dragging=false,startX=0,startY=0,lastX=0,lastY=0,vx=0,vy=0,lastT=0,holdTimer=null,longPress=false;el.addEventListener('pointerdown',e=>{abSelect(el);dragging=true;longPress=false;startX=e.clientX-parseFloat(el.dataset.x);startY=e.clientY-parseFloat(el.dataset.y);lastX=e.clientX;lastY=e.clientY;lastT=Date.now();el.setPointerCapture(e.pointerId);holdTimer=setTimeout(()=>{longPress=true;el.style.scale='1.1';},250);});el.addEventListener('pointermove',e=>{if(!dragging)return;let now=Date.now(),dt=Math.max(1,now-lastT);vx=(e.clientX-lastX)/dt*16;vy=(e.clientY-lastY)/dt*16;lastX=e.clientX;lastY=e.clientY;lastT=now;let nx=e.clientX-startX,ny=e.clientY-startY;nx=Math.max(0,Math.min(window.innerWidth-120,nx));ny=Math.max(100,Math.min(window.innerHeight-120,ny));el.dataset.x=nx;el.dataset.y=ny;el.style.left=nx+'px';el.style.top=ny+'px';});el.addEventListener('pointerup',e=>{clearTimeout(holdTimer);el.style.scale='1';if(!dragging)return;dragging=false;if(Math.abs(vx)>4||Math.abs(vy)>4){throwBlock(el,vx,vy);abPlaySound('throw');}else if(!longPress){abBreakBroken++;abBreakScore+=1;abSaveAll();updateAbBreakTop();abPlaySound('break');abAddCombo();if(b.game){playAbBreakGame(b.game,b);}else{showAbBreakModal(`${b.e} ${b.t}`,`${b.info}<br><b>Power:</b> ${prop.label} - ${prop.desc}<br><b>+1 Point (saved!)</b>`,'Nice!');}if(abBreakBroken>=abBreakTotal){abPlaySound('win');setTimeout(()=>showAbBreakModal(`👑 YOU BROKE ADVAITMC!`,`All ${abBreakTotal} broken! Total Points: ${abBreakScore} (saved!)`,'Play Again'),600);}}});el.addEventListener('dblclick',e=>{e.preventDefault();el.dataset.flip=parseFloat(el.dataset.flip||1)*-1;abApplyTransform(el);abPlaySound('click');});}
 function throwBlock(el,vx,vy,forceBounce){let prop=AB_PROPS.find(p=>p.id===el.dataset.prop)||AB_PROPS[0];let x=parseFloat(el.dataset.x),y=parseFloat(el.dataset.y),vX=vx,vY=vy;function step(){if(!document.body.contains(el))return;if(prop.id==='float'){vX*=.98;vY*=.98;x+=vX;y+=vY;if(x<0){x=0;vX*=-1;}if(x>window.innerWidth-120){x=window.innerWidth-120;vX*=-1;}if(y<100){y=100;vY*=-1;}if(y>window.innerHeight-120){y=window.innerHeight-120;vY*=-1;}el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+2;abApplyTransform(el);checkHit(el);if(Math.abs(vX)<.2&&Math.abs(vY)<.2)return;requestAnimationFrame(step);return;}vY+=prop.grav;x+=vX;y+=vY;vX*=.99;let ground=window.innerHeight-120;if(y>=ground){y=ground;if(prop.id==='sticky'){return;}if(prop.id==='bouncy'||forceBounce){vY*=-prop.bounce;vX*=.85;if(Math.abs(vY)<2)vY=0;}else{vY=0;vX*=.8;}}if(y<100){y=100;vY*=-prop.bounce;}if(x<0){x=0;vX*=-prop.bounce;}if(x>window.innerWidth-120){x=window.innerWidth-120;vX*=-prop.bounce;}el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.dataset.rot=parseFloat(el.dataset.rot||0)+vX*.5;abApplyTransform(el);checkHit(el);if(Math.abs(vX)<.3&&Math.abs(vY)<.3&&y>=ground)return;requestAnimationFrame(step);}requestAnimationFrame(step);}
-function spawnStickyNoteFor(el){if(el.dataset.noteDone==='1')return;el.dataset.noteDone='1';let r=el.getBoundingClientRect();let n=AB_NOTES[Math.floor(Math.random()*AB_NOTES.length)];let s=document.createElement('div');s.className='ab-sticky-note';s.textContent=n.txt;s.style.background=n.bg;s.style.color=n.color;s.style.left=(r.left+window.scrollX+10)+'px';s.style.top=(r.top+window.scrollY+10)+'px';s.style.width=Math.max(120,r.width-20)+'px';s.style.height=Math.max(60,Math.min(120,r.height-20))+'px';document.body.appendChild(s);abPlaySound('sticky');setTimeout(()=>{s.style.transition='opacity 0.6s';s.style.opacity='0';setTimeout(()=>s.remove(),650);},4000);}
-function checkHit(block){let br=block.getBoundingClientRect();let boss=document.getElementById('ab-boss');if(boss&&boss.style.display==='flex'){let bR=boss.getBoundingClientRect();if(!(br.right<bR.left||br.left>bR.right||br.bottom<bR.top||br.top>bR.bottom))abHitBoss();}let drag=document.getElementById('ab-dragon');if(drag&&drag.style.display==='flex'){let dR=drag.getBoundingClientRect();if(!(br.right<dR.left||br.left>dR.right||br.bottom<dR.top||br.top>dR.bottom))abHitDragon();}document.querySelectorAll('.ab-destruct:not(.ab-falling)').forEach(el=>{let r=el.getBoundingClientRect();if(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom)return;let hits=parseInt(el.dataset.hits||0)+1;el.dataset.hits=hits;if(hits===1){el.classList.add('ab-hanging');abDestroyed++;updateAbBreakTop();abPlaySound('hit');abAddCombo();}else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');abPlaySound('hit');abAddCombo();setTimeout(()=>{spawnStickyNoteFor(el);abFallToBottom(el);},600);}});}
+function spawnStickyNoteFor(el){if(el.dataset.noteDone==='1')return;el.dataset.noteDone='1';let r=el.getBoundingClientRect();let n=AB_NOTES[Math.floor(Math.random()*AB_NOTES.length)];let s=document.createElement('div');s.className='ab-sticky-note';s.textContent=n.txt;s.style.background=n.bg;s.style.color=n.color;s.style.left=(r.left+window.scrollX+10)+'px';s.style.top=(r.top+window.scrollY+10)+'px';s.style.width=Math.max(120,r.width-20)+'px';s.style.height=Math.max(60,Math.min(120,r.height-20))+'px';document.body.appendChild(s);abPlaySound('sticky');}
+function checkHit(block){let br=block.getBoundingClientRect();let boss=document.getElementById('ab-boss');if(boss&&boss.style.display==='flex'){let bR=boss.getBoundingClientRect();if(!(br.right<bR.left||br.left>bR.right||br.bottom<bR.top||br.top>bR.bottom))abHitBoss();}let drag=document.getElementById('ab-dragon');if(drag&&drag.style.display==='flex'){let dR=drag.getBoundingClientRect();if(!(br.right<dR.left||br.left>dR.right||br.bottom<dR.top||br.top>dR.bottom))abHitDragon();}document.querySelectorAll('.ab-destruct:not(.ab-falling)').forEach(el=>{let r=el.getBoundingClientRect();if(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom)return;let hits=parseInt(el.dataset.hits||0)+1;el.dataset.hits=hits;if(hits===1){el.classList.add('ab-hanging');abDestroyed++;updateAbBreakTop();abPlaySound('hit');abAddCombo();}else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');abPlaySound('hit');abAddCombo();setTimeout(()=>{el.classList.add('ab-ghost');spawnStickyNoteFor(el);abCollectToBin(el);},600);}});}
 function showAbBreakModal(t,body,btn){let m=document.getElementById('ab-break-modal');let c=document.getElementById('ab-break-card');c.innerHTML=`<h2 style="margin:0 0 8px">${t}</h2><p style="color:#b5b9a8">${body}</p><button onclick="closeAbBreakModal()">${btn||'Continue'}</button>`;m.classList.add('open');abPlaySound('bot');}
 function closeAbBreakModal(){document.getElementById('ab-break-modal').classList.remove('open');}
 function playAbBreakGame(type,b){let card=document.getElementById('ab-break-card');let modal=document.getElementById('ab-break-modal');if(type==='heart'){let hearts=0,time=10;card.innerHTML=`<h2>❤ Heart Steal - 10s</h2><h2 id="ab-mini-score">Hearts: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">❤</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');let board=document.getElementById('ab-mini-board');board.onclick=()=>{abPlaySound('click');if(board.textContent==='❤')hearts++;else hearts=Math.max(0,hearts-1);document.getElementById('ab-mini-score').textContent=`Hearts: ${hearts} | ${time}s`;board.textContent=Math.random()<0.7?'❤':'💀';};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Hearts: ${hearts} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=5;abSaveAll();updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Done! ❤</h2><p>You stole <b>${hearts} hearts</b>! +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}if(type==='diamond'){let d=0,time=10;card.innerHTML=`<h2>💎 Diamond Clicker - 10s</h2><h2 id="ab-mini-score">Diamonds: 0 | ${time}s</h2><div id="ab-mini-board" style="font-size:64px;cursor:pointer">💎</div><button onclick="closeAbBreakModal()">Give Up</button>`;modal.classList.add('open');document.getElementById('ab-mini-board').onclick=()=>{abPlaySound('click');d++;document.getElementById('ab-mini-score').textContent=`Diamonds: ${d} | ${time}s`;};clearInterval(abBreakTimer);abBreakTimer=setInterval(()=>{time--;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Diamonds: ${d} | ${time}s`;if(time<=0){clearInterval(abBreakTimer);abBreakScore+=5;abSaveAll();updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Done! 💎</h2><p>You mined <b>${d}</b>! +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;}},1000);}if(type==='creeper'){let score=0,lives=3,dead=false;card.innerHTML=`<h2>💥 Creeper Dodge</h2><h2 id="ab-mini-score">Score: 0 | Lives: ❤❤❤</h2><div id="ab-mini-board" style="font-size:56px;cursor:pointer;padding:14px;background:#10130f;border-radius:12px">💥</div>`;modal.classList.add('open');function spawn(){if(dead)return;let board=document.getElementById('ab-mini-board');if(!board)return;board.textContent='💥';let clicked=false;board.onclick=()=>{if(dead)return;abPlaySound('click');clicked=true;score++;let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤'.repeat(lives)}`;board.textContent='✅';};setTimeout(()=>{if(dead)return;if(!clicked){lives--;abPlaySound('hit');if(lives<=0){dead=true;abBreakScore+=5;abSaveAll();updateAbBreakTop();card.innerHTML=`<h2>BOOM! 💥</h2><p>Score: ${score} | +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let el=document.getElementById('ab-mini-score');if(el)el.textContent=`Score: ${score} | Lives: ${'❤'.repeat(lives)}`;}spawn();},1100);}spawn();}if(type==='quiz'){let qs=[{q:"Called the 'Immortal Demon'?",a:["FlameFrags","ClownPierce","Dream"],c:0},{q:"Minecraft's deadliest assassin?",a:["Branzy","ClownPierce","Parrot"],c:1},{q:"King of the Mace?",a:["Dream","Technoblade","Wemmbu"],c:2}];let qi=0,qsScore=0;function showQ(){if(qi>=qs.length){abBreakScore+=5;abSaveAll();updateAbBreakTop();abPlaySound('win');card.innerHTML=`<h2>Quiz Done! 🎯</h2><p>You got <b>${qsScore}/${qs.length}</b>! +5 pts</p><button onclick="closeAbBreakModal()">Back!</button>`;return;}let cur=qs[qi];card.innerHTML=`<h2>🎯 Q${qi+1}/3</h2><p>${cur.q}</p>`+cur.a.map((o,i)=>`<button class="ab-opt" onclick="abBreakQuiz(${i})">${o}</button>`).join('');window.abBreakQuiz=(i)=>{abPlaySound('click');if(i===cur.c)qsScore++;qi++;showQ();};}modal.classList.add('open');showQ();}}
-// === TRASH BIN 6.0 - BALL PILE: REAL ELEMENTS, DIFFERENT SIZES, FALL + STACK + DRAG ===
+// === TRASH BIN 3.0 ===
 let abBin=[];
+let abBinOriginalParent=new Map();
 function abShowBin(){document.body.classList.add('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='block';}
 function abHideBin(){document.body.classList.remove('ab-bin-open');let b=document.getElementById('ab-trash-bin');if(b)b.style.display='none';}
+abBin=[];
 function abRenderBin(){let c=document.getElementById('ab-bin-count');if(c)c.textContent=abBin.length;}
-function abPileSpot(el){
-  let pile=document.getElementById('ab-bin-pile'); if(!pile) return {left:20,bottom:10,scale:.7,rot:0};
-  let n=abBin.length;
-  // Like balls: bottom row fills first, then stack higher, random X, random size/tilt
-  let row=Math.floor(n/4), col=n%4;
-  let bottom=10 + row*52 + Math.random()*22;
-  let left=Math.max(4, col*22 + Math.random()*28);
-  let scale=0.45 + Math.random()*0.5; // 0.45 - 0.95 different sizes!
-  let rot=(Math.random()*50-25).toFixed(1);
-  return {left:Math.min(72,left), bottom:Math.min(380,bottom), scale:scale, rot:rot};
+function abPileSpot(){
+  let n=abBin.length, row=Math.floor(n/4), col=n%4;
+  return {left:Math.min(72, Math.max(4, col*22 + Math.random()*28)), bottom:Math.min(380, 10 + row*52 + Math.random()*22), scale:0.45 + Math.random()*0.5, rot:(Math.random()*50-25).toFixed(1)};
 }
+// === SELECT TOOLBAR: click to select, Flip / HOLD Turn, drag NEVER rotates/flips ===
+let abSelectedEl=null, abTurnTimer=null;
+function abApplySelectedTransform(el){
+  let rot=parseFloat(el.dataset.rot||0), flip=parseFloat(el.dataset.flip||1), sc=parseFloat(el.dataset.pileScale||1);
+  el.style.transform='rotate('+rot+'deg) scale('+sc+') scaleX('+flip+')';
+}
+function abEnsureToolbar(){
+  let tb=document.getElementById('ab-selected-toolbar');
+  if(tb) return tb;
+  tb=document.createElement('div'); tb.id='ab-selected-toolbar';
+  tb.innerHTML='<button class="ab-tb-flip">↔ Flip</button><button class="ab-tb-turn">⟳ Hold to Turn</button><button class="ab-tb-close">✕</button>';
+  document.body.appendChild(tb);
+  tb.querySelector('.ab-tb-flip').addEventListener('click',e=>{ e.stopPropagation(); if(!abSelectedEl) return; abSelectedEl.dataset.flip=parseFloat(abSelectedEl.dataset.flip||1)*-1; abApplySelectedTransform(abSelectedEl); abPlaySound('click'); abPositionToolbar(abSelectedEl); });
+  let turnBtn=tb.querySelector('.ab-tb-turn');
+  function startTurn(e){ e.preventDefault(); e.stopPropagation(); if(!abSelectedEl) return; if(abTurnTimer) return; abTurnTimer=setInterval(()=>{ if(!abSelectedEl){clearInterval(abTurnTimer); abTurnTimer=null; return;} abSelectedEl.dataset.rot=parseFloat(abSelectedEl.dataset.rot||0)+0.6; abApplySelectedTransform(abSelectedEl); },16); }
+  function stopTurn(){ if(abTurnTimer){clearInterval(abTurnTimer); abTurnTimer=null;} }
+  turnBtn.addEventListener('pointerdown', startTurn);
+  turnBtn.addEventListener('pointerup', stopTurn); turnBtn.addEventListener('pointerleave', stopTurn); turnBtn.addEventListener('pointercancel', stopTurn);
+  tb.querySelector('.ab-tb-close').addEventListener('click',e=>{ e.stopPropagation(); abDeselect(); });
+  return tb;
+}
+function abPositionToolbar(el){
+  let tb=abEnsureToolbar(); let r=el.getBoundingClientRect();
+  tb.style.display='flex';
+  tb.style.left=Math.max(8, Math.min(window.innerWidth-230, r.left))+'px';
+  tb.style.top=Math.max(8, r.top-52)+'px';
+}
+function abSelectEl(el){
+  abDeselect();
+  abSelectedEl=el; el.classList.add('ab-selected-outline'); abPositionToolbar(el);
+}
+function abDeselect(){
+  if(abTurnTimer){clearInterval(abTurnTimer); abTurnTimer=null;}
+  if(abSelectedEl) abSelectedEl.classList.remove('ab-selected-outline');
+  abSelectedEl=null;
+  let tb=document.getElementById('ab-selected-toolbar'); if(tb) tb.style.display='none';
+}
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest && (e.target.closest('#ab-selected-toolbar') || e.target.closest('.ab-piled') || e.target.closest('.ab-placed'))) return;
+  abDeselect();
+});
 function abFallToBottom(el){
   if(el.dataset.inBin==='1')return; el.dataset.inBin='1';
-  // Remember where it lived so Reset can put it back
-  if(!el.dataset.origParent){ let par=el.parentNode; el.dataset.origParentTag=par.tagName; el.dataset.origParentId=par.id||''; el.dataset.origParentClass=par.className||''; el.dataset.origNext = el.nextElementSibling ? (el.nextElementSibling.className||'') : ''; }
-  let r=el.getBoundingClientRect();
-  let origW=r.width;
+  let r=el.getBoundingClientRect(), origW=r.width;
   el.classList.remove('ab-hanging','ab-falling','ab-ghost');
   abShowBin();
   let bin=document.getElementById('ab-trash-bin'); if(bin) bin.scrollIntoView({behavior:'smooth',block:'end'});
-  // Step 1: freeze in place as fixed, then REAL FALL with gravity + bounce
-  el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px'; el.style.width=Math.min(origW,340)+'px'; el.style.margin='0'; el.style.zIndex='10003'; el.style.transition='none'; el.style.pointerEvents='none';
+  el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px'; el.style.width=Math.min(origW,340)+'px'; el.style.margin='0'; el.style.zIndex='10003'; el.style.transition='none'; el.style.pointerEvents='none'; el.style.visibility='visible'; el.style.opacity='1';
   abPlaySound('break');
   let y=r.top, vy=2, rot=0, vrot=(Math.random()*6-3);
   let pile=document.getElementById('ab-bin-pile');
   function fallStep(){
-    vy+=1.6; y+=vy; rot+=vrot; // gravity
+    vy+=1.6; y+=vy; rot+=vrot;
     let targetY=window.innerHeight-140;
     if(pile){ let pr=pile.getBoundingClientRect(); if(pr.top>0 && pr.top<window.innerHeight) targetY=pr.top + pr.height - 110; }
     el.style.top=y+'px'; el.style.transform='rotate('+rot+'deg)';
     if(y<targetY){ requestAnimationFrame(fallStep); return; }
-    // One bounce, like a ball
     if(vy>8){ vy=-vy*0.35; y=targetY-10; requestAnimationFrame(fallStep); return; }
-    // Step 2: LAND IN THE PILE - real element, NOT a chip, different size/tilt
-    let spot=abPileSpot(el);
+    let spot=abPileSpot();
     el.style.position='absolute'; el.style.pointerEvents='auto'; el.style.transition='all .35s cubic-bezier(.3,1.4,.4,1)';
     el.style.left=spot.left+'%'; el.style.bottom=spot.bottom+'px'; el.style.top='auto'; el.style.zIndex=10+abBin.length;
     el.style.width=Math.max(150, Math.min(origW,320))+'px';
-    el.style.transform='rotate('+spot.rot+'deg) scale('+spot.scale+')';
+    el.dataset.rot=spot.rot; el.dataset.pileScale=spot.scale; el.dataset.flip=1; abApplySelectedTransform(el);
     if(pile) pile.appendChild(el);
     el.classList.add('ab-piled');
-    el.dataset.pileScale=spot.scale; el.dataset.pileRot=spot.rot;
     abBin.push(el); abRenderBin(); makePiledDraggable(el);
     setTimeout(()=>{el.style.transition='';},400);
     let pop=document.getElementById('ab-combo'); if(pop){pop.textContent='It fell in the bin!'; pop.style.display='block'; setTimeout(()=>pop.style.display='none',900);}
   }
   requestAnimationFrame(fallStep);
 }
+function abCollectToBin(el){ abFallToBottom(el); }
 function makePiledDraggable(el){
   if(el.dataset.piledBound==='1')return; el.dataset.piledBound='1';
-  let dragging=false, offX=0, offY=0, lastX=0, longTimer=null, rotating=false, startRot=0, lastTap=0, startY=0;
+  let dragging=false, moved=false, offX=0, offY=0, startX=0, startY=0;
   el.addEventListener('pointerdown',e=>{
-    dragging=true; startY=e.clientY; el.classList.add('ab-dragging');
-    let r=el.getBoundingClientRect(); offX=e.clientX-r.left; offY=e.clientY-r.top; lastX=e.clientX;
-    // Lift it out of the pile: become fixed, follow finger
+    dragging=true; moved=false; startX=e.clientX; startY=e.clientY; abDeselect();
+    let r=el.getBoundingClientRect(); offX=e.clientX-r.left; offY=e.clientY-r.top;
     el.style.position='fixed'; el.style.left=r.left+'px'; el.style.top=r.top+'px'; el.style.bottom='auto'; el.style.zIndex='10008';
-    longTimer=setTimeout(()=>{rotating=true; let m=/rotate\((-?[0-9.]+)deg\)/.exec(el.style.transform||''); startRot=m?parseFloat(m[1]):0;},450);
     try{el.setPointerCapture(e.pointerId);}catch(err){}
   });
   el.addEventListener('pointermove',e=>{
     if(!dragging)return;
-    if(rotating){ let dx=e.clientX-lastX; lastX=e.clientX; startRot+=dx*0.6; let sc=el.dataset.pileScale||1; el.style.transform='rotate('+startRot+'deg) scale('+sc+')'; return; }
+    if(Math.abs(e.clientX-startX)>5 || Math.abs(e.clientY-startY)>5) moved=true;
+    if(!moved) return;
     el.style.left=(e.clientX-offX)+'px'; el.style.top=(e.clientY-offY)+'px';
   });
   function endDrag(e){
-    if(!dragging)return; dragging=false; clearTimeout(longTimer); el.classList.remove('ab-dragging'); rotating=false;
+    if(!dragging)return; dragging=false;
+    // CLICK (no drag) = SELECT, show Flip / Turn buttons. DRAG = just place, no flip/rotate ever.
+    if(!moved){ el.style.position='absolute'; let pile=document.getElementById('ab-bin-pile'); if(pile && el.parentNode!==pile) pile.appendChild(el); el.style.left=''; el.style.bottom=''; el.style.top=''; el.style.zIndex=''; abSelectEl(el); return; }
     let bin=document.getElementById('ab-trash-bin'); let br=bin?bin.getBoundingClientRect():{top:9999,bottom:9999};
-    let droppedY=e.clientY;
-    if(droppedY>br.top && droppedY<br.bottom){
-      // Dropped back INSIDE the bin -> re-pile it with a NEW random size/spot
+    if(e.clientY>br.top && e.clientY<br.bottom){
       let idx=abBin.indexOf(el); if(idx>-1) abBin.splice(idx,1);
-      let spot=abPileSpot(el); abBin.push(el);
+      let spot=abPileSpot(); abBin.push(el);
       let pile=document.getElementById('ab-bin-pile'); if(pile) pile.appendChild(el);
       el.style.position='absolute'; el.style.left=spot.left+'%'; el.style.bottom=spot.bottom+'px'; el.style.top='auto'; el.style.zIndex=10+abBin.length;
-      el.style.transform='rotate('+spot.rot+'deg) scale('+spot.scale+')'; el.dataset.pileScale=spot.scale; el.dataset.pileRot=spot.rot;
+      el.dataset.rot=spot.rot; el.dataset.pileScale=spot.scale; abApplySelectedTransform(el);
     } else {
-      // Dropped OUTSIDE the bin -> it stays where you dropped it, placed! Remove from bin.
       let idx=abBin.indexOf(el); if(idx>-1) abBin.splice(idx,1);
-      el.dataset.inBin=''; el.dataset.hits=0; el.classList.remove('ab-piled');
-      el.style.transform='rotate(0deg) scale(1)'; el.dataset.pileScale=1;
+      el.dataset.inBin=''; el.dataset.hits=0; el.classList.remove('ab-piled'); el.classList.add('ab-placed');
+      if(el.parentNode!==document.body) document.body.appendChild(el);
+      el.style.position='absolute';
+      el.style.left=(e.clientX-offX+window.scrollX)+'px';
+      el.style.top=(e.clientY-offY+window.scrollY)+'px';
+      el.style.bottom='auto';
+      el.dataset.rot=0; el.dataset.pileScale=1; abApplySelectedTransform(el);
       makeFallenDraggable(el);
     }
     abRenderBin(); if(abBin.length===0) abHideBin(); abPlaySound('click');
+    abSelectEl(el);
   }
   el.addEventListener('pointerup',endDrag); el.addEventListener('pointercancel',endDrag);
-  function doFlip(){ let cur=parseFloat(el.dataset.flip||1)*-1; el.dataset.flip=cur; let m=/rotate\((-?[0-9.]+)deg\)/.exec(el.style.transform||''); let rot=m?m[1]:0; let sc=el.dataset.pileScale||1; el.style.transform='rotate('+rot+'deg) scale('+sc+') scaleX('+cur+')'; }
-  el.addEventListener('dblclick',e=>{e.preventDefault(); doFlip();});
-  el.addEventListener('click',e=>{let now=Date.now(); if(now-lastTap<350) doFlip(); lastTap=now;});
 }
 function makeFallenDraggable(el){
   if(el.dataset.fallenBound==='1')return; el.dataset.fallenBound='1';
-  let dragging=false, offX=0, offY=0, lastX=0, longTimer=null, rotating=false, startRot=0;
+  let dragging=false, moved=false, offX=0, offY=0, startX=0, startY=0;
   el.addEventListener('pointerdown',e=>{
-    if(el.dataset.inBin==='1')return; dragging=true; el.classList.add('ab-dragging');
-    let r=el.getBoundingClientRect(); offX=e.clientX-r.left; offY=e.clientY-r.top; lastX=e.clientX;
-    longTimer=setTimeout(()=>{rotating=true; let m=/rotate\((-?[0-9.]+)deg\)/.exec(el.style.transform||''); startRot=m?parseFloat(m[1]):0;},450);
+    if(el.dataset.inBin==='1')return; dragging=true; moved=false; startX=e.clientX; startY=e.clientY; abDeselect();
+    let r=el.getBoundingClientRect(); offX=e.clientX-r.left; offY=e.clientY-r.top;
+    el.style.position='absolute';
     try{el.setPointerCapture(e.pointerId);}catch(err){}
   });
-  el.addEventListener('pointermove',e=>{ if(!dragging)return; if(rotating){ let dx=e.clientX-lastX; lastX=e.clientX; startRot+=dx*0.6; el.style.transform='rotate('+startRot+'deg)'; return; } el.style.left=(e.clientX-offX)+'px'; el.style.top=(e.clientY-offY)+'px'; });
-  function endDrag(){ if(!dragging)return; dragging=false; clearTimeout(longTimer); el.classList.remove('ab-dragging'); rotating=false; abPlaySound('click'); }
+  el.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    if(Math.abs(e.clientX-startX)>5 || Math.abs(e.clientY-startY)>5) moved=true;
+    if(!moved) return;
+    el.style.left=(e.clientX-offX+window.scrollX)+'px'; el.style.top=(e.clientY-offY+window.scrollY)+'px';
+  });
+  function endDrag(e){
+    if(!dragging)return; dragging=false; abPlaySound('click');
+    // Click = select, Drag = just move. Never auto-flip/rotate.
+    abSelectEl(el);
+  }
   el.addEventListener('pointerup',endDrag); el.addEventListener('pointercancel',endDrag);
 }
 function abPutBackFromBin(i){ if(abBin[i]) abRestoreOne(abBin[i]); }
 function abRestoreOne(el){
-  el.classList.remove('ab-fallen','ab-piled','ab-hanging','ab-falling','ab-ghost');
-  el.style.display=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.bottom=''; el.style.width=''; el.style.margin=''; el.style.transform=''; el.style.opacity=''; el.style.transition=''; el.style.pointerEvents=''; el.style.zIndex='';
-  el.dataset.hits=0; el.dataset.inBin=''; el.dataset.noteDone=''; el.dataset.flip=1; el.dataset.pileScale=1;
+  abDeselect();
+  el.classList.remove('ab-fallen','ab-placed','ab-piled','ab-hanging','ab-falling','ab-ghost');
+  el.style.display=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.bottom=''; el.style.width=''; el.style.margin=''; el.style.transform=''; el.style.opacity=''; el.style.visibility=''; el.style.transition=''; el.style.pointerEvents=''; el.style.zIndex='';
+  el.dataset.hits=0; el.dataset.inBin=''; el.dataset.noteDone=''; el.dataset.flip=1; el.dataset.pileScale=1; el.dataset.rot=0;
   let idx=abBin.indexOf(el); if(idx>-1) abBin.splice(idx,1); abRenderBin();
-  // Put it back where it originally lived, if we can find that parent
-  try{
-    let par=null;
-    if(el.dataset.origParentId) par=document.getElementById(el.dataset.origParentId);
-    if(!par && el.dataset.origParentClass){ par=document.querySelector('.'+el.dataset.origParentClass.split(' ')[0]); }
-    if(par && par!==el.parentNode) par.appendChild(el);
-  }catch(err){}
+  let o=abOrigPos.get(el); if(o){ try{ if(o.next && o.next.parentNode===o.parent) o.parent.insertBefore(el, o.next); else o.parent.appendChild(el); }catch(e){} }
 }
 function abPlaceBinAtTop(i){ if(abBin[i]) abRestoreOne(abBin[i]); }
 function abRestoreAllFromBin(){ while(abBin.length>0) abRestoreOne(abBin[0]); abHideBin(); }
@@ -326,13 +362,6 @@ function toggleAdvaitBot(){let b=document.getElementById('advaitbot-box');b.clas
 function toggleAdvaitBotExpand(e){e.stopPropagation();document.getElementById('advaitbot-box').classList.toggle('expanded');}
 function sendAdvaitBotMsg(){let inp=document.getElementById('advaitbot-input');let v=inp.value.trim();if(!v)return;let m=document.getElementById('advaitbot-messages');m.innerHTML+=`<div class="ab-msg ab-user">${v}</div>`;inp.value='';if(typeof window.advaitBotReply==='function'){window.advaitBotReply(v);}else{m.innerHTML+=`<div class="ab-msg ab-bot">Bot is in ai.js — make sure ai.js is loaded! 🤖</div>`;}m.scrollTop=m.scrollHeight;}
 document.getElementById('advaitbot-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendAdvaitBotMsg();});
-// Extra safety: bind 🎮 button with listener, not just inline onclick
-document.addEventListener('DOMContentLoaded',function(){
-  var gameBtn=document.getElementById('advaitbot-game-dot');
-  if(gameBtn){ gameBtn.style.pointerEvents='auto'; gameBtn.style.zIndex='9999'; gameBtn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openAbBreak(); }); }
-  var botBtn=document.getElementById('advaitbot-btn');
-  if(botBtn){ botBtn.addEventListener('click',function(e){ e.preventDefault(); toggleAdvaitBot(); }); }
-});
 </script>
 </body>
 </html>
