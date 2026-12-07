@@ -9,7 +9,7 @@ const VERSIONS = {
 const ADVAITBOT_BRAIN = [
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
 { keywords: ["rule", "rules", "punishment", "punish", "ban", "mute", "kick", "warn"], q: "What are rules?", a: "Chill, here are the rules 📜\n\n🚫 Spamming / Flooding → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n📢 Unnecessary Pings → 1st: Warn, 2nd: 30m Mute, 3rd: 1d Mute\n🤝 Toxicity / Disrespect → 1st: Warn, 2nd: 1h Mute, 3rd: 1d Mute, 4th: Kick\n🤬 Excessive Swearing → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n🔗 Advertising / Random Links → 1st: Delete + Warn, 2nd: 1h Mute, 3rd: Kick\n🔞 NSFW Content → Instant 1d Mute or Kick, Repeat: Ban\n⚠️ Threats / Harmful Behavior → Instant Ban\n🚨 Self-harm Threats / Jokes → Instant Mute + Staff Review\n🎫 Ticket Spam / Application Spam → 1st: Warn, 2nd: 1h Mute, 3rd: Kick\n⚙️ Bypassing Punishments → Instant Ban\n🚫 No NSFW memes, sexual jokes, explicit or shock content → Delete + Mute → Kick / Ban\n😂 Dark humor is allowed only if it doesn't break other rules!\n📘 Saying 'I never read the rules' is NOT an excuse.\n👑 Staff decisions are final." },
-{ keywords: ["website game", "web game", "break game", "destroy game", "destroy website", "break website", "break advaitmc", "how to play game", "play game", "game on website", "shoot website", "throw block", "drag block"], q: "How to play website game?", a: "OH YOU FOUND IT?! 🎮💥 THE DESTROY MODE!\n\nHere's how to play:\n\n1. Click the 🎮 button at bottom-right corner\n2. Click the big 🧱 block - BOOM! 20 MYSTERY blocks appear!\n3. Every block is ??? - you don't know what it is until you break it\n4. HOLD a block to GRAB it - drag it anywhere\n5. FLICK it FAST to SHOOT / THROW it at the website!\n6. Buttons at bottom: ⟳ Rotate • ⇋ Flip • 🏀 Bounce • 👁️ Reveal power\n7. Double-tap a block = Flip it\n\nSECRET POWERS - each block is random:\n🏀 BOUNCY - bounces like crazy\n🧲 STICKY - sticks to anything\n🧱 HEAVY - falls FAST, hits HARD\n🪶 LIGHT - floats down slow\n👻 FLOATING - floats in VOID, no gravity!\n\nDESTROYING:\n1st hit on title / card = it starts HANGING + wobbling\n2nd hit = it FALLS OFF and reveals a sticky note behind! Like 'did you just brake that?' 😭\n\nNEW: 🔥 COMBO - hit 3 things in 2 sec = bonus! 💥 BOSS FIGHT button! 📱 Shake phone = blocks fly! Type 'advait' on keyboard = golden rain!\n\nEXIT:\n✖ Exit - Keep My Art = closes game, destruction STAYS so you can explore it\n↺ Reset Website = brings everything back clean\n\nGo try shooting the big title 'Make your mark on AdvaitMC' first!" },
+{ keywords: ["website game", "web game", "break game", "destroy game", "destroy website", "break website", "break advaitmc", "how to play game", "play game", "game on website", "shoot website", "throw block", "drag block"], q: "How to play website game?", a: "OH YOU FOUND IT?! 🎮💥 THE DESTROY MODE!\n\nHere's how to play:\n\n1. Click the 🎮 button at bottom-right corner\n2. Click the big 🧱 block - BOOM! 20 MYSTERY blocks appear!\n3. Every block is ??? - you don't know what it is until you break it\n4. HOLD a block to GRAB it - drag it anywhere\n5. FLICK it FAST to SHOOT / THROW it at the website!\n6. Buttons at bottom: ⟳ Rotate • ⇋ Flip • 🏀 Bounce • 👁️ Reveal power\n7. Double-tap a block = Flip it\n\nSECRET POWERS - each block is random:\n🏀 BOUNCY - bounces like crazy\n🧲 STICKY - sticks to anything\n🧱 HEAVY - falls FAST, hits HARD\n🪶 LIGHT - floats down slow\n👻 FLOATING - floats in VOID, no gravity!\n\nDESTROYING:\n1st hit on title / card = it starts HANGING + wobbling\n2nd hit = it FALLS OFF and reveals a sticky note behind! Like 'did you just brake that?' 😭\n\nNEW: 🔥 COMBO - hit 3 things in 2 sec = bonus! 📱 Shake phone = blocks fly! Type 'advait' + Enter = secret page!\n\nBOSS: Creeper appears SUDDENLY while you play - it SHOOTS fireballs at your blocks! Kill it (10 HP) → Ender Dragon appears (20 HP, flies, shoots 2 fireballs)! Kill Dragon = +500!\n\nEXIT:\n✖ Exit - Keep My Art = closes game, destruction STAYS so you can explore it\n↺ Reset Website = brings everything back clean\n\nGo try shooting the big title 'Make your mark on AdvaitMC' first!" },
 { keywords: ["election", "elections", "mayor", "vote", "voting", "constitution", "poll", "anti-vote", "party"], q: "Elections / Mayor?", a: "🗳️ ADVAITMC ELECTIONS - Power to the players!\n\nAdvaitMC is NOT run on one person's mood. It runs on the CONSTITUTION.\n\n👑 MAYOR - Elected EVERY WEEK:\nMonday: Campaign starts - Make a Party (2-3 friends)\nFriday: Voting\nSaturday: New Mayor takes over for 1 week\n\n📊 MAYOR POLLS:\nNo proof = No update!\nNeeds 20+ votes + 60% YES to pass\nMayor must show poll screenshot to Owner\n\n⚖️ ANTI-VOTE:\nIf Mayor does nothing for 3 days, community can remove him\nNeeds 60% YES + 15 votes\nKicked Mayor can't run again for 2 weeks\n\n🚫 RED LINES - NEVER, even if 100% vote YES:\nNo NSFW mods, No hacks, No pay-to-win, No doxxing\n\n⚖️ MAYOR ADMIN RULE:\n❌ 'Admin mute this guy'\n✔️ 'Admin please mute this guy + proof' - Admin checks proof and decides\n\nSee full Elections section on this website - between Team and Info!" },
 { keywords: ["discord", "join discord", "invite", "discord link", "info page"], q: "How to join Discord?", a: "No stress, easy one!\nTo join our Discord:\n1. On this website, go to top bar\n2. Click the 4th option 'Info'\n3. Click 'Discord ↗️'\nIt will take you straight to our server." },
 { keywords: ["ticket", "support", "help", "problem", "issue", "report"], q: "How to make a ticket?", a: "Easy!\n1. Go to #create-a-ticket in 'Support...' Section\n2. Click on 'create a tick'\n3. Describe your problem and hit 'submit'\nIt will make a private channel with you and the staff. Just wait for someone to reply." },
@@ -66,6 +66,7 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["java vs bedrock", "java or bedrock", "difference java bedrock", "which version"], q: "Java vs Bedrock", a: "Java vs Bedrock:\n- Java: PC only, Free Mods, Better servers, No Marketplace\n- Bedrock: Phone / Xbox / PS / PC, Crossplay, Has Marketplace, Paid addons\n- AdvaitMC supports BOTH!" },
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
+{ keywords: ["my rank", "what is my rank", "what rank am i", "my role"], q: "What is my rank?", a: "__MY_RANK__" },
 ];
 const ADVAITBOT_CREATORS = {
   "clownpierce": "🤡 ClownPierce - Lifesteal\n\nKnown as Minecraft's deadliest assassin. Best crystal PvP, never gives up, plays Lifesteal + Kaboodle SMP. Famous for hunting everyone and almost never dying.",
@@ -110,7 +111,6 @@ const ADVAITBOT_JOKES = [
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
-// NEW: BOT QUIZ - Bot asks YOU
 const ADVAITBOT_QUIZ = [
   { q: "Q1/5: Who is the Owner of AdvaitMC?", answers: ["advait","theadvaitxd"] },
   { q: "Q2/5: When is Season 2? (just the date)", answers: ["20/09/2027","20-09-2027","20 09 2027","20 september","september 20","20/9/2027"] },
@@ -146,22 +146,43 @@ function handleAdvaitBotQuizAnswer(text){
     setTimeout(()=>addAdvaitBotMsg(ADVAITBOT_QUIZ[advaitbotQuizIndex].q, 'bot', false), 600);
   }
 }
-// YOUR WEBHOOK - PTB version
 const DISCORD_WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1576216274743197719/PHTjDwEL7UY8efjs5ep6lSByhvvs7pI1Ur4ZxD5dBkASK7DwKylgclkeDdoCPheGvrNa";
 async function sendToDiscordWebhook(content){
   if(!DISCORD_WEBHOOK_URL || !DISCORD_WEBHOOK_URL.includes("/api/webhooks/")) return false;
   try{ let res = await fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: content.slice(0,1900) }) }); return res.ok; }catch(e){ return false; }
 }
+// --- MEMORY + RANK - NEW ---
 function getAdvaitMemory(){
-  try{ let m = JSON.parse(localStorage.getItem('advaitbot_memory_v17') || '{}'); return { name: m.name||"", asked: m.asked||[], lastQ: m.lastQ||"", lastA: m.lastA||"", quizBest: m.quizBest||0 }; }catch(e){ return {name:"",asked:[],lastQ:"",lastA:"",quizBest:0}; }
+  try{ let m = JSON.parse(localStorage.getItem('advaitbot_memory_v17') || '{}'); return { name: m.name||"", rank: m.rank||"", asked: m.asked||[], lastQ: m.lastQ||"", lastA: m.lastA||"", quizBest: m.quizBest||0 }; }catch(e){ return {name:"",rank:"",asked:[],lastQ:"",lastA:"",quizBest:0}; }
 }
 function saveAdvaitMemory(mem){ localStorage.setItem('advaitbot_memory_v17', JSON.stringify(mem)); }
+function getAbDisplayName(){
+  let mem = getAdvaitMemory();
+  if(mem.rank && mem.name) return mem.rank + ' ' + mem.name;
+  if(mem.rank) return mem.rank;
+  if(mem.name) return mem.name;
+  return "";
+}
+function detectRank(input){
+  let lower = input.toLowerCase();
+  // "i am mythic" / "my rank is champion" / "i have scout" / "rank mythic"
+  let m = lower.match(/(?:my rank is|i am|i'm|im|i have|rank is|rank)\s+(scout|ranger|champion|mythic|owner|manager|moderator|senior moderator|trainee)/);
+  if(!m) return null;
+  // Don't treat "what is my rank" as setting rank
+  if(lower.includes("what") && lower.includes("rank")) return null;
+  let r = m[1];
+  if(r === "senior moderator") return "Senior Moderator";
+  return r.charAt(0).toUpperCase()+r.slice(1);
+}
 function detectName(input){
   let lower = input.toLowerCase();
+  // If it's a rank sentence, don't steal it as name
+  if(detectRank(input)) return null;
   let m = lower.match(/(?:i am|i'm|im|my name is|call me)\s+([a-zA-Z0-9_]{2,16})/);
   if(!m) return null;
   let name = m[1].replace(/[^a-zA-Z0-9_]/g,'');
-  if(["advaitbot","bot","minecraft","minecraftplayer","player","admin","moderator","owner","staff"].includes(name.toLowerCase())) return null;
+  // Block rank words + bot words from becoming name
+  if(["advaitbot","bot","minecraft","minecraftplayer","player","admin","moderator","owner","staff","scout","ranger","champion","mythic","manager","trainee"].includes(name.toLowerCase())) return null;
   if(name.length < 2 || name.length > 16) return null;
   return name;
 }
@@ -199,8 +220,9 @@ function toggleAdvaitBot(){
   box.classList.toggle('open');
   if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){
     let mem = getAdvaitMemory();
-    let greet = mem.name ? `Hey ${mem.name}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
-    // 11. REMEMBER LAST QUESTION
+    let display = getAbDisplayName();
+    let greet = display ? `Hey ${display}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
+    if(!mem.rank) greet += `\n\nTip: Tell me your rank - type 'I am Mythic' and I'll remember it! 👑`;
     if(mem.lastQ) greet += `\n\n🧠 Last time you asked: "${mem.lastQ}"\nWant me to continue on that? Or type 'quiz me' to play!`;
     else greet += `\n\nTip: Type 'quiz me' - I will quiz YOU! 🎯`;
     if(mem.quizBest) greet += `\n🏆 Your quiz best: ${mem.quizBest}/5`;
@@ -285,7 +307,6 @@ function findAdvaitBotAnswer(input){
   if(["thanks","thank you","thx","thank","thanks bro","thanks advaitbot"].includes(clean)){
     return "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!";
   }
-  // 11. WHAT DID I ASK?
   if(clean.includes("what did i ask") || clean.includes("last question") || clean.includes("what was my last") || clean === "remember me"){
     let mem = getAdvaitMemory();
     if(!mem.lastQ) return "I don't remember yet - ask me something first, then I'll remember it!";
@@ -320,7 +341,14 @@ function findAdvaitBotAnswer(input){
     }
     if(score>bestScore){ bestScore=score; best=item; }
   }
-  if(best && bestScore >= 6) return best.a;
+  if(best && bestScore >= 6){
+    if(best.a === "__MY_RANK__"){
+      let mem = getAdvaitMemory();
+      if(mem.rank) return `Your rank is ${mem.rank}${mem.name ? ' ' + mem.name : ''} 👑\nWant to change it? Just type 'I am Scout' / 'I am Ranger' / 'I am Champion' / 'I am Mythic'`;
+      return "I don't know your rank yet! Tell me - type 'I am Mythic' / 'I am Scout' / 'I am Ranger' / 'I am Champion' and I'll remember it! 👑";
+    }
+    return best.a;
+  }
   return null;
 }
 async function fetchMinecraftWiki(question){
@@ -363,15 +391,23 @@ async function askAdvaitBot(text){
     } else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400); }
     return;
   }
+  // RANK FIRST - before name, so "I am Mythic" doesn't become name=Mythic
+  let detectedRank = detectRank(text);
+  if(detectedRank){
+    let mem = getAdvaitMemory(); mem.rank = detectedRank; saveAdvaitMemory(mem);
+    addAdvaitBotMsg(text,'user', false);
+    let display = getAbDisplayName();
+    setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${display} from now on! 👑\nAsk me 'what is my rank' anytime and I'll tell you!`, 'bot', false), 400);
+    return;
+  }
   let detectedName = detectName(text);
   if(detectedName){
     let mem = getAdvaitMemory(); mem.name = detectedName; saveAdvaitMemory(mem);
     addAdvaitBotMsg(text,'user', false);
-    setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${detectedName} from now on! 😎`, 'bot', false), 400);
+    setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${getAbDisplayName()} from now on! 😎${mem.rank ? '' : "\nTip: Tell me your rank too - type 'I am Mythic' 👑"}`, 'bot', false), 400);
     return;
   }
   addAdvaitBotMsg(text,'user', false);
-  // 12. QUIZ MODE - if quiz is on, treat input as answer
   if(advaitbotQuizActive){ handleAdvaitBotQuizAnswer(text); return; }
   if(advaitbotWaitingForPassword){
     advaitbotWaitingForPassword = false;
@@ -384,9 +420,9 @@ async function askAdvaitBot(text){
   let ans = findAdvaitBotAnswer(text);
   if(ans === "__START_QUIZ__"){ startAdvaitBotQuiz(); return; }
   if(ans){
-    if(mem.name && !ans.startsWith("Hey")) ans = `Hey ${mem.name}! ` + ans;
+    let display = getAbDisplayName();
+    if(display && !ans.startsWith("Hey")) ans = `Hey ${display}! ` + ans;
     advaitbotLastQA = { q: text, a: ans };
-    // 11. SAVE LAST Q + A
     mem.lastQ = text; mem.lastA = ans; saveAdvaitMemory(mem);
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
     return;
@@ -398,7 +434,8 @@ async function askAdvaitBot(text){
   addAdvaitBotMsg("Hmm, not in my AdvaitMC notes... checking Minecraft Wiki... 🔍", 'bot', false);
   let wikiAns = await fetchMinecraftWiki(text);
   if(wikiAns){
-    if(mem.name) wikiAns = `${mem.name}, ${wikiAns}`;
+    let display = getAbDisplayName();
+    if(display) wikiAns = `${display}, ${wikiAns}`;
     advaitbotLastQA = { q: text, a: wikiAns };
     mem.lastQ = text; mem.lastA = wikiAns; saveAdvaitMemory(mem);
     addAdvaitBotMsg(wikiAns,'bot', true);
@@ -409,7 +446,8 @@ async function askAdvaitBot(text){
       localStorage.setItem('advaitbot_saved_questions', JSON.stringify(saved));
       await sendToDiscordWebhook(`❓ New Q (bot didn't know): ${text}`);
     }catch(e){}
-    let fallback = mem.name ? `${mem.name}, I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.` : "I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.";
+    let display = getAbDisplayName();
+    let fallback = display ? `${display}, I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.` : "I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.";
     addAdvaitBotMsg(fallback,'bot', false);
   }
 }
