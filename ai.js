@@ -1,17 +1,16 @@
 // <--------------- VERSION NUMBERS - UPDATE HERE ONLY --------------->
-// Change these numbers after an update. Don't touch anything below!
-// Example: V1 -> V2, V0 -> V1 when Tebex is ready
-
 const VERSIONS = {
-  advaitbot: "V3",
-  website: "V3",
+  advaitbot: "V4",
+  website: "V4",
   login: "V1",
-  tebex: "V0", // V0 = not ready yet
+  tebex: "V0",
 };
 // <--------------- BRAIN - ALL ANSWERS --------------->
 const ADVAITBOT_BRAIN = [
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
 { keywords: ["rule", "rules", "punishment", "punish", "ban", "mute", "kick", "warn"], q: "What are rules?", a: "Chill, here are the rules 📜\n\n🚫 Spamming / Flooding → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n📢 Unnecessary Pings → 1st: Warn, 2nd: 30m Mute, 3rd: 1d Mute\n🤝 Toxicity / Disrespect → 1st: Warn, 2nd: 1h Mute, 3rd: 1d Mute, 4th: Kick\n🤬 Excessive Swearing → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n🔗 Advertising / Random Links → 1st: Delete + Warn, 2nd: 1h Mute, 3rd: Kick\n🔞 NSFW Content → Instant 1d Mute or Kick, Repeat: Ban\n⚠️ Threats / Harmful Behavior → Instant Ban\n🚨 Self-harm Threats / Jokes → Instant Mute + Staff Review\n🎫 Ticket Spam / Application Spam → 1st: Warn, 2nd: 1h Mute, 3rd: Kick\n⚙️ Bypassing Punishments → Instant Ban\n🚫 No NSFW memes, sexual jokes, explicit or shock content → Delete + Mute → Kick / Ban\n😂 Dark humor is allowed only if it doesn't break other rules!\n📘 Saying 'I never read the rules' is NOT an excuse.\n👑 Staff decisions are final." },
+{ keywords: ["website game", "web game", "break game", "destroy game", "destroy website", "break website", "break advaitmc", "how to play game", "play game", "game on website", "shoot website", "throw block", "drag block"], q: "How to play website game?", a: "OH YOU FOUND IT?! 🎮💥 THE DESTROY MODE!\n\nHere's how to play:\n\n1. Click the 🎮 button at bottom-right corner\n2. Click the big 🧱 block - BOOM! 20 MYSTERY blocks appear!\n3. Every block is ??? - you don't know what it is until you break it\n4. HOLD a block to GRAB it - drag it anywhere\n5. FLICK it FAST to SHOOT / THROW it at the website!\n6. Buttons at bottom: ⟳ Rotate • ⇋ Flip • 🏀 Bounce • 👁️ Reveal power\n7. Double-tap a block = Flip it\n\nSECRET POWERS - each block is random:\n🏀 BOUNCY - bounces like crazy\n🧲 STICKY - sticks to anything\n🧱 HEAVY - falls FAST, hits HARD\n🪶 LIGHT - floats down slow\n👻 FLOATING - floats in VOID, no gravity!\n\nDESTROYING:\n1st hit on title / card = it starts HANGING + wobbling\n2nd hit = it FALLS OFF and reveals a sticky note behind! Like 'did you just brake that?' 😭\n\nEXIT:\n✖ Exit - Keep My Art = closes game, destruction STAYS so you can explore it\n↺ Reset Website = brings everything back clean\n\nGo try shooting the big title 'Make your mark on AdvaitMC' first!" },
+{ keywords: ["election", "elections", "mayor", "vote", "voting", "constitution", "poll", "anti-vote", "party"], q: "Elections / Mayor?", a: "🗳️ ADVAITMC ELECTIONS - Power to the players!\n\nAdvaitMC is NOT run on one person's mood. It runs on the CONSTITUTION.\n\n👑 MAYOR - Elected EVERY WEEK:\nMonday: Campaign starts - Make a Party (2-3 friends)\nFriday: Voting\nSaturday: New Mayor takes over for 1 week\n\n📊 MAYOR POLLS:\nNo proof = No update!\nNeeds 20+ votes + 60% YES to pass\nMayor must show poll screenshot to Owner\n\n⚖️ ANTI-VOTE:\nIf Mayor does nothing for 3 days, community can remove him\nNeeds 60% YES + 15 votes\nKicked Mayor can't run again for 2 weeks\n\n🚫 RED LINES - NEVER, even if 100% vote YES:\nNo NSFW mods, No hacks, No pay-to-win, No doxxing\n\n⚖️ MAYOR ADMIN RULE:\n❌ 'Admin mute this guy'\n✔️ 'Admin please mute this guy + proof' - Admin checks proof and decides\n\nSee full Elections section on this website - between Team and Info!" },
 { keywords: ["discord", "join discord", "invite", "discord link", "info page"], q: "How to join Discord?", a: "No stress, easy one!\nTo join our Discord:\n1. On this website, go to top bar\n2. Click the 4th option 'Info'\n3. Click 'Discord ↗️'\nIt will take you straight to our server." },
 { keywords: ["ticket", "support", "help", "problem", "issue", "report"], q: "How to make a ticket?", a: "Easy!\n1. Go to #create-a-ticket in 'Support...' Section\n2. Click on 'create a tick'\n3. Describe your problem and hit 'submit'\nIt will make a private channel with you and the staff. Just wait for someone to reply." },
 { keywords: ["mod", "apply", "staff", "become mod", "application", "interview", "admin", "appy", "builder"], q: "How to apply for mod / staff?", a: "Want to join the team? Nice!\n1. Go to #Apply-for-mod in 'Support...' Section in Discord\n2. Start your application with Appy in private DMs\n3. Wait for it to be accepted or denied.\n\nP.S. Senior Moderator role is still EMPTY - you could be there! 👀" },
@@ -29,8 +28,8 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["online", "is server online", "is server up", "is server down", "paused", "status"], q: "Is server online?", a: "Right now the server is PAUSED for Season 2 ⏸️\nWe are rebuilding everything bigger and better. Join Discord to know when it starts - you don't want to miss Day 1!" },
 { keywords: ["what is advaitmc", "about advaitmc", "what is this", "project", "server about"], q: "What is AdvaitMC?", a: "AdvaitMC is a server offering multiple game modes with a fun community! 🎮\nSurvival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal - all in one place." },
 { keywords: ["why paused", "why is it paused", "why down", "why closed", "why offline"], q: "Why is server paused?", a: "We paused AdvaitMC to make our Season 2.\nWe want Season 2 to be way bigger and better, so we paused to rebuild everything properly." },
-{ keywords: ["season 2", "when season 2", "launch", "release", "when will it start", "when is season 2", "date"], q: "When is Season 2?", a: "🚀 SEASON 2 LAUNCH:\n📅 20/09/2027\n🕓 16:10 (4:10 PM)\n\nMark your calendar! Join Discord so you don't miss Day 1!" },
-{ keywords: ["whats new", "what is new", "new in season 2", "season 2 features", "paid perks", "perks", "ranks"], q: "What's new in Season 2?", a: "Season 2 is planning to offer:\n✨ Paid Perks\n🎮 More Game Modes\n🌍 A Wider Community\n\nBigger, better, and more fun than Season 1!" },
+{ keywords: ["season 2", "when season 2", "launch", "release", "when will it start", "when is season 2", "date"], q: "When is Season 2?", a: "🚀 SEASON 2 LAUNCH:\n📅 20/09/2027\n🕓 16:10 (4:10 PM)\n\nMark your calendar! Join Discord so you don't miss Day 1!\n\n🗳️ NEW IN SEASON 2 - ELECTIONS!\nEvery week YOU elect the Mayor! Make a Party (2-3 friends), campaign Monday, vote Friday, new Mayor Saturday.\nMayor polls need 20+ votes + 60% YES + proof. If Mayor does nothing for 3 days, Anti-Vote can kick him!\nRed Lines NEVER allowed: No NSFW, No hacks, No pay-to-win, No doxxing.\n\nAsk me 'Elections' for full Constitution!" },
+{ keywords: ["whats new", "what is new", "new in season 2", "season 2 features", "paid perks", "perks", "ranks"], q: "What's new in Season 2?", a: "Season 2 is planning to offer:\n✨ Paid Perks\n🎮 More Game Modes\n🌍 A Wider Community\n🗳️ ELECTIONS - Weekly Mayor voted by YOU! Constitution, Mayor Polls, Anti-Vote\n\nBigger, better, and more fun than Season 1!" },
 { keywords: ["will i lose", "keep money", "keep rank", "money reset", "rank reset", "will my rank", "will my money", "wipe", "reset"], q: "Will I lose my money / ranks?", a: "Good news!\nNo one's money or ranks will be removed till the launch of Season 2.\nYour progress is safe!" },
 { keywords: ["trailer", "trailers", "sneak", "sneak peek", "sneak peak", "teaser", "preview"], q: "Where are trailers?", a: "Trailers will be dropped in our Discord server!\nGo to #sneak-peaks channel in 'Important' section.\nJoin Discord from the Info page on this website to see them first!" },
 { keywords: ["who is advait", "owner", "founder", "theadvaitxd", "who made", "who created"], q: "Who is Advait?", a: "👑 Advait (TheAdvaitXD) is the Owner and Founder of AdvaitMC Empire.\nHe started everything." },
@@ -68,7 +67,6 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
 { keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 ];
-// <--------------- CREATORS - TOP 15 NO-WIKIPEDIA MINECRAFTERS + BIG 3 --------------->
 const ADVAITBOT_CREATORS = {
   "clownpierce": "🤡 ClownPierce - Lifesteal\n\nKnown as Minecraft's deadliest assassin. Best crystal PvP, never gives up, plays Lifesteal + Kaboodle SMP. Famous for hunting everyone and almost never dying.",
   "flamefrags": "🔥 FlameFrags - Lifesteal / Unstable SMP\n\nCalled the 'Immortal Demon'. Best PvPer on Lifesteal, protagonist of Unstable Universe. Plays Lifesteal + Unstable SMP. Famous for 1vMany fights and mace / totem plays.",
@@ -90,8 +88,6 @@ const ADVAITBOT_CREATORS = {
   "dream": "💚 Dream - Minecraft Manhunt / Dream SMP\n\nMost famous Minecraft YouTuber of the 2020s. Plays Minecraft Manhunt, Dream SMP, speedruns. Famous for Manhunt vs Hunters and creating Dream SMP.",
   "technoblade": "🩸 Technoblade - Minecraft PvP / Dream SMP / Hypixel\n\nLegend. Plays Minecraft PvP, Bed Wars, Skyblock, Dream SMP. Famous as 'Technoblade never dies' - best PvPer ever, Blade."
 };
-
-// TYPO / NICKNAME ALIASES - so "Mr Beast" / "clownpearce" still work
 const ADVAITBOT_CREATOR_ALIASES = {
   "mrbeast": "mrbeast", "mr beast": "mrbeast", "mrbeastgaming": "mrbeast", "jimmy": "mrbeast",
   "clownpearce": "clownpierce", "clown pierce": "clownpierce", "clown": "clownpierce",
@@ -109,17 +105,20 @@ const ADVAITBOT_CREATOR_ALIASES = {
   "squid": "squiddo", "squiddo": "squiddo",
   "branzy": "branzy", "mapicc": "mapicc", "rekrap": "rekrap2", "rekrap2": "rekrap2", "zam": "princezam", "princezam": "princezam", "ash": "ashswag", "ashswag": "ashswag"
 };
-
-// <--------------- JOKES --------------->
 const ADVAITBOT_JOKES = [
   "Why did the Minecraft player bring a ladder to the bar? Because he heard the drinks were on the house! 😄",
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
-
+// PASTE YOUR DISCORD WEBHOOK HERE - if empty, bot just skips webhook and won't break
 const DISCORD_WEBHOOK_URL = "";
-
-// <--------------- NAME / MEMORY --------------->
+async function sendToDiscordWebhook(content){
+  if(!DISCORD_WEBHOOK_URL || !DISCORD_WEBHOOK_URL.startsWith("https://discord.com/api/webhooks/")) return false;
+  try{
+    let res = await fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: content.slice(0,1900) }) });
+    return res.ok;
+  }catch(e){ console.warn("Webhook failed", e); return false; }
+}
 function getAdvaitMemory(){
   try{ return JSON.parse(localStorage.getItem('advaitbot_memory_v17') || '{"name":"","asked":[]}'); }catch(e){ return {name:"",asked:[]}; }
 }
@@ -133,8 +132,6 @@ function detectName(input){
   if(name.length < 2 || name.length > 16) return null;
   return name;
 }
-
-// <--------------- MARKING / SCORES --------------->
 function getAdvaitBotScores(){
   try{ return JSON.parse(localStorage.getItem('advaitbot_scores') || '{}'); }catch(e){ return {}; }
 }
@@ -142,9 +139,7 @@ function saveAdvaitBotScore(question, answer, delta){
   let scores = getAdvaitBotScores();
   let key = question.toLowerCase().trim().slice(0,80);
   if(!scores[key]) scores[key] = { score: 0, answer: answer.slice(0,300), count: 0 };
-  scores[key].score += delta;
-  scores[key].count += 1;
-  scores[key].answer = answer.slice(0,300);
+  scores[key].score += delta; scores[key].count += 1; scores[key].answer = answer.slice(0,300);
   if(scores[key].score > 100) scores[key].score = 100;
   if(scores[key].score < -100) scores[key].score = -100;
   localStorage.setItem('advaitbot_scores', JSON.stringify(scores));
@@ -160,28 +155,22 @@ function isTrustedAnswer(question){
   let key = question.toLowerCase().trim().slice(0,80);
   return scores[key] && scores[key].score >= 100 ? scores[key] : null;
 }
-
-// <--------------- STATE --------------->
 let advaitbotWaitingForPassword = false;
 let advaitbotWaitingForVersionPassword = false;
 let advaitbotAdminUnlocked = false;
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
-
-// <--------------- UI - OPEN / CLOSE --------------->
 function toggleAdvaitBot(){
   const box=document.getElementById('advaitbot-box');
   if(!box) return;
   box.classList.toggle('open');
   if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){
     let mem = getAdvaitMemory();
-    let greet = mem.name ? `Hey ${mem.name}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Team, Events, Rules, or just say 'Tell me a joke'!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Team, Events, Rules, or just say 'Tell me a joke'!";
+    let greet = mem.name ? `Hey ${mem.name}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
     addAdvaitBotMsg(greet, 'bot', false);
   }
 }
 function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
-
-// <--------------- UI - SHOW MESSAGE --------------->
 function addAdvaitBotMsg(text, who, showReport=true){
   const box=document.getElementById('advaitbot-messages');
   if(!box) return;
@@ -193,6 +182,8 @@ function addAdvaitBotMsg(text, who, showReport=true){
   if(who==='bot' && showReport){
     const btn=document.createElement('button');
     btn.className='ab-report-btn';
+    // FIX: inline transparent - never white even if index.html CSS missing
+    btn.style.cssText='background:transparent!important;background-color:transparent!important;border:none!important;color:#b8f26a!important;font-size:11px!important;cursor:pointer!important;margin-top:6px!important;padding:0!important;text-align:left!important;box-shadow:none!important;outline:none!important';
     btn.textContent='⭐ How was the response?';
     btn.onclick=()=>openAdvaitBotReport(text, btn);
     div.appendChild(btn);
@@ -201,45 +192,30 @@ function addAdvaitBotMsg(text, who, showReport=true){
   box.scrollTop=box.scrollHeight;
   return div;
 }
-
-// <--------------- REPORT / FEEDBACK - GOOD + BAD --------------->
-let advaitbotReportType = 'bad'; // default
+let advaitbotReportType = 'bad';
 let advaitbotReportReason = '';
-
 function setAdvaitBotReportType(type){
-  advaitbotReportType = type;
-  advaitbotReportReason = '';
-  document.getElementById('report-good-options').style.display = type === 'good' ? 'block' : 'none';
-  document.getElementById('report-bad-options').style.display = type === 'bad' ? 'block' : 'none';
-  let goodBtn = document.getElementById('report-good-btn');
-  let badBtn = document.getElementById('report-bad-btn');
-  goodBtn.style.background = type === 'good' ? '#a3e635' : '#333';
-  goodBtn.style.color = type === 'good' ? '#172010' : '#fff';
-  badBtn.style.background = type === 'bad' ? '#ef4444' : '#333';
-  badBtn.style.color = '#fff';
-  document.getElementById('report-bad-btn').style.background = type === 'bad' ? '#ef4444' : '#333';
+  advaitbotReportType = type; advaitbotReportReason = '';
+  let g=document.getElementById('report-good-options'); if(g) g.style.display = type === 'good' ? 'block' : 'none';
+  let b=document.getElementById('report-bad-options'); if(b) b.style.display = type === 'bad' ? 'block' : 'none';
+  let goodBtn = document.getElementById('report-good-btn'); let badBtn = document.getElementById('report-bad-btn');
+  if(goodBtn){ goodBtn.style.background = type === 'good' ? '#a3e635' : '#333'; goodBtn.style.color = type === 'good' ? '#172010' : '#fff'; }
+  if(badBtn){ badBtn.style.background = type === 'bad' ? '#ef4444' : '#333'; badBtn.style.color = '#fff'; }
 }
-
 function selectAdvaitBotReason(btn, reason){
   advaitbotReportReason = reason;
   document.querySelectorAll('#advaitbot-report-panel button').forEach(b => b.style.outline = '');
   btn.style.outline = '2px solid #a3e635';
 }
-
 function openAdvaitBotReport(botAnswer, btn){
   advaitbotReportQA = { q: advaitbotLastQA.q, a: botAnswer, btn: btn };
   advaitbotReportReason = '';
-  const note = document.getElementById('advaitbot-report-note');
-  if(note) note.value = '';
+  const note = document.getElementById('advaitbot-report-note'); if(note) note.value = '';
   setAdvaitBotReportType('bad');
-  document.getElementById('advaitbot-report-panel').classList.add('open');
+  let p=document.getElementById('advaitbot-report-panel'); if(p) p.classList.add('open');
 }
-
-function closeAdvaitBotReport(){
-  document.getElementById('advaitbot-report-panel').classList.remove('open');
-}
-
-function sendAdvaitBotFeedback(){
+function closeAdvaitBotReport(){ let p=document.getElementById('advaitbot-report-panel'); if(p) p.classList.remove('open'); }
+async function sendAdvaitBotFeedback(){
   let type = advaitbotReportType;
   let reason = advaitbotReportReason || (type === 'good' ? 'Good' : 'Wrong');
   let noteEl = document.getElementById('advaitbot-report-note');
@@ -247,22 +223,20 @@ function sendAdvaitBotFeedback(){
   if(note) reason += ' | Note: ' + note;
   let delta = type === 'good' ? 10 : -10;
   let newScore = saveAdvaitBotScore(advaitbotReportQA.q, advaitbotReportQA.a, delta);
-  if(DISCORD_WEBHOOK_URL){
-    let emoji = type === 'good' ? '✅' : '🚨';
-    let extra = newScore <= -90 ? '⛔ BLACKLISTED' : newScore >= 100 ? '⭐ TRUSTED' : '';
-    let payload = `${emoji} **${type.toUpperCase()} Review (${newScore}/100)** ${extra}\n**Q:** ${advaitbotReportQA.q}\n**A:** ${advaitbotReportQA.a.slice(0,400)}\n**Reason:** ${reason}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
-    try{ fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: payload }) }).catch(()=>{}); }catch(e){}
-  }
+  let emoji = type === 'good' ? '✅' : '🚨';
+  let extra = newScore <= -90 ? '⛔ BLACKLISTED' : newScore >= 100 ? '⭐ TRUSTED' : '';
+  let payload = `${emoji} **${type.toUpperCase()} Review (${newScore}/100)** ${extra}\n**Q:** ${advaitbotReportQA.q}\n**A:** ${advaitbotReportQA.a.slice(0,400)}\n**Reason:** ${reason}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
+  await sendToDiscordWebhook(payload);
   if(advaitbotReportQA.btn){
-    if(newScore <= -90) advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">⛔ Blacklisted (-90). Will not use again.</div>';
-    else if(newScore >= 100) advaitbotReportQA.btn.outerHTML = '<div class="ab-report-done">⭐ Trusted (+100)! Will use first.</div>';
-    else if(type === 'good') advaitbotReportQA.btn.outerHTML = `<div class="ab-report-done">Thanks! Score: ${newScore} 👍 Good noted!</div>`;
-    else advaitbotReportQA.btn.outerHTML = `<div class="ab-report-done">Thanks! Score: ${newScore} 👎 Will fix this.</div>`;
+    let done=document.createElement('div'); done.className='ab-report-done'; done.style.cssText='background:transparent;color:#b8f26a;font-size:12px;margin-top:6px';
+    if(newScore <= -90) done.textContent='⛔ Blacklisted (-90). Will not use again.';
+    else if(newScore >= 100) done.textContent='⭐ Trusted (+100)! Will use first.';
+    else if(type === 'good') done.textContent=`Thanks! Score: ${newScore} 👍 Good noted!`;
+    else done.textContent=`Thanks! Score: ${newScore} 👎 Will fix this.`;
+    advaitbotReportQA.btn.replaceWith(done);
   }
   closeAdvaitBotReport();
 }
-
-// <--------------- BRAIN - FIND ANSWER --------------->
 function findAdvaitBotAnswer(input){
   let lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   let clean = lower.replace(/\s+/g," ").trim();
@@ -272,16 +246,13 @@ function findAdvaitBotAnswer(input){
   if(clean === "/advaitmcquestions" || clean === "/ advaitmcquestions"){ advaitbotWaitingForPassword = true; return "🔒 Admin access. Enter password:"; }
   if((clean === "/advaitmcclear" || clean === "/ advaitmcclear") && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
   if(clean === "joke" || clean === "funny" || clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
-  // CREATORS CHECK - before Brain, before Wiki - FIXED FOR SPACES + TYPOS
   let cleanName = clean.replace(/who is|what is|tell me about|who's/g,'').trim();
-  // 1. Aliases first - handles "Mr Beast", "clownpearce", "wembu", etc.
   for(let alias in ADVAITBOT_CREATOR_ALIASES){
     if(cleanName === alias || clean.includes(" " + alias + " ") || cleanName.includes(alias)){
       let realKey = ADVAITBOT_CREATOR_ALIASES[alias];
       if(ADVAITBOT_CREATORS[realKey]) return ADVAITBOT_CREATORS[realKey];
     }
   }
-  // 2. Direct key check - also with spaces removed ("mrbeast" vs "mr beast")
   let noSpace = cleanName.replace(/\s+/g,'');
   for(let key in ADVAITBOT_CREATORS){
     if(clean.includes(key) || cleanName === key || noSpace === key) return ADVAITBOT_CREATORS[key];
@@ -297,8 +268,6 @@ function findAdvaitBotAnswer(input){
   if(best && bestScore >= 10) return best.a;
   return null;
 }
-
-// <--------------- WIKI FALLBACK - FIXED: REAL ANSWER, NOT JUST LINK --------------->
 async function fetchMinecraftWiki(question){
   let term = question.toLowerCase().replace(/what is|who is|how to|tell me about|what's|whats|the|a|an|\?|tell me|explain|what does|what do/g,'').trim();
   if(!term) term = question;
@@ -310,12 +279,8 @@ async function fetchMinecraftWiki(question){
     const data = await res.json();
     if(!data.query || !data.query.search || data.query.search.length === 0) return null;
     const title = data.query.search[0].title;
-    // FIX: Don't trust Wiki if title has nothing to do with what user asked - stops Incredibles bug
     let firstWord = term.split(' ')[0].replace(/[^a-z0-9]/g,'');
-    if(firstWord.length > 3 && !title.toLowerCase().replace(/[^a-z0-9]/g,'').includes(firstWord) && !title.toLowerCase().includes(firstWord)){
-      // Allow if title is very close, otherwise reject lying Wiki result
-      return null;
-    }
+    if(firstWord.length > 3 && !title.toLowerCase().replace(/[^a-z0-9]/g,'').includes(firstWord) && !title.toLowerCase().includes(firstWord)){ return null; }
     const extractUrl = `https://minecraft.wiki/api.php?action=query&prop=extracts&explaintext=1&exsentences=3&titles=${encodeURIComponent(title)}&format=json&origin=*`;
     const res2 = await fetch(extractUrl);
     const data2 = await res2.json();
@@ -330,12 +295,8 @@ async function fetchMinecraftWiki(question){
       text = snippet;
     }
     return `📖 ${title}:\n\n${text}\n\nWant more? Full page: https://minecraft.wiki/w/${encodeURIComponent(title.replace(/ /g,'_'))}`;
-  }catch(e){
-    return null;
-  }
+  }catch(e){ return null; }
 }
-
-// <--------------- MAIN BRAIN - ASK --------------->
 async function askAdvaitBot(text){
   if(text.trim().toLowerCase() === "/version"){
     advaitbotWaitingForVersionPassword = true;
@@ -347,25 +308,13 @@ async function askAdvaitBot(text){
     advaitbotWaitingForVersionPassword = false;
     addAdvaitBotMsg(text,'user', false);
     if(text.trim() === "RTX5090"){
-      setTimeout(()=>addAdvaitBotMsg(
-`✅ Access granted!
-
-🔢 ADVAITMC VERSIONS:
-
-🤖 AdvaitBot -> ${VERSIONS.advaitbot}
-🌐 Website -> ${VERSIONS.website}
-🔑 Login -> ${VERSIONS.login}
-🛒 Tebex -> ${VERSIONS.tebex}` + (VERSIONS.tebex === "V0" ? " (not ready yet)" : ""), 'bot', false), 400);
-    } else {
-      setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400);
-    }
+      setTimeout(()=>addAdvaitBotMsg(`✅ Access granted!\n\n🔢 ADVAITMC VERSIONS:\n\n🤖 AdvaitBot -> ${VERSIONS.advaitbot}\n🌐 Website -> ${VERSIONS.website}\n🔑 Login -> ${VERSIONS.login}\n🛒 Tebex -> ${VERSIONS.tebex}` + (VERSIONS.tebex === "V0" ? " (not ready yet)" : ""), 'bot', false), 400);
+    } else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400); }
     return;
   }
   let detectedName = detectName(text);
   if(detectedName){
-    let mem = getAdvaitMemory();
-    mem.name = detectedName;
-    saveAdvaitMemory(mem);
+    let mem = getAdvaitMemory(); mem.name = detectedName; saveAdvaitMemory(mem);
     addAdvaitBotMsg(text,'user', false);
     setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${detectedName} from now on! 😎`, 'bot', false), 400);
     return;
@@ -397,14 +346,12 @@ async function askAdvaitBot(text){
       let saved = JSON.parse(localStorage.getItem('advaitbot_saved_questions') || '[]');
       saved.push({ q: text, time: new Date().toLocaleString() });
       localStorage.setItem('advaitbot_saved_questions', JSON.stringify(saved));
-      if(DISCORD_WEBHOOK_URL) fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: `❓ New Q: ${text}` }) }).catch(()=>{});
+      await sendToDiscordWebhook(`❓ New Q (bot didn't know): ${text}`);
     }catch(e){}
-    let fallback = mem.name ? `${mem.name}, I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, or a Minecraft mob like 'wither', 'warden', 'elytra'.` : "I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, or a Minecraft mob like 'wither', 'warden', 'elytra'.";
+    let fallback = mem.name ? `${mem.name}, I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.` : "I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.";
     addAdvaitBotMsg(fallback,'bot', false);
   }
 }
-
-// <--------------- SEND - THIS WAS MISSING --------------->
 function sendAdvaitBotMsg(){
   const inp = document.getElementById('advaitbot-input');
   if(!inp) return;
@@ -414,15 +361,11 @@ function sendAdvaitBotMsg(){
   askAdvaitBot(text);
 }
 function sendAdvaitBot(){ sendAdvaitBotMsg(); }
-
-// <--------------- ENTER KEY --------------->
 function bindAdvaitBotEnter(){
   const inp = document.getElementById('advaitbot-input');
   if(inp && !inp.dataset.bound){
     inp.dataset.bound = "1";
-    inp.addEventListener('keydown', (e) => {
-      if(e.key === 'Enter') sendAdvaitBotMsg();
-    });
+    inp.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendAdvaitBotMsg(); });
   }
 }
 document.addEventListener('DOMContentLoaded', bindAdvaitBotEnter);
