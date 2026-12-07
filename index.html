@@ -13,14 +13,13 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 #user-info:empty{display:none}.user-box{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #53604b;border-radius:10px;background:#191e18;color:#fff;font-weight:700;font-size:14px}.user-box img{width:28px;height:28px;border-radius:50%;object-fit:cover}.signin-btn{padding:10px 18px;border-radius:10px;background:#b8f26a;color:#172010;border:none;font-weight:800;cursor:pointer;font-size:14px}.signin-btn:hover{background:#c9fb8a}
 @media(max-width:620px){.nav .user-box span{display:none}}
-/* --- DESTRUCTION + STICKY NOTES - NO SHRINK FIX --- */
-.ab-destruct{position:relative;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .6s;min-height:40px}
+/* --- DESTRUCTION + STICKY NOTES FIXED - NOTE IS SEPARATE, NOT INSIDE --- */
+.ab-destruct{position:relative;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .6s}
 .ab-hanging{transform:rotate(6deg) translateY(6px)!important;transform-origin:top center;animation:abHang 1s ease-in-out infinite}
 @keyframes abHang{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
-.ab-falling{transform:translateY(120px) rotate(25deg)!important;opacity:0!important;visibility:hidden}
-.ab-ghost{visibility:hidden!important;opacity:0!important;pointer-events:none}
-.ab-sticky-note{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:18px;line-height:1.2;z-index:1;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.4);transform:rotate(-3deg)}
-.ab-sticky-note.show{display:flex;animation:abNotePop .4s cubic-bezier(.34,1.56,.64,1)}
+.ab-falling{transform:translateY(120px) rotate(25deg)!important;opacity:0!important}
+.ab-ghost{visibility:hidden!important;opacity:0!important;pointer-events:none;transform:none!important}
+.ab-sticky-note{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:18px;line-height:1.2;z-index:1;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.4);pointer-events:none;animation:abNotePop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes abNotePop{from{transform:scale(.5) rotate(-10deg)}to{transform:scale(1) rotate(-3deg)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is AdvaitMC?","acceptedAnswer":{"@type":"Answer","text":"AdvaitMC is a Minecraft Bedrock & Java community run by TheAdvaitXD. It is currently paused for Season 2, launching 20 September 2027 at 4:10 PM IST."}}]}</script>
@@ -103,8 +102,8 @@ const AB_NOTES=[
 {txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}
 ];
 function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakScore=0;abBreakBroken=0;abBreakHearts=5;abDestroyed=0;updateAbBreakTop();markDestructibles();}
-function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice').forEach(el=>{if(!el.classList.contains('ab-destruct')){el.classList.add('ab-destruct');} if(!el.querySelector('.ab-sticky-note')){let n=AB_NOTES[Math.floor(Math.random()*AB_NOTES.length)];let s=document.createElement('div');s.className='ab-sticky-note';s.textContent=n.txt;s.style.background=n.bg;s.style.color=n.color;s.style.transform=`rotate(${(Math.random()*10-5).toFixed(1)}deg)`;el.appendChild(s);}});}
-function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;let n=el.querySelector('.ab-sticky-note');if(n)n.classList.remove('show');});abDestroyed=0;updateAbBreakTop();}
+function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice').forEach(el=>{el.classList.add('ab-destruct');});}
+function resetWebsite(){document.querySelectorAll('.ab-destruct').forEach(el=>{el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.style.opacity='';el.style.visibility='';el.style.transform='';el.dataset.hits=0;});document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove());abDestroyed=0;updateAbBreakTop();}
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
 function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();clearInterval(abBreakTimer);document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';}
 function updateAbBreakTop(){document.getElementById('ab-break-count').textContent=abBreakBroken;document.getElementById('ab-break-total').textContent=abBreakTotal;document.getElementById('ab-break-score').textContent=abBreakScore;document.getElementById('ab-break-destroyed').textContent=abDestroyed;}
@@ -151,6 +150,18 @@ el.dataset.x=x;el.dataset.y=y;el.style.left=x+'px';el.style.top=y+'px';el.datase
 if(Math.abs(vX)<.3&&Math.abs(vY)<.3&&y>=ground)return;requestAnimationFrame(step);
 }requestAnimationFrame(step);
 }
+function spawnStickyNoteFor(el){
+if(el.dataset.noteDone==='1')return; el.dataset.noteDone='1';
+let r=el.getBoundingClientRect();
+let n=AB_NOTES[Math.floor(Math.random()*AB_NOTES.length)];
+let s=document.createElement('div'); s.className='ab-sticky-note'; s.textContent=n.txt;
+s.style.background=n.bg; s.style.color=n.color;
+s.style.left=(r.left+window.scrollX+10)+'px'; s.style.top=(r.top+window.scrollY+10)+'px';
+s.style.width=Math.max(120,r.width-20)+'px'; s.style.height=Math.max(60,Math.min(120,r.height-20))+'px';
+s.style.transform=`rotate(${(Math.random()*10-5).toFixed(1)}deg)`;
+document.body.appendChild(s);
+el.dataset.noteId='1';
+}
 function checkHit(block){
 let br=block.getBoundingClientRect();
 document.querySelectorAll('.ab-destruct:not(.ab-falling)').forEach(el=>{
@@ -159,7 +170,7 @@ let overlap=!(br.right<r.left||br.left>r.right||br.bottom<r.top||br.top>r.bottom
 if(!overlap)return;
 let hits=parseInt(el.dataset.hits||0)+1;el.dataset.hits=hits;
 if(hits===1){el.classList.add('ab-hanging');abDestroyed++;updateAbBreakTop();}
-else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');let note=el.querySelector('.ab-sticky-note');setTimeout(()=>{el.classList.add('ab-ghost');if(note)note.classList.add('show');},600);}
+else if(hits>=2){el.classList.remove('ab-hanging');el.classList.add('ab-falling');setTimeout(()=>{el.classList.add('ab-ghost');spawnStickyNoteFor(el);},600);}
 });
 }
 function showAbBreakModal(t,body,btn){let m=document.getElementById('ab-break-modal');let c=document.getElementById('ab-break-card');c.innerHTML=`<h2 style="margin:0 0 8px">${t}</h2><p style="color:#b5b9a8">${body}</p><button onclick="closeAbBreakModal()">${btn||'Continue'}</button>`;m.classList.add('open');}
