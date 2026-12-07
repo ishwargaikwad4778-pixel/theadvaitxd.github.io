@@ -1,6 +1,6 @@
 // <--------------- VERSION NUMBERS - UPDATE HERE ONLY --------------->
 const VERSIONS = {
-  advaitbot: "V4",
+  advaitbot: "V5",
   website: "V4",
   login: "V1",
   tebex: "V0",
@@ -110,14 +110,16 @@ const ADVAITBOT_JOKES = [
   "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
   "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
-// PASTE YOUR DISCORD WEBHOOK HERE - if empty, bot just skips webhook and won't break
-const DISCORD_WEBHOOK_URL = "";
+// YOUR WEBHOOK - PTB version, now supported!
+const DISCORD_WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1576216274743197719/PHTjDwEL7UY8efjs5ep6lSByhvvs7pI1Ur4ZxD5dBkASK7DwKylgclkeDdoCPheGvrNa";
 async function sendToDiscordWebhook(content){
-  if(!DISCORD_WEBHOOK_URL || !DISCORD_WEBHOOK_URL.startsWith("https://discord.com/api/webhooks/")) return false;
+  // FIX: allow discord.com AND ptb.discord.com AND canary.discord.com
+  if(!DISCORD_WEBHOOK_URL || !DISCORD_WEBHOOK_URL.includes("/api/webhooks/")){ console.warn("WEBHOOK EMPTY"); return false; }
   try{
     let res = await fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: content.slice(0,1900) }) });
+    console.log("Webhook status:", res.status);
     return res.ok;
-  }catch(e){ console.warn("Webhook failed", e); return false; }
+  }catch(e){ console.warn("Webhook failed - probably CORS / blocked, but bot will still work", e); return false; }
 }
 function getAdvaitMemory(){
   try{ return JSON.parse(localStorage.getItem('advaitbot_memory_v17') || '{"name":"","asked":[]}'); }catch(e){ return {name:"",asked:[]}; }
@@ -125,7 +127,8 @@ function getAdvaitMemory(){
 function saveAdvaitMemory(mem){ localStorage.setItem('advaitbot_memory_v17', JSON.stringify(mem)); }
 function detectName(input){
   let lower = input.toLowerCase();
-  let m = lower.match(/(?:i am|i'm|im|my name is|call me|it's|its)\s+([a-zA-Z0-9_]{2,16})/);
+  // Don't treat "hi advait" as name change - only if they say "i am / my name is"
+  let m = lower.match(/(?:i am|i'm|im|my name is|call me)\s+([a-zA-Z0-9_]{2,16})/);
   if(!m) return null;
   let name = m[1].replace(/[^a-zA-Z0-9_]/g,'');
   if(["advaitbot","bot","minecraft","minecraftplayer","player","admin","moderator","owner","staff"].includes(name.toLowerCase())) return null;
@@ -182,7 +185,6 @@ function addAdvaitBotMsg(text, who, showReport=true){
   if(who==='bot' && showReport){
     const btn=document.createElement('button');
     btn.className='ab-report-btn';
-    // FIX: inline transparent - never white even if index.html CSS missing
     btn.style.cssText='background:transparent!important;background-color:transparent!important;border:none!important;color:#b8f26a!important;font-size:11px!important;cursor:pointer!important;margin-top:6px!important;padding:0!important;text-align:left!important;box-shadow:none!important;outline:none!important';
     btn.textContent='⭐ How was the response?';
     btn.onclick=()=>openAdvaitBotReport(text, btn);
@@ -226,13 +228,14 @@ async function sendAdvaitBotFeedback(){
   let emoji = type === 'good' ? '✅' : '🚨';
   let extra = newScore <= -90 ? '⛔ BLACKLISTED' : newScore >= 100 ? '⭐ TRUSTED' : '';
   let payload = `${emoji} **${type.toUpperCase()} Review (${newScore}/100)** ${extra}\n**Q:** ${advaitbotReportQA.q}\n**A:** ${advaitbotReportQA.a.slice(0,400)}\n**Reason:** ${reason}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
-  await sendToDiscordWebhook(payload);
+  let ok = await sendToDiscordWebhook(payload);
+  console.log("Report sent to Discord?", ok);
   if(advaitbotReportQA.btn){
     let done=document.createElement('div'); done.className='ab-report-done'; done.style.cssText='background:transparent;color:#b8f26a;font-size:12px;margin-top:6px';
     if(newScore <= -90) done.textContent='⛔ Blacklisted (-90). Will not use again.';
     else if(newScore >= 100) done.textContent='⭐ Trusted (+100)! Will use first.';
-    else if(type === 'good') done.textContent=`Thanks! Score: ${newScore} 👍 Good noted!`;
-    else done.textContent=`Thanks! Score: ${newScore} 👎 Will fix this.`;
+    else if(type === 'good') done.textContent=`Thanks! Score: ${newScore} 👍 Good noted!` + (ok ? " Sent to Discord!" : " (Discord failed - check webhook)");
+    else done.textContent=`Thanks! Score: ${newScore} 👎 Will fix this.` + (ok ? " Sent to Discord!" : " (Discord failed - check webhook)");
     advaitbotReportQA.btn.replaceWith(done);
   }
   closeAdvaitBotReport();
@@ -240,6 +243,16 @@ async function sendAdvaitBotFeedback(){
 function findAdvaitBotAnswer(input){
   let lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   let clean = lower.replace(/\s+/g," ").trim();
+  // FIX: GREETINGS FIRST - exact match, before scoring
+  if(["hi","hii","hey","heyy","hello","yo","namaste","hola","hi advait","hey advait","hi advaitbot","hello advaitbot"].includes(clean)){
+    return "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
+  }
+  if(["bye","goodbye","see you","gtg","bye bye"].includes(clean)){
+    return "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!";
+  }
+  if(["thanks","thank you","thx","thank","thanks bro","thanks advaitbot"].includes(clean)){
+    return "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!";
+  }
   if(isBlacklisted(input)) return null;
   let trusted = isTrustedAnswer(input);
   if(trusted) return trusted.answer + " ⭐ (Trusted answer)";
@@ -261,11 +274,16 @@ function findAdvaitBotAnswer(input){
   for(const item of ADVAITBOT_BRAIN){
     let score=0;
     for(const k of item.keywords){
-      if(clean.includes(" "+k.toLowerCase()+" " ) || clean.includes(k.toLowerCase())) score += k.length * 2;
+      // FIX: only match whole words for tiny keywords like "hi", "tp", "ip" - stops false matches
+      if(k.length <= 3){
+        if(lower.includes(" "+k.toLowerCase()+" ")) score += k.length * 3;
+      } else {
+        if(clean.includes(" "+k.toLowerCase()+" " ) || clean.includes(k.toLowerCase())) score += k.length * 2;
+      }
     }
     if(score>bestScore){ bestScore=score; best=item; }
   }
-  if(best && bestScore >= 10) return best.a;
+  if(best && bestScore >= 6) return best.a;
   return null;
 }
 async function fetchMinecraftWiki(question){
@@ -330,9 +348,15 @@ async function askAdvaitBot(text){
   mem.asked.push(text); if(mem.asked.length>20) mem.asked.shift(); saveAdvaitMemory(mem);
   let ans = findAdvaitBotAnswer(text);
   if(ans){
-    if(mem.name) ans = `Hey ${mem.name}! ` + ans;
+    // FIX: don't double "Hey advait! Hey!" - only prefix if answer doesn't already start with Hey
+    if(mem.name && !ans.startsWith("Hey")) ans = `Hey ${mem.name}! ` + ans;
     advaitbotLastQA = { q: text, a: ans };
     setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
+    return;
+  }
+  // FIX: tiny inputs never go to Wiki - Wiki lies for "hi"
+  if(text.trim().length <= 3){
+    addAdvaitBotMsg("Hey! 👋 I'm AdvaitBot. Ask me something longer - like 'How to Join', 'Season 2', 'Elections', or 'Tell me a joke'!", 'bot', false);
     return;
   }
   addAdvaitBotMsg("Hmm, not in my AdvaitMC notes... checking Minecraft Wiki... 🔍", 'bot', false);
