@@ -68,21 +68,22 @@
 .ab-report-opt{background:#20271e;color:#fff;border:1px solid #354032;border-radius:20px;padding:5px 10px;font-size:12px;cursor:pointer;margin:3px}
 #advaitbot-report-note{width:100%;margin-top:8px;padding:8px;background:#10130f;color:#fff;border:1px solid #354032;border-radius:8px;box-sizing:border-box}
 #advaitbot-game-dot{position:fixed;bottom:20px;right:88px;width:60px;height:60px;background:#b8f26a;border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}
-#ab-break-overlay{position:fixed;inset:0;background:rgba(10,15,10,.82);backdrop-filter:blur(2px);z-index:10001;display:none;overflow-y:auto;padding:16px;padding-bottom:110px}
+/* --- ADVAITMC BREAK - MYSTERY EASTER EGG MODE - NO BLUR, CLEAR WEBSITE BEHIND --- */
+#ab-break-overlay{position:fixed;inset:0;background:transparent;backdrop-filter:none;z-index:10001;display:none;overflow-y:auto;padding:16px;padding-bottom:110px;pointer-events:none}
 #ab-break-overlay.open{display:block}
-#ab-break-top{position:sticky;top:0;z-index:5;background:#191e18;border:1px solid #b8f26a;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff}
+#ab-break-top{position:sticky;top:0;z-index:5;background:rgba(25,30,24,.92);border:1px solid #b8f26a;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;pointer-events:auto}
 #ab-break-top b{color:#b8f26a}
 #ab-break-top button{background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
-#ab-break-first-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;color:#fff}
+#ab-break-first-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;color:#fff;pointer-events:auto}
 #ab-break-first{width:160px;height:160px;background:linear-gradient(145deg,#b8f26a,#86c849);border:4px solid #172010;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:abPulse 1s infinite}
 @keyframes abPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-#ab-break-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
-.ab-block{background:#20271e;border:2px solid #354032;border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;color:#fff;transition:.15s;user-select:none}
-.ab-block:hover{transform:translateY(-3px) scale(1.03);border-color:#b8f26a}
+#ab-break-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start;margin-top:16px;pointer-events:none}
+.ab-block{background:#20271e;border:2px solid #354032;border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;color:#fff;transition:.15s;user-select:none;pointer-events:auto;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ab-block:hover{transform:translateY(-3px) scale(1.05) rotate(0deg)!important;border-color:#b8f26a}
 .ab-block .ab-emoji{font-size:36px;display:block}
 .ab-block .ab-label{font-weight:800;font-size:13px;margin-top:6px}
 .ab-block .ab-sub{font-size:11px;color:#b5b9a8}
-.ab-block.broken{opacity:.25;transform:scale(.9);pointer-events:none;text-decoration:line-through}
+.ab-block.broken{opacity:.15;transform:scale(.9);pointer-events:none}
 #ab-break-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10002;display:none;align-items:center;justify-content:center;padding:20px}
 #ab-break-modal.open{display:flex}
 #ab-break-card{background:#191e18;border:2px solid #b8f26a;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center;color:#fff}
@@ -102,7 +103,7 @@
   <div id="ab-break-first-wrap">
     <div id="ab-break-first" onclick="breakFirstAbBlock()">🧱<span style="font-size:13px;font-weight:800;color:#172010;margin-top:6px">ADVAITMC<br>CLICK TO BREAK!</span></div>
     <p style="margin-top:16px">Break this first block...<br>then the WHOLE site becomes breakable!</p>
-    <p style="font-size:12px;opacity:.7">Every block is AdvaitMC only - ranks, team, Season 2, games.</p>
+    <p style="font-size:12px;opacity:.7">Every block is a mystery - you won't know what it is until you break it!</p>
   </div>
   <div id="ab-break-grid" style="display:none"></div>
 </div>
@@ -142,14 +143,25 @@ function closeAbBreak(){ document.getElementById('ab-break-overlay').classList.r
 function updateAbBreakTop(){ document.getElementById('ab-break-count').textContent=abBreakBroken; document.getElementById('ab-break-total').textContent=abBreakTotal; document.getElementById('ab-break-score').textContent=abBreakScore; document.getElementById('ab-break-hearts').textContent=abBreakHearts; }
 function breakFirstAbBlock(){
   document.getElementById('ab-break-first-wrap').style.display='none';
-  let grid=document.getElementById('ab-break-grid'); grid.style.display='grid'; grid.innerHTML='';
+  let grid=document.getElementById('ab-break-grid'); grid.style.display='flex'; grid.innerHTML='';
   abBreakTotal=AB_BREAK_BLOCKS.length; abBreakBroken=0; updateAbBreakTop();
-  AB_BREAK_BLOCKS.forEach((b,i)=>{
-    let d=document.createElement('div'); d.className='ab-block'; d.innerHTML=`<span class="ab-emoji">${b.e}</span><div class="ab-label">${b.t}</div><div class="ab-sub">${b.s}</div><div style="font-size:11px;margin-top:6px;color:#b8f26a">Tap to Break!</div>`;
+  // Shuffle so position is random every time
+  let shuffled=[...AB_BREAK_BLOCKS].sort(()=>Math.random()-0.5);
+  shuffled.forEach((b,i)=>{
+    let d=document.createElement('div'); d.className='ab-block';
+    // MYSTERY MODE: No name, no icon - all look same
+    d.innerHTML=`<span class="ab-emoji">🧱</span><div class="ab-label">???</div><div class="ab-sub">Tap to Break!</div>`;
+    // SCATTERED: random rotation, random size, random offset
+    let rot=(Math.random()*28-14).toFixed(1);
+    let scale=(0.85+Math.random()*0.35).toFixed(2);
+    let mt=Math.floor(Math.random()*28);
+    let w=110+Math.floor(Math.random()*40);
+    d.style.cssText=`transform:rotate(${rot}deg) scale(${scale});margin-top:${mt}px;width:${w}px;`;
+    d.dataset.rot=rot; d.dataset.scale=scale;
     d.onclick=()=>breakAbBlock(d,b);
     grid.appendChild(d);
   });
-  showAbBreakModal(`💥 BOOM!`,`You broke the first block!<br><br>Now <b>${abBreakTotal} AdvaitMC blocks</b> appeared!<br>Break them ALL. Some hide mini-games!`,`Let's Go!`);
+  showAbBreakModal(`💥 BOOM!`,`You broke the first block!<br><br>Now <b>${abBreakTotal} MYSTERY blocks</b> appeared!<br>They are all ??? - break one to find out what it is!`,`Let's Go!`);
 }
 function breakAbBlock(el,b){
   if(el.classList.contains('broken')) return;
