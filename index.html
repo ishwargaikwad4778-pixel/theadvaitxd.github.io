@@ -60,9 +60,12 @@ body.ab-peaceful{padding-top:28px}
 #ab-edit-btn{background:#f1cb75 !important;color:#000 !important;border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
 body.ab-peaceful #ab-edit-btn{background:#4ade80 !important}
 .ab-placeholder{visibility:hidden !important;pointer-events:none !important;background:transparent !important;border:0 !important;box-shadow:none !important;outline:none !important;flex:0 0 auto;min-width:0}
+.ab-undo-btn{background:#fff !important;color:#000 !important;border:none;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px}
+.ab-undo-btn:disabled{opacity:.35;cursor:not-allowed}
+#ab-save-status{font-size:12px;font-weight:700;color:#172010}
 </style>
 </head>
-<body><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="ab-peaceful-banner">✏️ PEACEFUL EDIT MODE — No creepers, no dragon. Drag cards, click to Flip / Turn / Trash. Click Done Editing to stop.</div><div id="ab-selected-toolbar"><button onclick="abFlipPeace()" style="background:#60a5fa;color:#fff">↔ Flip</button><button id="ab-turn-btn" style="background:#f1cb75;color:#000">↻ Hold to Turn</button><button onclick="abTrashPeace()" style="background:#ef4444;color:#fff">🗑 Trash</button><button onclick="abDeselect()" style="background:#333;color:#fff">✖</button></div>
+<body><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="ab-peaceful-banner">✏️ PEACEFUL EDIT MODE — No creepers, no dragon. Drag cards, click to Flip / Turn / Trash. <button class="ab-undo-btn" id="ab-undo-btn" onclick="abUndo()" disabled>↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn" onclick="abRedo()" disabled>↪ Redo</button> <span id="ab-save-status"></span></div><div id="ab-selected-toolbar"><button onclick="abFlipPeace()" style="background:#60a5fa;color:#fff">↔ Flip</button><button id="ab-turn-btn" style="background:#f1cb75;color:#000">↻ Hold to Turn</button><button onclick="abTrashPeace()" style="background:#ef4444;color:#fff">🗑 Trash</button><button onclick="abDeselect()" style="background:#333;color:#fff">✖</button></div>
 <div id="ab-combo"></div><div id="ab-boss-banner">⚠ BOSS APPEARED! ⚠</div>
 <div id="ab-player-hp-wrap"><span>❤ YOU</span><div id="ab-player-hp-bar"><div id="ab-player-hp-fill"></div></div><span id="ab-player-hp-text">100</span><span id="ab-player-gear">🗡 Lv0 🛡 Lv0 ❤x3</span><button onclick="openAbShop()" style="background:var(--green);border:none;border-radius:99px;padding:4px 10px;font-weight:800;cursor:pointer">🛒 SHOP</button><button onclick="toggleAbPlayerColor()" style="background:var(--player-color);border:none;border-radius:99px;padding:4px 8px;font-weight:800;cursor:pointer">🎨</button></div>
 <div id="ab-player">😀</div>
@@ -71,7 +74,7 @@ body.ab-peaceful #ab-edit-btn{background:#4ade80 !important}
 <div id="ab-dragon" onclick="abHitDragon()"><div id="ab-dragon-face">🐉</div><div id="ab-boss-hp"><div id="ab-boss-hp-fill" style="background:#a78bfa"></div></div><div id="ab-boss-label">ENDER DRAGON - 60 HP</div></div>
 <div id="ab-secret"><div id="ab-secret-card"><h2>🔓 SECRET PAGE</h2><p style="color:#b5b9a8">You typed <b>advait</b> + Enter.<br><br>👑 <b>Hidden Lore:</b><br>AdvaitMC was started in a bedroom with one laptop and a dream. No team. No money. Just Advait + Foxy believing.<br><br>Season 2 is the revenge arc.<br><br><b>Secret Code:</b> <span style="color:var(--green)">ADVAITMC-LEGEND</span></p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
 <div id="ab-shop"><div id="ab-shop-card"></div></div>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a><button id="ab-edit-btn" onclick="toggleAbPeaceful()">✏️ Edit Site</button></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#elections">Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a><button id="ab-edit-btn" onclick="toggleAbPeaceful()">✏️ Edit Site</button><button class="ab-undo-btn" id="ab-undo-btn-top" onclick="abUndo()" disabled style="display:none">↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn-top" onclick="abRedo()" disabled style="display:none">↪ Redo</button></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
 <div id="ab-countdown-wrap" style="margin-top:22px;padding:16px;border:1px solid #62734e;border-radius:14px;background:rgba(25,30,24,.7)"><div style="font-size:12px;font-weight:850;color:var(--green)">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#b5b9a8">Countdown is in YOUR timezone. Try to destroy it! 🎮</div></div>
@@ -163,7 +166,7 @@ function resetWebsite(){ document.querySelectorAll('.ab-placeholder').forEach(n=
   el.style.opacity=''; el.style.visibility=''; el.style.transform=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.width=''; el.style.height=''; el.style.margin=''; el.style.zIndex=''; el.style.pointerEvents='';
   el.dataset.hits=0; el.dataset.noteDone=''; el.dataset.inBin=''; el.dataset.abRot='0'; el.dataset.abFlip='1'; el.dataset.abPh=''; delete el.dataset.abOrigW; delete el.dataset.abOrigH;
 });
-document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove()); abDestroyed=0; abBin=[]; abRenderBin(); abHideBin(); updateAbBreakTop(); abPlaySound('click'); }
+document.querySelectorAll('.ab-sticky-note').forEach(n=>n.remove()); abDestroyed=0; abBin=[]; abRenderBin(); abHideBin(); updateAbBreakTop(); abPlaySound('click'); abPushEdit(); }
 
 function resetWebsiteFull(){resetWebsite();closeAbBreak();}
 function closeAbBreak(){document.getElementById('ab-break-overlay').classList.remove('open');closeAbBreakModal();closeAbShop();clearInterval(abBreakTimer);if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);if(abBossClock)clearInterval(abBossClock);abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abHideBin();abSaveAll();}
@@ -194,7 +197,6 @@ function abEnsurePlaceholder(el, par, nxt){
   if(!el.dataset.abUid) el.dataset.abUid='ab'+(++abUidCounter);
   let ph=document.createElement('div'); ph.className='ab-placeholder';
   ph.dataset.abPhFor=el.dataset.abUid;
-  // EXACT original size, so the spot never collapses / site never gets short
   ph.style.width=(el.dataset.abOrigW||el.getBoundingClientRect().width)+'px';
   ph.style.height=(el.dataset.abOrigH||el.getBoundingClientRect().height)+'px';
   try{ if(par && nxt && nxt.parentNode===par) par.insertBefore(ph, nxt); else if(par) par.appendChild(ph); else el.parentNode.insertBefore(ph, el.nextSibling); }catch(e){}
@@ -218,7 +220,7 @@ function abCollectToBin(el){ if(el.dataset.inBin==='1')return; el.dataset.inBin=
   el.style.position='relative'; el.style.left='auto'; el.style.top='auto'; el.style.right='auto'; el.style.bottom='auto';
   el.style.width=el.dataset.abOrigW+'px'; el.style.height=el.dataset.abOrigH+'px'; el.style.margin='0'; el.style.zIndex='10';
   el.style.transform='rotate('+(Math.random()*10-5)+'deg)'; el.style.pointerEvents='auto';
-  abBin.push({el:el,title:title}); abRenderBin(); abShowBin(); }
+  abBin.push({el:el,title:title}); abRenderBin(); abShowBin(); abPushEdit(); }
 
 function abRenderBin(){ let c=document.getElementById('ab-bin-count'); if(c) c.textContent=abBin.length; }
 
@@ -228,17 +230,17 @@ function abPutBackFromBin(i){ let item=abBin[i]; if(!item) return; let el=item.e
   el.dataset.hits=0; el.dataset.inBin=''; el.dataset.noteDone=''; el.dataset.abRot='0'; el.dataset.abFlip='1';
   if(orig&&orig.parent){ if(orig.next&&orig.next.parentNode===orig.parent) orig.parent.insertBefore(el,orig.next); else orig.parent.appendChild(el); }
   abRemovePlaceholder(el);
-  abBin.splice(i,1); abRenderBin(); abPlaySound('click'); if(abBin.length===0) abHideBin(); }
+  abBin.splice(i,1); abRenderBin(); abPlaySound('click'); if(abBin.length===0) abHideBin(); abPushEdit(); }
 
 function abPlaceBinAtTop(i){ let item=abBin[i]; if(!item) return; let el=item.el;
   el.classList.remove('ab-hanging','ab-falling','ab-ghost','ab-piled');
   el.style.opacity=''; el.style.visibility=''; el.style.transform=''; el.style.position=''; el.style.left=''; el.style.top=''; el.style.width=''; el.style.height=''; el.style.margin=''; el.style.zIndex='';
   el.dataset.hits=0; el.dataset.inBin=''; el.dataset.abRot='0'; el.dataset.abFlip='1';
-  document.querySelector('main').prepend(el); abBin.splice(i,1); abRenderBin(); abPlaySound('win'); }
+  document.querySelector('main').prepend(el); abBin.splice(i,1); abRenderBin(); abPlaySound('win'); abPushEdit(); }
 
 function abRestoreAllFromBin(){while(abBin.length>0)abPutBackFromBin(0);abHideBin();}
 document.addEventListener('dragover',e=>{if(e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('text/ab-bin'))e.preventDefault();});
-document.addEventListener('drop',e=>{let idx=e.dataTransfer?e.dataTransfer.getData('text/ab-bin'):'';if(idx===''||idx==null)return;e.preventDefault();let i=parseInt(idx);let item=abBin[i];if(!item)return;let el=item.el;let target=document.elementFromPoint(e.clientX,e.clientY);let section=target?.closest('section,main,header,footer')||document.querySelector('main');el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.classList.remove('ab-piled');el.style.opacity='';el.style.visibility='';el.style.transform='';el.style.position='';el.style.left='';el.style.top='';el.style.width='';el.style.height='';el.dataset.hits=0;el.dataset.inBin='';section.appendChild(el);abBin.splice(i,1);abRenderBin();abPlaySound('win');});
+document.addEventListener('drop',e=>{let idx=e.dataTransfer?e.dataTransfer.getData('text/ab-bin'):'';if(idx===''||idx==null)return;e.preventDefault();let i=parseInt(idx);let item=abBin[i];if(!item)return;let el=item.el;let target=document.elementFromPoint(e.clientX,e.clientY);let section=target?.closest('section,main,header,footer')||document.querySelector('main');el.classList.remove('ab-hanging','ab-falling','ab-ghost');el.classList.remove('ab-piled');el.style.opacity='';el.style.visibility='';el.style.transform='';el.style.position='';el.style.left='';el.style.top='';el.style.width='';el.style.height='';el.dataset.hits=0;el.dataset.inBin='';section.appendChild(el); abPushEdit();abBin.splice(i,1);abRenderBin();abPlaySound('win');});
 function toggleAdvaitBot(){let b=document.getElementById('advaitbot-box');b.classList.toggle('open');}
 function toggleAdvaitBotExpand(e){e.stopPropagation();document.getElementById('advaitbot-box').classList.toggle('expanded');}
 function sendAdvaitBotMsg(){let inp=document.getElementById('advaitbot-input');let v=inp.value.trim();if(!v)return;let m=document.getElementById('advaitbot-messages');m.innerHTML+=`<div class="ab-msg ab-user">${v}</div>`;inp.value='';if(typeof window.advaitBotReply==='function'){window.advaitBotReply(v);}else{m.innerHTML+=`<div class="ab-msg ab-bot">Bot is in ai.js — make sure ai.js is loaded! 🤖</div>`;}m.scrollTop=m.scrollHeight;}
@@ -250,12 +252,122 @@ let abPeaceful=false, abSelectedEl=null, abDrag=null, abTurnTimer=null;
 function abApplyPeaceTransform(el){ let rot=parseFloat(el.dataset.abRot||0), flip=parseFloat(el.dataset.abFlip||1); el.style.transform='rotate('+rot+'deg) scaleX('+flip+')'; }
 function toggleAbPeaceful(){ abPeaceful=!abPeaceful; document.body.classList.toggle('ab-peaceful',abPeaceful);
   let b=document.getElementById('ab-edit-btn'); if(b) b.textContent=abPeaceful?'✅ Done Editing':'✏️ Edit Site';
-  if(abPeaceful){ markDestructibles(); document.querySelectorAll('.ab-destruct').forEach(abBindPeaceful); }
-  else { abDeselect(); } }
+  let ut=document.getElementById('ab-undo-btn-top'), rt=document.getElementById('ab-redo-btn-top');
+  if(ut) ut.style.display=abPeaceful?'inline-block':'none'; if(rt) rt.style.display=abPeaceful?'inline-block':'none';
+  if(abPeaceful){ markDestructibles(); document.querySelectorAll('.ab-destruct').forEach(abBindPeaceful); abInitHistory(); abCheckAccount(); }
+  else { abDeselect(); abSaveLayoutToAccount(); } }
 function abDeselect(){ if(abSelectedEl) abSelectedEl.classList.remove('ab-selected'); abSelectedEl=null; let tb=document.getElementById('ab-selected-toolbar'); if(tb) tb.style.display='none'; }
 function abSelectEl(el){ if(!abPeaceful) return; abDeselect(); abSelectedEl=el; el.classList.add('ab-selected'); let tb=document.getElementById('ab-selected-toolbar'); if(tb) tb.style.display='flex'; }
-function abFlipPeace(){ if(!abSelectedEl) return; abSelectedEl.dataset.abFlip=(parseFloat(abSelectedEl.dataset.abFlip||1)*-1); abApplyPeaceTransform(abSelectedEl); }
+function abFlipPeace(){ if(!abSelectedEl) return; abSelectedEl.dataset.abFlip=(parseFloat(abSelectedEl.dataset.abFlip||1)*-1); abApplyPeaceTransform(abSelectedEl); abPushEdit(); }
 function abTrashPeace(){ if(!abSelectedEl) return; let el=abSelectedEl; abDeselect(); abCollectToBin(el); }
+
+/* ============ UNDO / REDO ============ */
+let abUndoStack=[], abRedoStack=[], abHistoryInit=false;
+function abAssignUids(){ let n=0; document.querySelectorAll('.ab-destruct').forEach(function(el){ if(!el.dataset.abUid){ el.dataset.abUid='ab'+(++abUidCounter); } let num=parseInt((el.dataset.abUid||'').replace('ab',''))||0; if(num>abUidCounter) abUidCounter=num; }); }
+function abPathFor(el){ let path=[], cur=el.parentNode; while(cur && cur!==document.body && cur!==document.documentElement){ let tag=cur.tagName.toLowerCase(); let sibs=[].filter.call(cur.parentNode.children, function(s){ return s.tagName===cur.tagName && !s.classList.contains('ab-placeholder'); }); path.unshift(tag+':'+(sibs.indexOf(cur)+1)); cur=cur.parentNode; } return path.join('>'); }
+function abFindByPath(path){ if(!path) return document.body; let cur=document.body; let parts=path.split('>'); for(let k=0;k<parts.length;k++){ let pp=parts[k].split(':'); let tag=pp[0], idx=parseInt(pp[1])-1; let sibs=[].filter.call(cur.children, function(s){ return s.tagName.toUpperCase()===tag.toUpperCase() && !s.classList.contains('ab-placeholder'); }); cur=sibs[idx]; if(!cur) return null; } return cur; }
+function abCaptureLayout(){
+  abAssignUids(); let out=[];
+  document.querySelectorAll('.ab-destruct').forEach(function(el){
+    let orig=abBinOriginalParent.get(el);
+    out.push({ uid:el.dataset.abUid, parentPath:abPathFor(el), nextUid:(el.nextElementSibling && el.nextElementSibling.dataset && el.nextElementSibling.dataset.abUid) ? el.nextElementSibling.dataset.abUid : null,
+      origParentPath: orig ? abPathFor(orig.parent) : null, origNextUid: (orig && orig.next && orig.next.dataset && orig.next.dataset.abUid) ? orig.next.dataset.abUid : null,
+      inBin: el.dataset.inBin==='1', ph: el.dataset.abPh==='1',
+      pos:{ position:el.style.position||'', left:el.style.left||'', top:el.style.top||'', width:el.style.width||'', height:el.style.height||'', transform:el.style.transform||'', margin:el.style.margin||'', zIndex:el.style.zIndex||'' },
+      rot:el.dataset.abRot||'0', flip:el.dataset.abFlip||'1', origW:el.dataset.abOrigW||'', origH:el.dataset.abOrigH||'' });
+  });
+  return out;
+}
+function abApplyLayout(data){
+  if(!data) return; abAssignUids(); abBin=[];
+  let byUid={}; document.querySelectorAll('.ab-destruct').forEach(function(el){ byUid[el.dataset.abUid]=el; });
+  data.forEach(function(item){
+    let el=byUid[item.uid]; if(!el) return;
+    el.dataset.abRot=item.rot||'0'; el.dataset.abFlip=item.flip||'1';
+    el.dataset.inBin=item.inBin?'1':'';
+    if(item.origW) el.dataset.abOrigW=item.origW; if(item.origH) el.dataset.abOrigH=item.origH;
+    let par=abFindByPath(item.origParentPath); let nxt=item.origNextUid ? byUid[item.origNextUid] : null;
+    if(par) abBinOriginalParent.set(el,{parent:par,next:nxt});
+    el.classList.remove('ab-piled','ab-placed','ab-picked');
+    if(item.inBin){
+      let pile=document.getElementById('ab-bin-pile'); if(pile) pile.appendChild(el); el.classList.add('ab-piled');
+      el.style.position='relative'; el.style.left='auto'; el.style.top='auto'; el.style.right='auto'; el.style.bottom='auto';
+      el.style.width=item.pos.width||el.dataset.abOrigW+'px'; el.style.height=item.pos.height||el.dataset.abOrigH+'px';
+      el.style.margin='0'; el.style.zIndex='10'; el.style.transform=item.pos.transform||''; el.style.pointerEvents='auto'; el.style.visibility='visible'; el.style.opacity='1';
+      let title=(el.querySelector('h1,h2,h3')?.innerText||el.innerText||'Block').trim().slice(0,40)||'Block'; abBin.push({el:el,title:title});
+      if(item.ph){ let op=abFindByPath(item.origParentPath); let on=item.origNextUid?byUid[item.origNextUid]:null; el.dataset.abPh=''; abEnsurePlaceholder(el, op, on); }
+      else abRemovePlaceholder(el);
+    } else {
+      let parent=abFindByPath(item.parentPath)||document.body;
+      let nextEl=item.nextUid ? byUid[item.nextUid] : null;
+      try{ if(nextEl && nextEl.parentNode===parent) parent.insertBefore(el,nextEl); else parent.appendChild(el); }catch(e){}
+      el.style.position=item.pos.position||''; el.style.left=item.pos.left||''; el.style.top=item.pos.top||'';
+      el.style.width=item.pos.width||''; el.style.height=item.pos.height||''; el.style.transform=item.pos.transform||'';
+      el.style.margin=item.pos.margin||''; el.style.zIndex=item.pos.zIndex||''; el.style.opacity=''; el.style.visibility=''; el.style.pointerEvents='';
+      if(item.ph){ let op=abFindByPath(item.origParentPath); let on=item.origNextUid?byUid[item.origNextUid]:null; el.dataset.abPh=''; abEnsurePlaceholder(el, op, on); }
+      else abRemovePlaceholder(el);
+    }
+  });
+  abRenderBin();
+}
+function abUpdateUndoButtons(){
+  let u1=document.getElementById('ab-undo-btn'), r1=document.getElementById('ab-redo-btn'), u2=document.getElementById('ab-undo-btn-top'), r2=document.getElementById('ab-redo-btn-top');
+  let canU=abUndoStack.length>1, canR=abRedoStack.length>0;
+  [u1,u2].forEach(function(b){ if(b) b.disabled=!canU; }); [r1,r2].forEach(function(b){ if(b) b.disabled=!canR; });
+}
+function abPushEdit(){
+  try{
+    let snap=abCaptureLayout(); let key=JSON.stringify(snap);
+    if(abUndoStack.length && JSON.stringify(abUndoStack[abUndoStack.length-1])===key) return;
+    abUndoStack.push(snap); if(abUndoStack.length>60) abUndoStack.shift(); abRedoStack=[];
+    abUpdateUndoButtons(); abSaveLayoutToAccountSoon();
+  }catch(e){}
+}
+function abInitHistory(){ if(abHistoryInit) { abUpdateUndoButtons(); return; } abHistoryInit=true; try{ abUndoStack=[abCaptureLayout()]; }catch(e){} abUpdateUndoButtons(); }
+function abUndo(){ if(abUndoStack.length<=1) return; let cur=abUndoStack.pop(); abRedoStack.push(cur); abApplyLayout(abUndoStack[abUndoStack.length-1]); abUpdateUndoButtons(); abSaveLayoutToAccountSoon(); }
+function abRedo(){ if(!abRedoStack.length) return; let s=abRedoStack.pop(); abUndoStack.push(s); abApplyLayout(s); abUpdateUndoButtons(); abSaveLayoutToAccountSoon(); }
+
+/* ============ SAVE EDIT TO ACCOUNT ============ */
+let abLastAccountId=null, abSaveTimer=null;
+function abGetAccountId(){
+  try{
+    let keys=Object.keys(localStorage||{});
+    for(let k of keys){
+      if(!/(user|account|auth|session|profile|discord|google|login|advait|member)/i.test(k)) continue;
+      try{ let v=JSON.parse(localStorage.getItem(k)); let o=Array.isArray(v)?v[0]:v;
+        if(o && typeof o==='object'){ let id=o.id||o.userId||o.uid||o.sub||o.email||o.username||o.name||o.tag; if(id) return 'acc_'+String(id); } }
+      catch(e){ let v=localStorage.getItem(k); if(v && v.length>2 && v.length<200 && !v.startsWith('{') && !v.startsWith('[')) return 'acc_'+v; }
+    }
+    let ub=document.querySelector('#user-info .user-box'); if(ub && ub.textContent.trim()) return 'acc_'+ub.textContent.trim().slice(0,60);
+    if(window.currentUser && (window.currentUser.id||window.currentUser.email)) return 'acc_'+(window.currentUser.id||window.currentUser.email);
+  }catch(e){}
+  return 'guest';
+}
+function abSaveLayoutToAccount(){
+  try{
+    let id=abGetAccountId(); let snap=abCaptureLayout();
+    localStorage.setItem('ab_layout_'+id, JSON.stringify({savedAt:Date.now(), layout:snap}));
+    let st=document.getElementById('ab-save-status');
+    if(st) st.textContent = (id==='guest') ? '⚠️ Login to save this edit to your account (saved on this device for now)' : '✅ Saved to your account';
+  }catch(e){}
+}
+function abSaveLayoutToAccountSoon(){ clearTimeout(abSaveTimer); abSaveTimer=setTimeout(abSaveLayoutToAccount, 400); }
+function abLoadSavedLayout(){
+  try{
+    let id=abGetAccountId(); let raw=localStorage.getItem('ab_layout_'+id);
+    if(!raw && id!=='guest'){ let g=localStorage.getItem('ab_layout_guest'); if(g){ localStorage.setItem('ab_layout_'+id, g); raw=g; } }
+    if(!raw) return false;
+    let data=JSON.parse(raw); if(data && data.layout && data.layout.length){ abApplyLayout(data.layout); return true; }
+  }catch(e){}
+  return false;
+}
+function abCheckAccount(){
+  let id=abGetAccountId();
+  if(abLastAccountId===null){ abLastAccountId=id; return; }
+  if(id!==abLastAccountId){ abLastAccountId=id; let had=abLoadSavedLayout(); if(!had) abSaveLayoutToAccount(); else { abUndoStack=[abCaptureLayout()]; abRedoStack=[]; abUpdateUndoButtons(); } }
+}
+setInterval(abCheckAccount, 2500);
+
 function abBindPeaceful(el){ if(el.dataset.abPeaceBound==='1') return; el.dataset.abPeaceBound='1';
   el.addEventListener('pointerdown', function(e){
     if(!abPeaceful) return;
@@ -265,7 +377,6 @@ function abBindPeaceful(el){ if(el.dataset.abPeaceBound==='1') return; el.datase
     let r=el.getBoundingClientRect();
     if(!el.dataset.abOrigW){ el.dataset.abOrigW=Math.round(r.width); el.dataset.abOrigH=Math.round(r.height); }
     if(!el.dataset.abRot) el.dataset.abRot='0'; if(!el.dataset.abFlip) el.dataset.abFlip='1';
-    // PLACEHOLDER: leave invisible ghost in original spot BEFORE moving, so site never shrinks / crops
     if(el.parentNode!==document.body){
       if(!abBinOriginalParent.has(el)) abBinOriginalParent.set(el,{parent:el.parentNode,next:el.nextSibling});
       let _op=abBinOriginalParent.get(el); abEnsurePlaceholder(el, _op.parent, _op.next);
@@ -287,19 +398,19 @@ document.addEventListener('pointerup', function(e){
   if(!abDrag) return; let d=abDrag; abDrag=null;
   d.el.classList.remove('ab-picked'); d.el.classList.add('ab-placed');
   d.el.style.width=d.el.dataset.abOrigW+'px'; d.el.style.height=d.el.dataset.abOrigH+'px';
-  abSelectEl(d.el);
+  abSelectEl(d.el); abPushEdit();
 });
 document.addEventListener('pointerdown', function(e){
   if(!abPeaceful) return; if(abDrag) return;
-  if(e.target.closest('#ab-selected-toolbar') || e.target.closest('#ab-edit-btn')) return;
+  if(e.target.closest('#ab-selected-toolbar') || e.target.closest('#ab-edit-btn') || e.target.closest('.ab-undo-btn')) return;
   if(!e.target.closest('.ab-destruct')) abDeselect();
 }, true);
 (function(){ let btn=document.getElementById('ab-turn-btn'); if(!btn) return;
   let start=function(ev){ ev.preventDefault(); if(!abSelectedEl) return; clearInterval(abTurnTimer); abTurnTimer=setInterval(function(){ abSelectedEl.dataset.abRot=parseFloat(abSelectedEl.dataset.abRot||0)+5; abApplyPeaceTransform(abSelectedEl); },80); };
-  let stop=function(){ clearInterval(abTurnTimer); };
+  let stop=function(){ clearInterval(abTurnTimer); if(abSelectedEl) abPushEdit(); };
   btn.addEventListener('pointerdown', start); btn.addEventListener('pointerup', stop); btn.addEventListener('pointerleave', stop);
 })();
-document.addEventListener('DOMContentLoaded', function(){ try{ markDestructibles(); document.querySelectorAll('.ab-destruct').forEach(abBindPeaceful); }catch(e){} });
+document.addEventListener('DOMContentLoaded', function(){ try{ markDestructibles(); document.querySelectorAll('.ab-destruct').forEach(abBindPeaceful); abAssignUids(); abLoadSavedLayout(); abInitHistory(); abLastAccountId=abGetAccountId(); }catch(e){} });
 </script>
 </body>
 </html>
