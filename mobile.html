@@ -77,26 +77,39 @@ footer a{color:var(--muted)}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(16,19,15,.97);border-top:1px solid var(--line)}
 .sticky a{flex:1}
 .bot-fab{position:fixed;right:14px;bottom:88px;z-index:61;width:56px;height:56px;border-radius:50%;border:2px solid var(--green);background:#191e18;font-size:26px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-#advaitbot-box{display:none;position:fixed;left:12px;right:12px;bottom:150px;z-index:62;background:#191e18;border:2px solid var(--green);border-radius:18px;padding:0;overflow:hidden}
-#advaitbot-box.open{display:block}
-#advaitbot-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#20271e;font-weight:800}
-#advaitbot-messages{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:12px;white-space:pre-line}
-.ab-msg{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4;max-width:88%}
-.ab-bot{background:#20271e;align-self:flex-start}
-.ab-user{background:var(--green);color:#172010;align-self:flex-end;font-weight:700}
-#advaitbot-input-row{display:flex;border-top:1px solid var(--line);background:#10130f}
-#advaitbot-input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none;font-size:15px}
-#advaitbot-input-row button{background:var(--green);color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}
-.mayor-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
-.mayor-card.gold{border-color:#f1cb75}
-.mayor-card h3{margin:0 0 6px;font-size:19px}
-.mayor-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.mayor-big{font-size:26px;font-weight:900;margin:10px 0 4px}
-.cand{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
-.cand h4{margin:0 0 4px;font-size:16px}
-.cand ul{margin:8px 0;padding-left:18px;color:#e8e6d5;font-size:14px}
-.vote-bar{height:10px;background:#10130f;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
-.vote-bar i{display:block;height:100%;background:var(--green);width:0%}
+#bot-box{display:none;position:fixed;left:12px;right:12px;bottom:150px;z-index:62;background:#191e18;border:2px solid var(--green);border-radius:18px;padding:14px}
+#bot-box.open{display:block}
+#bot-msgs{max-height:220px;overflow-y:auto;display:grid;gap:8px;margin:10px 0}
+.msg{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4}
+.msg.u{background:#20271e;margin-left:30px}
+.msg.b{background:#10130f;border:1px solid var(--line)}
+.bot-row{display:flex;gap:8px}
+.bot-row input{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-size:15px}
+.bot-row button{padding:12px 14px;border:none;border-radius:10px;background:var(--green);font-weight:800}
+
+/* ===== SEASON 2: THE RECORD THAT LIED ===== */
+.ab-s2-slot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);margin-top:10px}
+.ab-s2-slot.got{border-color:var(--green)}
+.ab-s2-slot h4{margin:0 0 6px;font-size:15px}
+.ab-s2-slot p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.ab-s2-stamp{margin-top:8px;font-weight:900;letter-spacing:1px;color:var(--green)}
+.ab-s2-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);padding:14px}
+.ab-s2-modal.open{display:flex}
+.ab-s2-modal-card{background:#191e18;border:2px solid #62734e;border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:20px;position:relative}
+.ab-s2-modal-card h2{margin:0 0 8px;font-size:22px}
+.ab-s2-modal-card p{color:var(--muted);font-size:14px;line-height:1.6}
+.ab-s2-modal-card .frag-text{color:var(--text);font-size:16px;line-height:1.65;font-style:italic}
+.ab-s2-close{position:absolute;top:8px;right:12px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+.ab-s2-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.ab-s2-inputs input{width:100%;padding:12px 4px;text-align:center;font-size:18px;font-weight:900;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff}
+.ab-s2-btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:14px;border-radius:12px;border:none;cursor:pointer;background:var(--green);color:#172010}
+.ab-s2-btn.ghost{background:#20271e;color:#fff;border:1px solid var(--line)}
+.ab-s2-hidden-panel{position:absolute;top:0;right:0;bottom:0;width:86%;background:#191e18;border-left:2px solid var(--green);padding:20px;transform:translateX(105%);transition:transform .35s ease;z-index:10;overflow-y:auto;box-shadow:-12px 0 30px rgba(0,0,0,.5)}
+.ab-s2-hidden-panel.open{transform:translateX(0)}
+.ab-s2-edge-tab{position:absolute;top:50%;right:0;transform:translateY(-50%);z-index:11;background:#191e18;border:1px solid var(--green);border-right:none;color:var(--green);border-radius:10px 0 0 10px;padding:14px 6px;font-size:16px;cursor:pointer}
+#mayor{position:relative;overflow:hidden}
+.ab-s2-discord-post{background:#10130f;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.ab-s2-discord-post pre{white-space:pre-wrap;word-break:break-word;color:var(--text);font-size:13px;line-height:1.6;margin:0;font-family:inherit}
 </style>
 </head>
 <body>
@@ -170,35 +183,41 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
-  <section class="wrap sec" id="elections">
-    <div class="kicker">ADVAITMC CONSTITUTION</div>
-    <h2>Elections. Mayor. Power to the players.</h2>
-    <p>Every week, YOU elect the Mayor.</p>
-    <div class="list">
-      <div class="item"><b>👑 Current Mayor</b><p>No Mayor yet. Season 2 elections start soon.</p></div>
-      <div class="item"><b>🗳 How Elections Work</b><p>Monday: Campaign. Friday: Voting. Saturday: New Mayor.</p></div>
-      <div class="item"><b>📜 Constitution</b><p>Mayor can ask for updates with proof. Owner veto only for safety.</p></div>
-      <div class="item"><b>📊 Mayor Polls</b><p>No proof = No update. Needs 20+ votes + 60% YES.</p></div>
-      <div class="item"><b>⚖ Anti-Vote</b><p>If Mayor does nothing for 3 days, remove him. 60% YES + 15 votes.</p></div>
-      <div class="item"><b>🚫 Red Lines</b><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p></div>
-    </div>
-  </section>
+  <section class="wrap sec" id="mayor">
+     <div class="kicker">THE MAYOR'S OFFICE · COUNCIL MISSION 1</div>
+     <h2>Your town. Your voice.</h2>
+     <p>The Mayor leads by listening, not by having admin powers.</p>
+     <div class="list">
+       <div class="item"><b>🏛 The Mayor's Office</b><p>The Mayor is the town's voice, not its ruler. The office exists to listen, suggest, and bring the town together — never to command it.</p></div>
+       <div class="item"><b>🔥 The East Beacon</b><p>When the evacuation came, the Mayor lit the East Beacon to guide people out. The light saved lives — and drew the Dragon to the archive. The Mayor lit it, and answered for the damage.</p></div>
+       <div class="item"><b>📜 The Constitution</b><p>The office serves the players. Decisions are transparent. The Mayor cannot ban, mute, punish, change rules or plugins, or promise ranks or items.</p></div>
+       <div class="item"><b>📕 The Altered Record</b><p>The official record of that night was changed after the fact. Season 2 asks: who altered it, and why? The Hall of Fame is the town's memory — and someone tried to rewrite it.</p></div>
+       <div class="item"><b>🚫 Red Lines</b><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p></div>
+       <div class="item"><b>🏃 Want to be Mayor?</b><p>No forms here. Open an application in <b>#apply-for-mod</b> in the <b>Mayor</b> category on Discord. Staff read every application.</p><p style="margin-top:8px">Mayor can: suggest events, bring ideas to staff, host town meetings. Mayor cannot: ban/mute, change rules, promise ranks/items.</p><a class="btn btn-green" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="margin-top:10px">💬 Apply in Discord →</a></div>
+       <div class="item"><b>🏛 Hall of Fame</b><p>No past Mayors yet. The archive opens with Season 2. Every past Mayor gets a permanent entry: promises, accomplishments, how their term ended, legacy.</p><p style="margin-top:8px"><b>Season 2 mystery:</b> who altered the old record, and why? The Hall of Fame is the town memory — and someone may be trying to rewrite it.</p></div>
+     </div>
+     <div class="ab-s2-hidden-panel" id="ab-s2-hidden-panel" aria-label="Hidden archive panel">
+       <button class="ab-s2-close" onclick="abS2CloseHidden()" aria-label="Close hidden panel">×</button>
+       <div class="kicker">HIDDEN ARCHIVE · FRAGMENT #3</div>
+       <h3 style="margin:10px 0">A page that shouldn't be here.</h3>
+       <p class="frag-text" style="color:var(--text);font-size:15px;line-height:1.65">"I chose to light the beacon. I'll answer for the damage. But I never ordered anyone left behind."</p>
+       <p class="ab-s2-stamp">ARCHIVE STAMP #3: 608</p>
+       <p style="color:var(--muted);font-size:13px">This fragment is saved to your collection. The other five are out there — two in boss fights on PC, three in the Discord lore channel.</p>
+       <button class="ab-s2-btn ghost" onclick="abS2CloseHidden();abS2OpenLock()">📦 Open the Archive Box →</button>
+     </div>
+     <button class="ab-s2-edge-tab" id="ab-s2-edge-tab" onclick="abS2OpenHidden()" aria-label="Reveal hidden panel">›</button>
+   </section>
 
-  <section class="section" id="mayor">
-    <div class="kicker">THE MAYOR'S OFFICE · COUNCIL MISSION 1</div>
-    <h2>Your town. Your voice.</h2>
-    <p>The Mayor leads by listening, not by having admin powers.</p>
-    <div class="mayor-card gold"><h3>👑 Current Mayor</h3><div class="mayor-big">No Mayor yet</div><p>Season 2 elections start soon. When a Mayor is elected, AdvaitBot announces: <em>"The ballots are counted, the town has spoken!"</em></p></div>
-    <div class="mayor-card"><h3>🗳 How Elections Work</h3><p><b>Nomination:</b> apply on Discord.<br><b>Debate:</b> candidates share ideas.<br><b>Election:</b> players choose.<br><b>Term:</b> one season of leadership.</p></div>
-    <div class="mayor-card"><h3>📜 The Constitution</h3><p>The Mayor answers to the people. Decisions are transparent. <b>Rule:</b> the office serves players, never the other way around.</p></div>
-    <div class="mayor-card"><h3>📊 Mayor Polls</h3><p>Polls run in Discord. Every player's voice counts — the Mayor's job is to listen, not to command.</p></div>
-    <div class="mayor-card"><h3>⚖ Anti-Vote</h3><p>If a Mayor stops listening, players can raise it with staff. The office belongs to the town, not the person in it.</p></div>
-    <div class="mayor-card"><h3>🚫 Red Lines</h3><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p></div>
-    <div class="mayor-card"><h3>🏃 Want to be Mayor?</h3><p>No forms here. Open an application in <b>#apply-for-mod</b> in the <b>Mayor</b> category on Discord. Staff read every application.</p><p style="font-size:13px;color:var(--muted)">Mayor can: suggest events, bring ideas to staff, host town meetings. Mayor cannot: ban/mute, change rules, promise ranks/items.</p><a class="btn btn-green" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px">💬 Apply in Discord →</a></div>
-    <div class="mayor-card"><h3>🏛 Hall of Fame</h3><p>No past Mayors yet. Every elected Mayor gets a permanent entry: promises, accomplishments, how their term ended, legacy.</p><p><b>Season 2 mystery:</b> who altered the old election record, and why? The Hall of Fame is the town memory — and someone may be trying to rewrite it.</p></div>
-  </section>
-
-  <section class="wrap sec" id="terms">
+  <section class="wrap sec" id="season2">
+     <div class="kicker">SEASON 2 · THE RECORD THAT LIED</div>
+     <h2>The Archive is sealed.</h2>
+     <p>Six fragments. Three on this site, three in Discord. Find them all, enter the six archive stamps in order, and read the record the town was never meant to see.</p>
+     <div id="ab-s2-slots"></div>
+     <p style="color:var(--muted);font-size:13px">Boss fragments (#1 Creeper, #2 Dragon) drop <b>once per save</b> when you defeat that boss in Destroy Mode on PC. Fragment #3 is hidden at the Mayor's Office above — swipe inward from the right edge. Fragments #4–#6 live in the Season 2 lore channel on Discord.</p>
+     <button class="ab-s2-btn" onclick="abS2OpenLock()">📦 Open the Sealed Archive Box</button>
+     
+   </section>
+<section class="wrap sec" id="terms">
     <div class="kicker">THE RULES</div>
     <h2>Terms of Service.</h2>
     <details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details>
@@ -206,17 +225,17 @@ footer a{color:var(--muted)}
 
   <footer>
     © <span id="year">2026</span> AdvaitMC. Made for the community.<br><br>
-    <a href="index.html?desktop=1" onclick="try{localStorage.setItem('ab_desktop','1')}catch(e){}">View desktop site ↗</a> · Full game + editing lives on desktop.
+    <a href="index.html?desktop=1" onclick="try{localStorage.setItem('ab_desktop','1')}catch(e){}">📱 You are viewing the mobile website — click here for the PC version ↗</a> · Full game + editing lives on desktop. Only if your phone is brave enough.<br><br>You are viewing PC version of this website, switch to <a href="mobile.html">mobile version ↗</a>?
   </footer>
 </main>
 
 <nav class="sticky"><a class="btn btn-green" href="#shop">🛒 Shop</a><a class="btn btn-discord" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">▶ Join Server</a></nav>
 
-<button class="bot-fab" onclick="toggleAdvaitBot()" aria-label="AdvaitBot">🤖</button>
-<div id="advaitbot-box">
-  <div id="advaitbot-head"><span>🤖 AdvaitBot</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></div>
-  <div id="advaitbot-messages"><div class="ab-msg ab-bot">Hey! Ask me about gems, ranks, or how to join AdvaitMC 👇</div></div>
-  <div id="advaitbot-input-row"><input id="advaitbot-input" placeholder="Ask me anything..." autocomplete="off"><button onclick="sendAdvaitBotMsg()">Send</button></div>
+<button class="bot-fab" onclick="document.getElementById('bot-box').classList.toggle('open')" aria-label="AdvaitBot">🤖</button>
+<div id="bot-box">
+  <b>AdvaitBot 🤖</b> <span style="color:var(--muted);font-size:12px">Ask about gems, ranks, joining</span>
+  <div id="bot-msgs"><div class="msg b">Hey! Ask me about gems, ranks, or how to join AdvaitMC 👇</div></div>
+  <div class="bot-row"><input id="bot-input" placeholder="Ask AdvaitBot…" autocomplete="off"><button onclick="sendMbot()">Send</button></div>
 </div>
 
 <script src="ai.js"></script>
@@ -232,77 +251,92 @@ function tick(){
   document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
 }
 tick(); setInterval(tick, 1000);
-function toggleAdvaitBot(){ document.getElementById('advaitbot-box').classList.toggle('open'); }
-if(typeof window.advaitBotReply !== 'function' && typeof window.askAdvaitBot === 'function'){ window.advaitBotReply = window.askAdvaitBot; }
-function abMobileFallback(v){
-  var q = v.toLowerCase();
-  if(q.includes('gem') || q.includes('price') || q.includes('cost') || q.includes('buy')) return 'Gems: 299 = $2.99 · 599 = $5.99 · 999 = $9.99 · 1,499 = $14.99 💎 Shop is at the top of this page!';
-  if(q.includes('rank') || q.includes('scout') || q.includes('ranger') || q.includes('champion') || q.includes('mythic')) return 'Ranks: Scout = 299 gems · Ranger = 599 · Champion = 999 · Mythic = 1,499 ⚔️ Scout is the starter rank, higher ranks are upgrades in-game.';
-  if(q.includes('join') || q.includes('play') || q.includes('server') || q.includes('ip') || q.includes('address')) return 'Server address is Coming Soon ⏳ Join the Discord from the Join section below for announcements the second it drops!';
-  if(q.includes('mayor') || q.includes('election') || q.includes('vote')) return 'Elections: Monday = Campaign, Friday = Voting, Saturday = New Mayor 🗳 Mayor polls need 20+ votes + 60% YES. Check the Mayor Office below!';
-  if(q.includes('season')) return 'Season 2 drops 20/09/2027 at 4:10 PM IST 🚀 Check the countdown at the top!';
-  if(q.includes('hi') || q.includes('hello') || q.includes('hey')) return 'Heyy! 👋 Ask me about gems, ranks, joining, elections, or the Mayor!';
-  return 'Good question! 🤖 Ask me about gems, ranks, how to join, elections, Mayor, or Season 2 — or hop in Discord and ask the team!';
+function sendMbot(){
+  var inp = document.getElementById('bot-input'); var v = inp.value.trim(); if(!v) return;
+  var box = document.getElementById('bot-msgs');
+  var u = document.createElement('div'); u.className='msg u'; u.textContent = v; box.appendChild(u);
+  inp.value=''; box.scrollTop = box.scrollHeight;
+  if(typeof window.advaitBotReply === 'function'){ try{ window.advaitBotReply(v); }catch(e){} }
+  else { var b=document.createElement('div'); b.className='msg b'; b.textContent='Bot lives in ai.js — it answers on the desktop site too 🤖'; box.appendChild(b); }
 }
-function sendAdvaitBotMsg(){
-  var inp = document.getElementById('advaitbot-input');
-  var v = inp.value.trim(); if(!v) return;
-  var m = document.getElementById('advaitbot-messages');
-  var before = m.children.length;
-  var u = document.createElement('div'); u.className='ab-msg ab-user'; u.textContent = v; m.appendChild(u);
-  inp.value=''; m.scrollTop = m.scrollHeight;
-  try{
-    if(typeof window.askAdvaitBot === 'function'){ window.askAdvaitBot(v); }
-    else if(typeof window.advaitBotReply === 'function'){ window.advaitBotReply(v); }
-  }catch(e){}
-  setTimeout(function(){
-    if(m.children.length <= before + 1){
-      var b = document.createElement('div'); b.className='ab-msg ab-bot'; b.textContent = abMobileFallback(v); m.appendChild(b);
-    }
-    m.scrollTop = m.scrollHeight;
-  }, 1200);
-}
-document.getElementById('advaitbot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendAdvaitBotMsg(); });
+document.getElementById('bot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendMbot(); });
 </script>
+
+<div class="ab-s2-modal" id="ab-s2-frag-modal"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="abS2CloseFrag()">×</button><div class="kicker" id="ab-s2-frag-kicker">FRAGMENT FOUND</div><h2 id="ab-s2-frag-title">Fragment</h2><p class="frag-text" id="ab-s2-frag-text"></p><p class="ab-s2-stamp" id="ab-s2-frag-stamp"></p><button class="ab-s2-btn" onclick="abS2CloseFrag()">Keep hunting →</button></div></div>
+<div class="ab-s2-modal" id="ab-s2-lock-modal"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="abS2CloseLock()">×</button><div class="kicker">THE ARCHIVE IS SEALED</div><h2>Enter the six archive stamps</h2><p>Enter the six archive stamps in fragment order to reveal the final record.</p><div class="ab-s2-inputs"><input id="ab-s2-in0" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 1"><input id="ab-s2-in1" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 2"><input id="ab-s2-in2" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 3"><input id="ab-s2-in3" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 4"><input id="ab-s2-in4" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 5"><input id="ab-s2-in5" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 6"></div><p id="ab-s2-lock-msg" style="color:#ff8b8b;min-height:20px"></p><button class="ab-s2-btn" onclick="abS2CheckLock()">🔓 Unlock the Archive</button><div id="ab-s2-final" style="display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3>📜 The Final Record</h3><p class="frag-text" id="ab-s2-final-text"></p><p style="color:var(--green);font-weight:900;margin-top:12px">ARCHIVE REWARD UNLOCKED<br>Redeem code: ADVAIT50903911<br>Reward: 200 Gems · Limited time</p><p style="font-size:12px">This is a display code — it does <b>not</b> add gems automatically. Give this code to staff / redeem it in the store system once real redemption is configured. One redemption per player.</p></div></div></div>
+<div class="ab-s2-modal" id="ab-secret"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="document.getElementById('ab-secret').classList.remove('open')">×</button><h2>🔓 SECRET PAGE</h2><p>You typed <b>advait</b> + Enter.</p><p>👑 <b>Bonus clue (not a fragment):</b><br>The rest of the Season 2 story lives in the <b>Season 2 lore channel on Discord</b> — three fragments are pinned there. This easter egg is just a signpost, not a seventh stamp.</p><p><a href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="color:var(--green)">Join Discord → find the lore channel</a></p><button class="ab-s2-btn ghost" onclick="document.getElementById('ab-secret').classList.remove('open')">Close Secret 🤫</button></div></div>
+
 <script>
-(function(){
-  function abShouldBeDesktop(){ try{ if(/mobile=1/.test(location.search)) return false; return window.innerWidth>760; }catch(e){ return window.innerWidth>760; } }
-  function abGoDesktop(){ if(abShouldBeDesktop()) location.replace('index.html'); }
-  abGoDesktop();
-  var abT=null;
-  function abOnResize(){ clearTimeout(abT); abT=setTimeout(abGoDesktop, 300); }
-  window.addEventListener('resize', abOnResize);
-  window.addEventListener('orientationchange', abOnResize);
+/* ===== SEASON 2: THE RECORD THAT LIED — hunt engine (mobile) ===== */
+var AB_S2_FRAGMENTS = {
+1:{title:'Fragment #1 — Creeper Boss', text:'"18:04. The Mayor ordered the East Gate opened. The blast struck after the last villagers had cleared it."', stamp:'456', where:'Defeat the Creeper Boss (Destroy Mode on PC) — once per save'},
+2:{title:'Fragment #2 — Dragon Boss', text:'"The Dragon followed the signal beacon to the archive roof. The Mayor lit it to guide the evacuees. The signal worked—and brought the danger with it."', stamp:'923', where:'Defeat the Dragon Boss (Destroy Mode on PC) — once per save'},
+3:{title:'Fragment #3 — Hidden Mayor panel', text:'"I chose to light the beacon. I\'ll answer for the damage. But I never ordered anyone left behind."', stamp:'608', where:'Swipe inward from the right edge at the Mayor\'s Office'},
+4:{title:'Fragment #4 — Safety report (Discord)', text:'"WARNING: Do not light the East Beacon while a Dragon alert is active. The signal may draw it toward the archive. — The Archivist"', stamp:'315', where:'Season 2 lore channel on Discord'},
+5:{title:'Fragment #5 — Witness statement (Discord)', text:'"After the evacuation, I saw the Archivist enter the records room carrying the red ledger. The Mayor was already at the East Gate."', stamp:'742', where:'Season 2 lore channel on Discord'},
+6:{title:'Fragment #6 — Confession (Discord)', text:'"The record said the Mayor lit the beacon to guide people to safety. I changed it to \'for glory.\' I knew the beacon was dangerous, and I had signed the warning. I was afraid the town would blame me for not stopping it. One edit protected me—and turned the Mayor into a villain."', stamp:'784', where:'Season 2 lore channel on Discord'}
+};
+var AB_S2_CODE = ['456','923','608','315','742','784'];
+function abS2Load(){ try{ return JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){ return {}; } }
+function abS2Save(d){ try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(d)); }catch(e){} }
+function abS2AwardFragment(n, silent){
+  var d = abS2Load(); if(d[n]) return false;
+  d[n]=1; abS2Save(d); abS2Render();
+  if(!silent){ var f=AB_S2_FRAGMENTS[n];
+    document.getElementById('ab-s2-frag-kicker').textContent='FRAGMENT #'+n+' FOUND';
+    document.getElementById('ab-s2-frag-title').textContent=f.title;
+    document.getElementById('ab-s2-frag-text').textContent=f.text;
+    document.getElementById('ab-s2-frag-stamp').textContent='ARCHIVE STAMP #'+n+': '+f.stamp;
+    document.getElementById('ab-s2-frag-modal').classList.add('open');
+  }
+  return true;
+}
+function abS2CloseFrag(){ document.getElementById('ab-s2-frag-modal').classList.remove('open'); }
+function abS2Render(){
+  var d=abS2Load(), wrap=document.getElementById('ab-s2-slots'); if(!wrap) return;
+  var html='', got=0;
+  for(var n=1;n<=6;n++){ var f=AB_S2_FRAGMENTS[n], has=!!d[n]; if(has) got++;
+    html += '<div class="ab-s2-slot'+(has?' got':'')+'"><h4>'+(has?'✅ ':'🔒 ')+f.title+'</h4>';
+    if(has){ html += '<p>'+f.text+'</p><p class="ab-s2-stamp">ARCHIVE STAMP #'+n+': '+f.stamp+'</p>'; }
+    else { html += '<p>Not found yet — '+f.where+'</p>'; }
+    html += '</div>';
+  }
+  wrap.innerHTML = '<p style="color:var(--muted);font-size:13px">Collected: <b style="color:var(--green)">'+got+' / 6</b></p>' + html;
+  }
+function abS2OpenHidden(){ abS2AwardFragment(3, true); document.getElementById('ab-s2-hidden-panel').classList.add('open'); }
+function abS2CloseHidden(){ document.getElementById('ab-s2-hidden-panel').classList.remove('open'); }
+function abS2OpenLock(){ document.getElementById('ab-s2-lock-msg').textContent=''; document.getElementById('ab-s2-final').style.display = (localStorage.getItem('ab_s2_unlocked')==='1') ? 'block' : 'none'; document.getElementById('ab-s2-lock-modal').classList.add('open'); setTimeout(function(){ var el=document.getElementById('ab-s2-in0'); if(el) el.focus(); }, 80); }
+function abS2CloseLock(){ document.getElementById('ab-s2-lock-modal').classList.remove('open'); }
+function abS2CheckLock(){
+  var vals=[]; for(var i=0;i<6;i++){ vals.push((document.getElementById('ab-s2-in'+i).value||'').trim()); }
+  if(vals.some(function(v){ return !/^\d{3}$/.test(v); })){ document.getElementById('ab-s2-lock-msg').textContent='Enter all six stamps — three digits each.'; return; }
+  if(vals.join(' ')===AB_S2_CODE.join(' ')){
+    try{ localStorage.setItem('ab_s2_unlocked','1'); }catch(e){}
+    document.getElementById('ab-s2-lock-msg').textContent='';
+    document.getElementById('ab-s2-final-text').textContent='"The Mayor made a dangerous choice to guide the evacuation and accepted responsibility for the damage. The Archivist changed the record to hide their own failure. The Mayor was not innocent of every mistake—but the town\'s story about why they acted was a lie."';
+    document.getElementById('ab-s2-final').style.display='block';
+  } else {
+    document.getElementById('ab-s2-lock-msg').textContent='That sequence didn\'t open the archive. Check your fragments — order matters.';
+  }
+}
+(function abS2Init(){
+  abS2Render();
+  for(var i=0;i<6;i++){ (function(i){ var el=document.getElementById('ab-s2-in'+i); if(!el) return;
+    el.addEventListener('input', function(){ this.value=this.value.replace(/\D/g,'').slice(0,3); if(this.value.length===3 && i<5){ var nx=document.getElementById('ab-s2-in'+(i+1)); if(nx) nx.focus(); } });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ abS2CheckLock(); } if(e.key==='Backspace' && !this.value && i>0){ var pv=document.getElementById('ab-s2-in'+(i-1)); if(pv) pv.focus(); } });
+  })(i); }
+  var mayor=document.getElementById('mayor'); if(mayor){
+    var sx=0, sy=0, started=false, edgeStart=false;
+    mayor.addEventListener('touchstart', function(e){ if(!e.touches.length) return; var r=mayor.getBoundingClientRect(), x=e.touches[0].clientX; edgeStart = x > r.right - 28; sx=x; sy=e.touches[0].clientY; started=true; }, {passive:true});
+    mayor.addEventListener('touchmove', function(e){ if(!started || !edgeStart || !e.touches.length) return; var dx=e.touches[0].clientX - sx, dy=e.touches[0].clientY - sy;
+      if(dx < -40 && Math.abs(dx) > Math.abs(dy)*1.5){ e.preventDefault(); abS2OpenHidden(); started=false; }
+      else if(Math.abs(dy) > 30){ started=false; }
+    }, {passive:false});
+    mayor.addEventListener('touchend', function(){ started=false; edgeStart=false; }, {passive:true});
+  }
+  var typed='';
+  document.addEventListener('keydown', function(e){ var tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable)) return; if(e.key==='Enter'){ if(typed.slice(-6)==='advait'){ typed=''; document.getElementById('ab-secret').classList.add('open'); return; } typed=''; return; } if(e.key.length!==1) return; typed=(typed+e.key.toLowerCase()).slice(-6); });
 })();
-</script>
-<script>
-function abEscM(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-
-</script>
-
-<script>
-/* BOT DOUBLE-SEND FIX: mobile.html + ai.js both attach Send/Enter handlers. Strip all, attach one. */
-document.addEventListener('DOMContentLoaded', function(){
-  try{
-    var btn=document.querySelector('#advaitbot-box button');
-    var inp=document.getElementById('advaitbot-input');
-    var wrap=function(){
-      var orig=window.sendAdvaitBotMsg; if(typeof orig!=='function'||orig.__abDeduped) return;
-      var lastText='', lastTime=0;
-      var wrapped=function(){
-        var v=''; try{ v=document.getElementById('advaitbot-input').value.trim(); }catch(e){}
-        var now=Date.now();
-        if(v && v===lastText && now-lastTime<1200) return;
-        lastText=v; lastTime=now;
-        return orig.apply(this, arguments);
-      };
-      wrapped.__abDeduped=true; window.sendAdvaitBotMsg=wrapped;
-    };
-    wrap(); setTimeout(wrap, 800);
-    if(btn){ var nb=btn.cloneNode(true); nb.removeAttribute('onclick'); btn.parentNode.replaceChild(nb, btn); nb.addEventListener('click', function(){ window.sendAdvaitBotMsg && window.sendAdvaitBotMsg(); }); }
-    if(inp){ var ni=inp.cloneNode(true); inp.parentNode.replaceChild(ni, inp); ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); window.sendAdvaitBotMsg && window.sendAdvaitBotMsg(); } }); }
-  }catch(e){}
-});
 </script>
 </body>
 </html>
