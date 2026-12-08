@@ -28,6 +28,7 @@ to{opacity:0}}
 #ab-boss{position:fixed;top:90px;left:50%;transform:translateX(-50%);width:150px;height:195px;background:repeating-conic-gradient(#4caf50 0% 25%,#388e3c 0% 50%) 0 0/20px 20px;border:4px solid #1b5e20;border-radius:8px;display:none;flex-direction:column;align-items:center;z-index:10004;cursor:pointer;padding:10px}
 #ab-boss-face{width:110px;height:110px;background:#4caf50;position:relative}.ab-creeper-eye{position:absolute;top:28px;width:20px;height:26px;background:#111}.ab-creeper-eye.left{left:20px}.ab-creeper-eye.right{right:20px}.ab-creeper-mouth{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:44px;height:46px;background:#111;clip-path:polygon(0 0,20% 0,20% 55%,35% 55%,35% 100%,65% 100%,65% 55%,80% 55%,80% 0,100% 0,100% 55%,65% 55%,65% 100%,35% 100%,35% 55%,0 55%)}
 #ab-boss.shaking{animation:abBossShake .15s infinite}@keyframes abBossShake{0%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(2deg)}100%{transform:translateX(-50%) rotate(-2deg)}}
+#ab-dragon-hp{width:90%;height:14px;background:#10130f;border-radius:99px;overflow:hidden;margin-top:8px}#ab-dragon-hp-fill{height:100%;background:#a78bfa;width:100%;transition:width .3s}#ab-dragon-label{font-size:12px;font-weight:800;margin-top:8px;color:#fff}
 #ab-boss-hp{width:90%;height:14px;background:#10130f;border-radius:99px;overflow:hidden;margin-top:8px}#ab-boss-hp-fill{height:100%;background:#ef4444;width:100%;transition:width .3s}#ab-boss-label{font-size:12px;font-weight:800;margin-top:6px;color:#fff;text-shadow:0 2px 0 #000}
 #ab-boss-banner{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#ef4444;color:#fff;font-weight:900;padding:10px 18px;border-radius:99px;z-index:10005;display:none}
 #ab-dragon{position:fixed;top:80px;left:50%;transform:translateX(-50%);width:210px;height:180px;background:#1a1a2e;border:4px solid #7c3aed;border-radius:12px;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10004;cursor:pointer;padding:10px}
@@ -84,37 +85,7 @@ body.ab-peaceful #ab-edit-btn{background:#4ade80 !important}
 
 /* --- Mayor's Office (Council Mission 1) --- */
 #mayor .mayor-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
-@media(max-width:700px){ #mayor .mayor-hero{grid-template-columns:1fr} }
-.mayor-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-.mayor-card.gold{border-color:#f1cb75;box-shadow:0 0 0 1px #f1cb75}
-.mayor-card h3{margin:0 0 6px;font-size:20px}
-.mayor-card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-.mayor-big{font-size:30px;font-weight:900;margin:10px 0 4px}
-.mayor-week{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-@media(max-width:600px){ .mayor-week{grid-template-columns:1fr} }
-.mayor-step{background:#10130f;border:1px solid var(--line);border-radius:14px;padding:14px}
-.mayor-step b{display:block;font-size:15px}
-.mayor-step span{font-size:13px;color:var(--muted)}
-.cand-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
-@media(max-width:600px){ .cand-grid{grid-template-columns:1fr} }
-.cand{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
-.cand h4{margin:0 0 4px;font-size:18px}
-.cand .cmsg{font-style:italic;color:var(--muted);font-size:14px}
-.cand ul{margin:10px 0;padding-left:18px;color:#e8e6d5;font-size:14px}
-.vote-bar{height:10px;background:#10130f;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-.vote-bar i{display:block;height:100%;background:var(--green);width:0%;transition:width .4s}
-.vote-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
-.mayor-form{display:grid;gap:10px;margin-top:14px}
-.mayor-form input,.mayor-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-size:14px;font-family:inherit}
-.mayor-btn{border:none;border-radius:12px;padding:13px;font-weight:800;cursor:pointer;font-size:14px}
-.mayor-btn.green{background:var(--green);color:#172010}
-.mayor-btn.ghost{background:#20271e;color:#fff;border:1px solid var(--line)}
-.mayor-btn.red{background:#ef4444;color:#fff}
-.mayor-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
-.hof{border-left:3px solid #f1cb75;padding:12px 0 12px 16px;margin-top:14px}
-.hof b{font-size:16px}
-.hof p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.5}
-.recall-box{background:#2a1515;border:1px solid #7f1d1d;border-radius:14px;padding:16px;margin-top:14px}
+@media(max-width:700px){ 
 
 #ab-peaceful-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:10010;background:#b8f26a;color:#172010;font-weight:900;text-align:center;padding:8px;font-size:13px}
 body.ab-peaceful #ab-peaceful-banner{display:block}
@@ -151,52 +122,17 @@ body.ab-peaceful #ab-edit-btn{background:#4ade80 !important}
   #ab-bin-pile{padding:12px 8px !important}
 }
 
-#mayor .mayor-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
-@media(max-width:700px){ #mayor .mayor-hero{grid-template-columns:1fr} }
-.mayor-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-.mayor-card.gold{border-color:#f1cb75;box-shadow:0 0 0 1px #f1cb75}
-.mayor-card h3{margin:0 0 6px;font-size:20px}
-.mayor-card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-.mayor-big{font-size:30px;font-weight:900;margin:10px 0 4px}
-.mayor-week{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-@media(max-width:600px){ .mayor-week{grid-template-columns:1fr} }
-.mayor-step{background:#10130f;border:1px solid var(--line);border-radius:14px;padding:14px}
-.mayor-step b{display:block;font-size:15px}
-.mayor-step span{font-size:13px;color:var(--muted)}
-.cand-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
-@media(max-width:600px){ .cand-grid{grid-template-columns:1fr} }
-.cand{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;overflow:hidden}
-.cand-banner{height:8px;border-radius:99px;margin:0 0 12px}
-.cand h4{margin:0 0 4px;font-size:18px}
-.cand .cmsg{font-style:italic;color:var(--muted);font-size:14px}
-.cand ul{margin:10px 0;padding-left:18px;color:#e8e6d5;font-size:14px}
-.vote-bar{height:10px;background:#10130f;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-.vote-bar i{display:block;height:100%;background:var(--green);width:0%;transition:width .4s}
-.vote-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
-.mayor-form{display:grid;gap:10px;margin-top:14px}
-.mayor-form input,.mayor-form textarea,.mayor-form select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-size:14px;font-family:inherit}
-.mayor-btn{border:none;border-radius:12px;padding:13px;font-weight:800;cursor:pointer;font-size:14px}
-.mayor-btn.green{background:var(--green);color:#172010}
-.mayor-btn.ghost{background:#20271e;color:#fff;border:1px solid var(--line)}
-.mayor-btn.red{background:#ef4444;color:#fff}
-.mayor-btn:disabled{opacity:.5;cursor:not-allowed}
-.mayor-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
-.hof{border-left:3px solid #f1cb75;padding:12px 0 12px 16px;margin-top:14px}
-.hof b{font-size:16px}
-.hof p{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.5}
-.recall-box{background:#2a1515;border:1px solid #7f1d1d;border-radius:14px;padding:16px;margin-top:14px}
-.approval{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
-.approval button{border:1px solid var(--line);background:#10130f;color:#fff;border-radius:99px;padding:6px 10px;cursor:pointer}
-.news-box{background:#10130f;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;font-size:14px;line-height:1.5}
 </style>
 </head>
-<body><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="ab-peaceful-banner">✏️ PEACEFUL EDIT MODE — No creepers, no dragon. Drag cards, click to Flip / Turn / Trash. <button class="ab-undo-btn" id="ab-undo-btn" onclick="abUndo()" disabled>↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn" onclick="abRedo()" disabled>↪ Redo</button> <span id="ab-save-status"></span></div><div id="ab-selected-toolbar"><button onclick="abFlipPeace()" style="background:#60a5fa;color:#fff">↔ Flip</button><button id="ab-turn-btn" style="background:#f1cb75;color:#000">↻ Hold to Turn</button><button onclick="abTrashPeace()" style="background:#ef4444;color:#fff">🗑 Trash</button><button onclick="abDeselect()" style="background:#333;color:#fff">✖</button></div><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script>
+<body><script>
+let abUidCounter = 0; /* Copilot fix: was used but never defined — crashed break mode */
+try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="ab-peaceful-banner">✏️ PEACEFUL EDIT MODE — No creepers, no dragon. Drag cards, click to Flip / Turn / Trash. <button class="ab-undo-btn" id="ab-undo-btn" onclick="abUndo()" disabled>↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn" onclick="abRedo()" disabled>↪ Redo</button> <span id="ab-save-status"></span></div><div id="ab-selected-toolbar"><button onclick="abFlipPeace()" style="background:#60a5fa;color:#fff">↔ Flip</button><button id="ab-turn-btn" style="background:#f1cb75;color:#000">↻ Hold to Turn</button><button onclick="abTrashPeace()" style="background:#ef4444;color:#fff">🗑 Trash</button><button onclick="abDeselect()" style="background:#333;color:#fff">✖</button></div><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script>
 <div id="ab-combo"></div><div id="ab-boss-banner">⚠ BOSS APPEARED! ⚠</div>
 <div id="ab-player-hp-wrap"><span>❤ YOU</span><div id="ab-player-hp-bar"><div id="ab-player-hp-fill"></div></div><span id="ab-player-hp-text">100</span><span id="ab-player-gear">🗡 Lv0 🛡 Lv0 ❤x3</span><button onclick="openAbShop()" style="background:var(--green);border:none;border-radius:99px;padding:4px 10px;font-weight:800;cursor:pointer">🛒 SHOP</button><button onclick="toggleAbPlayerColor()" style="background:var(--player-color);border:none;border-radius:99px;padding:4px 8px;font-weight:800;cursor:pointer">🎨</button></div>
 <div id="ab-player">😀</div>
 <div id="ab-player-color"><span>🎨 YOUR COLOR</span><input type="color" id="ab-player-color-input" value="#b8f26a" oninput="setAbPlayerColor(this.value)"><button onclick="toggleAbPlayerColor()" style="background:#333;color:#fff;border:none;padding:6px;border-radius:8px;cursor:pointer">Done</button></div>
 <div id="ab-boss" onclick="abHitBoss()"><div id="ab-boss-face"><div class="ab-creeper-eye left"></div><div class="ab-creeper-eye right"></div><div class="ab-creeper-mouth"></div></div><div id="ab-boss-hp"><div id="ab-boss-hp-fill"></div></div><div id="ab-boss-label">CREEPER BOSS - 30 HP</div></div>
-<div id="ab-dragon" onclick="abHitDragon()"><div id="ab-dragon-face">🐉</div><div id="ab-boss-hp"><div id="ab-boss-hp-fill" style="background:#a78bfa"></div></div><div id="ab-boss-label">ENDER DRAGON - 60 HP</div></div>
+<div id="ab-dragon" onclick="abHitDragon()"><div id="ab-dragon-face">🐉</div><div id="ab-dragon-hp"><div id="ab-dragon-hp-fill" style="background:#a78bfa"></div></div><div id="ab-dragon-label">ENDER DRAGON - 60 HP</div></div>
 <div id="ab-secret"><div id="ab-secret-card"><h2>🔓 SECRET PAGE</h2><p style="color:#b5b9a8">You typed <b>advait</b> + Enter.<br><br>👑 <b>Hidden Lore:</b><br>AdvaitMC was started in a bedroom with one laptop and a dream. No team. No money. Just Advait + Foxy believing.<br><br>Season 2 is the revenge arc.<br><br><b>Secret Code:</b> <span style="color:var(--green)">ADVAITMC-LEGEND</span></p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
 <div id="ab-shop"><div id="ab-shop-card"></div></div>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#mayor">Mayor &amp; Elections</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"></div><a class="button small-button" href="#shop">Visit the shop ↗</a><button id="ab-edit-btn" onclick="toggleAbPeaceful()">✏️ Edit Site</button><button class="ab-undo-btn" id="ab-undo-btn-top" onclick="abUndo()" disabled style="display:none">↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn-top" onclick="abRedo()" disabled style="display:none">↪ Redo</button></div></header>
@@ -303,9 +239,9 @@ function abStartBossClocks(){if(abBossClock)clearInterval(abBossClock);abCreeper
 function spawnAbBossSudden(){if(abBossActive)return;abBossHp=30;abBossMax=30;abBossActive=true;abPlayerHp=100;abPlayerDead=false;updateAbPlayerHp();updateAbGearUI();document.getElementById('ab-player').style.display='flex';document.getElementById('ab-player-hp-wrap').style.display='flex';let b=document.getElementById('ab-boss');b.style.display='flex';document.getElementById('ab-boss-hp-fill').style.width='100%';let banner=document.getElementById('ab-boss-banner');banner.textContent='⚠ CREEPER! 30 HP! DODGE!';banner.style.display='block';setTimeout(()=>banner.style.display='none',2500);abPlaySound('break');abBossAttackTimer=setInterval(()=>{if(!abBossActive){clearInterval(abBossAttackTimer);return;}abBossShoot();},1800);}
 function abBossShoot(){let boss=document.getElementById('ab-boss');if(!boss||boss.style.display==='none')return;let br=boss.getBoundingClientRect();let fb=document.createElement('div');fb.className='ab-fireball';fb.style.left=(br.left+br.width/2)+'px';fb.style.top=(br.top+br.height)+'px';document.body.appendChild(fb);let sx=br.left+br.width/2,sy=br.top+br.height,steps=32,i=0;let iv=setInterval(()=>{i++;fb.style.left=(sx+(abPlayerX-sx)*i/steps)+'px';fb.style.top=(sy+(abPlayerY-sy)*i/steps)+'px';if(i>=steps){clearInterval(iv);fb.remove();let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX),dy=Math.abs(parseFloat(fb.style.top)-abPlayerY);if(dx<35&&dy<35)abPlayerTakeDamage();}},28);}
 function abHitBoss(){if(!abBossActive)return;let now=Date.now();if(now-abBossLastHit<500)return;abBossLastHit=now;let dmg=AB_SWORD_DMG[abSwordLevel];abBossHp=Math.max(0,abBossHp-dmg);document.getElementById('ab-boss-hp-fill').style.width=(abBossHp/abBossMax*100)+'%';abPlaySound('hit');abAddCombo();let b=document.getElementById('ab-boss');b.classList.add('shaking');setTimeout(()=>b.classList.remove('shaking'),300);if(abBossHp<=0){abBossActive=false;clearInterval(abBossAttackTimer);document.getElementById('ab-boss').style.display='none';abBreakScore+=100;abSaveAll();updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 CREEPER DEFEATED! +100 pts';pop.style.display='block';setTimeout(()=>pop.style.display='none',2000);}}
-function spawnAbDragon(){if(abDragonActive)return;abDragonHp=60;abDragonMax=60;abDragonActive=true;if(abPlayerHp<=0){abPlayerHp=100;abPlayerDead=false;updateAbPlayerHp();}document.getElementById('ab-player').style.display='flex';document.getElementById('ab-player-hp-wrap').style.display='flex';let d=document.getElementById('ab-dragon');d.style.display='flex';d.classList.add('flying');let fill=d.querySelector('#ab-boss-hp-fill');if(fill)fill.style.width='100%';let banner=document.getElementById('ab-boss-banner');banner.textContent='🐉 ENDER DRAGON! 60 HP!';banner.style.display='block';setTimeout(()=>banner.style.display='none',3000);abPlaySound('break');abDragonAttackTimer=setInterval(()=>{if(!abDragonActive){clearInterval(abDragonAttackTimer);return;}abDragonShoot();},1400);}
+function spawnAbDragon(){if(abDragonActive)return;abDragonHp=60;abDragonMax=60;abDragonActive=true;if(abPlayerHp<=0){abPlayerHp=100;abPlayerDead=false;updateAbPlayerHp();}document.getElementById('ab-player').style.display='flex';document.getElementById('ab-player-hp-wrap').style.display='flex';let d=document.getElementById('ab-dragon');d.style.display='flex';d.classList.add('flying');let fill=d.querySelector('#ab-dragon-hp-fill');if(fill)fill.style.width='100%';let banner=document.getElementById('ab-boss-banner');banner.textContent='🐉 ENDER DRAGON! 60 HP!';banner.style.display='block';setTimeout(()=>banner.style.display='none',3000);abPlaySound('break');abDragonAttackTimer=setInterval(()=>{if(!abDragonActive){clearInterval(abDragonAttackTimer);return;}abDragonShoot();},1400);}
 function abDragonShoot(){let dr=document.getElementById('ab-dragon');if(!dr||dr.style.display==='none')return;let br=dr.getBoundingClientRect();for(let k=0;k<2;k++){let fb=document.createElement('div');fb.className='ab-fireball';fb.style.background='radial-gradient(circle,#e9d5ff,#7c3aed)';fb.style.left=(br.left+br.width/2+k*20)+'px';fb.style.top=(br.top+br.height)+'px';document.body.appendChild(fb);let sx=br.left+br.width/2+k*20,sy=br.top+br.height,steps=32,i=0;let iv=setInterval(()=>{i++;fb.style.left=(sx+(abPlayerX-sx)*i/steps)+'px';fb.style.top=(sy+(abPlayerY-sy)*i/steps)+'px';if(i>=steps){clearInterval(iv);fb.remove();let dx=Math.abs(parseFloat(fb.style.left)-abPlayerX),dy=Math.abs(parseFloat(fb.style.top)-abPlayerY);if(dx<35&&dy<35)abPlayerTakeDamage();}},28);}abPlaySound('hit');}
-function abHitDragon(){if(!abDragonActive)return;let now=Date.now();if(now-abDragonLastHit<500)return;abDragonLastHit=now;let dmg=AB_SWORD_DMG[abSwordLevel];abDragonHp=Math.max(0,abDragonHp-dmg);let fill=document.getElementById('ab-dragon').querySelector('#ab-boss-hp-fill');if(fill)fill.style.width=(abDragonHp/abDragonMax*100)+'%';abPlaySound('hit');abAddCombo();if(abDragonHp<=0){abDragonActive=false;clearInterval(abDragonAttackTimer);document.getElementById('ab-dragon').style.display='none';abBreakScore+=250;abSaveAll();updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 DRAGON DEFEATED! +250 pts';pop.style.display='block';setTimeout(()=>pop.style.display='none',2500);}}
+function abHitDragon(){if(!abDragonActive)return;let now=Date.now();if(now-abDragonLastHit<500)return;abDragonLastHit=now;let dmg=AB_SWORD_DMG[abSwordLevel];abDragonHp=Math.max(0,abDragonHp-dmg);let fill=document.getElementById('ab-dragon').querySelector('#ab-dragon-hp-fill');if(fill)fill.style.width=(abDragonHp/abDragonMax*100)+'%';abPlaySound('hit');abAddCombo();if(abDragonHp<=0){abDragonActive=false;clearInterval(abDragonAttackTimer);document.getElementById('ab-dragon').style.display='none';abBreakScore+=250;abSaveAll();updateAbBreakTop();abPlaySound('win');let pop=document.getElementById('ab-combo');pop.textContent='👑 DRAGON DEFEATED! +250 pts';pop.style.display='block';setTimeout(()=>pop.style.display='none',2500);}}
 </script>
 <script>
 let abSoundOn=localStorage.getItem('ab_sound')!=='off'; let abAudioCtx=null;
@@ -358,7 +294,7 @@ function abHideBin(){ let b=document.getElementById('ab-trash-bin'); if(b){ b.st
 
 function abEnsurePlaceholder(el, par, nxt){
   if(el.dataset.abPh==='1') return;
-  if(!el.dataset.abUid) el.dataset.abUid='ab'+(++abUidCounter);
+  if(typeof abUidCounter==="undefined") var abUidCounter=0; if(!el.dataset.abUid) el.dataset.abUid='ab'+(++abUidCounter);
   let ph=document.createElement('div'); ph.className='ab-placeholder';
   ph.dataset.abPhFor=el.dataset.abUid;
   ph.style.width=(el.dataset.abOrigW||el.getBoundingClientRect().width)+'px';
@@ -372,21 +308,8 @@ function abRemovePlaceholder(el){
   if(ph) ph.remove(); el.dataset.abPh='';
 }
 
-function abEnsurePlaceholder(el, par, nxt){
-  if(el.dataset.abPh==='1') return;
-  if(!el.dataset.abUid) el.dataset.abUid='ab'+(++abUidCounter);
-  let ph=document.createElement('div'); ph.className='ab-placeholder';
-  ph.dataset.abPhFor=el.dataset.abUid;
-  ph.style.width=(el.dataset.abOrigW||el.getBoundingClientRect().width)+'px';
-  ph.style.height=(el.dataset.abOrigH||el.getBoundingClientRect().height)+'px';
-  try{ if(par && nxt && nxt.parentNode===par) par.insertBefore(ph, nxt); else if(par) par.appendChild(ph); else el.parentNode.insertBefore(ph, el.nextSibling); }catch(e){}
-  el.dataset.abPh='1';
-}
-function abRemovePlaceholder(el){
-  if(!el.dataset.abUid) return;
-  let ph=document.querySelector('.ab-placeholder[data-ab-ph-for="'+el.dataset.abUid+'"]');
-  if(ph) ph.remove(); el.dataset.abPh='';
-}
+
+
 function abCollectToBin(el){ if(el.dataset.inBin==='1')return; el.dataset.inBin='1';
   let title=(el.querySelector('h1,h2,h3')?.innerText||el.innerText||'Block').trim().slice(0,40)||'Block';
   if(!abBinOriginalParent.has(el)) abBinOriginalParent.set(el,{parent:el.parentNode,next:el.nextSibling});
@@ -457,104 +380,16 @@ function abRenderMayor(){
     box.innerHTML = cands.map(function(c, i){
       let v = votes[i]||0; let pct = total ? Math.round(v/total*100) : 0;
       let btn = myVote!==null ? '<button class="mayor-btn ghost" disabled>'+(String(myVote)===String(i)?'✅ Your vote':'Voted')+'</button>' : '<button class="mayor-btn green" onclick="abCastVote('+i+')">Vote for '+abEsc(c.name)+'</button>';
-      return '<div class="cand"><h4>👤 '+abEsc(c.name)+'</h4><p class="cmsg">“'+abEsc(c.why)+'”</p><ul>'+c.promises.map(function(pr){ return '<li>'+abEsc(pr)+'</li>'; }).join('')+'</ul><div class="vote-bar"><i style="width:'+pct+'%"></i></div><div class="vote-row"><span>'+v+' votes</span><span>'+pct+'%</span></div><div style="margin-top:10px">'+btn+'</div></div>';
-    }).join('');
-  }
-  let note = document.getElementById('mayor-vote-note');
-  if(note) note.textContent = total ? ('Live totals: '+total+' vote(s) counted in this browser. Votes are private — names are never shown. Real one-vote-per-player needs server-side storage.') : 'No votes yet. Voting opens Friday of election week.';
-  // Hall of Fame
-  let hof = document.getElementById('mayor-hof');
-  if(hof){
-    let hofs = abMayorLoad('ab_mayor_hof', []);
-    if(!hofs.length){
-      hof.innerHTML = '<div class="hof"><b>📜 No past Mayors yet</b><p>Season 2 elections start soon. Every elected Mayor gets a permanent entry here: <b>Mayor · Term · Election result · Campaign message · Promises · What they accomplished · What they passed on · How their term ended · Legacy.</b> The archive is read-only after a term ends. If a Mayor is recalled, the entry stays — the record simply explains what happened.</p><p><b>Season 2 mystery:</b> who altered the old election record, and why? The Hall of Fame is the town memory — and someone may be trying to rewrite it.</p></div>';
-    } else {
-      hof.innerHTML = hofs.map(function(h){
-        return '<div class="hof"><b>👑 '+abEsc(h.name)+' — '+abEsc(h.term||'Term')+'</b><p><b>Election:</b> '+abEsc(h.election||'')+'<br><b>Campaign message:</b> “'+abEsc(h.msg||'')+'”<br><b>Promises:</b> '+abEsc((h.promises||[]).join(' · '))+'<br><b>Accomplished:</b> '+abEsc(h.done||'')+'<br><b>Passed on:</b> '+abEsc(h.passed||'')+'<br><b>How their term ended:</b> '+abEsc(h.ended||'')+'<br><b>Legacy:</b> '+abEsc(h.legacy||'')+'</p></div>';
-      }).join('');
-    }
-  }
-  // Recall
-  try{ markDestructibles(); }catch(e){}
-  let rec = abMayorLoad('ab_mayor_recall', {keep:0, recall:0});
-  let rk=document.getElementById('mayor-recall-keep'), rr=document.getElementById('mayor-recall-recall'), rb=document.getElementById('mayor-recall-bar');
-  let rt = rec.keep + rec.recall; let rp = rt ? Math.round(rec.recall/rt*100) : 0;
-  if(rk) rk.textContent='Keep: '+rec.keep; if(rr) rr.textContent='Recall: '+rec.recall; if(rb) rb.style.width=rp+'%';
-}
-function abSubmitCandidate(e){
-  e.preventDefault();
-  let name=document.getElementById('mayor-name').value.trim();
-  let why=document.getElementById('mayor-why').value.trim();
-  let promises=document.getElementById('mayor-promises').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean).slice(0,3);
-  if(!name||!why||!promises.length) return;
-  let cands=abMayorLoad('ab_mayor_candidates', []);
-  cands.push({name:name, why:why, promises:promises});
-  abMayorSave('ab_mayor_candidates', cands);
-  document.getElementById('mayor-name').value=''; document.getElementById('mayor-why').value=''; document.getElementById('mayor-promises').value='';
-  abRenderMayor(); alert('Candidacy submitted! 🗳 Your card is now on the board. Staff will verify it.');
-}
-function abCastVote(i){
-  try{
-    if(localStorage.getItem('ab_mayor_myvote')!==null){ alert('You already voted in this browser. One vote per player.'); return; }
-    let votes=abMayorLoad('ab_mayor_votes', {}); votes[i]=(votes[i]||0)+1;
-    abMayorSave('ab_mayor_votes', votes); localStorage.setItem('ab_mayor_myvote', String(i));
-  }catch(e){}
-  abRenderMayor();
-}
-function abRecallVote(side){
-  try{
-    if(localStorage.getItem('ab_mayor_myrecall')){ document.getElementById('mayor-recall-result').textContent='You already voted in this recall.'; return; }
-    let rec=abMayorLoad('ab_mayor_recall', {keep:0, recall:0});
-    if(side==='recall') rec.recall++; else rec.keep++;
-    abMayorSave('ab_mayor_recall', rec); localStorage.setItem('ab_mayor_myrecall', side);
-    document.getElementById('mayor-recall-result').textContent='Vote counted. Recall needs 30% turnout + 60% Recall to pass.';
-  }catch(e){}
-  abRenderMayor();
-}
-function abAskBotMayor(){
-  let box=document.getElementById('advaitbot-box');
-  if(box){ box.classList.add('open'); box.style.display=''; }
-  let inp=document.getElementById('advaitbot-input');
-  if(inp){ inp.value='Who is the Mayor?'; }
-  if(typeof sendAdvaitBotMsg==='function') sendAdvaitBotMsg();
-  else { let m=document.getElementById('advaitbot-messages'); if(m) m.innerHTML+='<div class="ab-msg ab-bot">The ballots are counted, the town has spoken! No Mayor yet — Season 2 elections start soon. May your promises become paths! 👑</div>'; }
-}
-document.addEventListener('DOMContentLoaded', function(){ abRenderMayor(); try{ markDestructibles(); document.querySelectorAll('.ab-destruct').forEach(abBindPeaceful); }catch(e){} });
-abRenderMayor();
-</script>
-
-<script>
-// ---- Mayor's Office v2 — Copilot review fixes ----
-function abMayorLoad(k, d){ try{ let v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
-function abMayorSave(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-function abEsc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function abMayorStatus(msg, ok){ let el=document.getElementById('mayor-form-status'); if(el){ el.textContent=msg; el.style.color=ok?'#4ade80':'#fca5a5'; } }
-function abRenderMayor(){
-  let cands = abMayorLoad('ab_mayor_candidates', []);
-  let votes = abMayorLoad('ab_mayor_votes', {});
-  let total = Object.values(votes).reduce(function(a,b){ return a+b; }, 0);
-  let myVote = null; try{ myVote = localStorage.getItem('ab_mayor_myvote'); }catch(e){}
-  let box = document.getElementById('mayor-candidates'); if(!box) return;
-  if(!cands.length){
-    box.innerHTML = '<div class="cand"><h4>🗳 No candidates yet</h4><p class="cmsg">Nominations open soon. Be the first to run — fill the form below.</p></div>';
-  } else {
-    box.innerHTML = cands.map(function(c, i){
-      let v = votes[i]||0; let pct = total ? Math.round(v/total*100) : 0;
-      let btn = myVote!==null ? '<button class="mayor-btn ghost" disabled>'+(String(myVote)===String(i)?'✅ Your vote':'Voted')+'</button>' : '<button class="mayor-btn green" onclick="abCastVote('+i+')">Vote for '+abEsc(c.name)+'</button>';
       let ap = c.approve||0, dis = c.disapprove||0, tot = ap+dis, apct = tot?Math.round(ap/tot*100):50;
       return '<div class="cand"><div class="cand-banner" style="background:'+abEsc(c.color||'#b8f26a')+'"></div><h4>👤 '+abEsc(c.name)+'</h4><p class="cmsg">“'+abEsc(c.slogan||c.why)+'”</p><p style="color:var(--muted);font-size:13px">'+abEsc(c.why)+'</p><ul>'+c.promises.map(function(pr){ return '<li>'+abEsc(pr)+'</li>'; }).join('')+'</ul><div class="vote-bar"><i style="width:'+pct+'%"></i></div><div class="vote-row"><span>'+v+' votes</span><span>'+pct+'%</span></div><div style="margin-top:10px">'+btn+'</div><div class="approval">Approval: <button onclick="abApprove('+i+',1)">👍 '+ap+'</button><button onclick="abApprove('+i+',-1)">👎 '+dis+'</button><span>'+apct+'% approve</span></div></div>';
     }).join('');
   }
   let note = document.getElementById('mayor-vote-note');
   if(note) note.textContent = total ? ('Live totals: '+total+' vote(s) counted in this browser. Votes are private — names are never shown. Real one-vote-per-player needs server-side storage.') : 'No votes yet. Voting opens Friday of election week.';
-  // News
   let news = document.getElementById('mayor-news-text');
   if(news){
     if(!cands.length) news.textContent='No election news yet. Nominations open soon.';
-    else {
-      let lead = cands.map(function(c,i){ return {c:c, v:votes[i]||0}; }).sort(function(a,b){ return b.v-a.v; })[0];
-      news.textContent = 'Candidate '+lead.c.name+' leads with '+lead.v+' vote(s), promising "'+(lead.c.promises[0]||'')+'". Campaign slogan: "'+(lead.c.slogan||'')+'".';
-    }
+    else { let lead = cands.map(function(c,i){ return {c:c, v:votes[i]||0}; }).sort(function(a,b){ return b.v-a.v; })[0]; news.textContent = 'Candidate '+lead.c.name+' leads with '+lead.v+' vote(s), promising "'+(lead.c.promises[0]||'')+'". Campaign slogan: "'+(lead.c.slogan||'')+'".'; }
   }
   let hof = document.getElementById('mayor-hof');
   if(hof){
@@ -567,6 +402,7 @@ function abRenderMayor(){
       }).join('');
     }
   }
+  try{ markDestructibles(); }catch(e){}
   let req = abMayorLoad('ab_mayor_recall_requests', 0);
   let rq=document.getElementById('mayor-recall-requests');
   if(rq) rq.textContent = req>=3 ? '✅ Recall requested by 3 players — ballot is open.' : ('Recall requests: '+req+'/3 needed to open the ballot.');
@@ -577,18 +413,9 @@ function abRenderMayor(){
   let rt = rec.keep + rec.recall; let rp = rt ? Math.round(rec.recall/rt*100) : 0;
   if(rk) rk.textContent='Keep: '+rec.keep; if(rr) rr.textContent='Recall: '+rec.recall; if(rb) rb.style.width=rp+'%';
 }
-function abApprove(i, dir){
-  try{
-    let key='ab_mayor_approved_'+i; if(localStorage.getItem(key)){ return; }
-    let cands=abMayorLoad('ab_mayor_candidates', []); if(!cands[i]) return;
-    if(dir>0) cands[i].approve=(cands[i].approve||0)+1; else cands[i].disapprove=(cands[i].disapprove||0)+1;
-    abMayorSave('ab_mayor_candidates', cands); localStorage.setItem(key, '1');
-  }catch(e){}
-  abRenderMayor();
-}
+
 function abSubmitCandidate(e){
   e.preventDefault();
-  // FIX #2 — Candidate Spam: one candidacy per browser, dup names, cooldown, cap, banned promises
   try{
     if(localStorage.getItem('ab_mayor_my_candidate')){ abMayorStatus('You already submitted a candidacy from this browser. One candidacy per player.', false); return; }
     let last = parseInt(localStorage.getItem('ab_mayor_last_submit')||'0', 10);
@@ -614,8 +441,9 @@ function abSubmitCandidate(e){
   abMayorStatus('Candidacy submitted! Your card is now on the board. Staff will verify it.', true);
   abRenderMayor();
 }
+function abMayorStatus(msg, ok){ let el=document.getElementById('mayor-form-status'); if(el){ el.textContent=msg; el.style.color=ok?'#4ade80':'#fca5a5'; } }
+
 function abCastVote(i){
-  // FIX #1 — Vote abuse: 1 vote per browser + 10s cooldown + confirm
   try{
     if(localStorage.getItem('ab_mayor_myvote')!==null){ alert('You already voted in this browser. One vote per player.'); return; }
     let last = parseInt(localStorage.getItem('ab_mayor_last_vote')||'0', 10);
@@ -626,6 +454,48 @@ function abCastVote(i){
   }catch(e){}
   abRenderMayor();
 }
+
+function abRecallVote(side){
+  try{
+    if(localStorage.getItem('ab_mayor_myrecall')){ document.getElementById('mayor-recall-result').textContent='You already voted in this recall.'; return; }
+    if(!confirm('This is a real recall vote. Continue?')) return;
+    let rec=abMayorLoad('ab_mayor_recall', {keep:0, recall:0});
+    if(side==='recall') rec.recall++; else rec.keep++;
+    abMayorSave('ab_mayor_recall', rec); localStorage.setItem('ab_mayor_myrecall', side);
+    document.getElementById('mayor-recall-result').textContent='Vote counted. Recall needs 30% turnout + 60% Recall to pass.';
+  }catch(e){}
+  abRenderMayor();
+}
+
+function abAskBotMayor(){
+  let box=document.getElementById('advaitbot-box');
+  if(box){ box.classList.add('open'); box.style.display=''; }
+  let inp=document.getElementById('advaitbot-input');
+  if(inp){ inp.value='Who is the Mayor?'; }
+  if(typeof sendAdvaitBotMsg==='function') sendAdvaitBotMsg();
+  else { let m=document.getElementById('advaitbot-messages'); if(m) m.innerHTML+='<div class="ab-msg ab-bot">The ballots are counted, the town has spoken! No Mayor yet — Season 2 elections start soon. May your promises become paths! 👑</div>'; }
+}
+document.addEventListener('DOMContentLoaded', function(){ abRenderMayor(); try{ markDestructibles(); document.querySelectorAll('.ab-destruct').forEach(abBindPeaceful); }catch(e){} });
+abRenderMayor();
+</script>
+
+<script>
+// ---- Mayor's Office v2 — Copilot review fixes ----
+
+
+
+
+function abApprove(i, dir){
+  try{
+    let key='ab_mayor_approved_'+i; if(localStorage.getItem(key)){ return; }
+    let cands=abMayorLoad('ab_mayor_candidates', []); if(!cands[i]) return;
+    if(dir>0) cands[i].approve=(cands[i].approve||0)+1; else cands[i].disapprove=(cands[i].disapprove||0)+1;
+    abMayorSave('ab_mayor_candidates', cands); localStorage.setItem(key, '1');
+  }catch(e){}
+  abRenderMayor();
+}
+
+
 function abRecallRequest(){
   // FIX #3 — Recall abuse: needs 3 separate requests + 24h cooldown per browser
   try{
@@ -676,7 +546,7 @@ function abSelectEl(el){ if(!abPeaceful) return; abDeselect(); abSelectedEl=el; 
 function abFlipPeace(){ if(!abSelectedEl) return; abSelectedEl.dataset.abFlip=(parseFloat(abSelectedEl.dataset.abFlip||1)*-1); abApplyPeaceTransform(abSelectedEl); abPushEdit(); }
 function abTrashPeace(){ if(!abSelectedEl) return; let el=abSelectedEl; abDeselect(); abCollectToBin(el); }
 let abUndoStack=[], abRedoStack=[], abHistoryInit=false;
-function abAssignUids(){ document.querySelectorAll('.ab-destruct').forEach(function(el){ if(!el.dataset.abUid) el.dataset.abUid='ab'+(++abUidCounter); }); }
+function abAssignUids(){ document.querySelectorAll('.ab-destruct').forEach(function(el){ if(typeof abUidCounter==="undefined") var abUidCounter=0; if(!el.dataset.abUid) el.dataset.abUid='ab'+(++abUidCounter); }); }
 function abCaptureLive(){ abAssignUids(); let out=[]; document.querySelectorAll('.ab-destruct').forEach(function(el){ let orig=abBinOriginalParent.get(el); out.push({el:el, parent:el.parentNode, next:el.nextSibling, origParent:orig?orig.parent:null, origNext:orig?orig.next:null, inBin:el.dataset.inBin==='1', ph:el.dataset.abPh==='1', pos:{position:el.style.position||'',left:el.style.left||'',top:el.style.top||'',width:el.style.width||'',height:el.style.height||'',transform:el.style.transform||'',margin:el.style.margin||'',zIndex:el.style.zIndex||''}, rot:el.dataset.abRot||'0', flip:el.dataset.abFlip||'1', origW:el.dataset.abOrigW||'', origH:el.dataset.abOrigH||''}); }); return out; }
 function abApplyLive(snap){ if(!snap) return; abBin=[]; abDeselect(); let list=snap.slice().reverse(); list.forEach(function(item){ let el=item.el; if(!el.isConnected) return; el.dataset.abRot=item.rot||'0'; el.dataset.abFlip=item.flip||'1'; el.dataset.inBin=item.inBin?'1':''; if(item.origW) el.dataset.abOrigW=item.origW; if(item.origH) el.dataset.abOrigH=item.origH; if(item.origParent) abBinOriginalParent.set(el,{parent:item.origParent,next:item.origNext}); el.classList.remove('ab-piled','ab-placed','ab-picked'); if(item.inBin){ let pile=document.getElementById('ab-bin-pile'); if(pile) pile.appendChild(el); el.classList.add('ab-piled'); el.style.position='relative'; el.style.left='auto'; el.style.top='auto'; el.style.width=item.pos.width||el.dataset.abOrigW+'px'; el.style.height=item.pos.height||el.dataset.abOrigH+'px'; el.style.margin='0'; el.style.zIndex='10'; el.style.transform=item.pos.transform||''; el.style.pointerEvents='auto'; el.style.visibility='visible'; el.style.opacity='1'; let title=(el.querySelector('h1,h2,h3')?.innerText||el.innerText||'Block').trim().slice(0,40)||'Block'; abBin.push({el:el,title:title}); } else { let parent=item.parent||document.body; try{ if(item.next && item.next.parentNode===parent) parent.insertBefore(el,item.next); else parent.appendChild(el); }catch(e){} el.style.position=item.pos.position||''; el.style.left=item.pos.left||''; el.style.top=item.pos.top||''; el.style.width=item.pos.width||''; el.style.height=item.pos.height||''; el.style.transform=item.pos.transform||''; el.style.margin=item.pos.margin||''; el.style.zIndex=item.pos.zIndex||''; el.style.opacity=''; el.style.visibility=''; el.style.pointerEvents=''; } if(item.ph){ el.dataset.abPh=''; abEnsurePlaceholder(el, item.origParent, item.origNext); } else abRemovePlaceholder(el); }); abRenderBin(); }
 function abLiveKey(snap){ try{ return snap.map(function(s){ return s.el.dataset.abUid+':'+(s.inBin?1:0)+':'+s.pos.left+','+s.pos.top+':'+s.rot; }).join('|'); }catch(e){ return ''; } }
