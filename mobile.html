@@ -87,6 +87,16 @@ footer a{color:var(--muted)}
 #advaitbot-input-row{display:flex;border-top:1px solid var(--line);background:#10130f}
 #advaitbot-input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none;font-size:15px}
 #advaitbot-input-row button{background:var(--green);color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}
+.mayor-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.mayor-card.gold{border-color:#f1cb75}
+.mayor-card h3{margin:0 0 6px;font-size:19px}
+.mayor-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.mayor-big{font-size:26px;font-weight:900;margin:10px 0 4px}
+.cand{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.cand h4{margin:0 0 4px;font-size:16px}
+.cand ul{margin:8px 0;padding-left:18px;color:#e8e6d5;font-size:14px}
+.vote-bar{height:10px;background:#10130f;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.vote-bar i{display:block;height:100%;background:var(--green);width:0%}
 </style>
 </head>
 <body>
@@ -174,6 +184,20 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
+  <section class="section" id="mayor">
+    <div class="kicker">THE MAYOR'S OFFICE · COUNCIL MISSION 1</div>
+    <h2>Your town. Your voice.</h2>
+    <p>The Mayor leads by listening, not by having admin powers.</p>
+    <div class="mayor-card gold"><h3>👑 Current Mayor</h3><div class="mayor-big">No Mayor yet</div><p>Season 2 elections start soon. When a Mayor is elected, AdvaitBot announces: <em>"The ballots are counted, the town has spoken!"</em></p></div>
+    <div class="mayor-card"><h3>🗳 How Elections Work</h3><p><b>Nomination:</b> apply on Discord.<br><b>Debate:</b> candidates share ideas.<br><b>Election:</b> players choose.<br><b>Term:</b> one season of leadership.</p></div>
+    <div class="mayor-card"><h3>📜 The Constitution</h3><p>The Mayor answers to the people. Decisions are transparent. <b>Rule:</b> the office serves players, never the other way around.</p></div>
+    <div class="mayor-card"><h3>📊 Mayor Polls</h3><p>Polls run in Discord. Every player's voice counts — the Mayor's job is to listen, not to command.</p></div>
+    <div class="mayor-card"><h3>⚖ Anti-Vote</h3><p>If a Mayor stops listening, players can raise it with staff. The office belongs to the town, not the person in it.</p></div>
+    <div class="mayor-card"><h3>🚫 Red Lines</h3><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p></div>
+    <div class="mayor-card"><h3>🏃 Want to be Mayor?</h3><p>No forms here. Open an application in <b>#apply-for-mod</b> in the <b>Mayor</b> category on Discord. Staff read every application.</p><p style="font-size:13px;color:var(--muted)">Mayor can: suggest events, bring ideas to staff, host town meetings. Mayor cannot: ban/mute, change rules, promise ranks/items.</p><a class="btn btn-green" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px">💬 Apply in Discord →</a></div>
+    <div class="mayor-card"><h3>🏛 Hall of Fame</h3><p>No past Mayors yet. Every elected Mayor gets a permanent entry: promises, accomplishments, how their term ended, legacy.</p><p><b>Season 2 mystery:</b> who altered the old election record, and why? The Hall of Fame is the town memory — and someone may be trying to rewrite it.</p></div>
+  </section>
+
   <section class="wrap sec" id="terms">
     <div class="kicker">THE RULES</div>
     <h2>Terms of Service.</h2>
@@ -209,18 +233,16 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 function toggleAdvaitBot(){ document.getElementById('advaitbot-box').classList.toggle('open'); }
-// Alias shim: ai.js defines askAdvaitBot, index.html expects window.advaitBotReply.
-// If the 3-line fix was never added to ai.js, this makes both names work on mobile.
 if(typeof window.advaitBotReply !== 'function' && typeof window.askAdvaitBot === 'function'){ window.advaitBotReply = window.askAdvaitBot; }
 function abMobileFallback(v){
   var q = v.toLowerCase();
   if(q.includes('gem') || q.includes('price') || q.includes('cost') || q.includes('buy')) return 'Gems: 299 = $2.99 · 599 = $5.99 · 999 = $9.99 · 1,499 = $14.99 💎 Shop is at the top of this page!';
   if(q.includes('rank') || q.includes('scout') || q.includes('ranger') || q.includes('champion') || q.includes('mythic')) return 'Ranks: Scout = 299 gems · Ranger = 599 · Champion = 999 · Mythic = 1,499 ⚔️ Scout is the starter rank, higher ranks are upgrades in-game.';
   if(q.includes('join') || q.includes('play') || q.includes('server') || q.includes('ip') || q.includes('address')) return 'Server address is Coming Soon ⏳ Join the Discord from the Join section below for announcements the second it drops!';
-  if(q.includes('mayor') || q.includes('election') || q.includes('vote')) return 'Elections: Monday = Campaign, Friday = Voting, Saturday = New Mayor 🗳 Mayor polls need 20+ votes + 60% YES.';
+  if(q.includes('mayor') || q.includes('election') || q.includes('vote')) return 'Elections: Monday = Campaign, Friday = Voting, Saturday = New Mayor 🗳 Mayor polls need 20+ votes + 60% YES. Check the Mayor Office below!';
   if(q.includes('season')) return 'Season 2 drops 20/09/2027 at 4:10 PM IST 🚀 Check the countdown at the top!';
-  if(q.includes('hi') || q.includes('hello') || q.includes('hey')) return 'Heyy! 👋 Ask me about gems, ranks, joining, or elections!';
-  return 'Good question! 🤖 Ask me about gems, ranks, how to join, elections, or Season 2 — or hop in Discord and ask the team!';
+  if(q.includes('hi') || q.includes('hello') || q.includes('hey')) return 'Heyy! 👋 Ask me about gems, ranks, joining, elections, or the Mayor!';
+  return 'Good question! 🤖 Ask me about gems, ranks, how to join, elections, Mayor, or Season 2 — or hop in Discord and ask the team!';
 }
 function sendAdvaitBotMsg(){
   var inp = document.getElementById('advaitbot-input');
@@ -229,13 +251,10 @@ function sendAdvaitBotMsg(){
   var before = m.children.length;
   var u = document.createElement('div'); u.className='ab-msg ab-user'; u.textContent = v; m.appendChild(u);
   inp.value=''; m.scrollTop = m.scrollHeight;
-  var answered = false;
   try{
-    if(typeof window.askAdvaitBot === 'function'){ window.askAdvaitBot(v); answered = true; }
-    else if(typeof window.advaitBotReply === 'function'){ window.advaitBotReply(v); answered = true; }
+    if(typeof window.askAdvaitBot === 'function'){ window.askAdvaitBot(v); }
+    else if(typeof window.advaitBotReply === 'function'){ window.advaitBotReply(v); }
   }catch(e){}
-  // Safety net: if ai.js didn't put a reply in within 1.2s (wrong IDs, missing alias, ai.js not loaded),
-  // answer locally so the bot NEVER goes silent on mobile again.
   setTimeout(function(){
     if(m.children.length <= before + 1){
       var b = document.createElement('div'); b.className='ab-msg ab-bot'; b.textContent = abMobileFallback(v); m.appendChild(b);
@@ -245,7 +264,6 @@ function sendAdvaitBotMsg(){
 }
 document.getElementById('advaitbot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendAdvaitBotMsg(); });
 </script>
-
 <script>
 (function(){
   function abShouldBeDesktop(){ try{ if(/mobile=1/.test(location.search)) return false; return window.innerWidth>760; }catch(e){ return window.innerWidth>760; } }
@@ -256,6 +274,35 @@ document.getElementById('advaitbot-input').addEventListener('keydown', function(
   window.addEventListener('resize', abOnResize);
   window.addEventListener('orientationchange', abOnResize);
 })();
+</script>
+<script>
+function abEscM(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+</script>
+
+<script>
+/* BOT DOUBLE-SEND FIX: mobile.html + ai.js both attach Send/Enter handlers. Strip all, attach one. */
+document.addEventListener('DOMContentLoaded', function(){
+  try{
+    var btn=document.querySelector('#advaitbot-box button');
+    var inp=document.getElementById('advaitbot-input');
+    var wrap=function(){
+      var orig=window.sendAdvaitBotMsg; if(typeof orig!=='function'||orig.__abDeduped) return;
+      var lastText='', lastTime=0;
+      var wrapped=function(){
+        var v=''; try{ v=document.getElementById('advaitbot-input').value.trim(); }catch(e){}
+        var now=Date.now();
+        if(v && v===lastText && now-lastTime<1200) return;
+        lastText=v; lastTime=now;
+        return orig.apply(this, arguments);
+      };
+      wrapped.__abDeduped=true; window.sendAdvaitBotMsg=wrapped;
+    };
+    wrap(); setTimeout(wrap, 800);
+    if(btn){ var nb=btn.cloneNode(true); nb.removeAttribute('onclick'); btn.parentNode.replaceChild(nb, btn); nb.addEventListener('click', function(){ window.sendAdvaitBotMsg && window.sendAdvaitBotMsg(); }); }
+    if(inp){ var ni=inp.cloneNode(true); inp.parentNode.replaceChild(ni, inp); ni.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); window.sendAdvaitBotMsg && window.sendAdvaitBotMsg(); } }); }
+  }catch(e){}
+});
 </script>
 </body>
 </html>
