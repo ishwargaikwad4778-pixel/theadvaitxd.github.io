@@ -270,8 +270,7 @@ const AB_BREAK_BLOCKS=[{e:"🟩",t:"Scout",s:"Starter Rank",info:"Scout = 299 Ge
 const AB_PROPS=[{id:"bouncy",label:"🏀 BOUNCY",grav:.45,bounce:.85,desc:"Bounces like crazy!"},{id:"sticky",label:"🧲 STICKY",grav:.35,bounce:0,desc:"Sticks!"},{id:"heavy",label:"🧱 HEAVY",grav:.9,bounce:.1,desc:"Falls FAST!"},{id:"light",label:"🪶 LIGHT",grav:.12,bounce:.3,desc:"Floats slow..."},{id:"float",label:"👻 FLOATING",grav:0,bounce:.5,desc:"Floats in VOID!"}];
 const AB_NOTES=[{txt:"did you just brake that?",bg:"#fff59d",color:"#172010"},{txt:"not again...",bg:"#ffb3ba",color:"#172010"},{txt:"DESTRUCTION!",bg:"#ff8a80",color:"#fff"},{txt:"Ooo...",bg:"#b8f26a",color:"#172010"},{txt:"Advait is gonna be mad",bg:"#ffcc80",color:"#172010"},{txt:"RIP 💀",bg:"#cfd8dc",color:"#172010"},{txt:"oops.",bg:"#ffecb3",color:"#172010"},{txt:"that was expensive",bg:"#f1cb75",color:"#172010"},{txt:"WHY?!",bg:"#ffab91",color:"#172010"},{txt:"clean up on aisle 7",bg:"#a5d6a7",color:"#172010"}];
 function openAbBreak(){document.getElementById('ab-break-overlay').classList.add('open');document.getElementById('ab-break-first-wrap').style.display='flex';document.getElementById('ab-break-layer').innerHTML='';document.getElementById('ab-break-controls').style.display='none';abBreakBroken=0;abBreakHearts=5;abDestroyed=0;abBossActive=false;abDragonActive=false;document.getElementById('ab-boss').style.display='none';document.getElementById('ab-dragon').style.display='none';document.getElementById('ab-player').style.display='none';document.getElementById('ab-player-hp-wrap').style.display='none';if(abBossAttackTimer)clearInterval(abBossAttackTimer);if(abDragonAttackTimer)clearInterval(abDragonAttackTimer);updateAbBreakTop();markDestructibles();abPlaySound('click');updateAbGearUI();abStartBossClocks();abBin=[];abRenderBin();abHideBin();}
-function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,#mayor .mayor-card,#mayor .cand,#mayor .mayor-step,#mayor .recall-box,#mayor .news-box,#mayor .hof,#mayor .mayor-form,#elections .item,#mayor h3,#mayor .mayor-big').forEach(el=>{el.classList.add('ab-destruct');});}
-function resetWebsite(){
+function markDestructibles(){document.querySelectorAll('h1,.hero h1,.section h2,.card,.staff,.info-box,.button,.cta,.world-card,.notice,#ab-countdown-wrap,#mayor .mayor-card,#mayor .cand,#mayor .mayor-step,#mayor .recall-box,#mayor .news-box,#mayor .hof,#mayor .mayor-form,#elections .item,#mayor h3,#mayor .mayor-big').forEach(el=>{el.classList.add('ab-destruct');});} function resetWebsite(){
   try{
     let keys=[]; for(let k=0;k<localStorage.length;k++){ let key=localStorage.key(k); if(key && key.indexOf('ab_layout')===0) keys.push(key); }
     keys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
@@ -622,5 +621,22 @@ document.addEventListener('DOMContentLoaded', function(){
   }catch(e){}
 });
 </script>
+
+<style>
+/* MAYOR FORM — rebuilt to match the target look, isolated block so a CSS error above can't swallow it */
+#mayor-run{background:#171a15 !important;border:1px solid #2a2f26 !important;border-radius:20px !important;padding:22px !important;margin-top:18px !important;box-sizing:border-box}
+#mayor-run h3{margin:0 0 10px;font-size:22px}
+#mayor-run p{color:#b5b9a8;line-height:1.6}
+#mayor-candidates .cand{background:#171a15 !important;border:1px solid #2a2f26 !important;border-radius:20px !important;padding:22px !important}
+.mayor-form{display:grid !important;gap:14px !important;max-width:none !important;margin-top:16px !important}
+.mayor-form input,.mayor-form textarea,.mayor-form select{width:100% !important;box-sizing:border-box !important;padding:16px !important;border-radius:14px !important;background:#0f130f !important;color:#fff !important;border:1px solid #2a2f26 !important;font:inherit !important;font-size:16px !important;outline:none !important;appearance:none !important;-webkit-appearance:none !important}
+.mayor-form input::placeholder,.mayor-form textarea::placeholder{color:#7a7f72 !important}
+.mayor-form input:focus,.mayor-form textarea:focus,.mayor-form select:focus{border-color:#b8f26a !important;box-shadow:0 0 0 2px rgba(184,242,106,.25) !important}
+.mayor-form textarea{resize:vertical !important;min-height:88px !important;line-height:1.5 !important}
+.mayor-form select{cursor:pointer !important}
+.mayor-form label{display:flex !important;gap:10px !important;align-items:center !important;font-size:14px !important;color:#b5b9a8 !important;line-height:1.5 !important}
+.mayor-form label input[type="checkbox"]{width:18px !important;height:18px !important;flex:0 0 auto !important;padding:0 !important;accent-color:#b8f26a !important;cursor:pointer !important}
+.mayor-form button[type="submit"]{justify-self:start !important;background:#b8f26a !important;color:#172010 !important;border:none !important;padding:13px 24px !important;border-radius:99px !important;font-weight:900 !important;font-size:15px !important;cursor:pointer !important}
+</style>
 </body>
 </html>
