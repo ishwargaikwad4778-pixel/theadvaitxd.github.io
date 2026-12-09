@@ -1,20 +1,38 @@
 const SUPABASE_URL = "https://bvxoubxggcywkxctlsll.supabase.co";
 const SUPABASE_KEY = "sb_publishable_45m7Sz87ZwpjO0fiRM1b0Q_ZLCpsRRh";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// Never let a failed Supabase library kill the whole file.
+// If the library didn't load, the Sign In button still opens the popup,
+// and the login buttons show a friendly message instead of crashing.
+var supabaseClient = null;
+try{
+  if(window.supabase && window.supabase.createClient){
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  } else {
+    console.log('Supabase library did not load - sign-in popup will still open.');
+  }
+}catch(e){ console.log('Supabase setup failed:', e); }
 
 function openLogin(){ document.getElementById('login-modal').style.display='flex'; }
 function closeLogin(){ document.getElementById('login-modal').style.display='none'; }
 
+function supabaseReady(){
+  if(!supabaseClient){ alert('Sign-in is temporarily unavailable. Check your connection and refresh the page.'); return false; }
+  return true;
+}
 async function loginWithGoogle(){
+  if(!supabaseReady()) return;
   const { data, error } = await supabaseClient.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: window.location.origin + '/account.html' } });
   if(error) alert('Google Error: ' + error.message);
 }
 async function loginWithDiscord(){
+  if(!supabaseReady()) return;
   const { data, error } = await supabaseClient.auth.signInWithOAuth({ provider:'discord', options:{ redirectTo: window.location.origin + '/account.html' } });
   if(error) alert('Discord Error: ' + error.message);
 }
 
 async function loginWithEmail(){
+  if(!supabaseReady()) return;
   const email = document.getElementById('login-email').value.trim();
   const pass = document.getElementById('login-pass').value;
   if(!email || !pass){ alert('Enter email + password'); return; }
@@ -30,12 +48,16 @@ async function loginWithEmail(){
   }catch(e){ alert('Failed to fetch: ' + e.message + '\n\nCheck: 1) Is Supabase project paused? 2) Are you blocking storage in Edge?'); }
 }
 
-async function logout(){ await supabaseClient.auth.signOut(); window.location.href='/'; }
+async function logout(){
+  if(supabaseClient){ await supabaseClient.auth.signOut(); }
+  window.location.href='/';
+}
 
 async function checkUser(){
   const el = document.getElementById('user-info');
   if(!el) return;
   el.innerHTML = '<button onclick="openLogin()" class="signin-btn">Sign In</button>';
+  if(!supabaseClient) return;
   try{
     const { data } = await supabaseClient.auth.getUser();
     const user = data.user;
@@ -48,4 +70,4 @@ async function checkUser(){
 }
 checkUser();
 document.addEventListener('DOMContentLoaded', checkUser);
-supabaseClient.auth.onAuthStateChange(() => checkUser());
+if(supabaseClient){ supabaseClient.auth.onAuthStateChange(() => checkUser()); }
