@@ -518,7 +518,7 @@ var AB_S2_FRAGMENTS = {
 };
 var AB_S2_CODE = ['456','923','608','315','742','784'];
 function abS2Load(){ try{ return JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){ return {}; } }
-function abS2Save(d){ try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(d)); }catch(e){} }
+function abS2Save(d){ try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(d)); }catch(e){} try{ if(window.abS2CloudSet){ var _u=false; try{ _u = localStorage.getItem('ab_s2_unlocked')==='1'; }catch(e){} abS2CloudSet(d, _u); } }catch(e){} }
 function abS2Has(n){ return !!abS2Load()[n]; }
 function abS2AwardFragment(n, silent){
   var d = abS2Load(); if(d[n]) return false;
@@ -548,11 +548,11 @@ function abS2OpenHidden(){ abS2AwardFragment(3, true); document.getElementById('
 function abS2CloseHidden(){ document.getElementById('ab-s2-hidden-panel').classList.remove('open'); }
 function abS2OpenLock(){ document.getElementById('ab-s2-lock-msg').textContent=''; document.getElementById('ab-s2-final').style.display = (localStorage.getItem('ab_s2_unlocked')==='1') ? 'block' : 'none'; document.getElementById('ab-s2-lock-modal').classList.add('open'); setTimeout(function(){ var el=document.getElementById('ab-s2-in0'); if(el) el.focus(); }, 80); }
 function abS2CloseLock(){ document.getElementById('ab-s2-lock-modal').classList.remove('open'); }
-function abS2CheckLock(){
+async function abS2CheckLock(){ var _u=null; try{ if(window.abGetCurrentUser) _u = await abGetCurrentUser(); }catch(e){} if(!_u){ var _m=document.getElementById('ab-s2-lock-msg'); if(_m) _m.textContent='Please sign in first to unlock the Archive 🙏'; if(typeof openLogin==='function') openLogin(); return; } 
   var vals=[]; for(var i=0;i<6;i++){ vals.push((document.getElementById('ab-s2-in'+i).value||'').trim()); }
   if(vals.some(function(v){ return !/^\d{3}$/.test(v); })){ document.getElementById('ab-s2-lock-msg').textContent='Enter all six stamps — three digits each.'; return; }
   if(vals.join(' ')===AB_S2_CODE.join(' ')){
-    try{ localStorage.setItem('ab_s2_unlocked','1'); }catch(e){}
+    try{ localStorage.setItem('ab_s2_unlocked','1'); }catch(e){} try{ if(window.abS2CloudSet) abS2CloudSet(abS2Load(), true); }catch(e){}
     document.getElementById('ab-s2-lock-msg').textContent='';
     document.getElementById('ab-s2-final-text').textContent='"The Mayor made a dangerous choice to guide the evacuation and accepted responsibility for the damage. The Archivist changed the record to hide their own failure. The Mayor was not innocent of every mistake—but the town\'s story about why they acted was a lie."';
     document.getElementById('ab-s2-final').style.display='block';
@@ -585,5 +585,26 @@ function abS2CheckLock(){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="login.js"></script>
 <script>/* Safety net: if login.js failed to load, the Sign In button still opens the popup */if(typeof openLogin==='undefined'){window.openLogin=function(){var m=document.getElementById('login-modal');if(m)m.style.display='flex';};}if(typeof closeLogin==='undefined'){window.closeLogin=function(){var m=document.getElementById('login-modal');if(m)m.style.display='none';};}</script>
+<script>
+/* Season 2 account sync: account wins. If the account has progress, pull it
+   down; if only this browser has progress (played as guest), push it up. */
+async function abS2SyncAccount(){
+  try{
+    if(typeof abS2CloudGet!=='function') return;
+    var cloud = await abS2CloudGet();
+    var localF = {}; try{ localF = JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){}
+    var localU = false; try{ localU = localStorage.getItem('ab_s2_unlocked')==='1'; }catch(e){}
+    if(cloud){
+      try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(cloud.fragments||{})); }catch(e){}
+      try{ localStorage.setItem('ab_s2_unlocked', cloud.unlocked?'1':''); }catch(e){}
+      var fin = document.getElementById('ab-s2-final'); if(fin) fin.style.display = cloud.unlocked ? 'block' : 'none';
+      if(typeof abS2Render==='function') abS2Render();
+    } else if(typeof abS2CloudSet==='function' && (Object.keys(localF).length || localU)){
+      await abS2CloudSet(localF, localU);
+    }
+  }catch(e){}
+}
+window.addEventListener('load', function(){ abS2SyncAccount(); setTimeout(abS2SyncAccount, 2000); });
+</script>
 </body>
 </html>
