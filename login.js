@@ -49,6 +49,9 @@ async function loginWithEmail(){
 }
 
 async function logout(){
+  // Sign-out must really lock the safe again: wipe this browser's S2 copy.
+  // Logging back in pulls the real progress down from the account.
+  try{ localStorage.removeItem('ab_s2_fragments'); localStorage.removeItem('ab_s2_unlocked'); }catch(e){}
   if(supabaseClient){ await supabaseClient.auth.signOut(); }
   window.location.href='/';
 }
@@ -100,4 +103,3 @@ async function abGetCurrentUser(){
     const { data } = await supabaseClient.auth.getUser();
     return (data && data.user) ? data.user : null;
   }catch(e){ return null; }
-}
