@@ -49,9 +49,6 @@ async function loginWithEmail(){
 }
 
 async function logout(){
-  // Sign-out must really lock the safe again: wipe this browser's S2 copy.
-  // Logging back in pulls the real progress down from the account.
-  try{ localStorage.removeItem('ab_s2_fragments'); localStorage.removeItem('ab_s2_unlocked'); }catch(e){}
   if(supabaseClient){ await supabaseClient.auth.signOut(); }
   window.location.href='/';
 }
@@ -74,32 +71,3 @@ async function checkUser(){
 checkUser();
 document.addEventListener('DOMContentLoaded', checkUser);
 if(supabaseClient){ supabaseClient.auth.onAuthStateChange(() => checkUser()); }
-
-// --- Season 2 progress lives on the ACCOUNT, not the browser ---
-// Saved in the player's Supabase account (user_metadata), so it follows
-// them to any device. localStorage is still kept as a fast offline cache.
-async function abS2CloudGet(){
-  try{
-    if(!supabaseClient) return null;
-    const { data } = await supabaseClient.auth.getUser();
-    const s = data.user && data.user.user_metadata && data.user.user_metadata.ab_s2;
-    if(!s) return null;
-    return { fragments: s.fragments || {}, unlocked: !!s.unlocked };
-  }catch(e){ return null; }
-}
-async function abS2CloudSet(fragments, unlocked){
-  try{
-    if(!supabaseClient) return;
-    const { data } = await supabaseClient.auth.getUser();
-    if(!data.user) return; // guest: localStorage already saved it
-    await supabaseClient.auth.updateUser({ data: { ab_s2: { fragments: fragments || {}, unlocked: !!unlocked } } });
-  }catch(e){ console.log('S2 cloud save failed:', e); }
-}
-
-// Is anyone signed in right now? Used by the Archive Box gate.
-async function abGetCurrentUser(){
-  try{
-    if(!supabaseClient) return null;
-    const { data } = await supabaseClient.auth.getUser();
-    return (data && data.user) ? data.user : null;
-  }catch(e){ return null; }
