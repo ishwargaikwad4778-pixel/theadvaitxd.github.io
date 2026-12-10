@@ -35,6 +35,15 @@ a{color:#f1cb75}
 #msg{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(6,35,26,.92);border:1px solid #f1cb75;border-radius:14px;padding:14px 22px;font-weight:900;font-size:17px;z-index:20;display:none;text-align:center;max-width:90%}
 #msg small{display:block;font-weight:600;color:#d6cba0;font-size:13px;margin-top:4px}
 @media(max-width:640px){.bar{width:90px}.hud{font-size:11px}.top h1{font-size:15px}}
+
+  .pxface{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:80px;height:80px;border-radius:10px;overflow:hidden;flex:none}
+  .pxface i{display:block}
+  .boss.fusing{animation:fuseFlash .12s infinite}
+  @keyframes fuseFlash{0%{filter:brightness(1)}50%{filter:brightness(2.2) saturate(0)}100%{filter:brightness(1)}}
+  .boom{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#fde68a 30%,#f97316 55%,transparent 75%);z-index:8;pointer-events:none;animation:boomPop .6s forwards}
+  @keyframes boomPop{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.4);opacity:0}}
+  .mob .mhp{position:absolute;top:-9px;left:6px;right:6px;height:6px;background:#04170f;border-radius:99px;overflow:hidden}
+  .mob .mhp i{display:block;height:100%;background:linear-gradient(90deg,#f87171,#dc2626)}
 </style></head>
 <body>
 <div class="top"><img src="logo-v2.png" alt="AdvaitMC"><h1>ADVAITMC <span>— THE GAME</span></h1><div class="pts">💰 <span id="pts">0</span> PTS</div><a href="index.html" class="btn ghost">← Back to Site</a></div>
@@ -42,8 +51,7 @@ a{color:#f1cb75}
   <span>❤️ HP <span class="bar"><i id="hpBar" style="width:100%;background:linear-gradient(90deg,#f87171,#dc2626)"></i></span> <b id="hpTxt">100</b></span>
   <span>🗡️ Sword <span class="bar"><i id="swordBar" style="width:100%;background:linear-gradient(90deg,#fde68a,#f1cb75)"></i></span> <b id="swordTxt">100</b></span>
   <span>🛡️ Shield <span class="bar"><i id="shieldBar" style="width:50%;background:linear-gradient(90deg,#93c5fd,#2563eb)"></i></span> <b id="shieldTxt">50</b></span>
-  <button class="btn" onclick="summonBoss('creeper')">💥 Summon Creeper</button>
-  <button class="btn" onclick="summonBoss('dragon')">🐉 Summon Dragon</button>
+  <span style="color:#fde68a">⚠️ Bosses spawn on their own — Creeper first, then Dragon!</span>
   <button class="btn ghost" onclick="useCobweb()">🕸️ Use Cobweb</button>
 </div>
 <div id="arena"><div id="player">🧑</div><div id="msg"></div></div>
@@ -84,8 +92,9 @@ function useHotbar(i){
   else if(it.type==='shield'){ S.hotbar[i]=null; if(S.offhand){ S.hotbar[i]=S.offhand; } S.offhand=it; S.shield=Math.min(100,S.shield+50); showMsg('🛡️ Shield equipped!','Shield durability +50'); }
   renderHUD();
 }
+function scheduleBoss(kind, delay){ setTimeout(()=>{ if(!S.bosses.find(b=>b.kind===kind)) summonBoss(kind); }, delay); }
 function useCobweb(fromHotbar){
-  let boss=S.bosses[0]; if(!boss){ showMsg('No boss to trap!','Summon a Creeper or Dragon first.'); return; }
+  let boss=S.bosses[0]; if(!boss){ showMsg('No boss to trap!','Wait for a boss to spawn.'); return; }
   if(!fromHotbar){ let idx=S.hotbar.findIndex(s=>s&&s.type==='cobweb'); if(idx<0){ showMsg('No cobwebs!','Collect a 🕸️ block first.'); return; } S.hotbar[idx].n--; if(S.hotbar[idx].n<=0) S.hotbar[idx]=null; }
   boss.el.classList.add('trapped'); S.trappedUntil=Date.now()+5000;
   let w=document.createElement('div'); w.className='cobweb'; w.textContent='🕸️'; w.style.left=boss.x+'px'; w.style.top=boss.y+'px'; arena.appendChild(w);
@@ -103,8 +112,12 @@ function spawnMob(){
   let el=document.createElement('div'); el.className='mob'; el.innerHTML=emoji+'<span class="tag">'+name+'</span>';
   let x=40+Math.random()*(arena.clientWidth-140), y=30+Math.random()*(arena.clientHeight-130);
   el.style.left=x+'px'; el.style.top=y+'px';
-  let mob={el,x,y,loot,emoji,dx:(Math.random()-.5)*1.4,dy:(Math.random()-.5)*1.4,born:Date.now()};
-  el.onclick=(e)=>{ e.stopPropagation(); collectMob(mob); };
+  let isTough = (emoji==='🧟'||emoji==='🕷️');
+  let mob={el,x,y,loot,emoji,dx:(Math.random()-.5)*1.4,dy:(Math.random()-.5)*1.4,born:Date.now(),hp:isTough?10:1,max:isTough?10:1,atkCd:0};
+  el.innerHTML += isTough?'<span class="mhp"><i style="width:100%"></i></span>':'';
+  el.onclick=(e)=>{ e.stopPropagation(); mob.hp--; mob.el.style.transform='scale(.92)'; setTimeout(()=>mob.el.style.transform='',90);
+    if(mob.hp>0){ let bar=mob.el.querySelector('.mhp i'); if(bar) bar.style.width=(mob.hp/mob.max*100)+'%'; return; }
+    collectMob(mob); };
   arena.appendChild(el); S.mobs.push(mob);
 }
 function collectMob(mob){
@@ -120,7 +133,16 @@ setInterval(()=>{ // wander + despawn
   let now=Date.now();
   S.mobs.slice().forEach(m=>{
     if(now-m.born>25000){ removeMob(m); return; }
-    if(Math.random()<.02){ m.dx=(Math.random()-.5)*1.6; m.dy=(Math.random()-.5)*1.6; }
+    let hostile = (m.emoji==='🧟'||m.emoji==='🕷️');
+    if(hostile){
+      // chase the player
+      m.dx += (px-m.x)*0.0012; m.dy += (py-m.y)*0.0012;
+      let _sp=Math.hypot(m.dx,m.dy), _cap = m.emoji==='🕷️' ? 1.3 : 1.0;
+      if(_sp>_cap){ m.dx=m.dx/_sp*_cap; m.dy=m.dy/_sp*_cap; }
+      let d=Math.hypot(px-m.x, py-m.y);
+      if(d<58 && now>(m.atkCd||0)){ m.atkCd=now+1200; m.el.style.transform='scale(1.25)'; setTimeout(()=>m.el.style.transform='',150);
+        showMsg(m.emoji==='🧟'?'🧟 ZOMBIE BIT YOU!':'🕷️ SPIDER BIT YOU!','Shield blocks it if you have one.'); playerHit(m.emoji==='🧟'?8:6); }
+    } else if(Math.random()<.02){ m.dx=(Math.random()-.5)*1.6; m.dy=(Math.random()-.5)*1.6; }
     m.x=Math.max(0,Math.min(arena.clientWidth-70,m.x+m.dx)); m.y=Math.max(0,Math.min(arena.clientHeight-70,m.y+m.dy));
     m.el.style.left=m.x+'px'; m.el.style.top=m.y+'px';
   });
@@ -130,26 +152,37 @@ function movePlayer(cx,cy){ let r=arena.getBoundingClientRect(); px=Math.max(0,M
 arena.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse' || e.buttons) movePlayer(e.clientX,e.clientY); });
 arena.addEventListener('pointerdown',e=>{ movePlayer(e.clientX,e.clientY); });
 // ============ BOSSES ============
+function pixelFace(map, colors){
+  let h='<span class="pxface">';
+  map.forEach(row=>{ [...row].forEach(ch=>{ h+='<i style="background:'+(colors[ch]||'transparent')+'"></i>'; }); });
+  return h+'</span>';
+}
 function summonBoss(kind){
   if(S.bosses.find(b=>b.kind===kind)){ showMsg('Already here!','That boss is already roaming.'); return; }
   let el=document.createElement('div'); el.className='boss'; el.style.background=kind==='creeper'?'linear-gradient(150deg,#4ade80,#166534)':'linear-gradient(150deg,#c084fc,#581c87)';
-  el.innerHTML=(kind==='creeper'?'💥':'🐉')+'<span class="hp"><span class="bar"><i class="hpFill" style="width:100%;background:linear-gradient(90deg,#f87171,#dc2626)"></i></span></span>';
-  let b={kind, el, x:arena.clientWidth/2, y:80, hp:kind==='creeper'?30:60, max:kind==='creeper'?30:60, dx:1.2, dy:1};
+  let face = kind==='creeper'
+    ? pixelFace(['GGGGGGGG','GGGGGGGG','GXXGGXXG','GXXGGXXG','GGGXXGGG','GGGXXGGG','GGXGGXGG','GGXGGXGG'], {G:'#3fae4e', X:'#0c0c0c'})
+    : pixelFace(['P.GGGG.P','PPGGGGPP','GEEGGEEG','GGGGGGGG','GGGGGGGG','GGGEEGGG','GGEE.EEG','GGGGGGGG'], {G:'#3b0764', P:'#e879f9', E:'#f0abfc', '.':'transparent'});
+  el.innerHTML=face+'<span class="hp"><span class="bar"><i class="hpFill" style="width:100%;background:linear-gradient(90deg,#f87171,#dc2626)"></i></span></span>';
+  let b={kind, el, x:arena.clientWidth/2, y:80, hp:kind==='creeper'?50:100, max:kind==='creeper'?50:100, dx:1.2, dy:1};
   el.onclick=(e)=>{ e.stopPropagation(); hitBoss(b); };
   arena.appendChild(el); S.bosses.push(b); showMsg(kind==='creeper'?'💥 CREEPER BOSS!':'🐉 DRAGON BOSS!','Click it to hit with your sword!');
+}
+function damageBoss(b, dmg){
+  b.hp-=dmg; let f=b.el.querySelector('.hpFill'); if(f) f.style.width=Math.max(0,b.hp/b.max*100)+'%';
+  b.el.style.transform='scale(1.12)'; setTimeout(()=>b.el.style.transform='',120);
+  if(b.hp<=0){ defeatBoss(b); }
 }
 function hitBoss(b){
   let dmg = S.sword>0 ? 4 : 1;
   if(S.sword>0){ S.sword=Math.max(0,S.sword-4); }
-  b.hp-=dmg; b.el.querySelector('.hpFill').style.width=Math.max(0,b.hp/b.max*100)+'%';
-  b.el.style.transform='scale(1.12)'; setTimeout(()=>b.el.style.transform='',120);
-  if(b.hp<=0){ defeatBoss(b); } renderHUD();
+  damageBoss(b, dmg); renderHUD();
 }
 function defeatBoss(b){
   b.el.remove(); S.bosses=S.bosses.filter(x=>x!==b);
   let gain=b.kind==='creeper'?100:250; S.pts+=gain; save();
   showMsg((b.kind==='creeper'?'💥 CREEPER DEFEATED!':'🐉 DRAGON DEFEATED!')+' +'+gain+' pts','🎁 Fragment #'+(b.kind==='creeper'?1:2)+' found! Check Season 2 on the main site.');
-  awardFragment(b.kind==='creeper'?1:2); renderHUD();
+  awardFragment(b.kind==='creeper'?1:2); scheduleBoss(b.kind, b.kind==='creeper'?30000:60000); renderHUD();
 }
 function awardFragment(n){
   try{
@@ -161,9 +194,20 @@ function awardFragment(n){
 setInterval(()=>{ // bosses roam freely + chase a little + shoot fireballs
   S.bosses.forEach(b=>{
     let trapped=Date.now()<S.trappedUntil;
+    let dist=Math.hypot(px-b.x, py-b.y);
+    if(b.kind==='creeper' && !trapped){
+      if(!b.fuseUntil && dist<130){ b.fuseUntil=Date.now()+1000; b.el.classList.add('fusing'); showMsg('💥 CREEPER IS ABOUT TO EXPLODE!','Run away or kill it NOW!'); }
+      if(b.fuseUntil && Date.now()>=b.fuseUntil){
+        let boom=document.createElement('div'); boom.className='boom'; boom.style.left=(b.x-45)+'px'; boom.style.top=(b.y-45)+'px'; arena.appendChild(boom); setTimeout(()=>boom.remove(),650);
+        b.el.remove(); S.bosses=S.bosses.filter(x=>x!==b); scheduleBoss('creeper', 25000);
+        if(dist<170) playerHit(18);
+        return;
+      }
+    }
     if(!trapped){
-      if(Math.random()<.03){ b.dx=(Math.random()-.5)*2.4; b.dy=(Math.random()-.5)*2.4; }
-      b.dx += (px-b.x)*0.002; b.dy += (py-b.y)*0.002;
+      if(Math.random()<.03){ b.dx=(Math.random()-.5)*4.4; b.dy=(Math.random()-.5)*4.4; }
+      b.dx += (px-b.x)*0.004; b.dy += (py-b.y)*0.004;
+      let _bs=Math.hypot(b.dx,b.dy); if(_bs>3.4){ b.dx=b.dx/_bs*3.4; b.dy=b.dy/_bs*3.4; }
       b.x=Math.max(0,Math.min(arena.clientWidth-90,b.x+b.dx)); b.y=Math.max(0,Math.min(arena.clientHeight-90,b.y+b.dy));
       b.el.style.left=b.x+'px'; b.el.style.top=b.y+'px';
     }
@@ -171,14 +215,19 @@ setInterval(()=>{ // bosses roam freely + chase a little + shoot fireballs
 }, 50);
 setInterval(()=>{ // fireballs
   S.bosses.forEach(b=>{
+    if(b.kind==='creeper') return; // creepers explode, they never shoot fireballs
     if(Date.now()<S.trappedUntil) return;
     let fb=document.createElement('div'); fb.className='fireball'; fb.style.left=b.x+30+'px'; fb.style.top=b.y+60+'px'; arena.appendChild(fb);
     let fx=b.x+30, fy=b.y+60, step=0;
     let iv=setInterval(()=>{
-      step++; let t=step/40; fx+=(px+26-fx)*0.06; fy+=(py+26-fy)*0.06;
+      step++; fx+=(px+26-fx)*0.06; fy+=(py+26-fy)*0.06;
       fb.style.left=fx+'px'; fb.style.top=fy+'px';
       let hit = Math.abs(fx-(px+26))<28 && Math.abs(fy-(py+26))<28;
-      if(hit || step>60){ clearInterval(iv); fb.remove(); if(hit) playerHit(b.kind==='creeper'?8:12); }
+      let hitMob = step>3 ? S.mobs.find(m=>Math.hypot(fx-(m.x+32), fy-(m.y+32))<36) : null;
+      let hitBoss = step>15 ? S.bosses.find(bb=>Math.hypot(fx-(bb.x+43), fy-(bb.y+43))<42) : null;
+      if(hitMob){ clearInterval(iv); fb.remove(); showMsg('🔥 Fireball torched a mob!','Its loot dropped to you.'); collectMob(hitMob); }
+      else if(hitBoss){ clearInterval(iv); fb.remove(); damageBoss(hitBoss, 6); if(hitBoss===b) showMsg('🔥 DRAGON HIT BY ITS OWN FIREBALL!','+6 damage — the dragon cooked himself!'); else showMsg('🔥 Fireball hit the '+hitBoss.kind+'!','+6 damage'); renderHUD(); }
+      else if(hit || step>60){ clearInterval(iv); fb.remove(); if(hit) playerHit(b.kind==='creeper'?8:12); }
     }, 30);
   });
 }, 2000);
@@ -190,6 +239,8 @@ function playerHit(dmg){
 // ============ BOOT ============
 renderHUD();
 for(let i=0;i<5;i++) spawnMob();
+scheduleBoss('creeper', 4000);
+scheduleBoss('dragon', 20000);
 setTimeout(()=>showMsg('🎮 Welcome to the Game!','Click mob-blocks to collect. Summon a boss when you are ready.'), 400);
 </script>
 </body></html>
