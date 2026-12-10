@@ -44,6 +44,7 @@ a{color:#f1cb75}
   @keyframes boomPop{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.4);opacity:0}}
   .mob .mhp{position:absolute;top:-9px;left:6px;right:6px;height:6px;background:#04170f;border-radius:99px;overflow:hidden}
   .mob .mhp i{display:block;height:100%;background:linear-gradient(90deg,#f87171,#dc2626)}
+  .arrow{position:absolute;width:20px;height:7px;background:linear-gradient(90deg,#fff,#fde68a);border-radius:4px;z-index:4;pointer-events:none;box-shadow:0 0 8px #fde68a}
 </style></head>
 <body>
 <div class="top"><img src="logo-v2.png" alt="AdvaitMC"><h1>ADVAITMC <span>— THE GAME</span></h1><div class="pts">💰 <span id="pts">0</span> PTS</div><a href="index.html" class="btn ghost">← Back to Site</a></div>
@@ -103,7 +104,7 @@ function useCobweb(fromHotbar){
   renderHUD();
 }
 // ============ MOB BLOCKS (max 10) ============
-const MOBS=[['🐷','Piggy'],['🐮','Moo'],['🐔','Chick'],['🐑','Sheepy'],['🧟','Zombie'],['🕷️','Spider'],['🐺','Wolfy']];
+const MOBS=[['🐷','Piggy'],['🐮','Moo'],['🐔','Chick'],['🐑','Sheepy'],['🧟','Zombie'],['🕷️','Spider'],['🐺','Wolfy'],['🦴','Skele']];
 const LOOT=[['coin','💰',40],['heart','❤️',20],['shield','🛡️',15],['cobweb','🕸️',15],['sword','🗡️',10]];
 function spawnMob(){
   if(S.mobs.length>=10) return;
@@ -112,8 +113,9 @@ function spawnMob(){
   let el=document.createElement('div'); el.className='mob'; el.innerHTML=emoji+'<span class="tag">'+name+'</span>';
   let x=40+Math.random()*(arena.clientWidth-140), y=30+Math.random()*(arena.clientHeight-130);
   el.style.left=x+'px'; el.style.top=y+'px';
-  let isTough = (emoji==='🧟'||emoji==='🕷️');
-  let mob={el,x,y,loot,emoji,dx:(Math.random()-.5)*1.4,dy:(Math.random()-.5)*1.4,born:Date.now(),hp:isTough?10:1,max:isTough?10:1,atkCd:0};
+  let isTough = (emoji==='🧟'||emoji==='🕷️'||emoji==='🦴');
+  let startHp = (emoji==='🧟'||emoji==='🕷️') ? 10 : emoji==='🦴' ? 6 : 1;
+  let mob={el,x,y,loot,emoji,dx:(Math.random()-.5)*1.4,dy:(Math.random()-.5)*1.4,born:Date.now(),hp:startHp,max:startHp,atkCd:0,shootCd:0,rageUntil:0,rageTarget:null};
   el.innerHTML += isTough?'<span class="mhp"><i style="width:100%"></i></span>':'';
   el.onclick=(e)=>{ e.stopPropagation(); mob.hp--; mob.el.style.transform='scale(.92)'; setTimeout(()=>mob.el.style.transform='',90);
     if(mob.hp>0){ let bar=mob.el.querySelector('.mhp i'); if(bar) bar.style.width=(mob.hp/mob.max*100)+'%'; return; }
@@ -128,20 +130,56 @@ function collectMob(mob){
   removeMob(mob); renderHUD();
 }
 function removeMob(mob){ mob.el.remove(); S.mobs=S.mobs.filter(m=>m!==mob); }
+function damageMob(m, dmg){
+  m.hp-=dmg;
+  let bar=m.el.querySelector('.mhp i'); if(bar) bar.style.width=Math.max(0,m.hp/m.max*100)+'%';
+  m.el.style.transform='scale(.92)'; setTimeout(()=>m.el.style.transform='',90);
+  if(m.hp<=0) collectMob(m);
+}
+function fireArrow(shooter){
+  let raging = shooter.rageTarget && shooter.rageUntil>Date.now() && S.mobs.includes(shooter.rageTarget);
+  let tx = raging ? shooter.rageTarget.x+32 : px+26, ty = raging ? shooter.rageTarget.y+32 : py+26;
+  let sx=shooter.x+32, sy=shooter.y+32, ang=Math.atan2(ty-sy, tx-sx);
+  let el=document.createElement('div'); el.className='arrow'; el.style.transform='rotate('+ang+'rad)'; arena.appendChild(el);
+  let x=sx, y=sy, step=0;
+  let iv=setInterval(()=>{
+    step++; x+=Math.cos(ang)*6; y+=Math.sin(ang)*6;
+    el.style.left=x+'px'; el.style.top=y+'px';
+    if(x<0||y<0||x>arena.clientWidth||y>arena.clientHeight||step>90){ clearInterval(iv); el.remove(); return; }
+    if(Math.abs(x-(px+26))<26 && Math.abs(y-(py+26))<26){ clearInterval(iv); el.remove(); showMsg('🏹 Skeleton arrow hit you!','Only 4 damage — way weaker than dragon breath.'); playerHit(4); return; }
+    let hitMob = S.mobs.find(m=>m!==shooter && Math.hypot(x-(m.x+32), y-(m.y+32))<30);
+    if(hitMob){ clearInterval(iv); el.remove(); damageMob(hitMob, 2);
+      if(hitMob.emoji==='🧟'||hitMob.emoji==='🕷️'||hitMob.emoji==='🦴'){
+        hitMob.rageTarget=shooter; hitMob.rageUntil=Date.now()+5000;
+        showMsg('💢 INFIGHTING!','The arrow hit a '+hitMob.emoji+' — now it is fighting the skeleton!');
+      }
+      return; }
+    let hitBoss = S.bosses.find(bb=>Math.hypot(x-(bb.x+43), y-(bb.y+43))<40);
+    if(hitBoss){ clearInterval(iv); el.remove(); damageBoss(hitBoss, 4); showMsg('🏹 Skeleton arrow hit the '+hitBoss.kind+'!','+4 damage — bosses fighting each other now.'); renderHUD(); return; }
+  }, 30);
+}
 setInterval(spawnMob, 1800);
 setInterval(()=>{ // wander + despawn
   let now=Date.now();
   S.mobs.slice().forEach(m=>{
     if(now-m.born>25000){ removeMob(m); return; }
     let hostile = (m.emoji==='🧟'||m.emoji==='🕷️');
-    if(hostile){
-      // chase the player
-      m.dx += (px-m.x)*0.0012; m.dy += (py-m.y)*0.0012;
+    let raging = m.rageTarget && m.rageUntil>now && S.mobs.includes(m.rageTarget);
+    if(!raging) m.rageTarget=null;
+    if(m.emoji==='🦴'){
+      // skeletons are SLOW and shoot arrows
+      let _sp2=Math.hypot(m.dx,m.dy); if(_sp2>0.5){ m.dx=m.dx/_sp2*0.5; m.dy=m.dy/_sp2*0.5; }
+      if(now>(m.shootCd||0)){ m.shootCd=now+2500; fireArrow(m); }
+      if(Math.random()<.02){ m.dx=(Math.random()-.5)*0.8; m.dy=(Math.random()-.5)*0.8; }
+    } else if(hostile){
+      let tx = raging ? m.rageTarget.x : px, ty = raging ? m.rageTarget.y : py;
+      m.dx += (tx-m.x)*0.0012; m.dy += (ty-m.y)*0.0012;
       let _sp=Math.hypot(m.dx,m.dy), _cap = m.emoji==='🕷️' ? 1.3 : 1.0;
       if(_sp>_cap){ m.dx=m.dx/_sp*_cap; m.dy=m.dy/_sp*_cap; }
-      let d=Math.hypot(px-m.x, py-m.y);
+      let d=Math.hypot(tx-m.x, ty-m.y);
       if(d<58 && now>(m.atkCd||0)){ m.atkCd=now+1200; m.el.style.transform='scale(1.25)'; setTimeout(()=>m.el.style.transform='',150);
-        showMsg(m.emoji==='🧟'?'🧟 ZOMBIE BIT YOU!':'🕷️ SPIDER BIT YOU!','Shield blocks it if you have one.'); playerHit(m.emoji==='🧟'?8:6); }
+        if(raging){ damageMob(m.rageTarget, 2); showMsg('💢 INFIGHTING!','The '+m.emoji+' is beating up the skeleton!'); }
+        else { showMsg(m.emoji==='🧟'?'🧟 ZOMBIE BIT YOU!':'🕷️ SPIDER BIT YOU!','Shield blocks it if you have one.'); playerHit(m.emoji==='🧟'?8:6); } }
     } else if(Math.random()<.02){ m.dx=(Math.random()-.5)*1.6; m.dy=(Math.random()-.5)*1.6; }
     m.x=Math.max(0,Math.min(arena.clientWidth-70,m.x+m.dx)); m.y=Math.max(0,Math.min(arena.clientHeight-70,m.y+m.dy));
     m.el.style.left=m.x+'px'; m.el.style.top=m.y+'px';
@@ -200,6 +238,10 @@ setInterval(()=>{ // bosses roam freely + chase a little + shoot fireballs
       if(b.fuseUntil && Date.now()>=b.fuseUntil){
         let boom=document.createElement('div'); boom.className='boom'; boom.style.left=(b.x-45)+'px'; boom.style.top=(b.y-45)+'px'; arena.appendChild(boom); setTimeout(()=>boom.remove(),650);
         b.el.remove(); S.bosses=S.bosses.filter(x=>x!==b); scheduleBoss('creeper', 25000);
+        let boomHits=0;
+        S.mobs.slice().forEach(m=>{ if(Math.hypot(m.x-b.x, m.y-b.y)<170){ boomHits++; collectMob(m); } });
+        S.bosses.slice().forEach(bb=>{ if(Math.hypot(bb.x-b.x, bb.y-b.y)<170){ boomHits++; damageBoss(bb, 12); } });
+        if(boomHits) showMsg('💥 CREEPER EXPLOSION!','It torched '+boomHits+' nearby mob(s)/boss(es)!');
         if(dist<170) playerHit(18);
         return;
       }
