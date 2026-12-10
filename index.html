@@ -53,52 +53,6 @@
 #ab-player-hp-bar{flex:1;height:12px;background:#222;border-radius:99px;overflow:hidden;min-width:80px}#ab-player-hp-fill{height:100%;width:100%;background:var(--player-color);transition:width .3s}
 #ab-player-color{position:fixed;bottom:90px;right:230px;background:#0d211a;border:1px solid var(--green);border-radius:12px;padding:8px;z-index:9999;display:none;flex-direction:column;gap:6px;color:#fff;font-size:12px;font-weight:700}
 #ab-shop{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10007;display:none;align-items:center;justify-content:center;padding:20px}#ab-shop.open{display:flex}#ab-shop-card{background:#0d211a;border:2px solid var(--green);border-radius:18px;padding:22px;max-width:540px;width:100%;color:#fff;max-height:90vh;overflow-y:auto}#ab-shop-card button{width:100%;padding:11px;margin-top:8px;background:var(--green);color:#221a06;border:none;border-radius:10px;font-weight:800;cursor:pointer}#ab-shop-card button:disabled{background:#333;color:#888}#ab-shop-card button.sell-btn{background:#f1cb75!important;color:#000!important}.ab-shop-item{border:1px solid #6b5a26;border-radius:12px;padding:12px;margin-top:10px;background:#123026}
-/* TRASH BIN 3.0 - LAZY MODE */
-#ab-trash-bin{display:block !important;margin:0 12px 20px;border:2px dashed var(--green);border-radius:18px;background:#0a1f17;padding:16px} body.ab-bin-open #ab-trash-bin{display:block} #ab-bin-pile .ab-piled *{opacity:1 !important;visibility:visible !important}
-#ab-bin-pile .ab-piled{box-sizing:border-box}
-#ab-bin-pile .ab-piled img,#ab-bin-pile .ab-piled video{max-width:100% !important;height:auto !important}
-#ab-bin-pile{position:relative;height:auto;min-height:120px;overflow:visible;background:radial-gradient(ellipse at 50% 100%, #123026 0%, #07120d 70%);border:2px solid var(--green);border-radius:18px;margin:12px 0 0;padding:16px 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end} .ab-piled{height:auto !important;max-height:none !important;overflow:visible !important;position:relative !important;left:auto !important;top:auto !important;bottom:auto !important;right:auto !important;cursor:grab !important;pointer-events:auto !important;box-shadow:0 12px 28px rgba(0,0,0,.55) !important;flex:0 0 auto;visibility:visible !important;opacity:1 !important;display:block !important;overflow:visible !important}
-#ab-trash-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;min-height:90px}
-.ab-trash-item{background:#123026;border:1px solid var(--green);border-radius:12px;padding:10px 12px;cursor:grab;user-select:none;max-width:240px}
-.ab-trash-item b{display:block;font-size:13px}.ab-trash-item span{font-size:11px;color:#d6cba0}
-.ab-trash-item button{margin-top:8px;width:100%;background:var(--green);border:none;border-radius:8px;padding:6px;font-weight:800;cursor:pointer}
-.ab-falling-chip{position:fixed;z-index:10006;pointer-events:none;background:#123026;border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.5);transition:all .7s cubic-bezier(.3,1.4,.5,1)}
-
-#ab-peaceful-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:10010;background:#f1cb75;color:#221a06;font-weight:900;text-align:center;padding:8px;font-size:13px}
-body.ab-peaceful #ab-peaceful-banner{display:block}
-body.ab-peaceful .hero{overflow:visible !important}
-body.ab-peaceful{padding-top:28px}
-.ab-destruct.ab-selected{outline:3px solid #f1cb75 !important;outline-offset:2px}
-.ab-picked{overflow:visible !important;box-shadow:0 20px 40px rgba(0,0,0,.6) !important}
-#ab-selected-toolbar{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10012;gap:8px;background:#111;padding:10px;border:2px solid #f1cb75;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#ab-selected-toolbar button{border:none;border-radius:99px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:13px}
-#ab-countdown-wrap .ab-cd-box{pointer-events:none}
-#ab-edit-btn{background:#f1cb75 !important;color:#000 !important;border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
-body.ab-peaceful #ab-edit-btn{background:#f1cb75 !important}
-.ab-placeholder{visibility:hidden !important;pointer-events:none !important;background:transparent !important;border:0 !important;box-shadow:none !important;outline:none !important;flex:0 0 auto;min-width:0}
-.ab-undo-btn{background:#fff !important;color:#000 !important;border:none;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px}
-.ab-undo-btn:disabled{opacity:.35;cursor:not-allowed}
-#ab-save-status{font-size:12px;font-weight:700;color:#221a06}
-@media(max-width:620px){
-  body{overflow-x:hidden !important}
-  #ab-peaceful-banner{font-size:11px !important;padding:6px 4px !important;line-height:1.4}
-  #ab-peaceful-banner .ab-undo-btn{padding:6px 8px !important;font-size:11px !important}
-  #ab-selected-toolbar{max-width:96vw !important;flex-wrap:wrap !important;justify-content:center !important;bottom:10px !important;padding:8px !important;border-radius:18px !important}
-  #ab-selected-toolbar button{padding:8px 10px !important;font-size:12px !important}
-  .nav{flex-wrap:wrap !important;gap:6px !important}
-  #ab-edit-btn{padding:8px 10px !important;font-size:12px !important}
-  #ab-countdown-wrap{width:100% !important}
-  #ab-countdown{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:6px !important;flex-wrap:nowrap !important}
-  #ab-countdown .ab-cd-box{min-width:0 !important;padding:10px 4px !important;text-align:center !important}
-  .ab-destruct.ab-hanging{max-width:88vw !important}
-  .hero-grid{grid-template-columns:1fr !important}
-  .world-card{max-width:100% !important}
-  .ab-picked,.ab-placed{max-width:92vw !important}
-  #ab-break-card{max-width:calc(100vw - 32px) !important}
-  #ab-trash-bin{margin:0 8px 16px !important}
-  #ab-bin-pile{padding:12px 8px !important}
-}
-
 /* --- Mayor's Office (Council Mission 1) --- */
 #mayor .mayor-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
 /* ===== SEASON 2: THE RECORD THAT LIED ===== */
@@ -170,7 +124,7 @@ body{background:
 #ab-selected-toolbar{background:linear-gradient(135deg,#0e3527,#0a241b) !important;border-color:#f1cb75 !important}
 #ab-crop-overlay{border-color:#f1cb75 !important}
 #ab-crop-overlay .ab-handle{background:#f1cb75 !important}
-#ab-peaceful-banner{background:linear-gradient(120deg,#fde68a,#f1cb75 50%,#c9a24a) !important;color:#221a06 !important}
+
 .moon{background:#fde68a !important;box-shadow:0 0 42px rgba(253,230,138,.6) !important}
 h1 em{color:#f1cb75}
 .ab-s2-edge-tab,.ab-s2-box-btn{border-color:#8a6d2f}
@@ -215,7 +169,7 @@ h1 em{color:#f1cb75}
 </head>
 <body data-ab-version="7.3-crop-resize"><script>
 let abUidCounter = 0; /* Copilot fix: was used but never defined — crashed break mode */
-try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="ab-peaceful-banner">✏️ PEACEFUL EDIT MODE — No creepers, no dragon. Drag cards, click to Flip / Turn / Trash. <button class="ab-undo-btn" id="ab-undo-btn" onclick="abUndo()" disabled>↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn" onclick="abRedo()" disabled>↪ Redo</button> <span id="ab-save-status"></span></div><div id="ab-selected-toolbar"><button onclick="abFlipPeace()" style="background:#f1cb75;color:#fff">↔ Flip</button><button id="ab-turn-btn" style="background:#f1cb75;color:#000">↻ Hold to Turn</button><button onclick="abTrashPeace()" style="background:#ef4444;color:#fff">🗑 Trash</button><button onclick="abDeselect()" style="background:#333;color:#fff">✖</button></div><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script>
+try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><script>try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script>
 
 
 
@@ -224,7 +178,7 @@ try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="a
 
 <div id="ab-secret"><div id="ab-secret-card"><h2>🔓 SECRET PAGE</h2><p style="color:#d6cba0">You typed <b>advait</b> + Enter.<br><br>👑 <b>Bonus clue (not a fragment):</b><br>The rest of the Season 2 story lives in the <b>Season 2 lore channel on Discord</b> — three fragments are pinned there. This easter egg is just a signpost, not a seventh stamp.<br><br><a href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="color:var(--green)">Join Discord → find the lore channel</a></p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
 
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark"><img src="logo-v2.png" alt="AdvaitMC logo" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo.png';}else{this.style.display='none';var fb=document.getElementById('ab-logo-fallback');if(fb)fb.style.display='flex';}"><span id="ab-logo-fallback" style="display:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fde68a,#0e6b4a);color:#fff;font-weight:900;font-size:22px;align-items:center;justify-content:center;border:1px solid #f1cb75">A</span></span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#mayor">Mayor's Office</a><a href="#info">Info</a><a href="#terms">TOS</a><a href="game.html">🎮 Game</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"><button class="signin-btn" onclick="openLogin()">👤 Sign In</button></div><a class="button small-button" href="#shop">Visit the shop ↗</a><button id="ab-edit-btn" onclick="toggleAbPeaceful()">✏️ Edit Site</button><button class="ab-undo-btn" id="ab-undo-btn-top" onclick="abUndo()" disabled style="display:none">↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn-top" onclick="abRedo()" disabled style="display:none">↪ Redo</button></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark"><img src="logo-v2.png" alt="AdvaitMC logo" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo.png';}else{this.style.display='none';var fb=document.getElementById('ab-logo-fallback');if(fb)fb.style.display='flex';}"><span id="ab-logo-fallback" style="display:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fde68a,#0e6b4a);color:#fff;font-weight:900;font-size:22px;align-items:center;justify-content:center;border:1px solid #f1cb75">A</span></span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#mayor">Mayor's Office</a><a href="#info">Info</a><a href="#terms">TOS</a><a href="game.html">🎮 Game</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"><button class="signin-btn" onclick="openLogin()">👤 Sign In</button></div><a class="button small-button" href="#shop">Visit the shop ↗</a></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
 <div id="ab-countdown-wrap" style="margin-top:22px;padding:16px;border:1px solid #8a6d2f;border-radius:14px;background:rgba(12,46,34,.7)"><div style="font-size:12px;font-weight:850;color:var(--green)">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#d6cba0">Countdown is in YOUR timezone. Try to destroy it! 🎮</div></div>
@@ -259,7 +213,7 @@ try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="a
 <section class="section" id="info"><div class="wrap"><div class="section-head"><div><div class="kicker">Everything you need</div><h2>Get ready to join.</h2></div><p>Server address, game edition, and community invite here.</p></div><div class="split"><article class="info-box"><h3>Server details</h3><p>Coming soon.</p><div class="server-address"><span>SERVER ADDRESS</span><strong>Coming soon</strong></div></article><article class="info-box"><h3>Join the community</h3><p>Get announcements in Discord.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank">Join Discord ↗</a><a class="button secondary" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank">YouTube: @AdvaitMC ↗</a></div></article></div></div></section>
 <section class="section" id="terms" style="background:#0a1f17"><div class="wrap terms"><div class="section-head"><div><div class="kicker">The rules</div><h2>Terms of Service.</h2></div><p>AdvaitMC has its own community rules.</p></div><details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="cta"><div class="cta-row"><div><h2>Ready to join AdvaitMC?</h2><p></p></div><a class="button" href="#info">Server info →</a></div></div></div></section>
-<section id="ab-trash-bin"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2>🗑️ TRASH BIN — <span id="ab-bin-count">0</span> collected</h2><p style="margin:0;color:#d6cba0;font-size:13px">Broken stuff falls here. Drag it back up to rebuild the site YOUR way! Always visible — broken stuff piles up here.</p></div><div style="display:flex;gap:8px"><button onclick="abRestoreAllFromBin()" style="background:var(--green);border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer">↩ Restore All</button><button onclick="resetWebsiteFull()" style="background:#ef4444;color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer">↺ Reset Website</button></div></div><div id="ab-bin-pile"></div><div id="ab-trash-grid" style="display:none"><p style="color:#888">Nothing broken yet... go break something 😈</p></div><p style="font-size:12px;color:#888;margin:10px 0 0">TIP: Click “⬆ Put Back” to send it to its original spot. Your layout stays until you hit Reset.</p></section>
+
 </main>
 <footer><div class="wrap footer-row"><span>© <span id="year">2026</span> AdvaitMC. Made for the community.</span><div class="footer-links"><a href="#terms">TOS</a><a href="#team">Staff</a><a href="#mayor">Mayor's Office</a><a href="#home">Back to top ↑</a></div></div><div class="wrap" style="margin-top:12px;color:#b3a888;font-size:13px">You are viewing PC version of this website, switch to <a href="mobile.html">mobile version ↗</a>?</div></footer>
 <script>const menuButton=document.getElementById('menuButton');const siteLinks=document.getElementById('siteLinks');menuButton.addEventListener('click',()=>{const e=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!e));siteLinks.classList.toggle('open',!e)});document.getElementById('year').textContent=new Date().getFullYear();</script>
@@ -391,12 +345,7 @@ document.getElementById('advaitbot-input')?.addEventListener('keydown',e=>{if(e.
 <script>
 let abPeaceful=false, abSelectedEl=null, abDrag=null, abTurnTimer=null;
 function abApplyPeaceTransform(el){ let rot=parseFloat(el.dataset.abRot||0), flip=parseFloat(el.dataset.abFlip||1); el.style.transform='rotate('+rot+'deg) scaleX('+flip+')'; }
-function toggleAbPeaceful(){ abPeaceful=!abPeaceful; document.body.classList.toggle('ab-peaceful',abPeaceful);
-  let b=document.getElementById('ab-edit-btn'); if(b) b.textContent=abPeaceful?'✅ Done Editing':'✏️ Edit Site';
-  let ut=document.getElementById('ab-undo-btn-top'), rt=document.getElementById('ab-redo-btn-top');
-  if(ut) ut.style.display=abPeaceful?'inline-block':'none'; if(rt) rt.style.display=abPeaceful?'inline-block':'none';
-  if(abPeaceful){ markDestructibles(); document.querySelectorAll('.ab-destruct').forEach(abBindPeaceful); abInitHistory(); }
-  else { abDeselect(); abSaveLayoutToAccount(); abHideBin(); } }
+function toggleAbPeaceful(){ return; /* Edit Mode removed */ }
 function abDeselect(){ if(abSelectedEl) abSelectedEl.classList.remove('ab-selected'); abSelectedEl=null; abHideCropOverlay(); let tb=document.getElementById('ab-selected-toolbar'); if(tb) tb.style.display='none'; }
 function abSelectEl(el){ if(!abPeaceful && !(el && el.dataset.inBin==='1')) return; abDeselect(); abSelectedEl=el; el.classList.add('ab-selected'); let tb=document.getElementById('ab-selected-toolbar'); if(tb) tb.style.display='flex'; abShowCropOverlay(el); }
 function abFlipPeace(){ if(!abSelectedEl) return; abSelectedEl.dataset.abFlip=(parseFloat(abSelectedEl.dataset.abFlip||1)*-1); abApplyPeaceTransform(abSelectedEl); abPushEdit(); }
@@ -423,7 +372,6 @@ document.addEventListener('DOMContentLoaded', function(){ try{ markDestructibles
 </script>
 
 <script>
-<script>
 function abLocalBotReply(q){
   q=(q||'').toLowerCase();
   if(/hi|hello|hey|namaste/.test(q)) return 'Heyy! Welcome to AdvaitMC. Ask me how to join, about the shop, the game, Season 2, or the Mayor!';
@@ -438,7 +386,7 @@ function abLocalBotReply(q){
   return 'Hmm, I did not catch that - try asking about joining, the shop, the game, Season 2, or the Mayor!';
 }
 </script>
-/* BOT DOUBLE-SEND FIX: index.html + ai.js both attached Send/Enter handlers.
+<script>/* BOT DOUBLE-SEND FIX: index.html + ai.js both attached Send/Enter handlers.
    Clone the button + input to strip ALL listeners, then attach exactly one of each. */
 document.addEventListener('DOMContentLoaded', function(){
   try{
@@ -690,6 +638,31 @@ async function abS2SyncAccount(){
   }catch(e){}
 }
 window.addEventListener('load', function(){ abS2SyncAccount(); setTimeout(abS2SyncAccount, 2000); });
+
+// --- Auth fallback: if login.js fails/cached-old, index.html heals itself ---
+(function(){
+  try{
+    if(window.supabase && !window.__abAuthFb){
+      window.__abAuthFb = window.supabase.createClient("https://bvxoubxggcywkxctlsll.supabase.co", "sb_publishable_45m7Sz87ZwpjO0fiRM1b0Q_ZLCpsRRh");
+    }
+    var c = window.__abAuthFb; if(!c) return;
+    if(typeof window.abGetCurrentUser !== 'function'){
+      window.abGetCurrentUser = async function(){ try{ var r = await c.auth.getUser(); return (r && r.data && r.data.user) ? r.data.user : null; }catch(e){ return null; } };
+    }
+    if(typeof window.loginWithDiscord !== 'function'){
+      window.loginWithDiscord = function(){ c.auth.signInWithOAuth({ provider:'discord', options:{ redirectTo: location.origin + location.pathname } }); };
+    }
+    if(typeof window.loginWithGoogle !== 'function'){
+      window.loginWithGoogle = function(){ c.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + location.pathname } }); };
+    }
+    if(typeof window.loginWithEmail !== 'function'){
+      window.loginWithEmail = async function(){ var em=document.getElementById('login-email'), pw=document.getElementById('login-pass'); if(!em||!pw) return; var r = await c.auth.signInWithPassword({ email: em.value, password: pw.value }); if(r && r.error) alert(r.error.message); else if(typeof closeLogin==='function') closeLogin(); };
+    }
+    if(typeof window.checkUser !== 'function'){
+      c.auth.getUser().then(function(r){ var u = r && r.data && r.data.user; var el = document.getElementById('user-info'); if(u && el){ var nm = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name || u.user_metadata.preferred_username)) || (u.email ? u.email.split('@')[0] : 'Player'); el.innerHTML = '<a href="/account.html" class="user-box"><span>' + nm + '</span></a>'; } });
+    }
+  }catch(e){ console.log('auth fallback failed', e); }
+})();
 </script>
 </body>
 </html>
