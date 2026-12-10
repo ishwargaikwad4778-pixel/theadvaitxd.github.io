@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06231a">
 <title>AdvaitMC</title>
-<link rel="icon" type="image/png" href="/logo-v2.png">
-<link rel="apple-touch-icon" href="/logo-v2.png">
+<link rel="icon" type="image/png" href="logo-v2.png">
+<link rel="apple-touch-icon" href="logo-v2.png">
 <link rel="canonical" href="https://www.advaitmc.qd.je/">
 <meta name="description" content="AdvaitMC - Play, Build, Explore. Join the AdvaitMC Minecraft community.">
 <meta property="og:type" content="website">
@@ -224,7 +224,7 @@ try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><div id="a
 
 <div id="ab-secret"><div id="ab-secret-card"><h2>🔓 SECRET PAGE</h2><p style="color:#d6cba0">You typed <b>advait</b> + Enter.<br><br>👑 <b>Bonus clue (not a fragment):</b><br>The rest of the Season 2 story lives in the <b>Season 2 lore channel on Discord</b> — three fragments are pinned there. This easter egg is just a signpost, not a seventh stamp.<br><br><a href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="color:var(--green)">Join Discord → find the lore channel</a></p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
 
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark"><img src="/logo-v2.png" alt="AdvaitMC logo"></span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#mayor">Mayor's Office</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"><button class="signin-btn" onclick="openLogin()">👤 Sign In</button></div><a class="button small-button" href="#shop">Visit the shop ↗</a><button id="ab-edit-btn" onclick="toggleAbPeaceful()">✏️ Edit Site</button><button class="ab-undo-btn" id="ab-undo-btn-top" onclick="abUndo()" disabled style="display:none">↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn-top" onclick="abRedo()" disabled style="display:none">↪ Redo</button></div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark"><img src="logo-v2.png" alt="AdvaitMC logo" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo.png';}else{this.style.display='none';var fb=document.getElementById('ab-logo-fallback');if(fb)fb.style.display='flex';}"><span id="ab-logo-fallback" style="display:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fde68a,#0e6b4a);color:#fff;font-weight:900;font-size:22px;align-items:center;justify-content:center;border:1px solid #f1cb75">A</span></span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#mayor">Mayor's Office</a><a href="#info">Info</a><a href="#terms">TOS</a><a href="game.html">🎮 Game</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"><button class="signin-btn" onclick="openLogin()">👤 Sign In</button></div><a class="button small-button" href="#shop">Visit the shop ↗</a><button id="ab-edit-btn" onclick="toggleAbPeaceful()">✏️ Edit Site</button><button class="ab-undo-btn" id="ab-undo-btn-top" onclick="abUndo()" disabled style="display:none">↩ Undo</button><button class="ab-undo-btn" id="ab-redo-btn-top" onclick="abRedo()" disabled style="display:none">↪ Redo</button></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Make your mark<br>on <em>AdvaitMC.</em></h1><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
 <div id="ab-countdown-wrap" style="margin-top:22px;padding:16px;border:1px solid #8a6d2f;border-radius:14px;background:rgba(12,46,34,.7)"><div style="font-size:12px;font-weight:850;color:var(--green)">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#d6cba0">Countdown is in YOUR timezone. Try to destroy it! 🎮</div></div>
@@ -372,7 +372,7 @@ document.addEventListener('drop',e=>{let idx=e.dataTransfer?e.dataTransfer.getDa
 function abCloseBot(){ let b=document.getElementById('advaitbot-box'); if(b){ b.classList.remove('open'); b.style.display=''; } }
 function toggleAdvaitBot(){let b=document.getElementById('advaitbot-box');b.classList.toggle('open');}
 function toggleAdvaitBotExpand(e){e.stopPropagation();document.getElementById('advaitbot-box').classList.toggle('expanded');}
-function sendAdvaitBotMsg(){let inp=document.getElementById('advaitbot-input');let v=inp.value.trim();if(!v)return; if(window._abLastMsg===v && Date.now()-(window._abLastTime||0)<900) return; window._abLastMsg=v; window._abLastTime=Date.now();let m=document.getElementById('advaitbot-messages');var _du=document.createElement('div');_du.className='ab-msg ab-user';_du.textContent=v;m.appendChild(_du);inp.value='';if(typeof window.advaitBotReply==='function'){window.advaitBotReply(v);}else{var _db=document.createElement('div');_db.className='ab-msg ab-bot';_db.textContent='Bot is in ai.js — make sure ai.js is loaded! 🤖';m.appendChild(_db);}m.scrollTop=m.scrollHeight;}
+function sendAdvaitBotMsg(){let inp=document.getElementById('advaitbot-input');let v=inp.value.trim();if(!v)return; if(window._abLastMsg===v && Date.now()-(window._abLastTime||0)<900) return; window._abLastMsg=v; window._abLastTime=Date.now();let m=document.getElementById('advaitbot-messages');var _du=document.createElement('div');_du.className='ab-msg ab-user';_du.textContent=v;m.appendChild(_du);inp.value='';if(typeof window.advaitBotReply==='function'){window.advaitBotReply(v);}else{var _db=document.createElement('div');_db.className='ab-msg ab-bot';_db.textContent=abLocalBotReply(v);m.appendChild(_db);}m.scrollTop=m.scrollHeight;}
 document.getElementById('advaitbot-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendAdvaitBotMsg();});
 </script>
 
@@ -423,6 +423,21 @@ document.addEventListener('DOMContentLoaded', function(){ try{ markDestructibles
 </script>
 
 <script>
+<script>
+function abLocalBotReply(q){
+  q=(q||'').toLowerCase();
+  if(/hi|hello|hey|namaste/.test(q)) return 'Heyy! Welcome to AdvaitMC. Ask me how to join, about the shop, the game, Season 2, or the Mayor!';
+  if(/join|ip|address|play|server/.test(q)) return 'Server address is still Coming Soon on the site - join our Discord for the announcement the second it drops: discord.gg/TQhfU3uDR8';
+  if(/shop|rank|gem|buy|tebex|price/.test(q)) return 'The shop is on this page (scroll to Shop) - gems are 1 gem = $0.01, and you can buy as many as you want. Ranks like Scout are there too!';
+  if(/game|boss|creeper|dragon/.test(q)) return 'Tap Play the Game on the homepage (or Game in the top menu)! Beat the Creeper + Dragon bosses for Season 2 fragments. The mobs fight each other now lol';
+  if(/season|fragment|hunt|clue|code/.test(q)) return 'Season 2: The Record That Lied - find 6 fragments hidden around the site. Check the Season 2 section on the homepage for your progress!';
+  if(/mayor|mod|apply|staff/.test(q)) return 'Want to be Mayor or staff? Apply in Discord #apply-for-mod (in the Mayor category). Check the Mayor\'s Office section on the homepage!';
+  if(/discord/.test(q)) return 'Join the community here: discord.gg/TQhfU3uDR8';
+  if(/who|owner|advait/.test(q)) return 'AdvaitMC is run by Advait - this whole site is his build. Pretty cool, right?';
+  if(/thank|thanks|bye/.test(q)) return 'Anytime! See you in the world';
+  return 'Hmm, I did not catch that - try asking about joining, the shop, the game, Season 2, or the Mayor!';
+}
+</script>
 /* BOT DOUBLE-SEND FIX: index.html + ai.js both attached Send/Enter handlers.
    Clone the button + input to strip ALL listeners, then attach exactly one of each. */
 document.addEventListener('DOMContentLoaded', function(){
@@ -627,6 +642,7 @@ async function abS2CheckLock(){ var _u=null; try{ if(window.abGetCurrentUser) _u
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ai.js"></script>
 <script src="login.js"></script>
 <script>
 /* Login safety net: popup opens even if login.js fails, and login buttons show a real message instead of dying silently */
