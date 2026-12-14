@@ -2,37 +2,38 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AdvaitMC — The Game</title>
 <link rel="icon" type="image/png" href="logo-v2.png">
-<meta name="theme-color" content="#06231a">
-<style>
-*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#04170f;color:#fdf3d0;overflow:hidden}
-a{color:#f1cb75}
-.top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(120deg,#06231a,#0e6b4a 60%,rgba(241,203,117,.25));border-bottom:2px solid #8a6d2f;flex-wrap:wrap}
-.top img{width:38px;height:38px;border-radius:10px;border:1px solid #f1cb75}
-.top h1{font-size:19px;margin:0;letter-spacing:.02em}.top h1 span{color:#f1cb75}
-.top .pts{margin-left:auto;font-weight:900;color:#fde68a;font-size:17px}
-.btn{background:linear-gradient(135deg,#fde68a,#f1cb75 50%,#c9a24a);color:#221a06;border:1px solid #f1cb75;border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer;font-size:13px}
+<meta name="theme-color" content="#10130f">
+<style> :root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:#b8f26a;--green2:#86c849;--green-light:#c9fb8a;--green-glow:rgba(184,242,106,.35);--green-soft:rgba(184,242,106,.12);--gold:var(--green)}
+.ab-theme-dots{display:flex;gap:6px;align-items:center;margin-left:8px}.ab-theme-dot{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}
+*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+a{color:var(--green)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(120deg,var(--panel),var(--panel2) 60%,var(--green-soft));border-bottom:2px solid var(--green2);flex-wrap:wrap}
+.top img{width:38px;height:38px;border-radius:10px;border:1px solid var(--green)}
+.top h1{font-size:19px;margin:0;letter-spacing:.02em}.top h1 span{color:var(--green)}
+.top .pts{margin-left:auto;font-weight:900;color:var(--green-light);font-size:17px}
+.btn{background:linear-gradient(135deg,var(--green-light),var(--green) 50%,var(--green2));color:#221a06;border:1px solid var(--green);border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer;font-size:13px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.ghost{background:#0a241b;color:#fde68a}
-.hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:#0a241b;border-bottom:1px solid #8a6d2f;font-size:13px;font-weight:700}
-.bar{width:150px;height:13px;background:#04170f;border:1px solid #8a6d2f;border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle}
+.btn.ghost{background:var(--panel);color:var(--green-light)}
+.hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--green2);font-size:13px;font-weight:700}
+.bar{width:150px;height:13px;background:var(--bg);border:1px solid var(--green2);border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle}
 .bar i{display:block;height:100%;transition:width .2s}
-#arena{position:relative;height:calc(100vh - 196px);min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(241,203,117,.14),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(14,107,74,.5),transparent 60%),linear-gradient(160deg,#082e22,#04170f)}
-.mob{position:absolute;width:64px;height:64px;border-radius:14px;background:linear-gradient(150deg,#fde68a22,#0e6b4a);border:2px solid #f1cb75;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;transition:transform .15s;user-select:none;box-shadow:0 6px 18px #0008}
+#arena{position:relative;height:calc(100vh - 196px);min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,var(--green-soft),transparent 55%),radial-gradient(ellipse at 85% 100%,var(--green-soft),transparent 60%),linear-gradient(160deg,var(--panel),var(--bg))}
+.mob{position:absolute;width:64px;height:64px;border-radius:14px;background:linear-gradient(150deg,var(--green-soft),#0e6b4a);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;transition:transform .15s;user-select:none;box-shadow:0 6px 18px #0008}
 .mob:hover{transform:scale(1.12)}
-.mob .tag{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;color:#fde68a;white-space:nowrap;text-shadow:0 1px 3px #000}
-#player{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f1cb75 55%,#8a6d2f);border:3px solid #fff3c4;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:5;pointer-events:none;box-shadow:0 0 22px rgba(241,203,117,.7)}
-.boss{position:absolute;width:86px;height:86px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:54px;cursor:pointer;z-index:6;user-select:none;border:3px solid #f1cb75;box-shadow:0 8px 24px #000a}
+.mob .tag{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;color:var(--green-light);white-space:nowrap;text-shadow:0 1px 3px #000}
+#player{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--green-light),var(--green) 55%,var(--green2));border:3px solid #fff3c4;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:5;pointer-events:none;box-shadow:0 0 22px var(--green-glow)}
+.boss{position:absolute;width:86px;height:86px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:54px;cursor:pointer;z-index:6;user-select:none;border:3px solid var(--green);box-shadow:0 8px 24px #000a}
 .boss .hp{position:absolute;top:-24px;left:0;right:0}
 .boss .hp .bar{width:100%}
 .boss.trapped{filter:grayscale(.4) brightness(1.3);border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.65),0 0 24px #fff}
 .fireball{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,#f97316 55%,#dc2626);z-index:4;pointer-events:none;box-shadow:0 0 14px #f97316}
 .cobweb{position:absolute;font-size:30px;z-index:3;pointer-events:none}
-.hotbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#06231a;border-top:2px solid #8a6d2f;flex-wrap:wrap}
-.slot{width:52px;height:52px;border:2px solid #8a6d2f;border-radius:10px;background:#0a241b;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;position:relative}
-.slot small{position:absolute;bottom:1px;right:4px;font-size:10px;font-weight:900;color:#fde68a}
-.slot.offhand{border-color:#f1cb75;box-shadow:0 0 14px rgba(241,203,117,.5)}
-.slot.offhand::after{content:"OFFHAND";position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:8px;color:#fde68a;white-space:nowrap}
-#msg{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(6,35,26,.92);border:1px solid #f1cb75;border-radius:14px;padding:14px 22px;font-weight:900;font-size:17px;z-index:20;display:none;text-align:center;max-width:90%}
+.hotbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--panel);border-top:2px solid var(--green2);flex-wrap:wrap}
+.slot{width:52px;height:52px;border:2px solid var(--green2);border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;position:relative}
+.slot small{position:absolute;bottom:1px;right:4px;font-size:10px;font-weight:900;color:var(--green-light)}
+.slot.offhand{border-color:var(--green);box-shadow:0 0 14px var(--green-glow)}
+.slot.offhand::after{content:"OFFHAND";position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--green-light);white-space:nowrap}
+#msg{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(6,35,26,.92);border:1px solid var(--green);border-radius:14px;padding:14px 22px;font-weight:900;font-size:17px;z-index:20;display:none;text-align:center;max-width:90%}
 #msg small{display:block;font-weight:600;color:#d6cba0;font-size:13px;margin-top:4px}
 @media(max-width:640px){.bar{width:90px}.hud{font-size:11px}.top h1{font-size:15px}}
 
@@ -40,23 +41,23 @@ a{color:#f1cb75}
   .pxface i{display:block}
   .boss.fusing{animation:fuseFlash .12s infinite}
   @keyframes fuseFlash{0%{filter:brightness(1)}50%{filter:brightness(2.2) saturate(0)}100%{filter:brightness(1)}}
-  .boom{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#fde68a 30%,#f97316 55%,transparent 75%);z-index:8;pointer-events:none;animation:boomPop .6s forwards}
+  .boom{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 0%,var(--green-light) 30%,#f97316 55%,transparent 75%);z-index:8;pointer-events:none;animation:boomPop .6s forwards}
   @keyframes boomPop{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.4);opacity:0}}
-  .mob .mhp{position:absolute;top:-9px;left:6px;right:6px;height:6px;background:#04170f;border-radius:99px;overflow:hidden}
+  .mob .mhp{position:absolute;top:-9px;left:6px;right:6px;height:6px;background:var(--bg);border-radius:99px;overflow:hidden}
   .mob .mhp i{display:block;height:100%;background:linear-gradient(90deg,#f87171,#dc2626)}
-  .arrow{position:absolute;width:20px;height:7px;background:linear-gradient(90deg,#fff,#fde68a);border-radius:4px;z-index:4;pointer-events:none;box-shadow:0 0 8px #fde68a}
+  .arrow{position:absolute;width:20px;height:7px;background:linear-gradient(90deg,#fff,var(--green-light));border-radius:4px;z-index:4;pointer-events:none;box-shadow:0 0 8px var(--green-light)}
   #deathOverlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;align-items:center;justify-content:center}
-  .deathBox{background:linear-gradient(160deg,#1a0505,#06231a);border:2px solid #f1cb75;border-radius:20px;padding:30px 36px;text-align:center;max-width:92%;box-shadow:0 0 60px rgba(220,38,38,.5)}
+  .deathBox{background:linear-gradient(160deg,#1a0505,var(--panel));border:2px solid var(--green);border-radius:20px;padding:30px 36px;text-align:center;max-width:92%;box-shadow:0 0 60px rgba(220,38,38,.5)}
   .deathBox h2{font-size:38px;margin:8px 0;color:#f87171;letter-spacing:.05em}
   .deathBox p{color:#d6cba0}
 </style></head>
 <body>
-<div class="top"><img src="logo-v2.png" alt="AdvaitMC" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo.png';}else{this.style.display='none';var fb=document.getElementById('ab-game-logo-fb');if(fb)fb.style.display='flex';}"><span id="ab-game-logo-fb" style="display:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fde68a,#0e6b4a);color:#fff;font-weight:900;font-size:22px;align-items:center;justify-content:center;border:1px solid #f1cb75">A</span><h1>ADVAITMC <span>— THE GAME</span></h1><div class="pts">💰 <span id="pts">0</span> PTS</div><a href="index.html" class="btn ghost">← Back to Site</a></div>
+<div class="top"><img src="logo-v2.png" alt="AdvaitMC" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logo.png';}else{this.style.display='none';var fb=document.getElementById('ab-game-logo-fb');if(fb)fb.style.display='flex';}"><span id="ab-game-logo-fb" style="display:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--green-light),var(--green2));color:#fff;font-weight:900;font-size:22px;align-items:center;justify-content:center;border:1px solid var(--green)">A</span><h1>ADVAITMC <span>— THE GAME</span></h1><div class="pts">💰 <span id="pts">0</span> PTS</div><a href="index.html" class="btn ghost">← Back to Site</a></div>
 <div class="hud">
   <span>❤️ HP <span class="bar"><i id="hpBar" style="width:100%;background:linear-gradient(90deg,#f87171,#dc2626)"></i></span> <b id="hpTxt">100</b></span>
-  <span>🗡️ Sword <span class="bar"><i id="swordBar" style="width:100%;background:linear-gradient(90deg,#fde68a,#f1cb75)"></i></span> <b id="swordTxt">100</b></span>
+  <span>🗡️ Sword <span class="bar"><i id="swordBar" style="width:100%;background:linear-gradient(90deg,var(--green-light),var(--green))"></i></span> <b id="swordTxt">100</b></span>
   <span>🛡️ Shield <span class="bar"><i id="shieldBar" style="width:50%;background:linear-gradient(90deg,#93c5fd,#2563eb)"></i></span> <b id="shieldTxt">50</b></span>
-  <span style="color:#fde68a">⚠️ Bosses spawn on their own — Creeper first, then Dragon!</span>
+  <span style="color:var(--green-light)">⚠️ Bosses spawn on their own — Creeper first, then Dragon!</span>
   <button class="btn ghost" onclick="useCobweb()">🕸️ Use Cobweb</button>
 </div>
 <div id="arena"><div id="player">🧑</div><div id="msg"></div></div>
@@ -319,5 +320,13 @@ for(let i=0;i<5;i++) spawnMob();
 scheduleBoss('creeper', 4000);
 scheduleBoss('dragon', 20000);
 setTimeout(()=>showMsg('🎮 Welcome to the Game!','Click mob-blocks to collect. Summon a boss when you are ready.'), 400);
+</script>
+
+<script>
+/* GAME THEME - same 5 themes + same saved key as index.html, so your pick carries over */
+const AB_THEMES={green:{green:'#b8f26a',green2:'#86c849',light:'#c9fb8a',glow:'rgba(184,242,106,.35)',soft:'rgba(184,242,106,.12)'},red:{green:'#ff6b6b',green2:'#ee5253',light:'#ff9a9a',glow:'rgba(255,107,107,.35)',soft:'rgba(255,107,107,.12)'},blue:{green:'#60a5fa',green2:'#3b82f6',light:'#93c5fd',glow:'rgba(96,165,250,.35)',soft:'rgba(96,165,250,.12)'},pink:{green:'#f472b6',green2:'#ec4899',light:'#f9a8d4',glow:'rgba(244,114,182,.35)',soft:'rgba(244,114,182,.12)'},gold:{green:'#f1cb75',green2:'#f59e0b',light:'#fde68a',glow:'rgba(241,203,117,.35)',soft:'rgba(241,203,117,.12)'}};
+function setAbTheme(name){let t=AB_THEMES[name]||AB_THEMES.green;let r=document.documentElement.style;r.setProperty('--green',t.green);r.setProperty('--green2',t.green2);r.setProperty('--green-light',t.light);r.setProperty('--green-glow',t.glow);r.setProperty('--green-soft',t.soft);try{localStorage.setItem('ab_theme',name);}catch(e){}}
+try{let savedTheme=localStorage.getItem('ab_theme'); if(savedTheme) setAbTheme(savedTheme);}catch(e){}
+(function(){var top=document.querySelector('.top');if(!top)return;var d=document.createElement('div');d.className='ab-theme-dots';d.title='Theme';[['green','#b8f26a'],['red','#ff6b6b'],['blue','#60a5fa'],['pink','#f472b6'],['gold','#f1cb75']].forEach(function(t){var b=document.createElement('button');b.className='ab-theme-dot';b.style.background=t[1];b.title=t[0];b.onclick=function(){setAbTheme(t[0]);};d.appendChild(b);});top.appendChild(d);})();
 </script>
 </body></html>
