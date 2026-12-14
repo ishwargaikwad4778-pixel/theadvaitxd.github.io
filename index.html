@@ -114,14 +114,19 @@ try{Element.prototype.scrollIntoView=function(){};}catch(e){}</script><script>tr
 </div>
 
 <script>
-// THEME - kept from your file
-<script>
-// THEME + PLAYER + SAVE + SHOP + BOSS - kept from your file
+// THEME
 const AB_THEMES={green:{green:'#b8f26a',green2:'#86c849',light:'#c9fb8a',glow:'rgba(184,242,106,.35)',soft:'rgba(184,242,106,.12)'},red:{green:'#ff6b6b',green2:'#ee5253',light:'#ff9a9a',glow:'rgba(255,107,107,.35)',soft:'rgba(255,107,107,.12)'},blue:{green:'#60a5fa',green2:'#3b82f6',light:'#93c5fd',glow:'rgba(96,165,250,.35)',soft:'rgba(96,165,250,.12)'},pink:{green:'#f472b6',green2:'#ec4899',light:'#f9a8d4',glow:'rgba(244,114,182,.35)',soft:'rgba(244,114,182,.12)'},gold:{green:'#f1cb75',green2:'#f59e0b',light:'#fde68a',glow:'rgba(241,203,117,.35)',soft:'rgba(241,203,117,.12)'}};
 function setAbTheme(name){let t=AB_THEMES[name]||AB_THEMES.green;let r=document.documentElement.style;r.setProperty('--green',t.green);r.setProperty('--green2',t.green2);r.setProperty('--green-light',t.light);r.setProperty('--green-glow',t.glow);r.setProperty('--green-soft',t.soft);localStorage.setItem('ab_theme',name);}
 let savedTheme=localStorage.getItem('ab_theme'); if(savedTheme) setAbTheme(savedTheme);
 </script>
 
+<script>
+/* BOT: restored - toggle + send functions */
+function abCloseBot(){ let b=document.getElementById('advaitbot-box'); if(b){ b.classList.remove('open'); b.style.display=''; } }
+function toggleAdvaitBot(){let b=document.getElementById('advaitbot-box');if(b)b.classList.toggle('open');}
+function toggleAdvaitBotExpand(e){if(e)e.stopPropagation();let b=document.getElementById('advaitbot-box');if(b)b.classList.toggle('expanded');}
+function sendAdvaitBotMsg(){let inp=document.getElementById('advaitbot-input');if(!inp)return;let v=inp.value.trim();if(!v)return; if(window._abLastMsg===v && Date.now()-(window._abLastTime||0)<900) return; window._abLastMsg=v; window._abLastTime=Date.now();let m=document.getElementById('advaitbot-messages');if(!m)return;var _du=document.createElement('div');_du.className='ab-msg ab-user';_du.textContent=v;m.appendChild(_du);inp.value='';if(typeof window.advaitBotReply==='function'){window.advaitBotReply(v);}else{var _db=document.createElement('div');_db.className='ab-msg ab-bot';_db.textContent='Bot is in ai.js \u2014 make sure ai.js is loaded! \uD83E\uDD16';m.appendChild(_db);}m.scrollTop=m.scrollHeight;}
+</script>
 
 <script>
 (function(){
@@ -288,6 +293,17 @@ if(typeof closeLogin==='undefined'){window.closeLogin=function(){var m=document.
    down; if only this browser has progress (played as guest), push it up. */
 async function abS2SyncAccount(){
   try{
+    /* Signed out => progress lives on the account, so stale local fragments
+       must NOT show. Wipe local + re-render empty. */
+    var _u = null;
+    try{ if(typeof window.abGetCurrentUser==='function') _u = await window.abGetCurrentUser(); }catch(e){}
+    if(typeof window.abGetCurrentUser==='function' && !_u){
+      try{ localStorage.removeItem('ab_s2_fragments'); }catch(e){}
+      try{ localStorage.removeItem('ab_s2_unlocked'); }catch(e){}
+      var _fin0=document.getElementById('ab-s2-final'); if(_fin0) _fin0.style.display='none';
+      if(typeof abS2Render==='function') abS2Render();
+      return;
+    }
     if(typeof abS2CloudGet!=='function') return;
     var cloud = await abS2CloudGet();
     var localF = {}; try{ localF = JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){}
