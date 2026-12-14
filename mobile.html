@@ -143,7 +143,7 @@ footer a{color:var(--muted)}
 [data-theme="blue"]{--acc:#60a5fa;--acc-soft:#93c5fd;--acc-dark:#1d4ed8;--acc-rgb:96,165,250;--acc-soft-rgb:147,197,253;--glow-rgb:96,165,250}
 [data-theme="pink"]{--acc:#f472b6;--acc-soft:#f9a8d4;--acc-dark:#be185d;--acc-rgb:244,114,182;--acc-soft-rgb:249,168,212;--glow-rgb:244,114,182}
 [data-theme="gold"]{--acc:#f1cb75;--acc-soft:#fde68a;--acc-dark:#8a6d2f;--acc-rgb:241,203,117;--acc-soft-rgb:253,230,138;--glow-rgb:241,203,117}
-#ab-theme-picker{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(5,15,10,.85);border:1px solid rgba(var(--acc-rgb),.45);backdrop-filter:blur(6px);font:700 12px/1 inherit;font-family:inherit;color:#fff}
+#ab-theme-picker{position:fixed;left:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(5,15,10,.85);border:1px solid rgba(var(--acc-rgb),.45);backdrop-filter:blur(6px);font:700 12px/1 inherit;font-family:inherit;color:#fff}
 #ab-theme-picker span{letter-spacing:.08em;opacity:.85}
 #ab-theme-picker button{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
 #ab-theme-picker button[data-t="green"]{background:#b8f26a}
@@ -257,7 +257,7 @@ footer a{color:var(--muted)}
 
   <footer>
     © <span id="year">2026</span> AdvaitMC. Made for the community.<br><br>
-    <a href="index.html?desktop=1" onclick="try{localStorage.setItem('ab_desktop','1')}catch(e){}">📱 You are viewing the mobile website — click here for the PC version ↗</a> · Full game + editing lives on desktop. Only if your phone is brave enough.
+    <a href="index.html?desktop=1" onclick="try{sessionStorage.setItem('ab_desktop','1')}catch(e){}">📱 You are viewing the mobile website — click here for the PC version ↗</a> · Full game + editing lives on desktop. Only if your phone is brave enough.
   </footer>
 </main>
 
