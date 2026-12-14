@@ -77,7 +77,7 @@ a{color:var(--green)}
 <script src="login.js"></script>
 <script>
 // ============ STATE ============
-let S = { hp:100, sword:100, shield:50, pts:0, mobs:[], bosses:[], hotbar:Array(9).fill(null), offhand:null, trappedUntil:0 dead:false };
+let S = { hp:100, sword:100, shield:50, pts:0, mobs:[], bosses:[], hotbar:Array(9).fill(null), offhand:null, trappedUntil:0, dead:false };
 try{ let saved=JSON.parse(localStorage.getItem('ab_game_save')||'{}'); if(saved.pts) S.pts=saved.pts; }catch(e){}
 const arena=document.getElementById('arena'), playerEl=document.getElementById('player');
 let px=200, py=150;
@@ -204,6 +204,21 @@ setInterval(()=>{ // wander + despawn
 function movePlayer(cx,cy){ if(S.dead) return; let r=arena.getBoundingClientRect(); px=Math.max(0,Math.min(r.width-52,cx-r.left-26)); py=Math.max(0,Math.min(r.height-52,cy-r.top-26)); playerEl.style.left=px+'px'; playerEl.style.top=py+'px'; }
 arena.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse' || e.buttons) movePlayer(e.clientX,e.clientY); });
 arena.addEventListener('pointerdown',e=>{ movePlayer(e.clientX,e.clientY); });
+// ============ KEYBOARD MOVEMENT (WASD / arrow keys) ============
+window.addEventListener('keydown',e=>{
+  let k=e.key.toLowerCase(), dx=0, dy=0;
+  if(k==='w'||k==='arrowup') dy=-18;
+  else if(k==='s'||k==='arrowdown') dy=18;
+  else if(k==='a'||k==='arrowleft') dx=-18;
+  else if(k==='d'||k==='arrowright') dx=18;
+  else return;
+  if(k.indexOf('arrow')===0) e.preventDefault();
+  if(S.dead) return;
+  let r=arena.getBoundingClientRect();
+  px=Math.max(0,Math.min(r.width-52,px+dx));
+  py=Math.max(0,Math.min(r.height-52,py+dy));
+  playerEl.style.left=px+'px'; playerEl.style.top=py+'px';
+});
 // ============ BOSSES ============
 function pixelFace(map, colors){
   let h='<span class="pxface">';
@@ -319,7 +334,7 @@ renderHUD();
 for(let i=0;i<5;i++) spawnMob();
 scheduleBoss('creeper', 4000);
 scheduleBoss('dragon', 20000);
-setTimeout(()=>showMsg('🎮 Welcome to the Game!','Click mob-blocks to collect. Summon a boss when you are ready.'), 400);
+setTimeout(()=>showMsg('🎮 Welcome to the Game!','Move with mouse or WASD / arrow keys. Click mob-blocks to collect.'), 400);
 </script>
 
 <script>
