@@ -1,347 +1,447 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AdvaitMC — The Game</title>
-
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ab_theme')||'green');}catch(e){}</script>
 <meta name="theme-color" content="#10130f">
-<style> :root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:#b8f26a;--green2:#86c849;--green-light:#c9fb8a;--green-glow:rgba(184,242,106,.35);--green-soft:rgba(184,242,106,.12);--gold:var(--green)}
-.ab-theme-dots{display:flex;gap:6px;align-items:center;margin-left:8px}.ab-theme-dot{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}
-*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
-a{color:var(--green)}
-.top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(120deg,var(--panel),var(--panel2) 60%,var(--green-soft));border-bottom:2px solid var(--green2);flex-wrap:wrap}
-.top img{width:38px;height:38px;border-radius:10px;border:1px solid var(--green)}
-.top h1{font-size:19px;margin:0;letter-spacing:.02em}.top h1 span{color:var(--green)}
-.top .pts{margin-left:auto;font-weight:900;color:var(--green-light);font-size:17px}
-.btn{background:linear-gradient(135deg,var(--green-light),var(--green) 50%,var(--green2));color:#221a06;border:1px solid var(--green);border-radius:10px;padding:9px 14px;font-weight:900;cursor:pointer;font-size:13px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.ghost{background:var(--panel);color:var(--green-light)}
-.hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--green2);font-size:13px;font-weight:700}
-.bar{width:150px;height:13px;background:var(--bg);border:1px solid var(--green2);border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle}
-.bar i{display:block;height:100%;transition:width .2s}
-#arena{position:relative;height:calc(100vh - 196px);min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,var(--green-soft),transparent 55%),radial-gradient(ellipse at 85% 100%,var(--green-soft),transparent 60%),linear-gradient(160deg,var(--panel),var(--bg))}
-.mob{position:absolute;width:64px;height:64px;border-radius:14px;background:linear-gradient(150deg,var(--green-soft),#0e6b4a);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;transition:transform .15s;user-select:none;box-shadow:0 6px 18px #0008}
-.mob:hover{transform:scale(1.12)}
-.mob .tag{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;color:var(--green-light);white-space:nowrap;text-shadow:0 1px 3px #000}
-#player{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--green-light),var(--green) 55%,var(--green2));border:3px solid #fff3c4;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:5;pointer-events:none;box-shadow:0 0 22px var(--green-glow)}
-.boss{position:absolute;width:86px;height:86px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:54px;cursor:pointer;z-index:6;user-select:none;border:3px solid var(--green);box-shadow:0 8px 24px #000a}
-.boss .hp{position:absolute;top:-24px;left:0;right:0}
-.boss .hp .bar{width:100%}
-.boss.trapped{filter:grayscale(.4) brightness(1.3);border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.65),0 0 24px #fff}
-.fireball{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,#f97316 55%,#dc2626);z-index:4;pointer-events:none;box-shadow:0 0 14px #f97316}
-.cobweb{position:absolute;font-size:30px;z-index:3;pointer-events:none}
-.hotbar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--panel);border-top:2px solid var(--green2);flex-wrap:wrap}
-.slot{width:52px;height:52px;border:2px solid var(--green2);border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;position:relative}
-.slot small{position:absolute;bottom:1px;right:4px;font-size:10px;font-weight:900;color:var(--green-light)}
-.slot.offhand{border-color:var(--green);box-shadow:0 0 14px var(--green-glow)}
-.slot.offhand::after{content:"OFFHAND";position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--green-light);white-space:nowrap}
-#msg{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:rgba(6,35,26,.92);border:1px solid var(--green);border-radius:14px;padding:14px 22px;font-weight:900;font-size:17px;z-index:20;display:none;text-align:center;max-width:90%}
-#msg small{display:block;font-weight:600;color:#d6cba0;font-size:13px;margin-top:4px}
-@media(max-width:640px){.bar{width:90px}.hud{font-size:11px}.top h1{font-size:15px}}
+<title>AdvaitMC — Shop</title>
 
-  .pxface{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:80px;height:80px;border-radius:10px;overflow:hidden;flex:none}
-  .pxface i{display:block}
-  .boss.fusing{animation:fuseFlash .12s infinite}
-  @keyframes fuseFlash{0%{filter:brightness(1)}50%{filter:brightness(2.2) saturate(0)}100%{filter:brightness(1)}}
-  .boom{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 0%,var(--green-light) 30%,#f97316 55%,transparent 75%);z-index:8;pointer-events:none;animation:boomPop .6s forwards}
-  @keyframes boomPop{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.4);opacity:0}}
-  .mob .mhp{position:absolute;top:-9px;left:6px;right:6px;height:6px;background:var(--bg);border-radius:99px;overflow:hidden}
-  .mob .mhp i{display:block;height:100%;background:linear-gradient(90deg,#f87171,#dc2626)}
-  .arrow{position:absolute;width:20px;height:7px;background:linear-gradient(90deg,#fff,var(--green-light));border-radius:4px;z-index:4;pointer-events:none;box-shadow:0 0 8px var(--green-light)}
-  #deathOverlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;align-items:center;justify-content:center}
-  .deathBox{background:linear-gradient(160deg,#1a0505,var(--panel));border:2px solid var(--green);border-radius:20px;padding:30px 36px;text-align:center;max-width:92%;box-shadow:0 0 60px rgba(220,38,38,.5)}
-  .deathBox h2{font-size:38px;margin:8px 0;color:#f87171;letter-spacing:.05em}
-  .deathBox p{color:#d6cba0}
-</style></head>
+
+<link rel="canonical" href="https://advaitmc.qd.je/">
+<meta name="description" content="AdvaitMC on mobile — shop gems, ranks, and more. Buy as many gems as you want, 1 gem = $0.01.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdvaitMC">
+<meta property="og:title" content="AdvaitMC — Shop">
+<meta property="og:description" content="AdvaitMC on mobile — shop gems, ranks, and more. Buy as many gems as you want, 1 gem = $0.01.">
+<meta property="og:url" content="https://advaitmc.qd.je/">
+
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AdvaitMC","alternateName":"AdvaitMC","url":"https://advaitmc.qd.je/"}</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:var(--acc)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden;padding-bottom:76px}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:rgba(16,19,15,.95);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:20px;letter-spacing:.5px;text-decoration:none}
+.brand b{color:var(--green)}
+.topnav{display:flex;gap:8px}
+.topnav a{font-size:13px;font-weight:800;text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+.wrap{padding:0 14px}
+.hero{padding:22px 0 8px}
+.eyebrow{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px}
+h1{font-size:38px;line-height:1.05;margin:10px 0 8px}
+h1 em{color:var(--green);font-style:normal}
+.lead{color:var(--muted);font-size:15px;line-height:1.5;margin:0}
+.cd{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cd small{font-size:11px;font-weight:800;color:var(--green)}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cd-box{background:#10130f;border:1px solid var(--line);border-radius:12px;padding:12px 4px;text-align:center}
+.cd-box b{display:block;font-size:26px;line-height:1}
+.cd-box span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.cd-note{font-size:12px;color:var(--muted);margin-top:8px}
+h2{font-size:26px;margin:0}
+.kicker{font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px}
+.sec{padding:26px 0 4px}
+.sec p{color:var(--muted);font-size:14px;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card.hot{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.card .icon{font-size:28px}
+.card h3{font-size:22px;margin:10px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.price{font-size:26px;font-weight:900}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:14px;border-radius:12px;border:none;cursor:pointer}
+.btn-green{background:var(--green);color:#172010}
+.btn-ghost{background:var(--panel2);color:#fff;border:1px solid var(--line)}
+.btn-discord{background:#5865F2;color:#fff}
+.mini{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.notice{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.5;margin-top:14px}
+.notice b{color:var(--green)}
+.ranks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rank{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rank b{display:block;font-size:16px}
+.rank span{font-size:13px;color:var(--muted)}
+.split{display:grid;gap:14px;margin-top:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{margin:0 0 6px;font-size:19px}
+.box p{margin:0;color:var(--muted);font-size:14px}
+.addr{margin-top:14px;background:#10130f;border:1px solid var(--line);border-radius:12px;padding:12px}
+.addr span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.addr strong{display:block;font-size:17px;margin-top:2px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.member{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.member .av{font-size:26px}
+.member b{display:block;margin-top:6px;font-size:15px}
+.member span{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.5px}
+.member p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.item b{display:block;font-size:16px}
+.item p{margin:4px 0 0;font-size:13px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+details summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);font-size:14px}
+footer{padding:26px 14px 10px;color:var(--muted);font-size:12px;text-align:center}
+footer a{color:var(--muted)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(16,19,15,.97);border-top:1px solid var(--line)}
+.sticky a{flex:1}
+.bot-fab{position:fixed;right:14px;bottom:88px;z-index:61;width:56px;height:56px;border-radius:50%;border:2px solid var(--green);background:var(--panel);font-size:26px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#bot-box{display:none;position:fixed;left:12px;right:12px;bottom:150px;z-index:62;background:var(--panel);border:2px solid var(--green);border-radius:18px;padding:14px}
+#bot-box.open{display:block}
+#bot-msgs{max-height:220px;overflow-y:auto;display:grid;gap:8px;margin:10px 0}
+.msg{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4}
+.msg.u{background:var(--panel2);margin-left:30px}
+.msg.b{background:#10130f;border:1px solid var(--line)}
+.bot-row{display:flex;gap:8px}
+.bot-row input{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-size:15px}
+.bot-row button{padding:12px 14px;border:none;border-radius:10px;background:var(--green);font-weight:800}
+
+/* ===== SEASON 2: THE RECORD THAT LIED ===== */
+.ab-s2-slot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);margin-top:10px}
+.ab-s2-slot.got{border-color:var(--green)}
+.ab-s2-slot h4{margin:0 0 6px;font-size:15px}
+.ab-s2-slot p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.ab-s2-stamp{margin-top:8px;font-weight:900;letter-spacing:1px;color:var(--green)}
+.ab-s2-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);padding:14px}
+.ab-s2-modal.open{display:flex}
+.ab-s2-modal-card{background:var(--panel);border:2px solid var(--line);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:20px;position:relative}
+.ab-s2-modal-card h2{margin:0 0 8px;font-size:22px}
+.ab-s2-modal-card p{color:var(--muted);font-size:14px;line-height:1.6}
+.ab-s2-modal-card .frag-text{color:var(--text);font-size:16px;line-height:1.65;font-style:italic}
+.ab-s2-close{position:absolute;top:8px;right:12px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+.ab-s2-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.ab-s2-inputs input{width:100%;padding:12px 4px;text-align:center;font-size:18px;font-weight:900;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff}
+.ab-s2-btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:14px;border-radius:12px;border:none;cursor:pointer;background:var(--green);color:#172010}
+.ab-s2-btn.ghost{background:var(--panel2);color:#fff;border:1px solid var(--line)}
+.ab-s2-hidden-panel{position:absolute;top:0;right:0;bottom:0;width:86%;background:var(--panel);border-left:2px solid var(--green);padding:20px;transform:translateX(105%);transition:transform .35s ease;z-index:10;overflow-y:auto;box-shadow:-12px 0 30px rgba(0,0,0,.5)}
+.ab-s2-hidden-panel.open{transform:translateX(0)}
+.ab-s2-edge-tab{position:absolute;top:50%;right:0;transform:translateY(-50%);z-index:11;background:var(--panel);border:1px solid var(--green);border-right:none;color:var(--green);border-radius:10px 0 0 10px;padding:14px 6px;font-size:16px;cursor:pointer}
+#mayor{position:relative;overflow:hidden}
+.ab-s2-discord-post{background:#10130f;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.ab-s2-discord-post pre{white-space:pre-wrap;word-break:break-word;color:var(--text);font-size:13px;line-height:1.6;margin:0;font-family:inherit}
+.signin-btn{padding:10px 18px;border-radius:10px;background:var(--green);color:#172010;border:none;font-weight:800;cursor:pointer}.user-box{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#fff;font-weight:700;font-size:14px;text-decoration:none}.user-box img{width:28px;height:28px;border-radius:50%;object-fit:cover}</style>
+
+<!-- AdvaitMC galaxy Retheme (mobile) — Space / Galaxy, external files -->
+<style>
+.hero{background:var(--panel);border:1px solid rgba(var(--acc-rgb),.45) !important;border-radius:18px}
+#shop{background:var(--panel);border:1px solid rgba(var(--acc-rgb),.45) !important;border-radius:18px}
+#mayor{background:var(--panel);border:1px solid rgba(var(--acc-rgb),.45) !important;border-radius:18px}
+#team{background:var(--panel);border:1px solid rgba(var(--acc-rgb),.45) !important;border-radius:18px}
+#terms{background:var(--panel);border:1px solid rgba(var(--acc-rgb),.45) !important;border-radius:18px}
+#season2{background:var(--panel);border:1px solid rgba(var(--acc-rgb),.45) !important;border-radius:18px}
+#ab-game{background:var(--panel);border:1px solid rgba(var(--acc-rgb),.45) !important;border-radius:18px}
+#ab-game-frame{width:100%;height:520px;border:1px solid rgba(var(--acc-rgb),.5);border-radius:14px;background:var(--bg0)}
+</style>
+
+<!-- AdvaitMC Theme System — OG green default, 5 switchable themes -->
+<style>
+:root,[data-theme="green"]{--acc:#b8f26a;--acc-soft:#d9f99d;--acc-dark:#4d7c0f;--bg0:#050f0a;--bg1:#07120d;--bg2:#0d211a;--bg3:#123026;--bg4:#0e3527;--acc-rgb:184,242,106;--acc-soft-rgb:217,249,157;--glow-rgb:52,211,153}
+[data-theme="red"]{--acc:#f87171;--acc-soft:#fca5a5;--acc-dark:#b91c1c;--acc-rgb:248,113,113;--acc-soft-rgb:252,165,165;--glow-rgb:248,113,113}
+[data-theme="blue"]{--acc:#60a5fa;--acc-soft:#93c5fd;--acc-dark:#1d4ed8;--acc-rgb:96,165,250;--acc-soft-rgb:147,197,253;--glow-rgb:96,165,250}
+[data-theme="pink"]{--acc:#f472b6;--acc-soft:#f9a8d4;--acc-dark:#be185d;--acc-rgb:244,114,182;--acc-soft-rgb:249,168,212;--glow-rgb:244,114,182}
+[data-theme="gold"]{--acc:#f1cb75;--acc-soft:#fde68a;--acc-dark:#8a6d2f;--acc-rgb:241,203,117;--acc-soft-rgb:253,230,138;--glow-rgb:241,203,117}
+#ab-theme-picker{position:fixed;left:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(5,15,10,.85);border:1px solid rgba(var(--acc-rgb),.45);backdrop-filter:blur(6px);font:700 12px/1 inherit;font-family:inherit;color:#fff}
+#ab-theme-picker span{letter-spacing:.08em;opacity:.85}
+#ab-theme-picker button{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
+#ab-theme-picker button[data-t="green"]{background:#b8f26a}
+#ab-theme-picker button[data-t="red"]{background:#f87171}
+#ab-theme-picker button[data-t="blue"]{background:#60a5fa}
+#ab-theme-picker button[data-t="pink"]{background:#f472b6}
+#ab-theme-picker button[data-t="gold"]{background:#f1cb75}
+#ab-theme-picker button.on{border-color:#fff;box-shadow:0 0 0 2px rgba(var(--acc-rgb),.7)}
+</style>
+</head>
 <body>
-<div class="top"><span id="ab-game-logo-fb" style="display:flex;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--green-light),var(--green2));color:#fff;font-weight:900;font-size:22px;align-items:center;justify-content:center;border:1px solid var(--green)">A</span><h1>ADVAITMC <span>— THE GAME</span></h1><div class="pts">💰 <span id="pts">0</span> PTS</div><a href="index.html" class="btn ghost">← Back to Site</a></div>
-<div class="hud">
-  <span>❤️ HP <span class="bar"><i id="hpBar" style="width:100%;background:linear-gradient(90deg,#f87171,#dc2626)"></i></span> <b id="hpTxt">100</b></span>
-  <span>🗡️ Sword <span class="bar"><i id="swordBar" style="width:100%;background:linear-gradient(90deg,var(--green-light),var(--green))"></i></span> <b id="swordTxt">100</b></span>
-  <span>🛡️ Shield <span class="bar"><i id="shieldBar" style="width:50%;background:linear-gradient(90deg,#93c5fd,#2563eb)"></i></span> <b id="shieldTxt">50</b></span>
-  <span style="color:var(--green-light)">⚠️ Bosses spawn on their own — Creeper first, then Dragon!</span>
-  <button class="btn ghost" onclick="useCobweb()">🕸️ Use Cobweb</button>
-</div>
-<div id="arena"><div id="player">🧑</div><div id="msg"></div></div>
-<div class="hotbar" id="hotbar"></div>
-<div id="deathOverlay"><div class="deathBox">
-  <div style="font-size:54px">💀</div>
-  <h2>YOU DIED!</h2>
-  <p id="deathLost"></p>
-  <p>Take a breath. Mentally prepare yourself...<br>the mobs are still out there. 😈</p>
-  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <button class="btn" onclick="respawnPlayer()">✨ Respawn in the Middle</button>
-    <button class="btn ghost" onclick="location.href='index.html'">🚪 Exit to Site</button>
-  </div>
-</div></div>
+<header class="top">
+  <a class="brand" href="#top">ADVAIT<b>MC</b></a>
+  <nav class="topnav"><a href="#shop">🛒 Shop</a><a href="#join">▶ Join</a><a href="game.html">🎮 Game</a></nav>
+</header>
 
+<main id="top">
+  <section class="wrap hero">
+    <div class="eyebrow">● YOUR NEXT ADVENTURE STARTS HERE</div>
+    <h1>Advait<em>MC</em></h1><p style="margin:12px 0 0;font-size:clamp(24px,6vw,34px);font-weight:650;line-height:1.2;letter-spacing:0;text-transform:none">Butter Smooth, Creeper Approved!</p>
+    <p class="lead">A place to build, explore, and play together. Grab gems, get your rank, jump into the world.</p>
+    <div class="cd">
+      <small>🚀 SEASON 2 — 20/09/2027 • 4:10 PM IST</small>
+      <div class="cd-grid">
+        <div class="cd-box"><b id="cd-d">--</b><span>DAYS</span></div>
+        <div class="cd-box"><b id="cd-h">--</b><span>HOURS</span></div>
+        <div class="cd-box"><b id="cd-m">--</b><span>MINS</span></div>
+        <div class="cd-box"><b id="cd-s">--</b><span>SECS</span></div>
+      </div>
+      <div class="cd-note">Countdown is in YOUR timezone.</div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="shop">     <div class="kicker">THE SHOP</div>     <h2>Buy as many gems as you want!</h2>     <p>Buy gems for your account or as a gift. Scout is the starter rank; higher ranks are upgrades in-game.</p><div style="margin:14px 0 18px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><div><strong>🛒 Buy as many gems as you want!</strong><div style="font-size:13px;opacity:.8">One pack. Any amount. 1 gem = $0.01. Store opens to the public once verification is done.</div></div><a href="https://advaitmc.tebex.store" target="_blank" rel="noopener" style="background:var(--acc);color:#172010;font-weight:900;padding:10px 16px;border-radius:99px;text-decoration:none;white-space:nowrap">Buy on Tebex ↗</a></div><div style="border:2px solid var(--line);border-radius:18px;background:var(--panel);padding:20px;text-align:center"><div style="font-size:28px">💎</div><p style="color:var(--muted);margin:0 0 16px;font-size:14px">One pack. Any amount. 1 gem = $0.01.</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center"><button onclick="abGems(-1000)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">-1000</button><button onclick="abGems(-100)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">-100</button><button onclick="abGems(-10)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">-10</button><button onclick="abGems(-1)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">-1</button><div style="min-width:190px;padding:10px 14px;border-radius:12px;background:#10130f;border:2px solid var(--acc)"><div style="font-size:15px">Buying <b id="ab-gems-n">50</b> gems</div><div id="ab-gems-price" style="font-size:22px;font-weight:900;color:var(--acc)">$0.50</div></div><button onclick="abGems(1)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">+1</button><button onclick="abGems(10)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">+10</button><button onclick="abGems(100)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">+100</button><button onclick="abGems(1000)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;font-weight:800;cursor:pointer">+1000</button></div><a href="https://advaitmc.tebex.store" target="_blank" rel="noopener" class="btn btn-green" style="display:inline-block;margin-top:16px">Buy on Tebex ↗</a><p style="color:var(--muted);font-size:13px;margin:12px 0 0">Min 50 gems ($0.50) — card payments can&apos;t process a 1¢ charge. Max 100,000 gems ($1,000).<br>On Tebex, buy the 1-gem pack and set the quantity to the gems you want — one order, one thank-you. Store opens to the public once verification is done.</p></div>     <div class="ranklist">       <div class="rank"><b>⚔ Scout</b><span>Starter rank · 299 gems</span></div>       <div class="rank"><b>🏹 Ranger</b><span>599 gems</span></div>       <div class="rank"><b>👑 Champion</b><span>999 gems</span></div>       <div class="rank"><b>💎 Mythic</b><span>1,499 gems</span></div>     </div>   </section><script>var abGemsN=50;function abGems(d){abGemsN=Math.max(50,Math.min(100000,abGemsN+d));var n=document.getElementById('ab-gems-n');if(n)n.textContent=abGemsN.toLocaleString('en-US');var pr=document.getElementById('ab-gems-price');if(pr)pr.textContent='$'+(abGemsN/100).toFixed(2);}</script>
+
+  <section class="wrap sec" id="join">
+    <div class="kicker">EVERYTHING YOU NEED</div>
+    <h2>Get ready to join.</h2>
+    <div class="split">
+      <article class="box"><h3>Server details</h3><p>Coming soon.</p>
+        <div class="addr"><span>SERVER ADDRESS</span><strong>Coming soon</strong></div>
+      </article>
+      <article class="box"><h3>Join the community</h3><p>Get announcements in Discord.</p>
+        <div style="display:grid;gap:10px;margin-top:14px"><a class="btn btn-discord" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Join Discord ↗</a><a class="btn btn-ghost" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank" rel="noopener">YouTube: @AdvaitMC ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="team">
+    <div class="kicker">THE PEOPLE BEHIND THE WORLD</div>
+    <h2>Meet the team.</h2>
+    <p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p>
+    <div class="team">
+      <div class="member"><div class="av">👑</div><b>TheAdvaitXD</b><span>OWNER</span><p>Leads the server.</p></div>
+      <div class="member"><div class="av">🛡</div><b>Foxy</b><span>MANAGER</span><p>Manages community.</p></div>
+      <div class="member"><div class="av">⚔</div><b>Position open</b><span>SENIOR MODERATOR</span><p>No staff yet.</p></div>
+      <div class="member"><div class="av">🔰</div><b>Liam_larry</b><span>MODERATOR</span><p>Helps moderate.</p></div>
+      <div class="member"><div class="av">🔰</div><b>Leo</b><span>MODERATOR</span><p>Helps moderate.</p></div>
+      <div class="member"><div class="av">🌱</div><b>Dragon</b><span>TRAINEE</span><p>Learning.</p></div>
+      <div class="member"><div class="av">🌱</div><b>Star the Train</b><span>TRAINEE</span><p>Learning.</p></div>
+      <div class="member"><div class="av">✨</div><b>ChatGPT &amp; Meta AI</b><span>SITE DEVELOPERS</span><p>Helped build this.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="mayor">
+     <div class="kicker">THE MAYOR'S OFFICE · COUNCIL MISSION 1</div>
+     <h2>Your town. Your voice.</h2>
+     <p>The Mayor leads by listening, not by having admin powers.</p>
+     <div class="list">
+       <div class="item"><b>🏛 The Mayor's Office</b><p>The Mayor is the town's voice, not its ruler. The office exists to listen, suggest, and bring the town together — never to command it.</p></div>
+       <div class="item"><b>🔥 The East Beacon</b><p>When the evacuation came, the Mayor lit the East Beacon to guide people out. The light saved lives — and drew the Dragon to the archive. The Mayor lit it, and answered for the damage.</p></div>
+       <div class="item"><b>📜 The Constitution</b><p>The office serves the players. Decisions are transparent. The Mayor cannot ban, mute, punish, change rules or plugins, or promise ranks or items.</p></div>
+       <div class="item"><b>📕 The Altered Record</b><p>The official record of that night was changed after the fact. Season 2 asks: who altered it, and why? The Hall of Fame is the town's memory — and someone tried to rewrite it.</p></div>
+       <div class="item"><b>🚫 Red Lines</b><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p></div>
+       <div class="item"><b>🏃 Want to be Mayor?</b><p>No forms here. Open an application in <b>#apply-for-mod</b> in the <b>Mayor</b> category on Discord. Staff read every application.</p><p style="margin-top:8px">Mayor can: suggest events, bring ideas to staff, host town meetings. Mayor cannot: ban/mute, change rules, promise ranks/items.</p><a class="btn btn-green" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="margin-top:10px">💬 Apply in Discord →</a></div>
+       <div class="item"><b>🏛 Hall of Fame</b><p>No past Mayors yet. The archive opens with Season 2. Every past Mayor gets a permanent entry: promises, accomplishments, how their term ended, legacy.</p><p style="margin-top:8px"><b>Season 2 mystery:</b> who altered the old record, and why? The Hall of Fame is the town memory — and someone may be trying to rewrite it.</p></div>
+     </div>
+     <div class="ab-s2-hidden-panel" id="ab-s2-hidden-panel" aria-label="Hidden archive panel">
+       <button class="ab-s2-close" onclick="abS2CloseHidden()" aria-label="Close hidden panel">×</button>
+       <div class="kicker">HIDDEN ARCHIVE · FRAGMENT #3</div>
+       <h3 style="margin:10px 0">A page that shouldn't be here.</h3>
+       <p class="frag-text" style="color:var(--text);font-size:15px;line-height:1.65">"I chose to light the beacon. I'll answer for the damage. But I never ordered anyone left behind."</p>
+       <p class="ab-s2-stamp">ARCHIVE STAMP #3: 608</p>
+       <p style="color:var(--muted);font-size:13px">This fragment is saved to your collection. The other five are out there — two in boss fights on PC, three in the Discord lore channel.</p>
+       <button class="ab-s2-btn ghost" onclick="abS2CloseHidden();abS2OpenLock()">📦 Open the Archive Box →</button>
+     </div>
+     <button class="ab-s2-edge-tab" id="ab-s2-edge-tab" onclick="abS2OpenHidden()" aria-label="Reveal hidden panel">›</button>
+   </section>
+
+  <section class="wrap sec" id="season2">
+     <div class="kicker">SEASON 2 · THE RECORD THAT LIED</div>
+     <h2>The Archive is sealed.</h2>
+     <p>Six fragments. Three on this site, three in Discord. Find them all, enter the six archive stamps in order, and read the record the town was never meant to see.</p>
+     <div id="ab-s2-slots"></div>
+     <p style="color:var(--muted);font-size:13px">Boss fragments (#1 Creeper, #2 Dragon) drop <b>once per save</b> when you defeat that boss in the website game. Fragment #3 is hidden at the Mayor's Office above — swipe inward from the right edge. Fragments #4–#6 live in the Season 2 lore channel on Discord.</p>
+     <button class="ab-s2-btn" onclick="abS2OpenLock()">📦 Open the Sealed Archive Box</button>
+     
+   </section>
+
+<section class="wrap sec" id="ab-game">
+  <h2>🎮 Play the Game</h2>
+  <p>Battle mobs, dodge the dragon, survive the arena — right here. Best in landscape, or go fullscreen.</p>
+  <iframe id="ab-game-frame" src="game.html" loading="lazy" title="AdvaitMC Arena Game" allow="autoplay; fullscreen"></iframe>
+  <p style="margin-top:10px"><a class="join-btn" href="game.html">⛶ Play Fullscreen</a></p>
+</section>
+<section class="wrap sec" id="terms">
+    <div class="kicker">THE RULES</div>
+    <h2>Terms of Service.</h2>
+    <details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details>
+  </section>
+
+  <footer>
+    © <span id="year">2026</span> AdvaitMC. Made for the community.<br><br>
+    <a href="index.html?desktop=1" onclick="try{sessionStorage.setItem('ab_desktop','1')}catch(e){}">📱 You are viewing the mobile website — click here for the PC version ↗</a> · Full game + editing lives on desktop. Only if your phone is brave enough.
+  </footer>
+</main>
+
+<nav class="sticky"><div id="user-info" style="display:flex;gap:8px;align-items:center"><button class="signin-btn" onclick="openLogin()">👤 Sign In</button></div><a class="btn btn-green" href="#shop">🛒 Shop</a><a class="btn btn-discord" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">▶ Join Server</a></nav>
+
+<button class="bot-fab" onclick="document.getElementById('bot-box').classList.toggle('open')" aria-label="AdvaitBot">🤖</button>
+<div id="bot-box">
+  <b>AdvaitBot 🤖</b> <span style="color:var(--muted);font-size:12px">Ask about gems, ranks, joining</span>
+  <div id="advaitbot-messages" style="display:none"></div><div id="bot-msgs"><div class="msg b">Hey! Ask me about gems, ranks, or how to join AdvaitMC 👇</div></div>
+  <div class="bot-row"><input id="bot-input" placeholder="Ask AdvaitBot…" autocomplete="off"><button onclick="sendMbot()">Send</button></div>
+</div>
+
+<script src="switchboard.js"></script>
+<script src="ai.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+var target = new Date('2027-09-20T10:40:00Z').getTime();
+function tick(){
+  var diff = Math.max(0, target - Date.now());
+  var d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+async function sendMbot(){ var inp=document.getElementById('bot-input'); var v=inp.value.trim(); if(!v) return; var box=document.getElementById('bot-msgs'); inp.value=''; var fn=window.advaitBotReply||window.askAdvaitBot; if(typeof fn!=='function'){ var u=document.createElement('div'); u.className='msg u'; u.textContent=v; box.appendChild(u); var b=document.createElement('div'); b.className='msg b'; b.textContent='Bot lives in ai.js — make sure ai.js is uploaded 🤖'; box.appendChild(b); box.scrollTop=box.scrollHeight; return; } try{ var r=fn(v); if(r && typeof r.then==='function') r=await r; var pc=document.getElementById('advaitbot-messages'); if(pc && pc!==box){ while(pc.firstChild){ var n=pc.firstChild; if(n.classList){ n.classList.remove('ab-msg','ab-bot','ab-user'); n.classList.add('msg', n.textContent===v?'u':'b'); } box.appendChild(n); } } if(typeof r==='string' && r.trim() && !box.lastChild){ var rb=document.createElement('div'); rb.className='msg b'; rb.textContent=r; box.appendChild(rb); } }catch(e){ var eb=document.createElement('div'); eb.className='msg b'; eb.textContent='Bot hit an error — try again in a sec 🤖'; box.appendChild(eb); } box.scrollTop=box.scrollHeight; } document.getElementById('bot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendMbot(); });
+</script>
+
+<div class="ab-s2-modal" id="ab-s2-frag-modal"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="abS2CloseFrag()">×</button><div class="kicker" id="ab-s2-frag-kicker">FRAGMENT FOUND</div><h2 id="ab-s2-frag-title">Fragment</h2><p class="frag-text" id="ab-s2-frag-text"></p><p class="ab-s2-stamp" id="ab-s2-frag-stamp"></p><button class="ab-s2-btn" onclick="abS2CloseFrag()">Keep hunting →</button></div></div>
+<div class="ab-s2-modal" id="ab-s2-lock-modal"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="abS2CloseLock()">×</button><div class="kicker">THE ARCHIVE IS SEALED</div><h2>Enter the six archive stamps</h2><p>Enter the six archive stamps in fragment order to reveal the final record.</p><div class="ab-s2-inputs"><input id="ab-s2-in0" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 1"><input id="ab-s2-in1" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 2"><input id="ab-s2-in2" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 3"><input id="ab-s2-in3" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 4"><input id="ab-s2-in4" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 5"><input id="ab-s2-in5" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 6"></div><p id="ab-s2-lock-msg" style="color:var(--acc);min-height:20px"></p><button class="ab-s2-btn" onclick="abS2CheckLock()">🔓 Unlock the Archive</button><div id="ab-s2-final" style="display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3>📜 The Final Record</h3><p class="frag-text" id="ab-s2-final-text"></p><p style="color:var(--green);font-weight:900;margin-top:12px">ARCHIVE REWARD UNLOCKED<br>Redeem code: ADVAIT50903911<br>Reward: 200 Gems · Limited time</p><p style="font-size:12px">This is a display code — it does <b>not</b> add gems automatically. Give this code to staff / redeem it in the store system once real redemption is configured. One redemption per player.</p></div></div></div>
+<div class="ab-s2-modal" id="ab-secret"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="document.getElementById('ab-secret').classList.remove('open')">×</button><h2>🔓 SECRET PAGE</h2><p>You typed <b>advait</b> + Enter.</p><p>👑 <b>Bonus clue (not a fragment):</b><br>The rest of the Season 2 story lives in the <b>Season 2 lore channel on Discord</b> — three fragments are pinned there. This easter egg is just a signpost, not a seventh stamp.</p><p><a href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="color:var(--green)">Join Discord → find the lore channel</a></p><button class="ab-s2-btn ghost" onclick="document.getElementById('ab-secret').classList.remove('open')">Close Secret 🤫</button></div></div>
+
+<script>
+/* ===== SEASON 2: THE RECORD THAT LIED — hunt engine (mobile) ===== */
+var AB_S2_FRAGMENTS = {
+1:{title:'Fragment #1 — Creeper Boss', text:'"18:04. The Mayor ordered the East Gate opened. The blast struck after the last villagers had cleared it."', stamp:'456', where:'Defeat the Creeper Boss (website game) — once per save'},
+2:{title:'Fragment #2 — Dragon Boss', text:'"The Dragon followed the signal beacon to the archive roof. The Mayor lit it to guide the evacuees. The signal worked—and brought the danger with it."', stamp:'923', where:'Defeat the Dragon Boss (website game) — once per save'},
+3:{title:'Fragment #3 — Hidden Mayor panel', text:'"I chose to light the beacon. I\'ll answer for the damage. But I never ordered anyone left behind."', stamp:'608', where:'Swipe inward from the right edge at the Mayor\'s Office'},
+4:{title:'Fragment #4 — Safety report (Discord)', text:'"WARNING: Do not light the East Beacon while a Dragon alert is active. The signal may draw it toward the archive. — The Archivist"', stamp:'315', where:'Season 2 lore channel on Discord'},
+5:{title:'Fragment #5 — Witness statement (Discord)', text:'"After the evacuation, I saw the Archivist enter the records room carrying the red ledger. The Mayor was already at the East Gate."', stamp:'742', where:'Season 2 lore channel on Discord'},
+6:{title:'Fragment #6 — Confession (Discord)', text:'"The record said the Mayor lit the beacon to guide people to safety. I changed it to \'for glory.\' I knew the beacon was dangerous, and I had signed the warning. I was afraid the town would blame me for not stopping it. One edit protected me—and turned the Mayor into a villain."', stamp:'784', where:'Season 2 lore channel on Discord'}
+};
+var AB_S2_CODE = ['456','923','608','315','742','784'];
+function abS2Load(){ try{ return JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){ return {}; } }
+function abS2Save(d){ try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(d)); }catch(e){} try{ if(window.abS2CloudSet){ var _u=false; try{ _u = localStorage.getItem('ab_s2_unlocked')==='1'; }catch(e){} abS2CloudSet(d, _u); } }catch(e){} }
+function abS2AwardFragment(n, silent){
+  var d = abS2Load(); if(d[n]) return false;
+  d[n]=1; abS2Save(d); abS2Render();
+  if(!silent){ var f=AB_S2_FRAGMENTS[n];
+    document.getElementById('ab-s2-frag-kicker').textContent='FRAGMENT #'+n+' FOUND';
+    document.getElementById('ab-s2-frag-title').textContent=f.title;
+    document.getElementById('ab-s2-frag-text').textContent=f.text;
+    document.getElementById('ab-s2-frag-stamp').textContent='ARCHIVE STAMP #'+n+': '+f.stamp;
+    document.getElementById('ab-s2-frag-modal').classList.add('open');
+  }
+  return true;
+}
+function abS2CloseFrag(){ document.getElementById('ab-s2-frag-modal').classList.remove('open'); }
+function abS2Render(){
+  var d=abS2Load(), wrap=document.getElementById('ab-s2-slots'); if(!wrap) return;
+  var html='', got=0;
+  for(var n=1;n<=6;n++){ var f=AB_S2_FRAGMENTS[n], has=!!d[n]; if(has) got++;
+    html += '<div class="ab-s2-slot'+(has?' got':'')+'"><h4>'+(has?'✅ ':'🔒 ')+f.title+'</h4>';
+    if(has){ html += '<p>'+f.text+'</p><p class="ab-s2-stamp">ARCHIVE STAMP #'+n+': '+f.stamp+'</p>'; }
+    else { html += '<p>Not found yet — '+f.where+'</p>'; }
+    html += '</div>';
+  }
+  wrap.innerHTML = '<p style="color:var(--muted);font-size:13px">Collected: <b style="color:var(--green)">'+got+' / 6</b></p>' + html;
+  }
+function abS2OpenHidden(){ abS2AwardFragment(3, true); document.getElementById('ab-s2-hidden-panel').classList.add('open'); }
+function abS2CloseHidden(){ document.getElementById('ab-s2-hidden-panel').classList.remove('open'); }
+async function abS2OpenLock(){ var _u=null; try{ if(window.abGetCurrentUser) _u = await abGetCurrentUser(); }catch(e){} var _fin=document.getElementById('ab-s2-final'); var _msg=document.getElementById('ab-s2-lock-msg'); if(!_u){ if(_fin) _fin.style.display='none'; if(_msg) _msg.textContent='Please sign in first to unlock the Archive 🙏'; } else { if(_msg) _msg.textContent=''; if(_fin) _fin.style.display = (localStorage.getItem('ab_s2_unlocked')==='1') ? 'block' : 'none'; } document.getElementById('ab-s2-lock-modal').classList.add('open'); setTimeout(function(){ var el=document.getElementById('ab-s2-in0'); if(el) el.focus(); }, 80); }
+function abS2CloseLock(){ document.getElementById('ab-s2-lock-modal').classList.remove('open'); }
+async function abS2CheckLock(){ var _u=null; try{ if(window.abGetCurrentUser) _u = await abGetCurrentUser(); }catch(e){} if(!_u){ var _m=document.getElementById('ab-s2-lock-msg'); if(_m) _m.textContent='Please sign in first to unlock the Archive 🙏'; if(typeof abS2CloseLock==='function') abS2CloseLock(); if(typeof openLogin==='function') openLogin(); return; } 
+  var vals=[]; for(var i=0;i<6;i++){ vals.push((document.getElementById('ab-s2-in'+i).value||'').trim()); }
+  if(vals.some(function(v){ return !/^\d{3}$/.test(v); })){ document.getElementById('ab-s2-lock-msg').textContent='Enter all six stamps — three digits each.'; return; }
+  if(vals.join(' ')===AB_S2_CODE.join(' ')){
+    try{ localStorage.setItem('ab_s2_unlocked','1'); }catch(e){} try{ if(window.abS2CloudSet) abS2CloudSet(abS2Load(), true); }catch(e){}
+    document.getElementById('ab-s2-lock-msg').textContent='';
+    document.getElementById('ab-s2-final-text').textContent='"The Mayor made a dangerous choice to guide the evacuation and accepted responsibility for the damage. The Archivist changed the record to hide their own failure. The Mayor was not innocent of every mistake—but the town\'s story about why they acted was a lie."';
+    document.getElementById('ab-s2-final').style.display='block';
+  } else {
+    document.getElementById('ab-s2-lock-msg').textContent='That sequence didn\'t open the archive. Check your fragments — order matters.';
+  }
+}
+(function abS2Init(){
+  abS2Render();
+  for(var i=0;i<6;i++){ (function(i){ var el=document.getElementById('ab-s2-in'+i); if(!el) return;
+    el.addEventListener('input', function(){ this.value=this.value.replace(/\D/g,'').slice(0,3); if(this.value.length===3 && i<5){ var nx=document.getElementById('ab-s2-in'+(i+1)); if(nx) nx.focus(); } });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ abS2CheckLock(); } if(e.key==='Backspace' && !this.value && i>0){ var pv=document.getElementById('ab-s2-in'+(i-1)); if(pv) pv.focus(); } });
+  })(i); }
+  var mayor=document.getElementById('mayor'); if(mayor){
+    var sx=0, sy=0, started=false, edgeStart=false;
+    mayor.addEventListener('touchstart', function(e){ if(!e.touches.length) return; var r=mayor.getBoundingClientRect(), x=e.touches[0].clientX; edgeStart = x > r.right - 28; sx=x; sy=e.touches[0].clientY; started=true; }, {passive:true});
+    mayor.addEventListener('touchmove', function(e){ if(!started || !edgeStart || !e.touches.length) return; var dx=e.touches[0].clientX - sx, dy=e.touches[0].clientY - sy;
+      if(dx < -40 && Math.abs(dx) > Math.abs(dy)*1.5){ e.preventDefault(); abS2OpenHidden(); started=false; }
+      else if(Math.abs(dy) > 30){ started=false; }
+    }, {passive:false});
+    mayor.addEventListener('touchend', function(){ started=false; edgeStart=false; }, {passive:true});
+  }
+  var typed='';
+  document.addEventListener('keydown', function(e){ var tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable)) return; if(e.key==='Enter'){ if(typed.slice(-6)==='advait'){ typed=''; document.getElementById('ab-secret').classList.add('open'); return; } typed=''; return; } if(e.key.length!==1) return; typed=(typed+e.key.toLowerCase()).slice(-6); });
+})();
+</script>
+<div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this) closeLogin()"><div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;width:100%;max-width:360px;text-align:center"><h2 style="margin:0 0 6px">Welcome to AdvaitMC</h2><p style="color:var(--muted);margin:0 0 20px;font-size:14px">Choose how to sign in</p><button id="login-discord-btn" onclick="loginWithDiscord()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#5865F2;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">💬 Continue with Discord</button><button id="login-google-btn" onclick="loginWithGoogle()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:800;cursor:pointer;margin-bottom:18px">G Continue with Google</button><div style="border-top:1px solid var(--line);padding-top:16px"><input id="login-email" type="email" placeholder="Email" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;margin-bottom:8px;box-sizing:border-box"><input id="login-pass" type="password" placeholder="Password" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff;margin-bottom:10px;box-sizing:border-box"><button id="login-email-btn" onclick="loginWithEmail()" style="width:100%;padding:12px;border-radius:10px;border:none;background:var(--green);color:#172010;font-weight:800;cursor:pointer">Continue with Email</button></div><p id="login-status" style="display:none;color:var(--acc);font-size:13px;margin:12px 0 0"></p><button onclick="closeLogin()" style="margin-top:14px;background:none;border:none;color:#888;cursor:pointer">Close ✕</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="login.js"></script>
 <script>
-// ============ STATE ============
-let S = { hp:100, sword:100, shield:50, pts:0, mobs:[], bosses:[], hotbar:Array(9).fill(null), offhand:null, trappedUntil:0, dead:false };
-try{ let saved=JSON.parse(localStorage.getItem('ab_game_save')||'{}'); if(saved.pts) S.pts=saved.pts; }catch(e){}
-const arena=document.getElementById('arena'), playerEl=document.getElementById('player');
-let px=200, py=150;
-function save(){ try{ localStorage.setItem('ab_game_save', JSON.stringify({pts:S.pts})); }catch(e){} }
-function showMsg(t, sub){ let m=document.getElementById('msg'); m.innerHTML=t+(sub?'<small>'+sub+'</small>':''); m.style.display='block'; setTimeout(()=>m.style.display='none', 2600); }
-function renderHUD(){
-  document.getElementById('pts').textContent=S.pts;
-  document.getElementById('hpBar').style.width=S.hp+'%'; document.getElementById('hpTxt').textContent=S.hp;
-  document.getElementById('swordBar').style.width=S.sword+'%'; document.getElementById('swordTxt').textContent=S.sword;
-  document.getElementById('shieldBar').style.width=S.shield+'%'; document.getElementById('shieldTxt').textContent=S.shield;
-  let hb=document.getElementById('hotbar'); hb.innerHTML='';
-  S.hotbar.forEach((it,i)=>{ let d=document.createElement('div'); d.className='slot'; d.innerHTML=it?it.emoji+'<small>'+(it.n>1?it.n:'')+'</small>':''; d.onclick=()=>useHotbar(i); hb.appendChild(d); });
-  let off=document.createElement('div'); off.className='slot offhand'; off.innerHTML=S.offhand?S.offhand.emoji+'<small>'+(S.offhand.n>1?S.offhand.n:'')+'</small>':''; off.onclick=()=>{ if(S.offhand){ let t=S.offhand; S.offhand=null; if(t.type==='shield'){ S.shield=Math.min(100,S.shield+50); showMsg('🛡️ Shield equipped!','Shield durability +50'); } renderHUD(); } }; hb.appendChild(off);
-  let hint=document.createElement('span'); hint.style.cssText='font-size:12px;color:#d6cba0'; hint.textContent='Hotbar: 9 slots + 1 offhand. Full = no more collecting!'; hb.appendChild(hint);
-}
-function addItem(type, emoji){
-  if(type==='shield' && !S.offhand){ S.offhand={type,emoji,n:1}; renderHUD(); return true; }
-  let slot=S.hotbar.findIndex(s=>s&&s.type===type);
-  if(slot>=0){ S.hotbar[slot].n++; renderHUD(); return true; }
-  let free=S.hotbar.findIndex(s=>!s);
-  if(free>=0){ S.hotbar[free]={type,emoji,n:1}; renderHUD(); return true; }
-  return false;
-}
-function useHotbar(i){
-  let it=S.hotbar[i]; if(!it) return;
-  if(it.type==='cobweb'){ S.hotbar[i]=null; useCobweb(true); }
-  else if(it.type==='sword'){ S.hotbar[i]=null; S.sword=100; showMsg('🗡️ Fresh sword equipped!','Durability restored to 100'); }
-  else if(it.type==='shield'){ S.hotbar[i]=null; if(S.offhand){ S.hotbar[i]=S.offhand; } S.offhand=it; S.shield=Math.min(100,S.shield+50); showMsg('🛡️ Shield equipped!','Shield durability +50'); }
-  renderHUD();
-}
-function scheduleBoss(kind, delay){ setTimeout(()=>{ if(!S.bosses.find(b=>b.kind===kind)) summonBoss(kind); }, delay); }
-function useCobweb(fromHotbar){
-  let boss=S.bosses[0]; if(!boss){ showMsg('No boss to trap!','Wait for a boss to spawn.'); return; }
-  if(!fromHotbar){ let idx=S.hotbar.findIndex(s=>s&&s.type==='cobweb'); if(idx<0){ showMsg('No cobwebs!','Collect a 🕸️ block first.'); return; } S.hotbar[idx].n--; if(S.hotbar[idx].n<=0) S.hotbar[idx]=null; }
-  boss.el.classList.add('trapped'); S.trappedUntil=Date.now()+5000;
-  let w=document.createElement('div'); w.className='cobweb'; w.textContent='🕸️'; w.style.left=boss.x+'px'; w.style.top=boss.y+'px'; arena.appendChild(w);
-  showMsg('🕸️ BOSS TRAPPED!','5 seconds — hit it now!');
-  setTimeout(()=>{ boss.el.classList.remove('trapped'); w.remove(); }, 5000);
-  renderHUD();
-}
-// ============ MOB BLOCKS (max 10) ============
-const MOBS=[['🐷','Piggy'],['🐮','Moo'],['🐔','Chick'],['🐑','Sheepy'],['🧟','Zombie'],['🕷️','Spider'],['🐺','Wolfy'],['🦴','Skele']];
-const LOOT=[['coin','💰',40],['heart','❤️',20],['shield','🛡️',15],['cobweb','🕸️',15],['sword','🗡️',10]];
-function spawnMob(){
-  if(S.mobs.length>=10) return;
-  let [emoji,name]=MOBS[Math.floor(Math.random()*MOBS.length)];
-  let roll=Math.random()*100, loot='coin'; for(let l of LOOT){ if(roll<l[2]){ loot=l[0]; break; } roll-=l[2]; }
-  let el=document.createElement('div'); el.className='mob'; el.innerHTML=emoji+'<span class="tag">'+name+'</span>';
-  let x=40+Math.random()*(arena.clientWidth-140), y=30+Math.random()*(arena.clientHeight-130);
-  el.style.left=x+'px'; el.style.top=y+'px';
-  let isTough = (emoji==='🧟'||emoji==='🕷️'||emoji==='🦴');
-  let startHp = (emoji==='🧟'||emoji==='🕷️') ? 10 : emoji==='🦴' ? 6 : 1;
-  let mob={el,x,y,loot,emoji,dx:(Math.random()-.5)*1.4,dy:(Math.random()-.5)*1.4,born:Date.now(),hp:startHp,max:startHp,atkCd:0,shootCd:0,rageUntil:0,rageTarget:null};
-  el.innerHTML += isTough?'<span class="mhp"><i style="width:100%"></i></span>':'';
-  el.onclick=(e)=>{ e.stopPropagation(); mob.hp--; mob.el.style.transform='scale(.92)'; setTimeout(()=>mob.el.style.transform='',90);
-    if(mob.hp>0){ let bar=mob.el.querySelector('.mhp i'); if(bar) bar.style.width=(mob.hp/mob.max*100)+'%'; return; }
-    collectMob(mob); };
-  arena.appendChild(el); S.mobs.push(mob);
-}
-function collectMob(mob){
-  let emoji = mob.loot==='coin'?'💰':mob.loot==='heart'?'❤️':mob.loot==='shield'?'🛡️':mob.loot==='cobweb'?'🕸️':'🗡️';
-  if(mob.loot==='coin'){ S.pts+=25; showMsg('💰 +25 points!'); save(); }
-  else if(mob.loot==='heart'){ S.hp=Math.min(100,S.hp+25); showMsg('❤️ +25 HP!'); }
-  else { if(!addItem(mob.loot, emoji)){ showMsg('🎒 HOTBAR FULL!','Use or move an item first — you cannot collect more.'); return; } showMsg(emoji+' collected!','It went to your hotbar / offhand.'); }
-  removeMob(mob); renderHUD();
-}
-function removeMob(mob){ mob.el.remove(); S.mobs=S.mobs.filter(m=>m!==mob); }
-function damageMob(m, dmg){
-  m.hp-=dmg;
-  let bar=m.el.querySelector('.mhp i'); if(bar) bar.style.width=Math.max(0,m.hp/m.max*100)+'%';
-  m.el.style.transform='scale(.92)'; setTimeout(()=>m.el.style.transform='',90);
-  if(m.hp<=0) collectMob(m);
-}
-function fireArrow(shooter){
-  let raging = shooter.rageTarget && shooter.rageUntil>Date.now() && S.mobs.includes(shooter.rageTarget);
-  let tx = raging ? shooter.rageTarget.x+32 : px+26, ty = raging ? shooter.rageTarget.y+32 : py+26;
-  let sx=shooter.x+32, sy=shooter.y+32, ang=Math.atan2(ty-sy, tx-sx);
-  let el=document.createElement('div'); el.className='arrow'; el.style.transform='rotate('+ang+'rad)'; arena.appendChild(el);
-  let x=sx, y=sy, step=0;
-  let iv=setInterval(()=>{
-    step++; x+=Math.cos(ang)*6; y+=Math.sin(ang)*6;
-    el.style.left=x+'px'; el.style.top=y+'px';
-    if(x<0||y<0||x>arena.clientWidth||y>arena.clientHeight||step>90){ clearInterval(iv); el.remove(); return; }
-    if(!S.dead && Math.abs(x-(px+26))<26 && Math.abs(y-(py+26))<26){ clearInterval(iv); el.remove(); showMsg('🏹 Skeleton arrow hit you!','Only 4 damage — way weaker than dragon breath.'); playerHit(4); return; }
-    let hitMob = S.mobs.find(m=>m!==shooter && Math.hypot(x-(m.x+32), y-(m.y+32))<30);
-    if(hitMob){ clearInterval(iv); el.remove(); damageMob(hitMob, 2);
-      if(hitMob.emoji==='🧟'||hitMob.emoji==='🕷️'||hitMob.emoji==='🦴'){
-        hitMob.rageTarget=shooter; hitMob.rageUntil=Date.now()+5000;
-        showMsg('💢 INFIGHTING!','The arrow hit a '+hitMob.emoji+' — now it is fighting the skeleton!');
-      }
-      return; }
-    let hitBoss = S.bosses.find(bb=>Math.hypot(x-(bb.x+43), y-(bb.y+43))<40);
-    if(hitBoss){ clearInterval(iv); el.remove(); damageBoss(hitBoss, 4); showMsg('🏹 Skeleton arrow hit the '+hitBoss.kind+'!','+4 damage — bosses fighting each other now.'); renderHUD(); return; }
-  }, 30);
-}
-setInterval(spawnMob, 1800);
-setInterval(()=>{ // wander + despawn
-  let now=Date.now();
-  S.mobs.slice().forEach(m=>{
-    if(now-m.born>25000){ removeMob(m); return; }
-    let hostile = (m.emoji==='🧟'||m.emoji==='🕷️');
-    let raging = m.rageTarget && m.rageUntil>now && S.mobs.includes(m.rageTarget);
-    if(!raging) m.rageTarget=null;
-    if(m.emoji==='🦴'){
-      // skeletons are SLOW and shoot arrows
-      let _sp2=Math.hypot(m.dx,m.dy); if(_sp2>0.5){ m.dx=m.dx/_sp2*0.5; m.dy=m.dy/_sp2*0.5; }
-      if(now>(m.shootCd||0)){ m.shootCd=now+2500; fireArrow(m); }
-      if(Math.random()<.02){ m.dx=(Math.random()-.5)*0.8; m.dy=(Math.random()-.5)*0.8; }
-    } else if(hostile){
-      let tx = raging ? m.rageTarget.x : px, ty = raging ? m.rageTarget.y : py;
-      m.dx += (tx-m.x)*0.0012; m.dy += (ty-m.y)*0.0012;
-      let _sp=Math.hypot(m.dx,m.dy), _cap = m.emoji==='🕷️' ? 1.3 : 1.0;
-      if(_sp>_cap){ m.dx=m.dx/_sp*_cap; m.dy=m.dy/_sp*_cap; }
-      let d=Math.hypot(tx-m.x, ty-m.y);
-      if(d<58 && now>(m.atkCd||0) && !S.dead){ m.atkCd=now+1200; m.el.style.transform='scale(1.25)'; setTimeout(()=>m.el.style.transform='',150);
-        if(raging){ damageMob(m.rageTarget, 2); showMsg('💢 INFIGHTING!','The '+m.emoji+' is beating up the skeleton!'); }
-        else { showMsg(m.emoji==='🧟'?'🧟 ZOMBIE BIT YOU!':'🕷️ SPIDER BIT YOU!','Shield blocks it if you have one.'); playerHit(m.emoji==='🧟'?8:6); } }
-    } else if(Math.random()<.02){ m.dx=(Math.random()-.5)*1.6; m.dy=(Math.random()-.5)*1.6; }
-    m.x=Math.max(0,Math.min(arena.clientWidth-70,m.x+m.dx)); m.y=Math.max(0,Math.min(arena.clientHeight-70,m.y+m.dy));
-    m.el.style.left=m.x+'px'; m.el.style.top=m.y+'px';
+/* Login safety net: popup opens even if login.js fails, and login buttons show a real message instead of dying silently */
+if(typeof openLogin==='undefined'){window.openLogin=function(){var m=document.getElementById('login-modal');if(m)m.style.display='flex';};}
+if(typeof closeLogin==='undefined'){window.closeLogin=function(){var m=document.getElementById('login-modal');if(m)m.style.display='none';};}
+(function(){
+  function showStatus(msg){var s=document.getElementById('login-status');if(s){s.style.display='block';s.textContent=msg;}}
+  function fail(){
+    showStatus('Sign-in code (login.js) did not load. Upload login.js next to this file, then refresh.');
+    alert('login.js did not load.\n\nMake sure login.js is uploaded next to index.html / mobile.html, then refresh the page.');
+  }
+  function retry(name){
+    if(typeof window[name]==='function' && window[name]!==true && !window['__fb_'+name]){ return window[name](); }
+    var s=document.createElement('script');s.src='login.js';
+    s.onload=function(){ if(typeof window[name]==='function' && !window['__fb_'+name]){ window[name](); } else { fail(); } };
+    s.onerror=fail;
+    showStatus('Loading sign-in...');
+    document.head.appendChild(s);
+  }
+  ['loginWithDiscord','loginWithGoogle','loginWithEmail'].forEach(function(name){
+    if(typeof window[name]==='undefined'){
+      window['__fb_'+name]=function(){ retry(name); };
+      window[name]=window['__fb_'+name];
+    }
   });
-}, 50);
-// ============ PLAYER MOVE ============
-function movePlayer(cx,cy){ if(S.dead) return; let r=arena.getBoundingClientRect(); px=Math.max(0,Math.min(r.width-52,cx-r.left-26)); py=Math.max(0,Math.min(r.height-52,cy-r.top-26)); playerEl.style.left=px+'px'; playerEl.style.top=py+'px'; }
-arena.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse' || e.buttons) movePlayer(e.clientX,e.clientY); });
-arena.addEventListener('pointerdown',e=>{ movePlayer(e.clientX,e.clientY); });
-// ============ KEYBOARD MOVEMENT (WASD / arrow keys) ============
-window.addEventListener('keydown',e=>{
-  let k=e.key.toLowerCase(), dx=0, dy=0;
-  if(k==='w'||k==='arrowup') dy=-18;
-  else if(k==='s'||k==='arrowdown') dy=18;
-  else if(k==='a'||k==='arrowleft') dx=-18;
-  else if(k==='d'||k==='arrowright') dx=18;
-  else return;
-  if(k.indexOf('arrow')===0) e.preventDefault();
-  if(S.dead) return;
-  let r=arena.getBoundingClientRect();
-  px=Math.max(0,Math.min(r.width-52,px+dx));
-  py=Math.max(0,Math.min(r.height-52,py+dy));
-  playerEl.style.left=px+'px'; playerEl.style.top=py+'px';
-});
-// ============ BOSSES ============
-function pixelFace(map, colors){
-  let h='<span class="pxface">';
-  map.forEach(row=>{ [...row].forEach(ch=>{ h+='<i style="background:'+(colors[ch]||'transparent')+'"></i>'; }); });
-  return h+'</span>';
-}
-function summonBoss(kind){
-  if(S.bosses.find(b=>b.kind===kind)){ showMsg('Already here!','That boss is already roaming.'); return; }
-  let el=document.createElement('div'); el.className='boss'; el.style.background=kind==='creeper'?'linear-gradient(150deg,#4ade80,#166534)':'linear-gradient(150deg,#c084fc,#581c87)';
-  let face = kind==='creeper'
-    ? pixelFace(['GGGGGGGG','GGGGGGGG','GXXGGXXG','GXXGGXXG','GGGXXGGG','GGGXXGGG','GGXGGXGG','GGXGGXGG'], {G:'#3fae4e', X:'#0c0c0c'})
-    : pixelFace(['P.GGGG.P','PPGGGGPP','GEEGGEEG','GGGGGGGG','GGGGGGGG','GGGEEGGG','GGEE.EEG','GGGGGGGG'], {G:'#3b0764', P:'#e879f9', E:'#f0abfc', '.':'transparent'});
-  el.innerHTML=face+'<span class="hp"><span class="bar"><i class="hpFill" style="width:100%;background:linear-gradient(90deg,#f87171,#dc2626)"></i></span></span>';
-  let b={kind, el, x:arena.clientWidth/2, y:80, hp:kind==='creeper'?50:100, max:kind==='creeper'?50:100, dx:1.2, dy:1};
-  el.onclick=(e)=>{ e.stopPropagation(); hitBoss(b); };
-  arena.appendChild(el); S.bosses.push(b); showMsg(kind==='creeper'?'💥 CREEPER BOSS!':'🐉 DRAGON BOSS!','Click it to hit with your sword!');
-}
-function damageBoss(b, dmg){
-  b.hp-=dmg; let f=b.el.querySelector('.hpFill'); if(f) f.style.width=Math.max(0,b.hp/b.max*100)+'%';
-  b.el.style.transform='scale(1.12)'; setTimeout(()=>b.el.style.transform='',120);
-  if(b.hp<=0){ defeatBoss(b); }
-}
-function hitBoss(b){
-  let dmg = S.sword>0 ? 4 : 1;
-  if(S.sword>0){ S.sword=Math.max(0,S.sword-4); }
-  damageBoss(b, dmg); renderHUD();
-}
-function defeatBoss(b){
-  b.el.remove(); S.bosses=S.bosses.filter(x=>x!==b);
-  let gain=b.kind==='creeper'?100:250; S.pts+=gain; save();
-  showMsg((b.kind==='creeper'?'💥 CREEPER DEFEATED!':'🐉 DRAGON DEFEATED!')+' +'+gain+' pts','🎁 Fragment #'+(b.kind==='creeper'?1:2)+' found! Check Season 2 on the main site.');
-  awardFragment(b.kind==='creeper'?1:2); scheduleBoss(b.kind, b.kind==='creeper'?30000:60000); renderHUD();
-}
-function awardFragment(n){
+})();
+</script>
+<script>
+/* Season 2 account sync: account wins. If the account has progress, pull it
+   down; if only this browser has progress (played as guest), push it up. */
+async function abS2SyncAccount(){
   try{
-    let f=JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); f[n]=true; localStorage.setItem('ab_s2_fragments', JSON.stringify(f));
-    let u=JSON.parse(localStorage.getItem('ab_s2_unlocks')||'{}'); u[n]=true; localStorage.setItem('ab_s2_unlocks', JSON.stringify(u));
+    if(typeof abS2CloudGet!=='function') return;
+    var cloud = await abS2CloudGet();
+    var localF = {}; try{ localF = JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){}
+    var localU = false; try{ localU = localStorage.getItem('ab_s2_unlocked')==='1'; }catch(e){}
+    if(cloud){
+      try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(cloud.fragments||{})); }catch(e){}
+      try{ localStorage.setItem('ab_s2_unlocked', cloud.unlocked?'1':''); }catch(e){}
+      var fin = document.getElementById('ab-s2-final'); if(fin) fin.style.display = cloud.unlocked ? 'block' : 'none';
+      if(typeof abS2Render==='function') abS2Render();
+    } else if(typeof abS2CloudSet==='function' && (Object.keys(localF).length || localU)){
+      await abS2CloudSet(localF, localU);
+    }
   }catch(e){}
-  try{ if(window.abS2CloudSet) window.abS2CloudSet(JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'), localStorage.getItem('ab_s2_unlocked')==='1'); }catch(e){}
 }
-setInterval(()=>{ // bosses roam freely + chase a little + shoot fireballs
-  S.bosses.forEach(b=>{
-    let trapped=Date.now()<S.trappedUntil;
-    let dist=Math.hypot(px-b.x, py-b.y);
-    if(b.kind==='creeper' && !trapped){
-      if(!b.fuseUntil && dist<130){ b.fuseUntil=Date.now()+1000; b.el.classList.add('fusing'); showMsg('💥 CREEPER IS ABOUT TO EXPLODE!','Run away or kill it NOW!'); }
-      if(b.fuseUntil && Date.now()>=b.fuseUntil){
-        let boom=document.createElement('div'); boom.className='boom'; boom.style.left=(b.x-45)+'px'; boom.style.top=(b.y-45)+'px'; arena.appendChild(boom); setTimeout(()=>boom.remove(),650);
-        b.el.remove(); S.bosses=S.bosses.filter(x=>x!==b); scheduleBoss('creeper', 25000);
-        let boomHits=0;
-        S.mobs.slice().forEach(m=>{ if(Math.hypot(m.x-b.x, m.y-b.y)<170){ boomHits++; collectMob(m); } });
-        S.bosses.slice().forEach(bb=>{ if(Math.hypot(bb.x-b.x, bb.y-b.y)<170){ boomHits++; damageBoss(bb, 12); } });
-        if(boomHits) showMsg('💥 CREEPER EXPLOSION!','It torched '+boomHits+' nearby mob(s)/boss(es)!');
-        if(dist<170) playerHit(18);
-        return;
-      }
-    }
-    if(!trapped){
-      if(Math.random()<.03){ b.dx=(Math.random()-.5)*4.4; b.dy=(Math.random()-.5)*4.4; }
-      b.dx += (px-b.x)*0.004; b.dy += (py-b.y)*0.004;
-      let _bs=Math.hypot(b.dx,b.dy); if(_bs>3.4){ b.dx=b.dx/_bs*3.4; b.dy=b.dy/_bs*3.4; }
-      b.x=Math.max(0,Math.min(arena.clientWidth-90,b.x+b.dx)); b.y=Math.max(0,Math.min(arena.clientHeight-90,b.y+b.dy));
-      b.el.style.left=b.x+'px'; b.el.style.top=b.y+'px';
-    }
-  });
-}, 50);
-setInterval(()=>{ // fireballs
-  S.bosses.forEach(b=>{
-    if(b.kind==='creeper') return; // creepers explode, they never shoot fireballs
-    if(Date.now()<S.trappedUntil) return;
-    let fb=document.createElement('div'); fb.className='fireball'; fb.style.left=b.x+30+'px'; fb.style.top=b.y+60+'px'; arena.appendChild(fb);
-    let fx=b.x+30, fy=b.y+60, step=0;
-    let iv=setInterval(()=>{
-      step++; fx+=(px+26-fx)*0.06; fy+=(py+26-fy)*0.06;
-      fb.style.left=fx+'px'; fb.style.top=fy+'px';
-      let hit = Math.abs(fx-(px+26))<28 && Math.abs(fy-(py+26))<28;
-      let hitMob = step>3 ? S.mobs.find(m=>Math.hypot(fx-(m.x+32), fy-(m.y+32))<36) : null;
-      let hitBoss = step>15 ? S.bosses.find(bb=>Math.hypot(fx-(bb.x+43), fy-(bb.y+43))<42) : null;
-      if(hitMob){ clearInterval(iv); fb.remove(); showMsg('🔥 Fireball torched a mob!','Its loot dropped to you.'); collectMob(hitMob); }
-      else if(hitBoss){ clearInterval(iv); fb.remove(); damageBoss(hitBoss, 6); if(hitBoss===b) showMsg('🔥 DRAGON HIT BY ITS OWN FIREBALL!','+6 damage — the dragon cooked himself!'); else showMsg('🔥 Fireball hit the '+hitBoss.kind+'!','+6 damage'); renderHUD(); }
-      else if(hit || step>60){ clearInterval(iv); fb.remove(); if(hit) playerHit(b.kind==='creeper'?8:12); }
-    }, 30);
-  });
-}, 2000);
-function playerHit(dmg){
-  if(S.dead) return;
-  if(S.shield>0){ S.shield=Math.max(0,S.shield-8); showMsg('🛡️ Shield blocked it!','Shield durability -8'); }
-  else { S.hp=Math.max(0,S.hp-dmg); if(S.hp<=0){ handleDeath(); } }
-  renderHUD();
-}
-function handleDeath(){
-  if(S.dead) return;
-  S.dead=true;
-  let lostItems = S.hotbar.filter(Boolean).length + (S.offhand?1:0);
-  S.hotbar=Array(9).fill(null); S.offhand=null;
-  let lostPts=Math.min(50,S.pts); S.pts=Math.max(0,S.pts-50); save();
-  S.hp=100; S.sword=100; S.shield=50;
-  playerEl.style.display='none';
-  document.getElementById('deathLost').textContent='Lost '+lostPts+' pts + '+lostItems+' item(s). Your hotbar was wiped!';
-  document.getElementById('deathOverlay').style.display='flex';
-  renderHUD();
-}
-function respawnPlayer(){
-  S.dead=false;
-  document.getElementById('deathOverlay').style.display='none';
-  px=arena.clientWidth/2-26; py=arena.clientHeight/2-26;
-  playerEl.style.left=px+'px'; playerEl.style.top=py+'px';
-  playerEl.style.display='flex';
-  showMsg('✨ You respawned in the middle!','Full HP. Fresh sword + shield. Hotbar is empty — go loot!');
-}
-// ============ BOOT ============
-renderHUD();
-for(let i=0;i<5;i++) spawnMob();
-scheduleBoss('creeper', 4000);
-scheduleBoss('dragon', 20000);
-setTimeout(()=>showMsg('🎮 Welcome to the Game!','Move with mouse or WASD / arrow keys. Click mob-blocks to collect.'), 400);
+window.addEventListener('load', function(){ abS2SyncAccount(); setTimeout(abS2SyncAccount, 2000); });
 </script>
 
 <script>
-/* GAME THEME - same 5 themes + same saved key as index.html, so your pick carries over */
-const AB_THEMES={green:{green:'#b8f26a',green2:'#86c849',light:'#c9fb8a',glow:'rgba(184,242,106,.35)',soft:'rgba(184,242,106,.12)'},red:{green:'#ff6b6b',green2:'#ee5253',light:'#ff9a9a',glow:'rgba(255,107,107,.35)',soft:'rgba(255,107,107,.12)'},blue:{green:'#60a5fa',green2:'#3b82f6',light:'#93c5fd',glow:'rgba(96,165,250,.35)',soft:'rgba(96,165,250,.12)'},pink:{green:'#f472b6',green2:'#ec4899',light:'#f9a8d4',glow:'rgba(244,114,182,.35)',soft:'rgba(244,114,182,.12)'},gold:{green:'#f1cb75',green2:'#f59e0b',light:'#fde68a',glow:'rgba(241,203,117,.35)',soft:'rgba(241,203,117,.12)'}};
-function setAbTheme(name){let t=AB_THEMES[name]||AB_THEMES.green;let r=document.documentElement.style;r.setProperty('--green',t.green);r.setProperty('--green2',t.green2);r.setProperty('--green-light',t.light);r.setProperty('--green-glow',t.glow);r.setProperty('--green-soft',t.soft);try{localStorage.setItem('ab_theme',name);}catch(e){}}
-try{let savedTheme=localStorage.getItem('ab_theme'); if(savedTheme) setAbTheme(savedTheme);}catch(e){}
-(function(){var top=document.querySelector('.top');if(!top)return;var d=document.createElement('div');d.className='ab-theme-dots';d.title='Theme';[['green','#b8f26a'],['red','#ff6b6b'],['blue','#60a5fa'],['pink','#f472b6'],['gold','#f1cb75']].forEach(function(t){var b=document.createElement('button');b.className='ab-theme-dot';b.style.background=t[1];b.title=t[0];b.onclick=function(){setAbTheme(t[0]);};d.appendChild(b);});top.appendChild(d);})();
+// --- Auth fallback: if login.js fails/cached-old, mobile.html heals itself ---
+(function(){
+  try{
+    if(window.supabase && !window.__abAuthFb){
+      window.__abAuthFb = window.supabase.createClient("https://bvxoubxggcywkxctlsll.supabase.co", "sb_publishable_45m7Sz87ZwpjO0fiRM1b0Q_ZLCpsRRh");
+    }
+    var c = window.__abAuthFb; if(!c) return;
+    if(typeof window.abGetCurrentUser !== 'function'){
+      window.abGetCurrentUser = async function(){ try{ var r = await c.auth.getUser(); return (r && r.data && r.data.user) ? r.data.user : null; }catch(e){ return null; } };
+    }
+    if(typeof window.loginWithDiscord !== 'function'){
+      window.loginWithDiscord = function(){ c.auth.signInWithOAuth({ provider:'discord', options:{ redirectTo: location.origin + location.pathname } }); };
+    }
+    if(typeof window.loginWithGoogle !== 'function'){
+      window.loginWithGoogle = function(){ c.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + location.pathname } }); };
+    }
+    if(typeof window.loginWithEmail !== 'function'){
+      window.loginWithEmail = async function(){ var em=document.getElementById('login-email'), pw=document.getElementById('login-pass'); if(!em||!pw) return; var r = await c.auth.signInWithPassword({ email: em.value, password: pw.value }); if(r && r.error) alert(r.error.message); else if(typeof closeLogin==='function') closeLogin(); };
+    }
+    if(typeof window.checkUser !== 'function'){
+      c.auth.getUser().then(function(r){ var u = r && r.data && r.data.user; var el = document.getElementById('user-info'); if(u && el){ var nm = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name || u.user_metadata.preferred_username)) || (u.email ? u.email.split('@')[0] : 'Player'); el.innerHTML = '<a href="/account.html" class="user-box"><span>' + nm + '</span></a>'; } });
+    }
+  }catch(e){ console.log('auth fallback failed', e); }
+})();
 </script>
-</body></html>
+
+<div id="ab-theme-picker"><span>🎨 THEME:</span><button data-t="green" title="Green"></button><button data-t="red" title="Red"></button><button data-t="blue" title="Blue"></button><button data-t="pink" title="Pink"></button><button data-t="gold" title="Gold"></button></div>
+<script>(function(){try{var s=localStorage.getItem('ab_theme')||'green';document.documentElement.setAttribute('data-theme',s);}catch(e){}function mark(){var cur=document.documentElement.getAttribute('data-theme')||'green';document.querySelectorAll('#ab-theme-picker button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===cur);});}mark();document.querySelectorAll('#ab-theme-picker button').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('ab_theme',t);}catch(e){}mark();});});})();</script>
+</body>
+</html>
