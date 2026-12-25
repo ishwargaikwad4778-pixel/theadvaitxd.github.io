@@ -1,6 +1,6 @@
 // <--------------- VERSION NUMBERS - UPDATE HERE ONLY --------------->
 const VERSIONS = {
-  advaitbot: "V6",
+  advaitbot: "V7",
   website: "V5",
   login: "V1",
   tebex: "V0",
@@ -470,8 +470,98 @@ function bindAdvaitBotEnter(){
 document.addEventListener('DOMContentLoaded', bindAdvaitBotEnter);
 bindAdvaitBotEnter();
 
-// --- FIX: index.html used to look for window.advaitBotReply, but ai.js called it askAdvaitBot --
-// Paste these 3 lines at the VERY END of ai.js so both names work:
-window.advaitBotReply = askAdvaitBot;
-window.advaitBotReplyAsync = askAdvaitBot;
-console.log('AdvaitBot loaded from ai.js ✅');
+/* ============================================================
+   ADVAITBOT SMART LAYER V7 — paste at VERY END of ai.js
+   (after window.advaitBotReply lines, then DELETE those 2 lines)
+   Flow: obvious/local -> AdvaitBot | else NVIDIA bouncer ->
+   SERVER=AdvaitBot, WORLD/MIXED=AI chain, UNSURE=ask back
+   Keys NEVER live here. They live in the Worker secrets.
+   ============================================================ */
+window.AB_AI_ENDPOINT = window.AB_AI_ENDPOINT || ""; // set in switchboard.js
+function abSw(name){ try{ if(typeof abSwitch==="function") return abSwitch(name); if(window.AB_SWITCHES && name in AB_SWITCHES) return !!AB_SWITCHES[name]; }catch(e){} return true; }
+function abSign(text, who){ return abSw('advaitBotSignatures') ? text + "\n\n-" + who : text; }
+const AB_BRAINS = [
+  ['advaitBotGemini','gemini','Gemini'],['advaitBotGroq','groq','Groq'],
+  ['advaitBotNvidia','nvidia','NVIDIA'],['advaitBotCloudflare','cloudflare','Cloudflare'],
+  ['advaitBotOpenRouter','openrouter','OpenRouter'],['advaitBotKilo','kilo','Kilo'],
+  ['advaitBotRequesty','requesty','Requesty'],['advaitBotCohere','cohere','Cohere'],
+  ['advaitBotSambaNova','sambanova','SambaNova']
+];
+const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore.";
+async function abCallAI(mode, brain, question){
+  if(!window.AB_AI_ENDPOINT) return null;
+  try{
+    const r = await fetch(window.AB_AI_ENDPOINT, {method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({mode, brain, question, facts: AB_FACTS})});
+    if(!r.ok) return null;
+    const d = await r.json();
+    return (d && d.text) ? String(d.text).trim() : null;
+  }catch(e){ return null; }
+}
+async function abRoute(q){
+  if(!abSw('advaitBotRouter')) return null;
+  const v = await abCallAI('route','nvidia',q);
+  if(!v) return null;
+  const m = v.toUpperCase().match(/SERVER|WORLD|MIXED|UNSURE/);
+  return m ? m[0] : null; // bouncer said nonsense -> ignore him
+}
+async function abSmartAnswer(q, mixed){
+  for(const [sw,brain,label] of AB_BRAINS){
+    if(!abSw(sw)) continue;
+    const a = await abCallAI(mixed?'mixed':'world', brain, q);
+    if(a) return abSign(a, label);
+  }
+  return null;
+}
+const _abOriginalAsk = askAdvaitBot;
+let _abPendingUnsure = null;
+async function askAdvaitBotSmart(text){
+  const clean = text.toLowerCase().trim();
+  // answer to "which mayor?" style follow-up
+  if(_abPendingUnsure){
+    const orig = _abPendingUnsure; _abPendingUnsure = null;
+    if(/server|advait|here/.test(clean)) return _abOriginalAsk(orig + " advaitmc");
+    const a = await abSmartAnswer(orig, false);
+    if(a){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg(a,'bot',true); }
+    return _abOriginalAsk(orig);
+  }
+  // fixed game answer (Destroy Mode is DEAD)
+  if(/website game|web game|play game|game on website/.test(clean) && !/minecraft|survival/.test(clean)){
+    addAdvaitBotMsg(text,'user',false);
+    return addAdvaitBotMsg(abSign("🎮 The website game is its own page now (game.html)!\nClick mobs to collect mob-blocks (max 10), hotbar + offhand, sword & shield have health, cobwebs trap bosses.\nZombie/Spider = 10 clicks, Creeper = 50 (it explodes!), Dragon = 100. Skeletons shoot arrows. If you die: respawn in the middle, no keep-inventory 😭","AdvaitBot"),'bot',true);
+  }
+  const local = (typeof findAdvaitBotAnswer==="function") ? findAdvaitBotAnswer(text) : null;
+  const obvious = /advaitmc|tebex|season 2|scout rank|ranger rank|champion rank|mythic rank/.test(clean);
+  // smart off / no server yet / quiz / commands / rank-name setting -> original bot, untouched
+  if(!abSw('advaitBotSmartBrain') || !window.AB_AI_ENDPOINT || obvious ||
+     advaitbotQuizActive || clean.startsWith('/') || detectRank(text) || detectName(text)){
+    return _abOriginalAsk(text);
+  }
+  const verdict = await abRoute(text);
+  if(verdict === 'SERVER' || verdict === null && local) return _abOriginalAsk(text);
+  if(verdict === 'UNSURE' && abSw('advaitBotAskWhenUnsure')){
+    _abPendingUnsure = text;
+    addAdvaitBotMsg(text,'user',false);
+    return addAdvaitBotMsg(abSign("Wait 👀 do you mean on AdvaitMC, or in real life?","AdvaitBot"),'bot',false);
+  }
+  if(verdict === 'WORLD' || verdict === 'MIXED' || (verdict === null && !local)){
+    addAdvaitBotMsg(text,'user',false);
+    const typing = addAdvaitBotMsg("thinking... 🧠",'bot',false);
+    const a = await abSmartAnswer(text, verdict==='MIXED');
+    if(typing) typing.remove();
+    if(a){ advaitbotLastQA={q:text,a}; return addAdvaitBotMsg(a,'bot',true); }
+    // every brain tired/off -> original wiki fallback (remove duplicate user msg first)
+    const msgs=document.getElementById('advaitbot-messages');
+    if(msgs && msgs.lastChild) msgs.lastChild.remove();
+    return _abOriginalAsk(text);
+  }
+  return _abOriginalAsk(text);
+}
+window.advaitBotReply = askAdvaitBotSmart;
+window.advaitBotReplyAsync = askAdvaitBotSmart;
+// send button uses sendAdvaitBotMsg -> askAdvaitBot, so reroute it too:
+sendAdvaitBotMsg = function(){
+  const inp=document.getElementById('advaitbot-input'); if(!inp) return;
+  const t=inp.value.trim(); if(!t) return; inp.value=''; askAdvaitBotSmart(t);
+};
+console.log('AdvaitBot SMART layer V7 loaded 🧠');
