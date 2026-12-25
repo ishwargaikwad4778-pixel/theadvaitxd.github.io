@@ -362,7 +362,7 @@ async function abCallAI(mode, brain, question){
       body: JSON.stringify({mode, brain, question, facts: AB_FACTS})});
     if(!r.ok) return null;
     const d = await r.json();
-    return (d && d.text) ? String(d.text).trim() : null;
+    return (d && d.text) ? String(d.text).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/__([^_]+)__/g,'$1').trim() : null;
   }catch(e){ return null; }
 }
 async function abRoute(q){
