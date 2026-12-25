@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ab_theme')||'green');}catch(e){}</script>
 <meta name="theme-color" content="#10130f">
-<title>AdvaitMC — Shop</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/logo.png">
-<link rel="canonical" href="https://www.advaitmc.qd.je/">
+<title>AdvaitMC — Butter Smooth, Creeper Approved!</title>
+
+
+<link rel="canonical" href="https://advaitmc.qd.je/">
 <meta name="description" content="AdvaitMC on mobile — shop gems, ranks, and more. Buy as many gems as you want, 1 gem = $0.01.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AdvaitMC">
 <meta property="og:title" content="AdvaitMC — Shop">
 <meta property="og:description" content="AdvaitMC on mobile — shop gems, ranks, and more. Buy as many gems as you want, 1 gem = $0.01.">
-<meta property="og:url" content="https://www.advaitmc.qd.je/">
-<meta property="og:image" content="https://www.advaitmc.qd.je/og-image.png">
+<meta property="og:url" content="https://advaitmc.qd.je/">
+
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AdvaitMC","alternateName":"AdvaitMC","url":"https://www.advaitmc.qd.je/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AdvaitMC","alternateName":"AdvaitMC","url":"https://advaitmc.qd.je/"}</script>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:var(--acc)}
@@ -163,7 +163,7 @@ footer a{color:var(--muted)}
 <main id="top">
   <section class="wrap hero">
     <div class="eyebrow">● YOUR NEXT ADVENTURE STARTS HERE</div>
-    <h1>Make your mark on <em>AdvaitMC.</em></h1>
+    <h1>Advait<em>MC</em></h1><p style="margin:12px 0 0;font-size:clamp(24px,6vw,34px);font-weight:650;line-height:1.2;letter-spacing:0;text-transform:none">Butter Smooth, Creeper Approved!</p>
     <p class="lead">A place to build, explore, and play together. Grab gems, get your rank, jump into the world.</p>
     <div class="cd">
       <small>🚀 SEASON 2 — 20/09/2027 • 4:10 PM IST</small>
@@ -238,7 +238,7 @@ footer a{color:var(--muted)}
      <h2>The Archive is sealed.</h2>
      <p>Six fragments. Three on this site, three in Discord. Find them all, enter the six archive stamps in order, and read the record the town was never meant to see.</p>
      <div id="ab-s2-slots"></div>
-     <p style="color:var(--muted);font-size:13px">Boss fragments (#1 Creeper, #2 Dragon) drop <b>once per save</b> when you defeat that boss in Destroy Mode on PC. Fragment #3 is hidden at the Mayor's Office above — swipe inward from the right edge. Fragments #4–#6 live in the Season 2 lore channel on Discord.</p>
+     <p style="color:var(--muted);font-size:13px">Boss fragments (#1 Creeper, #2 Dragon) drop <b>once per save</b> when you defeat that boss in the website game. Fragment #3 is hidden at the Mayor's Office above — swipe inward from the right edge. Fragments #4–#6 live in the Season 2 lore channel on Discord.</p>
      <button class="ab-s2-btn" onclick="abS2OpenLock()">📦 Open the Sealed Archive Box</button>
      
    </section>
@@ -270,6 +270,7 @@ footer a{color:var(--muted)}
   <div class="bot-row"><input id="bot-input" placeholder="Ask AdvaitBot…" autocomplete="off"><button onclick="sendMbot()">Send</button></div>
 </div>
 
+<script src="switchboard.js"></script>
 <script src="ai.js"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -283,7 +284,7 @@ function tick(){
   document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
 }
 tick(); setInterval(tick, 1000);
-function sendMbot(){   var inp = document.getElementById('bot-input'); var v = inp.value.trim(); if(!v) return;   var box = document.getElementById('bot-msgs');   var u = document.createElement('div'); u.className='msg u'; u.textContent = v; box.appendChild(u);   inp.value=''; box.scrollTop = box.scrollHeight;   var fn = window.advaitBotReply || window.askAdvaitBot;   if(typeof fn !== 'function'){ var b=document.createElement('div'); b.className='msg b'; b.textContent='Bot lives in ai.js — it answers on the desktop site too 🤖'; box.appendChild(b); box.scrollTop = box.scrollHeight; return; }   try{ var r = fn(v);   if(typeof r === 'string' && r.trim()){ var rb=document.createElement('div'); rb.className='msg b'; rb.textContent=r; box.appendChild(rb); }   var pc=document.getElementById('advaitbot-messages'); if(pc && pc!==box){ while(pc.firstChild){ box.appendChild(pc.firstChild); } }   }catch(e){ var eb=document.createElement('div'); eb.className='msg b'; eb.textContent='Bot hit an error — try again in a sec 🤖'; box.appendChild(eb); }   box.scrollTop = box.scrollHeight; } document.getElementById('bot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendMbot(); });
+async function sendMbot(){ var inp=document.getElementById('bot-input'); var v=inp.value.trim(); if(!v) return; var box=document.getElementById('bot-msgs'); inp.value=''; var fn=window.advaitBotReply||window.askAdvaitBot; if(typeof fn!=='function'){ var u=document.createElement('div'); u.className='msg u'; u.textContent=v; box.appendChild(u); var b=document.createElement('div'); b.className='msg b'; b.textContent='Bot lives in ai.js — make sure ai.js is uploaded 🤖'; box.appendChild(b); box.scrollTop=box.scrollHeight; return; } try{ var r=fn(v); if(r && typeof r.then==='function') r=await r; var pc=document.getElementById('advaitbot-messages'); if(pc && pc!==box){ while(pc.firstChild){ var n=pc.firstChild; if(n.classList){ n.classList.remove('ab-msg','ab-bot','ab-user'); n.classList.add('msg', n.textContent===v?'u':'b'); } box.appendChild(n); } } if(typeof r==='string' && r.trim() && !box.lastChild){ var rb=document.createElement('div'); rb.className='msg b'; rb.textContent=r; box.appendChild(rb); } }catch(e){ var eb=document.createElement('div'); eb.className='msg b'; eb.textContent='Bot hit an error — try again in a sec 🤖'; box.appendChild(eb); } box.scrollTop=box.scrollHeight; } document.getElementById('bot-input').addEventListener('keydown', function(e){ if(e.key==='Enter') sendMbot(); });
 </script>
 
 <div class="ab-s2-modal" id="ab-s2-frag-modal"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="abS2CloseFrag()">×</button><div class="kicker" id="ab-s2-frag-kicker">FRAGMENT FOUND</div><h2 id="ab-s2-frag-title">Fragment</h2><p class="frag-text" id="ab-s2-frag-text"></p><p class="ab-s2-stamp" id="ab-s2-frag-stamp"></p><button class="ab-s2-btn" onclick="abS2CloseFrag()">Keep hunting →</button></div></div>
@@ -293,8 +294,8 @@ function sendMbot(){   var inp = document.getElementById('bot-input'); var v = i
 <script>
 /* ===== SEASON 2: THE RECORD THAT LIED — hunt engine (mobile) ===== */
 var AB_S2_FRAGMENTS = {
-1:{title:'Fragment #1 — Creeper Boss', text:'"18:04. The Mayor ordered the East Gate opened. The blast struck after the last villagers had cleared it."', stamp:'456', where:'Defeat the Creeper Boss (Destroy Mode on PC) — once per save'},
-2:{title:'Fragment #2 — Dragon Boss', text:'"The Dragon followed the signal beacon to the archive roof. The Mayor lit it to guide the evacuees. The signal worked—and brought the danger with it."', stamp:'923', where:'Defeat the Dragon Boss (Destroy Mode on PC) — once per save'},
+1:{title:'Fragment #1 — Creeper Boss', text:'"18:04. The Mayor ordered the East Gate opened. The blast struck after the last villagers had cleared it."', stamp:'456', where:'Defeat the Creeper Boss (website game) — once per save'},
+2:{title:'Fragment #2 — Dragon Boss', text:'"The Dragon followed the signal beacon to the archive roof. The Mayor lit it to guide the evacuees. The signal worked—and brought the danger with it."', stamp:'923', where:'Defeat the Dragon Boss (website game) — once per save'},
 3:{title:'Fragment #3 — Hidden Mayor panel', text:'"I chose to light the beacon. I\'ll answer for the damage. But I never ordered anyone left behind."', stamp:'608', where:'Swipe inward from the right edge at the Mayor\'s Office'},
 4:{title:'Fragment #4 — Safety report (Discord)', text:'"WARNING: Do not light the East Beacon while a Dragon alert is active. The signal may draw it toward the archive. — The Archivist"', stamp:'315', where:'Season 2 lore channel on Discord'},
 5:{title:'Fragment #5 — Witness statement (Discord)', text:'"After the evacuation, I saw the Archivist enter the records room carrying the red ledger. The Mayor was already at the East Gate."', stamp:'742', where:'Season 2 lore channel on Discord'},
