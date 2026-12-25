@@ -163,6 +163,7 @@ function toggleAdvaitBot(){
 }
 function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
 function addAdvaitBotMsg(text, who, showReport=true){
+  if(who==='user' && window._abSuppressUserOnce){ window._abSuppressUserOnce=false; return null; }
   const box=document.getElementById('advaitbot-messages');
   if(!box) return;
   const div=document.createElement('div');
@@ -383,6 +384,7 @@ async function abSmartAnswer(q, mixed){
 const _abOriginalAsk = askAdvaitBot;
 let _abPendingUnsure = null;
 async function askAdvaitBotSmart(text){
+  if(window._abBusy) return; // anti-spam: one question at a time
   const clean = text.toLowerCase().trim();
   // answer to "which mayor?" style follow-up
   if(_abPendingUnsure){
@@ -404,22 +406,26 @@ async function askAdvaitBotSmart(text){
      advaitbotQuizActive || clean.startsWith('/') || detectRank(text) || detectName(text)){
     return _abOriginalAsk(text);
   }
+  window._abBusy = true;
+  addAdvaitBotMsg(text,'user',false);
+  const thinking = addAdvaitBotMsg("Thinking 🧠...",'bot',false);
   const verdict = await abRoute(text);
-  if(verdict === 'SERVER' || verdict === null && local) return _abOriginalAsk(text);
+  if(verdict === 'SERVER' || (verdict === null && local)){
+    window._abSuppressUserOnce = true; window._abBusy = false;
+    const r = _abOriginalAsk(text);
+    setTimeout(()=>{ if(thinking) thinking.remove(); }, 450);
+    return r;
+  }
   if(verdict === 'UNSURE' && abSw('advaitBotAskWhenUnsure')){
     _abPendingUnsure = text;
-    addAdvaitBotMsg(text,'user',false);
+    if(thinking) thinking.remove(); window._abBusy = false;
     return addAdvaitBotMsg(abSign("Wait 👀 do you mean on AdvaitMC, or in real life?","AdvaitBot"),'bot',false);
   }
   if(verdict === 'WORLD' || verdict === 'MIXED' || (verdict === null && !local)){
-    addAdvaitBotMsg(text,'user',false);
-    const typing = addAdvaitBotMsg("thinking... 🧠",'bot',false);
     const a = await abSmartAnswer(text, verdict==='MIXED');
-    if(typing) typing.remove();
+    if(thinking) thinking.remove(); window._abBusy = false;
     if(a){ advaitbotLastQA={q:text,a}; return addAdvaitBotMsg(a,'bot',true); }
-    // every brain tired/off -> original wiki fallback (remove duplicate user msg first)
-    const msgs=document.getElementById('advaitbot-messages');
-    if(msgs && msgs.lastChild) msgs.lastChild.remove();
+    window._abSuppressUserOnce = true;
     return _abOriginalAsk(text);
   }
   return _abOriginalAsk(text);
