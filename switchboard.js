@@ -94,3 +94,4 @@ window.abSwitch = function(name){
   return true;
 };
 console.log('Switch Board loaded ✅');
+window.AB_AI_ENDPOINT = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
