@@ -8,14 +8,14 @@
 (function(){function abShouldBeMobile(){try{if(/desktop=1/.test(location.search))return false;if(sessionStorage.getItem('ab_desktop')==='1')return false;if(/mobile\.html/.test(location.pathname))return false;return(window.innerWidth<=700||/Android|iPhone|Mobile/i.test(navigator.userAgent));}catch(e){return window.innerWidth<=700;}}function abGoMobile(){if(abShouldBeMobile())location.replace('mobile.html');}abGoMobile();var abT=null;function abOnResize(){clearTimeout(abT);abT=setTimeout(abGoMobile,300);}window.addEventListener('resize',abOnResize);window.addEventListener('orientationchange',abOnResize);window.addEventListener('pageshow',function(e){if(e.persisted)abGoMobile();});})();
 </script><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10130f">
-<title>AdvaitMC — Build your next story</title>
+<title>AdvaitMC — Butter Smooth, Creeper Approved!</title>
 
 
 <link rel="canonical" href="https://advaitmc.qd.je/">
 <meta name="description" content="Make your mark on AdvaitMC. A place to build, explore, and play together. Meet the community, find your next rank, and jump into the story.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AdvaitMC">
-<meta property="og:title" content="AdvaitMC — Build your next story">
+<meta property="og:title" content="AdvaitMC — Butter Smooth, Creeper Approved!">
 <meta property="og:description" content="Make your mark on AdvaitMC. A place to build, explore, and play together. Meet the community, find your next rank, and jump into the story.">
 <meta property="og:url" content="https://advaitmc.qd.je/">
 
