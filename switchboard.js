@@ -45,7 +45,7 @@ window.AB_SWITCHES = {
   advaitBotRouter: true,     // NVIDIA bouncer checks SERVER / WORLD / MIXED / UNSURE
   advaitBotGemini: true,     // Gemini answers?
   advaitBotNvidia: true,     // NVIDIA answers? (also the bouncer)
-  advaitBotGroq: true,       // Groq answers? (not Grok lol)
+  advaitBotGroq: false,       // Groq answers? (not Grok lol)
   advaitBotCloudflare: true, // Cloudflare Llama answers?
   advaitBotOpenRouter: true, // OpenRouter answers?
   advaitBotKilo: true,       // Kilo answers?
