@@ -1,10 +1,3 @@
-// <--------------- VERSION NUMBERS - UPDATE HERE ONLY --------------->
-const VERSIONS = {
-  advaitbot: "V6",
-  website: "V5",
-  login: "V1",
-  tebex: "V0",
-};
 // <--------------- BRAIN - ALL ANSWERS --------------->
 const ADVAITBOT_BRAIN = [
 { keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
@@ -46,70 +39,12 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["suggest", "suggestion", "suggestions", "idea", "ideas", "suggest idea"], q: "How to suggest ideas?", a: "To suggest ideas:\n1. Go to any channel where you have permission to type in Discord\n2. Type /Suggest and hit Enter\n3. A form will pop up - fill in your idea there and hit Enter\n\nYour idea will go to the #Suggestion channel to be voted on!" },
 { keywords: ["giveaway", "giveaways", "free", "prize", "prizes", "win"], q: "How to join giveaways?", a: "🎁 To join giveaways:\nGo to #Giveaway channel in our Discord in the Important category.\nAll the information on how to enter will be provided there itself. Good luck!" },
 { keywords: ["announcement", "announcements", "news", "updates"], q: "Where are announcements?", a: "Keep your eyes on #Announcement channel in 'Important' category in Discord for all events, updates, and news!" },
-{ keywords: ["joke", "funny", "make me laugh"], q: "Tell me a joke", a: "Okay chill one 😄\n\nWhy did the Creeper go to therapy?\nBecause he had too many explosive emotions! 💥\n\nWant another? Just say 'another joke'" },
-{ keywords: ["another joke", "one more joke", "more joke"], q: "Another joke", a: "Haha okay 😄\n\nWhy is AdvaitMC the richest server?\nBecause even the Trainees are stacking diamonds while you are still looking for your home! /home create base 😂" },
 { keywords: ["are you real", "are you ai", "are you human", "are you robot"], q: "Are you real AI?", a: "Haha, I'm AdvaitBot - chill helper bot for AdvaitMC.\nI'm not a big AI like ChatGPT, I just know everything about AdvaitMC. But I try my best to be chill like Advait 😎" },
 { keywords: ["thank", "thanks", "thank you", "thx", "nice", "cool", "awesome", "great"], q: "Thanks", a: "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!" },
 { keywords: ["bye", "goodbye", "see you", "gtg"], q: "Bye", a: "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!" },
 { keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules, or just ask me for a joke!" },
 { keywords: ["who are you", "your name", "advaitbot"], q: "Who are you?", a: "I'm AdvaitBot! 🤖\nChill helper for AdvaitMC. I can help you with Minecraft, Discord, Season 2, Team, Events, Rules, Tickets, and Commands. All in easy language." },
-{ keywords: ["single player", "survival", "first day", "first night", "how to survive", "beginner", "start minecraft"], q: "Single Player Survival", a: "Single Player Survival - First Day Guide:\n1. Punch trees -> Wood -> Crafting Table\n2. Make Wooden Pickaxe -> Mine Stone\n3. Make Stone Tools + Furnace\n4. Kill sheep / cows for food + bed (3 wool)\n5. Build small house before night\n6. Sleep in bed to skip night\n\nNext: Mine iron -> diamonds (Y -59) -> Nether -> End -> Beat Ender Dragon!" },
-{ keywords: ["creative", "creative mode"], q: "Creative", a: "Creative Mode:\n- Unlimited blocks, fly, no health/hunger\n- Perfect for building\n- Command: /gamemode creative\n- You can't die (except /kill or void)" },
-{ keywords: ["hardcore", "hard core", "one life"], q: "Hardcore", a: "Hardcore Mode:\n- Same as Survival but you have ONLY 1 life\n- If you die, world is deleted / spectate only\n- Difficulty is locked to Hard" },
-{ keywords: ["enchant", "enchanting", "enchantment table", "xp farm"], q: "Enchanting", a: "Enchanting:\n1. Need Enchantment Table (4 Obsidian + 2 Diamond + 1 Book)\n2. Need Lapis Lazuli + XP levels\n3. Surround table with 15 Bookshelves for max level 30\n4. Best enchants: Sharpness, Protection, Mending, Fortune, Efficiency" },
-{ keywords: ["nether", "nether portal", "how to go nether"], q: "Nether", a: "Nether Portal:\n- Need 10+ Obsidian (4x5 frame, corners optional)\n- Light it with Flint and Steel\n- Take Gold Armor - Piglins won't attack\n- Bring food, blocks, pickaxe\n- Nether has Blaze, Ghast, Piglin, Fortress, Bastion" },
-{ keywords: ["ender dragon", "end portal", "how to go end", "end city", "elytra"], q: "End", a: "To reach The End:\n1. Find Stronghold with Eye of Ender (Blaze Powder + Ender Pearl)\n2. Fill End Portal with 12 Eyes of Ender\n3. Beat Ender Dragon - destroy End Crystals first!\n4. After beating, explore End Cities for Elytra (wings to fly)" },
-{ keywords: ["diamond", "where to find diamond", "best level diamond", "iron", "where to find iron"], q: "Ores", a: "Where to find ores:\n- Diamonds: Y -59, best with Fortune pickaxe\n- Iron: Y 15 to -20, everywhere\n- Gold: Y -16, also in Nether\n- Lapis: Y 0\n- Ancient Debris (Netherite): Y 15 in Nether" },
-{ keywords: ["warden", "deep dark", "ancient city"], q: "Warden", a: "Warden is the strongest mob:\n- Lives in Deep Dark / Ancient City\n- Don't fight it, SNEAK past it\n- It hears sound, not sees you\n- Crouch + don't make noise" },
-{ keywords: ["redstone", "redstone farm", "auto farm", "iron farm"], q: "Redstone / Farms", a: "Easy Farms to start:\n- Wheat / Carrot farm - Water + Hoe\n- Iron Farm - Villager + Zombie + Golem spawn\n- XP Farm - Mob spawner + fall damage\n- Redstone is like electricity - Torch + Dust + Lever / Button" },
-{ keywords: ["marketplace", "market place", "minecoin", "minecoins", "buy skin", "buy world"], q: "Marketplace", a: "Marketplace (Bedrock ONLY):\n- It's the official store INSIDE Minecraft Bedrock (Phone / Xbox / PS)\n- You buy with Minecoins (real money)\n- You can buy: Worlds, Skin Packs, Texture Packs, Mashups\n- Java Edition has NO Marketplace - Java uses free Mods instead\n- Tip: Search 'Free' in Marketplace, there are free items every week!" },
-{ keywords: ["java vs bedrock", "java or bedrock", "difference java bedrock", "which version"], q: "Java vs Bedrock", a: "Java vs Bedrock:\n- Java: PC only, Free Mods, Better servers, No Marketplace\n- Bedrock: Phone / Xbox / PS / PC, Crossplay, Has Marketplace, Paid addons\n- AdvaitMC supports BOTH!" },
-{ keywords: ["server", "servers", "smp", "bedwars"], q: "Servers", a: "Servers = Play with others online\nTypes:\n- SMP: Survival with friends\n- Lifesteal: Kill = Steal hearts\n- Bedwars: Protect your bed, break others\n- Skyblock: Start on tiny island\n- Prison / Factions: Grind + PvP\n\nHow to join any server: Multiplayer > Add Server > Paste IP > Join\nAdvaitMC is also a Server - ask me 'How to join AdvaitMC?'" },
-{ keywords: ["realm", "realms", "realms plus"], q: "Realms", a: "Realms = Mojang's official private server:\n- You pay monthly, Mojang hosts it for you\n- Only you + friends you invite can join\n- Realms: Just the server\n- Realms Plus: Server + 150+ free Marketplace packs\n- Free Trial available\n- Realms vs Normal Server: Realms = easy, no setup. Normal Server = free, but you setup yourself\n\nAdvaitMC is NOT a Realm, it's a public Server - anyone can join!" },
 { keywords: ["my rank", "what is my rank", "what rank am i", "my role"], q: "What is my rank?", a: "__MY_RANK__" },
-];
-const ADVAITBOT_CREATORS = {
-  "clownpierce": "🤡 ClownPierce - Lifesteal\n\nKnown as Minecraft's deadliest assassin. Best crystal PvP, never gives up, plays Lifesteal + Kaboodle SMP. Famous for hunting everyone and almost never dying.",
-  "flamefrags": "🔥 FlameFrags - Lifesteal / Unstable SMP\n\nCalled the 'Immortal Demon'. Best PvPer on Lifesteal, protagonist of Unstable Universe. Plays Lifesteal + Unstable SMP. Famous for 1vMany fights and mace / totem plays.",
-  "parrot": "🦜 ParrotX2 / Parrot - Lifesteal / Unstable SMP\n\nCreator / owner of Lifesteal SMP and founder of Unstable Universe. Plays Lifesteal + Unstable SMP. Famous for creating the whole Lifesteal idea and running 1000-player events.",
-  "spoke": "💬 SpokeIsHere / Spoke - Lifesteal / Unstable SMP\n\nLifesteal owner in later seasons, mastermind + storyteller. Plays Lifesteal + Unstable SMP. Famous for big 1000-player simulations like Prison, Civilization, Cold War.",
-  "branzy": "🧠 Branzy - Lifesteal\n\nOG Lifesteal strategist. Plays Lifesteal. Famous for alliances, betrayals and outsmarting everyone. ClownPierce's main rival.",
-  "mapicc": "🗺️ Mapicc - Lifesteal\n\nCo-creator of Lifesteal concept with Parrot. Plays Lifesteal. Famous for smart plays, traps and being the brain behind Lifesteal's start.",
-  "rekrap2": "🦊 Rekrap2 - Lifesteal\n\nCautious / scam king. Plays Lifesteal. Famous for scamming Max Netherite off people and surviving by being too careful to kill.",
-  "princezam": "👑 PrinceZam - Lifesteal\n\nRoyal / lore-heavy player. Plays Lifesteal. Famous for big story arcs, betrayals and royal roleplay.",
-  "ashswag": "⚔️ AshSwag - Lifesteal\n\nOG Lifesteal PvPer. Plays Lifesteal. Famous for aggressive PvP and being an early seasons legend.",
-  "manepear": "🍐 ManePear - Lifesteal / Unstable SMP\n\nFlame's duo. Plays Lifesteal + Unstable SMP. Famous as 'Best Duo on Lifesteal Ever' with FlameFrags.",
-  "minutetech": "⏱️ MinuteTech - Lifesteal\n\nGrinder. Plays Lifesteal. Famous for survival challenges, advancement hunting and hardcore runs.",
-  "jumperwho": "🐰 JumperWho - Lifesteal\n\nHigh-skill PvPer. Plays Lifesteal + Levels SMP. Famous for sneaky plays and clean PvP.",
-  "peentar": "🎯 Peentar / Pentar - Lifesteal\n\nBig fighter. Plays Lifesteal + Levels SMP. Famous for being in Flame's circle and big SMP fights.",
-  "sb737": "🛡️ SB737 - Lifesteal\n\nSurvival legend. Plays Lifesteal. Famous for hardcore / survival content, joined Lifesteal Season 6.",
-  "squiddo": "🦑 Squiddo / TheRealSquiddo - Lifesteal\n\nCreative + PvP. Plays Lifesteal. Famous for joining mid Season 5 and becoming a fan-favourite.",
-  "wemmbu": "💜 Wemmbu - Lifesteal / Unstable SMP\n\nKing of the Mace. Plays Lifesteal + Unstable SMP. Famous for 1000-player events, Purge, hunting entire servers and leading Infused Nation.",
-  "mrbeast": "🤑 MrBeast - Minecraft Challenges / MrBeast Gaming\n\nBiggest YouTuber in the world. Plays Minecraft challenges, survival, hide & seek, 100-player events. Famous for huge cash prize Minecraft videos and MrBeast Gaming channel.",
-  "dream": "💚 Dream - Minecraft Manhunt / Dream SMP\n\nMost famous Minecraft YouTuber of the 2020s. Plays Minecraft Manhunt, Dream SMP, speedruns. Famous for Manhunt vs Hunters and creating Dream SMP.",
-  "technoblade": "🩸 Technoblade - Minecraft PvP / Dream SMP / Hypixel\n\nLegend. Plays Minecraft PvP, Bed Wars, Skyblock, Dream SMP. Famous as 'Technoblade never dies' - best PvPer ever, Blade."
-};
-const ADVAITBOT_CREATOR_ALIASES = {
-  "mrbeast": "mrbeast", "mr beast": "mrbeast", "mrbeastgaming": "mrbeast", "jimmy": "mrbeast",
-  "clownpearce": "clownpierce", "clown pierce": "clownpierce", "clown": "clownpierce",
-  "flame": "flamefrags", "flamefrags": "flamefrags",
-  "wembu": "wemmbu", "wembo": "wemmbu", "wemmbu": "wemmbu",
-  "parrotx2": "parrot", "parrot": "parrot",
-  "spokeishere": "spoke", "spoke": "spoke",
-  "techno": "technoblade", "technoblade": "technoblade",
-  "dream": "dream",
-  "mane": "manepear", "manepear": "manepear",
-  "minute": "minutetech", "minutetech": "minutetech",
-  "jumper": "jumperwho", "jumperwho": "jumperwho",
-  "pentar": "peentar", "peentar": "peentar",
-  "sb": "sb737", "sb737": "sb737",
-  "squid": "squiddo", "squiddo": "squiddo",
-  "branzy": "branzy", "mapicc": "mapicc", "rekrap": "rekrap2", "rekrap2": "rekrap2", "zam": "princezam", "princezam": "princezam", "ash": "ashswag", "ashswag": "ashswag"
-};
-const ADVAITBOT_JOKES = [
-  "Why did the Minecraft player bring a ladder to the bar? Because he heard the drinks were on the house! 😄",
-  "What do you call a fake noodle? An Impasta! ...okay that one wasn't Minecraft, my bad 😅",
-  "Why is /rtp the best command? Because even AdvaitBot doesn't know where you will land! 😂"
 ];
 const ADVAITBOT_QUIZ = [
   { q: "Q1/5: Who is the Owner of AdvaitMC?", answers: ["advait","theadvaitxd"] },
@@ -209,9 +144,6 @@ function isTrustedAnswer(question){
   let key = question.toLowerCase().trim().slice(0,80);
   return scores[key] && scores[key].score >= 100 ? scores[key] : null;
 }
-let advaitbotWaitingForPassword = false;
-let advaitbotWaitingForVersionPassword = false;
-let advaitbotAdminUnlocked = false;
 let advaitbotLastQA = { q: "", a: "" };
 let advaitbotReportQA = { q: "", a: "", btn: null };
 function toggleAdvaitBot(){
@@ -318,20 +250,6 @@ function findAdvaitBotAnswer(input){
   if(isBlacklisted(input)) return null;
   let trusted = isTrustedAnswer(input);
   if(trusted) return trusted.answer + " ⭐ (Trusted answer)";
-  if(clean === "/advaitmcquestions" || clean === "/ advaitmcquestions"){ advaitbotWaitingForPassword = true; return "🔒 Admin access. Enter password:"; }
-  if((clean === "/advaitmcclear" || clean === "/ advaitmcclear") && advaitbotAdminUnlocked){ localStorage.removeItem('advaitbot_saved_questions'); advaitbotAdminUnlocked = false; advaitbotWaitingForPassword = false; return "✅ Cleared all saved questions on this device."; }
-  if(clean === "joke" || clean === "funny" || clean.includes(" joke ") || clean.includes(" funny ")) { return ADVAITBOT_JOKES[Math.floor(Math.random()*ADVAITBOT_JOKES.length)] + "\n\nWant another? Just say 'joke' again!"; }
-  let cleanName = clean.replace(/who is|what is|tell me about|who's/g,'').trim();
-  for(let alias in ADVAITBOT_CREATOR_ALIASES){
-    if(cleanName === alias || clean.includes(" " + alias + " ") || cleanName.includes(alias)){
-      let realKey = ADVAITBOT_CREATOR_ALIASES[alias];
-      if(ADVAITBOT_CREATORS[realKey]) return ADVAITBOT_CREATORS[realKey];
-    }
-  }
-  let noSpace = cleanName.replace(/\s+/g,'');
-  for(let key in ADVAITBOT_CREATORS){
-    if(clean.includes(key) || cleanName === key || noSpace === key) return ADVAITBOT_CREATORS[key];
-  }
   let best=null, bestScore=0;
   for(const item of ADVAITBOT_BRAIN){
     let score=0;
@@ -351,46 +269,7 @@ function findAdvaitBotAnswer(input){
   }
   return null;
 }
-async function fetchMinecraftWiki(question){
-  let term = question.toLowerCase().replace(/what is|who is|how to|tell me about|what's|whats|the|a|an|\?|tell me|explain|what does|what do/g,'').trim();
-  if(!term) term = question;
-  term = term.replace(/minecraft|advaitmc|server|please/g,'').trim();
-  if(!term) return null;
-  try{
-    const searchUrl = `https://minecraft.wiki/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&format=json&origin=*&srlimit=1`;
-    const res = await fetch(searchUrl);
-    const data = await res.json();
-    if(!data.query || !data.query.search || data.query.search.length === 0) return null;
-    const title = data.query.search[0].title;
-    let firstWord = term.split(' ')[0].replace(/[^a-z0-9]/g,'');
-    if(firstWord.length > 3 && !title.toLowerCase().replace(/[^a-z0-9]/g,'').includes(firstWord) && !title.toLowerCase().includes(firstWord)){ return null; }
-    const extractUrl = `https://minecraft.wiki/api.php?action=query&prop=extracts&explaintext=1&exsentences=3&titles=${encodeURIComponent(title)}&format=json&origin=*`;
-    const res2 = await fetch(extractUrl);
-    const data2 = await res2.json();
-    const pages = data2.query.pages;
-    const page = pages[Object.keys(pages)[0]];
-    let text = (page.extract || "").trim();
-    text = text.replace(/\n+/g, ' ').trim();
-    if(text.length > 600) text = text.slice(0, 600) + "...";
-    if(!text) { let snippet = data.query.search[0].snippet.replace(/<[^>]*>/g,'').trim(); if(!snippet || snippet === "...") return null; text = snippet; }
-    return `📖 ${title}:\n\n${text}\n\nWant more? Full page: https://minecraft.wiki/w/${encodeURIComponent(title.replace(/ /g,'_'))}`;
-  }catch(e){ return null; }
-}
 async function askAdvaitBot(text){
-  if(text.trim().toLowerCase() === "/version"){
-    advaitbotWaitingForVersionPassword = true;
-    addAdvaitBotMsg(text,'user', false);
-    setTimeout(()=>addAdvaitBotMsg("🔒 This is a staff-only command.\nEnter password for /version:", 'bot', false), 400);
-    return;
-  }
-  if(advaitbotWaitingForVersionPassword){
-    advaitbotWaitingForVersionPassword = false;
-    addAdvaitBotMsg(text,'user', false);
-    if(text.trim() === "RTX5090"){
-      setTimeout(()=>addAdvaitBotMsg(`✅ Access granted!\n\n🔢 ADVAITMC VERSIONS:\n\n🤖 AdvaitBot -> ${VERSIONS.advaitbot}\n🌐 Website -> ${VERSIONS.website}\n🔑 Login -> ${VERSIONS.login}\n🛒 Tebex -> ${VERSIONS.tebex}` + (VERSIONS.tebex === "V0" ? " (not ready yet)" : ""), 'bot', false), 400);
-    } else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password for /version.", 'bot', false), 400); }
-    return;
-  }
   // RANK FIRST - before name, so "I am Mythic" doesn't become name=Mythic
   let detectedRank = detectRank(text);
   if(detectedRank){
@@ -409,12 +288,6 @@ async function askAdvaitBot(text){
   }
   addAdvaitBotMsg(text,'user', false);
   if(advaitbotQuizActive){ handleAdvaitBotQuizAnswer(text); return; }
-  if(advaitbotWaitingForPassword){
-    advaitbotWaitingForPassword = false;
-    if(text.trim() === "TheAdvaitXD3911"){ advaitbotAdminUnlocked = true; setTimeout(()=>addAdvaitBotMsg("✅ Welcome back, Advait! 👑", 'bot', false), 400); }
-    else { setTimeout(()=>addAdvaitBotMsg("❌ Wrong password.", 'bot', false), 400); }
-    return;
-  }
   let mem = getAdvaitMemory();
   mem.asked.push(text); if(mem.asked.length>20) mem.asked.shift(); saveAdvaitMemory(mem);
   let ans = findAdvaitBotAnswer(text);
@@ -431,25 +304,13 @@ async function askAdvaitBot(text){
     addAdvaitBotMsg("Hey! 👋 I'm AdvaitBot. Ask me something longer - like 'How to Join', 'Season 2', 'Elections', or 'Tell me a joke'!", 'bot', false);
     return;
   }
-  addAdvaitBotMsg("Hmm, not in my AdvaitMC notes... checking Minecraft Wiki... 🔍", 'bot', false);
-  let wikiAns = await fetchMinecraftWiki(text);
-  if(wikiAns){
-    let display = getAbDisplayName();
-    if(display) wikiAns = `${display}, ${wikiAns}`;
-    advaitbotLastQA = { q: text, a: wikiAns };
-    mem.lastQ = text; mem.lastA = wikiAns; saveAdvaitMemory(mem);
-    addAdvaitBotMsg(wikiAns,'bot', true);
-  } else {
-    try{
-      let saved = JSON.parse(localStorage.getItem('advaitbot_saved_questions') || '[]');
-      saved.push({ q: text, time: new Date().toLocaleString() });
-      localStorage.setItem('advaitbot_saved_questions', JSON.stringify(saved));
-      await sendToDiscordWebhook(`❓ New Q (bot didn't know): ${text}`);
-    }catch(e){}
-    let display = getAbDisplayName();
-    let fallback = display ? `${display}, I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.` : "I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, Website Game, or a Minecraft mob like 'wither', 'warden', 'elytra'.";
-    addAdvaitBotMsg(fallback,'bot', false);
-  }
+  try{
+    let saved = JSON.parse(localStorage.getItem('advaitbot_saved_questions') || '[]');
+    saved.push({ q: text, time: new Date().toLocaleString() });
+    localStorage.setItem('advaitbot_saved_questions', JSON.stringify(saved));
+  }catch(e){}
+  let display = getAbDisplayName();
+  addAdvaitBotMsg((display ? display + ", " : "") + "I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, or Website Game.", 'bot', false);
 }
 function sendAdvaitBotMsg(){
   const inp = document.getElementById('advaitbot-input');
@@ -505,7 +366,8 @@ async function abCallAI(mode, brain, question){
 }
 async function abRoute(q){
   if(!abSw('advaitBotRouter')) return null;
-  const v = await abCallAI('route','nvidia',q);
+  let v = null;
+  for(const b of ['nvidia','groq','gemini','openrouter']){ v = await abCallAI('route',b,q); if(v) break; } // bouncer fallback chain
   if(!v) return null;
   const m = v.toUpperCase().match(/SERVER|WORLD|MIXED|UNSURE/);
   return m ? m[0] : null; // bouncer said nonsense -> ignore him
