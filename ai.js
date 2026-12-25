@@ -345,7 +345,7 @@ console.log('AdvaitBot loaded from ai.js ✅');
    ============================================================ */
 window.AB_AI_ENDPOINT = window.AB_AI_ENDPOINT || ""; // set in switchboard.js
 function abSw(name){ try{ if(typeof abSwitch==="function") return abSwitch(name); if(window.AB_SWITCHES && name in AB_SWITCHES) return !!AB_SWITCHES[name]; }catch(e){} return true; }
-function abSign(text, who){ return abSw('advaitBotSignatures') ? text + "\n\n-" + who : text; }
+function abSign(text, who){ if(!abSw('advaitBotSignatures')) return text; return text + "\n\n" + (who === 'AdvaitBot' ? '-AdvaitBot' : 'Used ' + who + ' Model to answer'); }
 const AB_BRAINS = [
   ['advaitBotGemini','gemini','Gemini'],['advaitBotGroq','groq','Groq'],
   ['advaitBotNvidia','nvidia','NVIDIA'],['advaitBotCloudflare','cloudflare','Cloudflare'],
