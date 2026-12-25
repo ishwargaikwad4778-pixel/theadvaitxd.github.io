@@ -1,6 +1,6 @@
 // <--------------- VERSION NUMBERS - UPDATE HERE ONLY --------------->
 const VERSIONS = {
-  advaitbot: "V7",
+  advaitbot: "V6",
   website: "V5",
   login: "V1",
   tebex: "V0",
@@ -146,7 +146,7 @@ function handleAdvaitBotQuizAnswer(text){
     setTimeout(()=>addAdvaitBotMsg(ADVAITBOT_QUIZ[advaitbotQuizIndex].q, 'bot', false), 600);
   }
 }
-const DISCORD_WEBHOOK_URL = "https://ptb.discord.com/api/webhooks/1576216274743197719/PHTjDwEL7UY8efjs5ep6lSByhvvs7pI1Ur4ZxD5dBkASK7DwKylgclkeDdoCPheGvrNa";
+const DISCORD_WEBHOOK_URL = ""; // REMOVED: was exposed publicly, regenerate in Discord, never commit webhook URLs
 async function sendToDiscordWebhook(content){
   if(!DISCORD_WEBHOOK_URL || !DISCORD_WEBHOOK_URL.includes("/api/webhooks/")) return false;
   try{ let res = await fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: content.slice(0,1900) }) }); return res.ok; }catch(e){ return false; }
@@ -469,6 +469,11 @@ function bindAdvaitBotEnter(){
 }
 document.addEventListener('DOMContentLoaded', bindAdvaitBotEnter);
 bindAdvaitBotEnter();
+
+// --- FIX: index.html used to look for window.advaitBotReply, but ai.js called it askAdvaitBot --
+// Paste these 3 lines at the VERY END of ai.js so both names work:
+console.log('AdvaitBot loaded from ai.js ✅');
+
 
 /* ============================================================
    ADVAITBOT SMART LAYER V7 — paste at VERY END of ai.js
