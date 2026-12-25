@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account - AdvaitMC</title>
+<script>try{var th={green:'#b8f26a',red:'#ff6b6b',blue:'#60a5fa',pink:'#f472b6',gold:'#f1cb75'};document.documentElement.style.setProperty('--green',th[localStorage.getItem('ab_theme')]||th.green);}catch(e){}</script>
 <style>
   body{ background:#10130f; color:#f5f4e9; font-family: Inter, sans-serif; text-align:center; padding:60px 20px; margin:0; }
   .card{ max-width:420px; margin:0 auto; background:#191e18; border:1px solid #354032; border-radius:18px; padding:32px 24px; }
   img{ width:90px; height:90px; border-radius:50%; object-fit:cover; background:#2a332a; }
   .avatar-fallback{ width:90px; height:90px; border-radius:50%; background:#2a332a; display:grid; place-items:center; font-size:42px; margin:0 auto; }
-  button{ padding:12px 20px; border-radius:10px; border:none; background:#b8f26a; font-weight:800; cursor:pointer; margin:8px 4px; color:#172010; }
+  button{ padding:12px 20px; border-radius:10px; border:none; background:var(--green,#b8f26a); font-weight:800; cursor:pointer; margin:8px 4px; color:#172010; }
   button.secondary{ background:transparent; color:#fff; border:1px solid #53604b; }
-  a{ color:#b8f26a; }
+  a{ color:var(--green,#b8f26a); }
   .muted{ color:#b5b9a8; font-size:14px; }
 </style>
 </head>
@@ -25,22 +26,26 @@
     async function load(){
       const info = document.getElementById('info');
       try {
+        if(!supabaseClient) throw new Error('no client');
         const { data } = await supabaseClient.auth.getUser();
         const u = data.user;
         if(!u){
           info.innerHTML = '<div class="card"><p>Not logged in.</p><a href="/">Go Home to Login</a></div>';
           return;
         }
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const name = u.user_metadata.full_name || u.user_metadata.name || u.user_metadata.preferred_username || (u.email ? u.email.split('@')[0] : 'Player');
         const avatar = u.user_metadata.avatar_url || u.user_metadata.picture || '';
-        const avatarHtml = avatar ? '<img src="' + avatar + '" alt="Profile">' : '<div class="avatar-fallback">👤</div>';
-        info.innerHTML = '<div class="card">' + avatarHtml + '<h2>' + name + '</h2><p class="muted">' + (u.email || '') + '</p><button onclick="logout()">Logout</button><a href="/"><button class="secondary" type="button">Back Home</button></a></div>';
+        const avatarHtml = avatar ? '<img src="' + esc(avatar) + '" alt="Profile">' : '<div class="avatar-fallback">👤</div>';
+        const s2 = u.user_metadata.ab_s2 || {};
+        const fragCount = s2.fragments ? Object.keys(s2.fragments).length : 0;
+        const s2Html = '<p class="muted">📦 Season 2 Archive: <b>' + fragCount + ' / 6</b> fragments' + (s2.unlocked ? ' · 🔓 Unlocked!' : '') + '</p>';
+        info.innerHTML = '<div class="card">' + avatarHtml + '<h2>' + esc(name) + '</h2><p class="muted">' + esc(u.email || '') + '</p>' + s2Html + '<button onclick="logout()">Logout</button><a href="/"><button class="secondary" type="button">Back Home</button></a><a href="game.html"><button class="secondary" type="button">🎮 Game</button></a></div>';
       } catch(e){
         info.innerHTML = '<div class="card"><p>Could not load account. Try refreshing.</p><a href="/">Go Home</a></div>';
       }
     }
     load();
-    document.addEventListener('DOMContentLoaded', load);
   </script>
 </body>
 </html>
