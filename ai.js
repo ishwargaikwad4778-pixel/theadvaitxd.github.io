@@ -390,7 +390,7 @@ function abUserId(){ if(_abUid) return _abUid;
   return _abUid; }
 let _abAwaitPass=false;
 async function abToken(){ try{ const c=window.supabaseClient||window.__abAuthFb; if(!c) return "";
-  const {data}=await c.auth.getSession(); return (data&&data.session&&data.session.access_token)||""; }catch(e){ return ""; } }
+  await c.auth.getUser(); const {data}=await c.auth.getSession(); return (data&&data.session&&data.session.access_token)||""; }catch(e){ return ""; } }
 async function abAdmin(command,password){
   const token=await abToken();
   if(!token) return addAdvaitBotMsg('Sign in first (Discord/Google/Email), then /admin 🔐','bot',false);
