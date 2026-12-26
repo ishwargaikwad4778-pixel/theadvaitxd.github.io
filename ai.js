@@ -42,7 +42,7 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["are you real", "are you ai", "are you human", "are you robot"], q: "Are you real AI?", a: "Haha, I'm AdvaitBot - chill helper bot for AdvaitMC.\nI'm not a big AI like ChatGPT, I just know everything about AdvaitMC. But I try my best to be chill like Advait 😎" },
 { keywords: ["thank", "thanks", "thank you", "thx"], q: "Thanks", a: "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!" },
 { keywords: ["bye", "goodbye", "see you", "gtg"], q: "Bye", a: "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!" },
-{ keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules, or just ask me for a joke!" },
+{ keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules!" },
 { keywords: ["who are you", "your name", "advaitbot"], q: "Who are you?", a: "I'm AdvaitBot! 🤖\nChill helper for AdvaitMC. I can help you with Minecraft, Discord, Season 2, Team, Events, Rules, Tickets, and Commands. All in easy language." },
 { keywords: ["my rank", "what is my rank", "what rank am i", "my role"], q: "What is my rank?", a: "__MY_RANK__" },
 ];
@@ -153,7 +153,7 @@ function toggleAdvaitBot(){
   if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){
     let mem = getAdvaitMemory();
     let display = getAbDisplayName();
-    let greet = display ? `Hey ${display}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
+    let greet = display ? `Hey ${display}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game!";
     if(!mem.rank) greet += `\n\nTip: Tell me your rank - type 'I am Mythic' and I'll remember it! 👑`;
     if(mem.lastQ) greet += `\n\n🧠 Last time you asked: "${mem.lastQ}"\nWant me to continue on that? Or type 'quiz me' to play!`;
     else greet += `\n\nTip: Type 'quiz me' - I will quiz YOU! 🎯`;
@@ -232,7 +232,7 @@ function findAdvaitBotAnswer(input){
   let lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   let clean = lower.replace(/\s+/g," ").trim();
   if(["hi","hii","hey","heyy","hello","yo","namaste","hola","hi advait","hey advait","hi advaitbot","hello advaitbot"].includes(clean)){
-    return "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
+    return "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Elections, Team, Events, Rules, Website Game!";
   }
   if(["bye","goodbye","see you","gtg","bye bye"].includes(clean)){
     return "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!";
@@ -302,7 +302,7 @@ async function askAdvaitBot(text){
     return;
   }
   if(text.trim().length <= 3){
-    addAdvaitBotMsg("Hey! 👋 I'm AdvaitBot. Ask me something longer - like 'How to Join', 'Season 2', 'Elections', or 'Tell me a joke'!", 'bot', false);
+    addAdvaitBotMsg("Hey! 👋 I'm AdvaitBot. Ask me something longer - like 'How to Join', 'Season 2', 'Elections'!", 'bot', false);
     return;
   }
   try{
@@ -382,14 +382,21 @@ async function abSmartAnswer(q, mixed){
 }
 
 /* ===== ADMIN (commands checked in Worker, password never saved/echoed) ===== */
-function abUserId(){ let id=localStorage.getItem('advaitbot_user_id');
-  if(!id){ id='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('advaitbot_user_id',id); } return id; }
+let _abUid=null;
+function abUserId(){ if(_abUid) return _abUid;
+  try{ _abUid=localStorage.getItem('advaitbot_user_id'); }catch(e){}
+  if(!_abUid){ _abUid='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+    try{ localStorage.setItem('advaitbot_user_id',_abUid); }catch(e){} }
+  return _abUid; }
 let _abAwaitPass=false;
+let _abPendingCmd=null;
 async function abAdmin(command,password){
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
-    const d=await r.json(); if(d.needPassword) _abAwaitPass=true;
+    const d=await r.json();
+    if(d.needPassword){ _abAwaitPass=true; _abPendingCmd=(command==='/admin'?null:command); }
     addAdvaitBotMsg(d.text||'Access denied.','bot',false);
+    if(d.unlocked && _abPendingCmd){ const c=_abPendingCmd; _abPendingCmd=null; return abAdmin(c); }
   }catch(e){ addAdvaitBotMsg('Access denied.','bot',false); }
 }
 const _abOriginalAsk = askAdvaitBot;
@@ -398,7 +405,10 @@ async function askAdvaitBotSmart(text){
   if(window._abBusy) return; // anti-spam: one question at a time
   const clean = text.toLowerCase().trim();
   if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
-  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
+  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false);
+    return (async()=>{ try{ const c=window.supabaseClient||window.__abAuthFb; const {data}=await c.auth.getUser();
+      addAdvaitBotMsg(data&&data.user?('Signed in as: '+(data.user.email||'no email on account')):'Not signed in. Sign in first 🔐','bot',false);
+    }catch(e){ addAdvaitBotMsg('Not signed in. Sign in first 🔐','bot',false); } })(); }
   if(['/admin','/lock','/version','/api','/links'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
   // answer to "which mayor?" style follow-up
   if(_abPendingUnsure){
