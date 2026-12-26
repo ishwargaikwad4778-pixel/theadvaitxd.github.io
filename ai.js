@@ -518,3 +518,123 @@ function abAddAttachButton(){
   row.insertBefore(btn,row.firstChild); row.appendChild(picker);
 }
 document.addEventListener('DOMContentLoaded',abAddAttachButton); abAddAttachButton();
+
+/* ===== V2: staged attachment + any-size image + true fullscreen ===== */
+window._abPendingFile=null;
+async function abShrinkAnySize(file){
+  const bmp=await createImageBitmap(file).catch(()=>null);
+  let src=bmp, W,H;
+  if(bmp){ W=bmp.width; H=bmp.height; }
+  else { const url=await abFileToDataURL(file); src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;}); W=src.width; H=src.height; }
+  let lastOut='';
+  for(const maxDim of [1600,1280,1024,800,640]){
+    const s=Math.min(1,maxDim/Math.max(W,H));
+    const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(W*s)); c.height=Math.max(1,Math.round(H*s));
+    c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+    for(const qual of [0.85,0.7,0.55,0.4,0.35]){ lastOut=c.toDataURL('image/jpeg',qual); if(lastOut.length<1100000) return lastOut; }
+  }
+  return lastOut;
+}
+function abStageFile(file){
+  window._abPendingFile=file;
+  document.getElementById('ab-pending')?.remove();
+  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input');
+  const row=inp.parentElement;
+  const chip=document.createElement('div'); chip.id='ab-pending';
+  chip.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1a2016;color:#f5f4e9;font-size:13px';
+  if(file.type.startsWith('image/')){ const im=document.createElement('img'); im.src=URL.createObjectURL(file); im.style.cssText='width:44px;height:44px;object-fit:cover;border-radius:8px'; chip.appendChild(im); }
+  const label=document.createElement('span'); label.textContent=(file.type.startsWith('image/')?'📷 ':'🎤 ')+file.name+' — type your question, then Send'; label.style.flex='1'; chip.appendChild(label);
+  const x=document.createElement('button'); x.textContent='✖'; x.style.cssText='background:transparent;border:none;color:#fff;cursor:pointer';
+  x.onclick=()=>{ window._abPendingFile=null; chip.remove(); }; chip.appendChild(x);
+  row.parentElement.insertBefore(chip,row);
+  inp.placeholder=file.type.startsWith('image/')?'Ask about this image...':'Add a note (optional)...'; inp.focus();
+}
+const _abOldHandle=abHandleFile;
+abHandleFile=async function(file){
+  if(file&&(file.type.startsWith('image/')||file.type.startsWith('audio/'))) return abStageFile(file);
+  return _abOldHandle(file);
+};
+async function abSendPending(typed){
+  const file=window._abPendingFile; window._abPendingFile=null; document.getElementById('ab-pending')?.remove();
+  if(file.type.startsWith('audio/')) return _abOldHandle(file);
+  if(window._abBusy) return; window._abBusy=true;
+  const q=typed||'What is in this image?';
+  try{
+    addAdvaitBotMsg('📷 '+q,'user',false);
+    const thinking=addAdvaitBotMsg('Looking 👀...','bot',false);
+    const image=await abShrinkAnySize(file);
+    const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
+    const d=await r.json().catch(()=>null); if(thinking) thinking.remove();
+    addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 '+(d&&d.debug?'['+d.debug+']':''),'bot',true);
+  }catch(e){ addAdvaitBotMsg('Image lane failed 😭 Text chat still works!','bot',false); }
+  finally{ window._abBusy=false; }
+}
+const _abOldSend=sendAdvaitBotMsg;
+sendAdvaitBotMsg=function(){
+  if(window._abPendingFile){ const inp=document.getElementById('advaitbot-input'); const t=inp?inp.value.trim():''; if(inp)inp.value=''; return abSendPending(t); }
+  return _abOldSend();
+};
+sendAdvaitBot=function(){ sendAdvaitBotMsg(); };
+document.addEventListener('DOMContentLoaded',()=>{
+  if(typeof sendMbot==='function'){ const old=sendMbot; window.sendMbot=function(){
+    if(window._abPendingFile){ const inp=document.getElementById('bot-input'); const t=inp?inp.value.trim():''; if(inp)inp.value=''; return abSendPending(t); }
+    return old(); }; }
+  abAddFullscreenBtn();
+});
+function abToggleFullscreen(){
+  const box=document.getElementById('advaitbot-box')||document.getElementById('bot-box'); if(!box) return;
+  if(box.dataset.abFull){ box.style.cssText=box.dataset.abSaved||''; delete box.dataset.abFull; }
+  else{ box.dataset.abSaved=box.style.cssText; box.dataset.abFull='1';
+    box.style.cssText='position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;z-index:99999!important;display:flex!important;flex-direction:column!important'; }
+  const msgs=document.getElementById('advaitbot-messages'); if(msgs) msgs.scrollTop=msgs.scrollHeight;
+}
+window.toggleAdvaitBotExpand=function(e){ if(e)e.stopPropagation(); abToggleFullscreen(); };
+function abAddFullscreenBtn(){
+  const box=document.getElementById('bot-box');
+  if(box&&!document.getElementById('ab-full-btn')){
+    const b=document.createElement('button'); b.id='ab-full-btn'; b.textContent='⛶ Full screen';
+    b.style.cssText='align-self:flex-end;background:transparent;border:1px solid #354032;color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;margin:6px';
+    b.onclick=abToggleFullscreen; box.insertBefore(b,box.firstChild);
+  }
+}
+abAddFullscreenBtn();
+
+/* ===== IMAGE GENERATION LANE ===== */
+function abIsImageRequest(t){
+  return /\b(draw|generate|create|make|banao|bana do|dikhao)\b.*\b(image|picture|photo|pic|drawing|art|wallpaper|tasveer)\b/i.test(t)
+      || /\b(image|picture|photo|pic)\b.{0,12}\b(of|oof|banao)\b/i.test(t)
+      || /^(draw|paint|sketch)\s+/i.test(t);
+}
+async function abGenerateImage(prompt){
+  const today=new Date().toDateString();
+  let rec={}; try{ rec=JSON.parse(localStorage.getItem('ab_imggen')||'{}'); }catch(e){}
+  if(rec.day!==today) rec={day:today,count:0,last:0};
+  if(Date.now()-rec.last<20000) return addAdvaitBotMsg('Slow down artist 😭 Wait '+(20-Math.floor((Date.now()-rec.last)/1000))+'s between images.','bot',false);
+  if(rec.count>=20) return addAdvaitBotMsg('Image quota over for today 🎨😭 Come back tomorrow, text chat still infinite!','bot',false);
+  rec.count++; rec.last=Date.now(); localStorage.setItem('ab_imggen',JSON.stringify(rec));
+  const thinking=addAdvaitBotMsg('Drawing 🎨...','bot',false);
+  let src=null, via='';
+  try{
+    const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'imagegen',question:prompt})});
+    const d=await r.json().catch(()=>null);
+    if(d&&d.image){ src=d.image; via=d.via; }
+  }catch(e){}
+  if(!src){ src='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&nologo=true&seed='+Date.now(); via='Pollinations'; }
+  if(thinking) thinking.remove();
+  const box=document.getElementById('advaitbot-messages');
+  const div=document.createElement('div'); div.className='ab-msg ab-bot';
+  const im=document.createElement('img'); im.src=src; im.alt=prompt;
+  im.style.cssText='max-width:100%;border-radius:12px;display:block';
+  im.onerror=()=>{ div.textContent='Image failed 😭 Try again in a bit.'; };
+  div.appendChild(im);
+  const cap=document.createElement('div'); cap.textContent='🎨 '+prompt+'\nUsed '+via+' to draw'; cap.style.marginTop='6px'; div.appendChild(cap);
+  box.appendChild(div); box.scrollTop=box.scrollHeight;
+}
+const _abOldSmart=askAdvaitBotSmart;
+askAdvaitBotSmart=async function(text){
+  if(abSw('advaitBotImageGen')&&abIsImageRequest(text)){
+    const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of\s+)?/i,'').trim()||text;
+    return abGenerateImage(prompt);
+  }
+  return _abOldSmart(text);
+};
