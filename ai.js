@@ -499,7 +499,7 @@ askAdvaitBotSmart=async function(text){
   }
   const _hist0=abLoadChat(); const _lastBot=[..._hist0].reverse().find(m=>m.role==='assistant');
   const _imgContext=_lastBot&&/Image brains refused|\[drew image|Drawing/.test(_lastBot.content);
-  if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/^(why|what|how|then|but)/.test(clean)))){
+  if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/^(why|what|how|then|but)/.test(clean)&&!/\b(thank|thanks|butiful|beautiful|wow|nice|cool|great|awesome|love|good|amazing|perfect|eh|ok|okay|haha|lol)\b/.test(clean)))){
     addAdvaitBotMsg(text,'user',false);
     const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
     return abGenerateImage(prompt);
