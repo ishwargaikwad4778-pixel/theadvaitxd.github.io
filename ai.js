@@ -352,7 +352,6 @@ const AB_BRAINS = [
   ['advaitBotGemini','gemini','Gemini'],['advaitBotNvidia','nvidia','NVIDIA'],
   ['advaitBotOpenRouter','openrouter','OpenRouter'],['advaitBotKilo','kilo','Kilo'],
   ['advaitBotRequesty','requesty','Requesty'],['advaitBotCohere','cohere','Cohere'],
-  ['advaitBotSambaNova','sambanova','SambaNova']
 ];
 const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore.";
 async function abCallAI(mode, brain, question){
@@ -381,11 +380,26 @@ async function abSmartAnswer(q, mixed){
   }
   return null;
 }
+
+/* ===== ADMIN (commands checked in Worker, password never saved/echoed) ===== */
+function abUserId(){ let id=localStorage.getItem('advaitbot_user_id');
+  if(!id){ id='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('advaitbot_user_id',id); } return id; }
+let _abAwaitPass=false;
+async function abAdmin(command,password){
+  try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
+    const d=await r.json(); if(d.needPassword) _abAwaitPass=true;
+    addAdvaitBotMsg(d.text||'Access denied.','bot',false);
+  }catch(e){ addAdvaitBotMsg('Access denied.','bot',false); }
+}
 const _abOriginalAsk = askAdvaitBot;
 let _abPendingUnsure = null;
 async function askAdvaitBotSmart(text){
   if(window._abBusy) return; // anti-spam: one question at a time
   const clean = text.toLowerCase().trim();
+  if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
+  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
+  if(['/admin','/lock','/version','/api','/links'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
   // answer to "which mayor?" style follow-up
   if(_abPendingUnsure){
     const orig = _abPendingUnsure; _abPendingUnsure = null;
