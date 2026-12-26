@@ -94,4 +94,4 @@ window.abSwitch = function(name){
 };
 console.log('Switch Board loaded ✅');
 
-window.AB_AI_ENDPOINT = ""; // paste Worker URL here later, e.g. "https://advaitbot.xxx.workers.dev"
+window.AB_AI_ENDPOINT = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
