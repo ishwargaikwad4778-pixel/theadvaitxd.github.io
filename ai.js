@@ -391,13 +391,14 @@ function abUserId(){ if(_abUid) return _abUid;
 let _abAwaitPass=false;
 let _abPendingCmd=null;
 async function abAdmin(command,password){
+  if(!window.AB_AI_ENDPOINT) return addAdvaitBotMsg('Worker endpoint empty in switchboard.js ⚠️','bot',false);
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
     const d=await r.json();
     if(d.needPassword){ _abAwaitPass=true; _abPendingCmd=(command==='/admin'?null:command); }
     addAdvaitBotMsg(d.text||'Access denied.','bot',false);
     if(d.unlocked && _abPendingCmd){ const c=_abPendingCmd; _abPendingCmd=null; return abAdmin(c); }
-  }catch(e){ addAdvaitBotMsg('Access denied.','bot',false); }
+  }catch(e){ addAdvaitBotMsg('Worker unreachable: '+e.message+' ⚠️','bot',false); }
 }
 const _abOriginalAsk = askAdvaitBot;
 let _abPendingUnsure = null;
