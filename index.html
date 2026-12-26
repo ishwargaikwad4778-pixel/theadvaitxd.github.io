@@ -1,333 +1,865 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><script>
-/* Mobile redirect FIRST - runs before any paint, so phones never flash the PC page.
-   Desktop choice is session-only (sessionStorage): tapping "PC version" once must not
-   stick forever. pageshow re-checks when the browser restores this page from cache. */
-(function(){function abShouldBeMobile(){try{if(/desktop=1/.test(location.search))return false;if(sessionStorage.getItem('ab_desktop')==='1')return false;if(/mobile\.html/.test(location.pathname))return false;return(window.innerWidth<=700||/Android|iPhone|Mobile/i.test(navigator.userAgent));}catch(e){return window.innerWidth<=700;}}function abGoMobile(){if(abShouldBeMobile())location.replace('mobile.html');}abGoMobile();var abT=null;function abOnResize(){clearTimeout(abT);abT=setTimeout(abGoMobile,300);}window.addEventListener('resize',abOnResize);window.addEventListener('orientationchange',abOnResize);window.addEventListener('pageshow',function(e){if(e.persisted)abGoMobile();});})();
-</script><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10130f">
-<title>AdvaitMC — Butter Smooth, Creeper Approved!</title>
-
-
-<link rel="canonical" href="https://advaitmc.qd.je/">
-<meta name="description" content="Make your mark on AdvaitMC. A place to build, explore, and play together. Meet the community, find your next rank, and jump into the story.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="AdvaitMC">
-<meta property="og:title" content="AdvaitMC — Butter Smooth, Creeper Approved!">
-<meta property="og:description" content="Make your mark on AdvaitMC. A place to build, explore, and play together. Meet the community, find your next rank, and jump into the story.">
-<meta property="og:url" content="https://advaitmc.qd.je/">
-
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AdvaitMC","alternateName":"AdvaitMC","url":"https://advaitmc.qd.je/"}</script>
-<style>
-:root{--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#354032;--text:#f5f4e9;--muted:#b5b9a8;--green:#b8f26a;--green2:#86c849;--green-light:#c9fb8a;--green-glow:rgba(184,242,106,.35);--green-soft:rgba(184,242,106,.12);--gold:#f1cb75;--max:1160px;--player-color:#b8f26a}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:rgba(16,19,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:850}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--green);border-radius:11px;background:linear-gradient(145deg,var(--green-light),var(--green2));color:#172011;font-size:21px;box-shadow:0 0 22px var(--green-glow)}.brand span:last-child{font-size:19px}.links{display:flex;align-items:center;gap:27px;color:#d1d4c9;font-size:14px}.links a:hover{color:var(--green)}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 19px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:#172010;font-weight:800;cursor:pointer}.button:hover{transform:translateY(-2px);background:var(--green-light)}.button.secondary{background:transparent;color:var(--text);border-color:#53604b}.button.secondary:hover{border-color:var(--green);color:var(--green)}.menu-button{display:none;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 11px}.hero{position:relative;overflow:hidden;padding:100px 0 84px;border-bottom:1px solid rgba(255,255,255,.06);background:radial-gradient(ellipse at 77% 36%,var(--green-glow),transparent 36%),radial-gradient(ellipse at 15% 90%,var(--green-glow),transparent 42%)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:54px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1,h2,h3,p{margin-top:0}h1{max-width:700px;margin:17px 0 19px;font-size:clamp(48px,7.2vw,82px);line-height:.98;letter-spacing:-.065em}h1 em{font-style:normal;color:var(--green)}.lead{max-width:570px;color:var(--muted);font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero-note{margin:17px 0 0;color:#8f9885;font-size:12px}.world-card{position:relative;min-height:350px;padding:21px;border:1px solid #59634d;border-radius:20px;background:linear-gradient(150deg,#313e2a,#182019 65%);box-shadow:0 25px 80px #0008;transform:rotate(1deg)}.world-top{display:flex;justify-content:space-between;align-items:center;color:#d9e9c8;font-size:12px}.live-pill{display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid var(--green-glow);border-radius:99px;background:var(--green-soft);color:var(--green-light);font-size:11px}.pixel-scene{position:absolute;inset:70px 18px 65px;overflow:hidden;border:1px solid #ffffff13;border-radius:13px;background:linear-gradient(#192a30 0%,#31494b 54%,#52673f 55%,#384b2d 100%)}.moon{position:absolute;top:28px;right:43px;width:48px;height:48px;border-radius:50%;background:#d8eea4;box-shadow:0 0 42px #d8eea477}.mountain{position:absolute;bottom:36%;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:145px solid #344d3d}.mountain.m2{left:18%;transform:scale(.8);border-bottom-color:#253c34}.mountain.m3{left:48%;transform:scale(1.12);border-bottom-color:#415643}.ground{position:absolute;bottom:0;width:100%;height:36%;background:repeating-linear-gradient(0deg,#3b512e 0 24px,#435b32 24px 48px)}.block-house{position:absolute;z-index:2;bottom:31%;left:43%;width:88px;height:86px;background:#986d48;border:8px solid #6a4d38}.tree{position:absolute;z-index:3;bottom:31%;width:19px;height:70px;background:#62472d}.tree:before{content:"";position:absolute;left:-20px;top:-31px;width:58px;height:48px;background:#638949}.tree.one{left:24%}.tree.two{right:17%;transform:scale(.8)}.scene-label{position:absolute;left:19px;bottom:14px;z-index:4;color:#e4edd6;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.world-foot{position:absolute;bottom:18px;left:22px;right:22px;display:flex;justify-content:space-between;color:#c4c9bc;font-size:12px}.world-foot strong{color:var(--green)}.section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:31px}.section-head h2{margin:8px 0 0;font-size:clamp(32px,4vw,46px);line-height:1.06;letter-spacing:-.045em}.section-head p{max-width:430px;margin:0;color:var(--muted)}.kicker{color:var(--green);font-size:12px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:23px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel),#151913)}.card:hover{transform:translateY(-3px);border-color:#73845e}.card-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:19px;border:1px solid var(--green-glow);border-radius:12px;background:var(--green-soft);font-size:21px}.card h3{margin-bottom:7px;font-size:18px}.card p{margin-bottom:0;color:var(--muted);font-size:14px}.price{display:block;margin:17px 0;color:var(--green);font-size:22px;font-weight:850}.small-button{min-height:38px;padding:0 13px;font-size:13px}.notice{margin-top:17px;padding:13px 16px;border:1px dashed #56634a;border-radius:10px;color:#aeb6a4;font-size:13px}.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.staff{padding:19px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.avatar{display:grid;place-items:center;width:56px;height:56px;margin-bottom:15px;border-radius:15px;background:linear-gradient(145deg,#34472b,#20291e);font-size:26px}.staff h3{margin-bottom:2px;font-size:16px}.role{color:var(--green);font-size:12px;font-weight:750}.staff p{margin:9px 0 0;color:var(--muted);font-size:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.info-box{padding:27px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.info-box h3{font-size:21px}.info-box p{color:var(--muted)}.info-list{display:grid;gap:11px;margin:19px 0 0;padding:0;list-style:none}.server-address{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#10130f;color:var(--muted);font-size:13px}.server-address strong{color:var(--text)}.terms{max-width:850px}.terms details{border-top:1px solid var(--line);padding:17px 0}.terms summary{cursor:pointer;font-weight:750}.terms details p{margin:12px 0 0;color:var(--muted);font-size:14px}.cta{padding:35px;border:1px solid #62734e;border-radius:18px;background:radial-gradient(ellipse at 90% 5%,var(--green-soft),transparent 45%),var(--panel)}.cta-row{display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{margin:0 0 6px;font-size:30px}.cta p{margin:0;color:var(--muted)}footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:#93998b;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:18px}.footer-links{display:flex;gap:18px}
-@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}.section-head{flex-direction:column;align-items:start}}
-@media(max-width:620px){.wrap{width:calc(100% - 28px)}.menu-button{display:block}.links{display:none;position:absolute;top:65px;left:0;right:0;padding:16px 20px;background:#151913;flex-direction:column}.links.open{display:flex}.nav>.button{display:none}.hero{padding:72px 0 59px}h1{font-size:54px}.cards,.team-grid,.split{grid-template-columns:1fr}.cta-row,.footer-row{flex-direction:column}}
-#user-info:empty{display:none}.user-box{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #53604b;border-radius:10px;background:#191e18;color:#fff;font-weight:700;font-size:14px}.user-box img{width:28px;height:28px;border-radius:50%;object-fit:cover}.signin-btn{padding:10px 18px;border-radius:10px;background:var(--green);color:#172010;border:none;font-weight:800;cursor:pointer;font-size:14px}
-.ab-destruct{position:relative;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .6s}
-.ab-hanging{transform:rotate(6deg) translateY(6px)!important;transform-origin:top center;animation:abHang 1s ease-in-out infinite}
-@keyframes abHang{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
-.ab-falling{transform:translateY(120px) rotate(25deg)!important;opacity:0!important}
-.ab-ghost{visibility:hidden!important;opacity:0!important;pointer-events:none;transform:none!important}
-.ab-sticky-note{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:18px;z-index:1;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.4);pointer-events:none}
-#ab-sound-btn{position:fixed;bottom:20px;right:158px;width:60px;height:60px;background:#191e18;border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:9999}
-#ab-sound-pack{position:fixed;bottom:90px;right:158px;display:none;flex-direction:column;gap:6px;background:#191e18;border:1px solid var(--green);border-radius:12px;padding:8px;z-index:9999}
-#ab-sound-pack button{background:#20271e;color:#fff;border:1px solid #354032;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700}
-#ab-sound-pack button.active{background:var(--green);color:#172010}
-#ab-countdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.ab-cd-box{background:#10130f;border:1px solid #354032;border-radius:12px;padding:10px 14px;text-align:center;min-width:76px}.ab-cd-box b{display:block;font-size:26px;color:var(--green)}.ab-cd-box span{font-size:11px;color:#b5b9a8}
-#ab-leader{margin-top:12px;padding:10px 12px;border:1px dashed #56634a;border-radius:10px;font-size:13px;color:#d9ddcf}
-#ab-combo{display:none !important;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:48px;font-weight:900;color:var(--green);text-shadow:0 0 20px var(--green);z-index:10005;display:none;pointer-events:none}
-#ab-theme-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ab-theme-dot{width:32px;height:32px;border-radius:50%;border:2px solid #fff;cursor:pointer}
-#ab-boss{position:fixed;top:90px;left:50%;transform:translateX(-50%);width:150px;height:195px;background:repeating-conic-gradient(#4caf50 0% 25%,#388e3c 0% 50%) 0 0/20px 20px;border:4px solid #1b5e20;border-radius:8px;display:none;flex-direction:column;align-items:center;z-index:10004;cursor:pointer;padding:10px}
-#ab-boss-face{width:110px;height:110px;background:#4caf50;position:relative}.ab-creeper-eye{position:absolute;top:28px;width:20px;height:26px;background:#111}.ab-creeper-eye.left{left:20px}.ab-creeper-eye.right{right:20px}.ab-creeper-mouth{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:44px;height:46px;background:#111;clip-path:polygon(0 0,20% 0,20% 55%,35% 55%,35% 100%,65% 100%,65% 55%,80% 55%,80% 0,100% 0,100% 55%,65% 55%,65% 100%,35% 100%,35% 55%,0 55%)}
-#ab-boss.shaking{animation:abBossShake .15s infinite}@keyframes abBossShake{0%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(2deg)}100%{transform:translateX(-50%) rotate(-2deg)}}
-#ab-dragon-hp{width:90%;height:14px;background:#10130f;border-radius:99px;overflow:hidden;margin-top:8px}#ab-dragon-hp-fill{height:100%;background:#a78bfa;width:100%;transition:width .3s}#ab-dragon-label{font-size:12px;font-weight:800;margin-top:8px;color:#fff}
-#ab-boss-hp{width:90%;height:14px;background:#10130f;border-radius:99px;overflow:hidden;margin-top:8px}#ab-boss-hp-fill{height:100%;background:#ef4444;width:100%;transition:width .3s}#ab-boss-label{font-size:12px;font-weight:800;margin-top:6px;color:#fff;text-shadow:0 2px 0 #000}
-#ab-boss-banner{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#ef4444;color:#fff;font-weight:900;padding:10px 18px;border-radius:99px;z-index:10005;display:none}
-#ab-dragon{position:fixed;top:80px;left:50%;transform:translateX(-50%);width:210px;height:180px;background:#1a1a2e;border:4px solid #7c3aed;border-radius:12px;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10004;cursor:pointer;padding:10px}
-#ab-dragon-face{font-size:70px}#ab-dragon.flying{animation:abDragonFly 2s ease-in-out infinite}@keyframes abDragonFly{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-12px)}}
-.ab-fireball{position:fixed;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff59d,#ff5722);box-shadow:0 0 18px #ff5722;z-index:10004;pointer-events:none}
-#ab-secret{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10007;display:none;align-items:center;justify-content:center;padding:20px}#ab-secret.open{display:flex}#ab-secret-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:26px;max-width:440px;width:100%;text-align:center;color:#fff}#ab-secret-card button{width:100%;padding:11px;margin-top:10px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}
-#ab-player{position:fixed;width:38px;height:38px;border-radius:50%;background:var(--player-color);border:3px solid #fff;z-index:10006;display:none;align-items:center;justify-content:center;font-size:20px;pointer-events:none}
-#ab-player-hp-wrap{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(460px,94vw);background:rgba(0,0,0,.7);border:1px solid var(--player-color);border-radius:99px;padding:6px 10px;z-index:10006;display:none;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:800;flex-wrap:wrap}
-#ab-player-hp-bar{flex:1;height:12px;background:#222;border-radius:99px;overflow:hidden;min-width:80px}#ab-player-hp-fill{height:100%;width:100%;background:var(--player-color);transition:width .3s}
-#ab-player-color{position:fixed;bottom:90px;right:230px;background:#191e18;border:1px solid var(--green);border-radius:12px;padding:8px;z-index:9999;display:none;flex-direction:column;gap:6px;color:#fff;font-size:12px;font-weight:700}
-#ab-shop{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10007;display:none;align-items:center;justify-content:center;padding:20px}#ab-shop.open{display:flex}#ab-shop-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:22px;max-width:540px;width:100%;color:#fff;max-height:90vh;overflow-y:auto}#ab-shop-card button{width:100%;padding:11px;margin-top:8px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}#ab-shop-card button:disabled{background:#333;color:#888}#ab-shop-card button.sell-btn{background:#f1cb75!important;color:#000!important}.ab-shop-item{border:1px solid #354032;border-radius:12px;padding:12px;margin-top:10px;background:#20271e}
-/* TRASH BIN 3.0 - LAZY MODE */
-#ab-trash-bin{display:block !important;margin:0 12px 20px;border:2px dashed var(--green);border-radius:18px;background:#141812;padding:16px} body.ab-bin-open #ab-trash-bin{display:block} #ab-bin-pile .ab-piled *{opacity:1 !important;visibility:visible !important}
-#ab-bin-pile .ab-piled{box-sizing:border-box}
-#ab-bin-pile .ab-piled img,#ab-bin-pile .ab-piled video{max-width:100% !important;height:auto !important}
-#ab-bin-pile{position:relative;height:auto;min-height:120px;overflow:visible;background:radial-gradient(ellipse at 50% 100%, #1c2a1e 0%, #0f130f 70%);border:2px solid var(--green);border-radius:18px;margin:12px 0 0;padding:16px 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end} .ab-piled{height:auto !important;max-height:none !important;overflow:visible !important;position:relative !important;left:auto !important;top:auto !important;bottom:auto !important;right:auto !important;cursor:grab !important;pointer-events:auto !important;box-shadow:0 12px 28px rgba(0,0,0,.55) !important;flex:0 0 auto;visibility:visible !important;opacity:1 !important;display:block !important;overflow:visible !important}
-#ab-trash-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;min-height:90px}
-.ab-trash-item{background:#20271e;border:1px solid var(--green);border-radius:12px;padding:10px 12px;cursor:grab;user-select:none;max-width:240px}
-.ab-trash-item b{display:block;font-size:13px}.ab-trash-item span{font-size:11px;color:#b5b9a8}
-.ab-trash-item button{margin-top:8px;width:100%;background:var(--green);border:none;border-radius:8px;padding:6px;font-weight:800;cursor:pointer}
-.ab-falling-chip{position:fixed;z-index:10006;pointer-events:none;background:#20271e;border:2px solid var(--green);border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.5);transition:all .7s cubic-bezier(.3,1.4,.5,1)}
-
-#ab-peaceful-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:10010;background:#b8f26a;color:#172010;font-weight:900;text-align:center;padding:8px;font-size:13px}
-body.ab-peaceful #ab-peaceful-banner{display:block}
-body.ab-peaceful .hero{overflow:visible !important}
-body.ab-peaceful{padding-top:28px}
-.ab-destruct.ab-selected{outline:3px solid #60a5fa !important;outline-offset:2px}
-.ab-picked{overflow:visible !important;box-shadow:0 20px 40px rgba(0,0,0,.6) !important}
-#ab-selected-toolbar{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10012;gap:8px;background:#111;padding:10px;border:2px solid #60a5fa;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#ab-selected-toolbar button{border:none;border-radius:99px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:13px}
-#ab-countdown-wrap .ab-cd-box{pointer-events:none}
-#ab-edit-btn{background:#f1cb75 !important;color:#000 !important;border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
-body.ab-peaceful #ab-edit-btn{background:#4ade80 !important}
-.ab-placeholder{visibility:hidden !important;pointer-events:none !important;background:transparent !important;border:0 !important;box-shadow:none !important;outline:none !important;flex:0 0 auto;min-width:0}
-.ab-undo-btn{background:#fff !important;color:#000 !important;border:none;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px}
-.ab-undo-btn:disabled{opacity:.35;cursor:not-allowed}
-#ab-save-status{font-size:12px;font-weight:700;color:#172010}
-@media(max-width:620px){
-  body{overflow-x:hidden !important}
-  #ab-peaceful-banner{font-size:11px !important;padding:6px 4px !important;line-height:1.4}
-  #ab-peaceful-banner .ab-undo-btn{padding:6px 8px !important;font-size:11px !important}
-  #ab-selected-toolbar{max-width:96vw !important;flex-wrap:wrap !important;justify-content:center !important;bottom:10px !important;padding:8px !important;border-radius:18px !important}
-  #ab-selected-toolbar button{padding:8px 10px !important;font-size:12px !important}
-  .nav{flex-wrap:wrap !important;gap:6px !important}
-  #ab-edit-btn{padding:8px 10px !important;font-size:12px !important}
-  #ab-countdown-wrap{width:100% !important}
-  #ab-countdown{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:6px !important;flex-wrap:nowrap !important}
-  #ab-countdown .ab-cd-box{min-width:0 !important;padding:10px 4px !important;text-align:center !important}
-  .ab-destruct.ab-hanging{max-width:88vw !important}
-  .hero-grid{grid-template-columns:1fr !important}
-  .world-card{max-width:100% !important}
-  .ab-picked,.ab-placed{max-width:92vw !important}
-  #ab-break-card{max-width:calc(100vw - 32px) !important}
-  #ab-trash-bin{margin:0 8px 16px !important}
-  #ab-bin-pile{padding:12px 8px !important}
+// <--------------- BRAIN - ALL ANSWERS --------------->
+const ADVAITBOT_BRAIN = [
+{ keywords: ["18+", "nsfw", "porn", "sex", "nude", "horny", "onlyfans", "harm", "hurt people", "kill", "threat", "threaten", "suicide", "self harm", "rape", "abuse", "bully", "toxic", "swear", "gaali", "spam", "advertise", "hack", "cheat", "grief"], q: "Rule breaking?", a: "Nope, read these rules... 📜\n\n🚫 No NSFW / 18+ stuff - Instant Mute or Kick, Repeat = Ban\n⚠️ No Threats / Harming people - Instant Ban\n🤬 No Excessive Swearing - Warn → Mute → Kick\n🤝 No Toxicity / Disrespect - Warn → Mute → Kick\n🔗 No Advertising / Random Links - Delete + Warn → Mute → Kick\n🚫 No Spamming - Warn → Mute → Kick\n\nIf you do any of that, staff will handle it. Staff decisions are final.\n\nWant full rules? Just type 'rules'" },
+{ keywords: ["rule", "rules", "punishment", "punish", "ban", "mute", "kick", "warn"], q: "What are rules?", a: "Chill, here are the rules 📜\n\n🚫 Spamming / Flooding → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n📢 Unnecessary Pings → 1st: Warn, 2nd: 30m Mute, 3rd: 1d Mute\n🤝 Toxicity / Disrespect → 1st: Warn, 2nd: 1h Mute, 3rd: 1d Mute, 4th: Kick\n🤬 Excessive Swearing → 1st: Warn, 2nd: 10m Mute, 3rd: 1h Mute, 4th: Kick\n🔗 Advertising / Random Links → 1st: Delete + Warn, 2nd: 1h Mute, 3rd: Kick\n🔞 NSFW Content → Instant 1d Mute or Kick, Repeat: Ban\n⚠️ Threats / Harmful Behavior → Instant Ban\n🚨 Self-harm Threats / Jokes → Instant Mute + Staff Review\n🎫 Ticket Spam / Application Spam → 1st: Warn, 2nd: 1h Mute, 3rd: Kick\n⚙️ Bypassing Punishments → Instant Ban\n🚫 No NSFW memes, sexual jokes, explicit or shock content → Delete + Mute → Kick / Ban\n😂 Dark humor is allowed only if it doesn't break other rules!\n📘 Saying 'I never read the rules' is NOT an excuse.\n👑 Staff decisions are final." },
+{ keywords: ["website game", "web game", "break game", "destroy game", "destroy website", "break website", "break advaitmc", "how to play game", "play game", "game on website", "shoot website", "throw block", "drag block"], q: "How to play website game?", a: "OH YOU FOUND IT?! 🎮💥 THE DESTROY MODE!\n\nHere's how to play:\n\n1. Click the 🎮 button at bottom-right corner\n2. Click the big 🧱 block - BOOM! 20 MYSTERY blocks appear!\n3. Every block is ??? - you don't know what it is until you break it\n4. HOLD a block to GRAB it - drag it anywhere\n5. FLICK it FAST to SHOOT / THROW it at the website!\n6. Buttons at bottom: ⟳ Rotate • ⇋ Flip • 🏀 Bounce • 👁️ Reveal power\n7. Double-tap a block = Flip it\n\nSECRET POWERS - each block is random:\n🏀 BOUNCY - bounces like crazy\n🧲 STICKY - sticks to anything\n🧱 HEAVY - falls FAST, hits HARD\n🪶 LIGHT - floats down slow\n👻 FLOATING - floats in VOID, no gravity!\n\nDESTROYING:\n1st hit on title / card = it starts HANGING + wobbling\n2nd hit = it FALLS OFF and reveals a sticky note behind! Like 'did you just brake that?' 😭\n\nNEW: 🔥 COMBO - hit 3 things in 2 sec = bonus! 📱 Shake phone = blocks fly! Type 'advait' + Enter = secret page!\n\nBOSS: Creeper appears SUDDENLY while you play - it SHOOTS fireballs at your blocks! Kill it (10 HP) → Ender Dragon appears (20 HP, flies, shoots 2 fireballs)! Kill Dragon = +500!\n\nEXIT:\n✖ Exit - Keep My Art = closes game, destruction STAYS so you can explore it\n↺ Reset Website = brings everything back clean\n\nGo try shooting the big title 'Make your mark on AdvaitMC' first!" },
+{ keywords: ["election", "elections", "mayor", "vote for mayor", "voting", "constitution", "mayor poll", "anti-vote", "election party"], q: "Elections / Mayor?", a: "🗳️ ADVAITMC ELECTIONS - Power to the players!\n\nAdvaitMC is NOT run on one person's mood. It runs on the CONSTITUTION.\n\n👑 MAYOR - Elected EVERY WEEK:\nMonday: Campaign starts - Make a Party (2-3 friends)\nFriday: Voting\nSaturday: New Mayor takes over for 1 week\n\n📊 MAYOR POLLS:\nNo proof = No update!\nNeeds 20+ votes + 60% YES to pass\nMayor must show poll screenshot to Owner\n\n⚖️ ANTI-VOTE:\nIf Mayor does nothing for 3 days, community can remove him\nNeeds 60% YES + 15 votes\nKicked Mayor can't run again for 2 weeks\n\n🚫 RED LINES - NEVER, even if 100% vote YES:\nNo NSFW mods, No hacks, No pay-to-win, No doxxing\n\n⚖️ MAYOR ADMIN RULE:\n❌ 'Admin mute this guy'\n✔️ 'Admin please mute this guy + proof' - Admin checks proof and decides\n\nSee full Elections section on this website - between Team and Info!" },
+{ keywords: ["discord", "join discord", "discord invite", "discord link", "info page"], q: "How to join Discord?", a: "No stress, easy one!\nTo join our Discord:\n1. On this website, go to top bar\n2. Click the 4th option 'Info'\n3. Click 'Discord ↗️'\nIt will take you straight to our server." },
+{ keywords: ["ticket", "support ticket", "need help in server", "server problem", "report player", "report bug"], q: "How to make a ticket?", a: "Easy!\n1. Go to #create-a-ticket in 'Support...' Section\n2. Click on 'create a tick'\n3. Describe your problem and hit 'submit'\nIt will make a private channel with you and the staff. Just wait for someone to reply." },
+{ keywords: ["apply for mod", "become mod", "staff application", "mod application", "become staff", "apply for staff", "become builder"], q: "How to apply for mod / staff?", a: "Want to join the team? Nice!\n1. Go to #Apply-for-mod in 'Support...' Section in Discord\n2. Start your application with Appy in private DMs\n3. Wait for it to be accepted or denied.\n\nP.S. Senior Moderator role is still EMPTY - you could be there! 👀" },
+{ keywords: ["economy commands", "server commands", "daily reward", "gem shop", "sell items", "auction house", "server jobs", "coinflip"], q: "Economy Commands?", a: "Here you go 💰\n/cfz [amount] - Coinflip (50/50 to double it) - Example: /cfz 100\n/daily - Daily reward\n/ah - Auction House\n/jobs - List of jobs to earn money\n/shop - Shop GUI\n/sell - Sell GUI" },
+{ keywords: ["teleport", "rtp", "lobby", "spawn", "tp"], q: "Teleport Commands?", a: "🗺️ TELEPORT:\n/rtp - Random teleport\n/lobby - Teleport to lobby\n/spawn - Teleport to spawn" },
+{ keywords: ["set home", "home command", "homes", "player base"], q: "Home Commands?", a: "🏠 HOMES:\n/home create [name] - Example: /home create base\n/homes - Shows all your homes\n/home delete [name] - Deletes that home" },
+{ keywords: ["warp", "pw", "player warp"], q: "Warp Commands?", a: "📍 PLAYER WARPS:\n/pw create [name] - Example: /pw create shop\n/pw [name] - Example: /pw shop\n/pw - Shows all player warps\n/pw delete [name] - Deletes your warp" },
+{ keywords: ["discord help", "discord commands", "bolt bot"], q: "Discord Help?", a: "💥 DISCORD HELP:\n@Bolt Bot AI - Chat with Bolt - Example: @Bolt hello\n/suggest - Submit suggestion - Example: /suggest add pvp\ntickets - Go in #create-a-ticket\napply for mod - Go in #Apply-for-mod\n/fun 8ball - Example: /fun 8ball will i win?\n/rate - Rate anything" },
+{ keywords: ["ip", "server ip", "server address", "what is ip", "join ip"], q: "What is Server IP?", a: "So the IP is Not configured yet.\nWe are paused for Season 2 right now. The new IP will be shared on Discord + this website when Season 2 starts. Join Discord to get it first!" },
+{ keywords: ["how to join advaitmc", "how to join server", "join advaitmc", "join server", "connect to advaitmc"], q: "How to join Minecraft?", a: "Super easy, chill:\n1. Open Minecraft\n2. Go to Multiplayer\n3. Click Add Server\n4. Paste our IP in IP bar (Not configured yet - coming in Season 2)\n5. Paste 'AdvaitMC' in Name bar\n6. Hit Enter and Play!\n\nFor Bedrock / Phone, ask me 'How to join on phone?'" },
+{ keywords: ["bedrock", "join on phone", "join on mobile", "pocket edition", "join on console", "join on xbox", "join on ps4", "join on ps5"], q: "How to join on Bedrock / Phone?", a: "For Bedrock / Phone:\n1. Go to Play\n2. Go to Servers\n3. Scroll down to Add Servers / My Servers\n4. Put IP [Not configured yet] in IP bar\n5. Put 'AdvaitMC' in Name bar\n6. Put Port as default\n7. Hit Save and Join!" },
+{ keywords: ["server version", "which version", "what version", "minecraft version for advaitmc", "server update"], q: "What version?", a: "We use the Latest Version.\nAnd we use special plugins so old version AND new version players can still join even if the server delays to be updated. So no worry about version, just join with what you have!" },
+{ keywords: ["gamemode", "gamemodes", "modes", "what can i play", "lifesteal", "skyblock", "oneblock", "parkour", "tnt", "head steal"], q: "What gamemodes?", a: "We have a lot:\n⚔️ Survival\n❤️ Lifesteal\n🧱 OneBlock\n☁️ SkyBlock\n🏃 Parkour\n💥 TNT Run\n💀 Head Steal" },
+{ keywords: ["earn money in advaitmc", "richest in advaitmc", "richest player", "server economy", "make money in server", "giveaway", "giveaways"], q: "What is AdvaitMC about?", a: "Simple - earn money and be the richest player!\nWith giveaways and events, jobs, shops, auction house and more. Grind, trade, win events and climb to #1 richest!" },
+{ keywords: ["is server online", "is server up", "is server down", "server paused", "server status"], q: "Is server online?", a: "Right now the server is PAUSED for Season 2 ⏸️\nWe are rebuilding everything bigger and better. Join Discord to know when it starts - you don't want to miss Day 1!" },
+{ keywords: ["what is advaitmc", "about advaitmc", "what is this", "project", "server about"], q: "What is AdvaitMC?", a: "AdvaitMC is a server offering multiple game modes with a fun community! 🎮\nSurvival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal - all in one place." },
+{ keywords: ["why paused", "why is it paused", "why down", "why closed", "why offline"], q: "Why is server paused?", a: "We paused AdvaitMC to make our Season 2.\nWe want Season 2 to be way bigger and better, so we paused to rebuild everything properly." },
+{ keywords: ["season 2", "when season 2", "season 2 launch", "season 2 release", "when will it start", "when is season 2", "launch date"], q: "When is Season 2?", a: "🚀 SEASON 2 LAUNCH:\n📅 20/09/2027\n🕓 16:10 (4:10 PM)\n\nMark your calendar! Join Discord so you don't miss Day 1!\n\n🗳️ NEW IN SEASON 2 - ELECTIONS!\nEvery week YOU elect the Mayor! Make a Party (2-3 friends), campaign Monday, vote Friday, new Mayor Saturday.\nMayor polls need 20+ votes + 60% YES + proof. If Mayor does nothing for 3 days, Anti-Vote can kick him!\nRed Lines NEVER allowed: No NSFW, No hacks, No pay-to-win, No doxxing.\n\nAsk me 'Elections' for full Constitution!" },
+{ keywords: ["whats new", "what is new", "new in season 2", "season 2 features", "paid perks", "perks", "ranks"], q: "What's new in Season 2?", a: "Season 2 is planning to offer:\n✨ Paid Perks\n🎮 More Game Modes\n🌍 A Wider Community\n🗳️ ELECTIONS - Weekly Mayor voted by YOU! Constitution, Mayor Polls, Anti-Vote\n\nBigger, better, and more fun than Season 1!" },
+{ keywords: ["will i lose", "keep money", "keep rank", "money reset", "rank reset", "will my rank", "will my money", "server wipe", "season reset"], q: "Will I lose my money / ranks?", a: "Good news!\nNo one's money or ranks will be removed till the launch of Season 2.\nYour progress is safe!" },
+{ keywords: ["season 2 trailer", "server trailer", "sneak peek", "sneak peak", "season 2 teaser"], q: "Where are trailers?", a: "Trailers will be dropped in our Discord server!\nGo to #sneak-peaks channel in 'Important' section.\nJoin Discord from the Info page on this website to see them first!" },
+{ keywords: ["who is advait", "who is the owner", "owner of advaitmc", "founder of advaitmc", "theadvaitxd", "who made advaitmc", "who created advaitmc", "who made this server", "who created this server", "who made the server"], q: "Who is Advait?", a: "👑 Advait (TheAdvaitXD) is the Owner and Founder of AdvaitMC Empire.\nHe started everything." },
+{ keywords: ["who is foxy", "foxy", "who is the manager", "manager of advaitmc"], q: "Who is Foxy?", a: "🦊 Foxy is our most trusted staff member with the role Manager.\nSecond in command, the person who keeps everything running." },
+{ keywords: ["who is liam", "who is liam larry", "liam larry", "liam_larry", "liam", "larry", "tell me about liam"], q: "Who is Liam?", a: "🔰 Liam_Larry - Moderator\n\nExperienced Moderator. He helps moderate the community and support players.\n\nIf you need help, you can ask him in Discord!" },
+{ keywords: ["who is leo", "leo", "tell me about leo"], q: "Who is Leo?", a: "🔰 Leo - Moderator\n\nExperienced Moderator. He helps moderate the community and support players.\n\nIf you need help, you can ask him in Discord!" },
+{ keywords: ["who are the moderators", "who are mods", "moderators", "mods", "moderator"], q: "Who are the Moderators?", a: "🛡️ Our Trusted Moderators:\n\n• Liam_Larry - Experienced Moderator\n• Leo - Experienced Moderator\n\nThey are the perfect people who can help you with any problem!\n\nAsk me 'Who is Leo?' or 'Who is Liam?' for just one of them." },
+{ keywords: ["dragon staff", "star staff", "trainee", "new staff", "staff members"], q: "Who are the new Staff?", a: "🌟 Our 2 New Staff:\n\n• Dragon - Trainee\n• Star - Trainee\n\nThey are still training but they are very sharp and good at what they do!" },
+{ keywords: ["advaitmc team", "staff team", "server team", "who is staff", "admins", "hierarchy", "roles", "who runs"], q: "Who is the Team?", a: "👑 ADVAITMC TEAM:\n\n👑 Owner: Advait (TheAdvaitXD) - Founder of AdvaitMC Empire\n🦊 Manager: Foxy - Most trusted staff\n🛡️ Moderators: Liam_Larry + Leo - Experienced, here to help you\n🌟 Trainees: Dragon + Star - New, sharp, and learning fast\n\n⚠️ Senior Moderator role is still EMPTY - you could be there!\n\nAdmins: Foxy, Liam Larry, Leo, Star, Dragon" },
+{ keywords: ["senior moderator", "senior mod", "senior mod", "empty role", "vacancy"], q: "Senior Moderator?", a: "Senior Moderator role is still EMPTY! 👀\nThat could be YOU. Apply in #Apply-for-mod in Discord and prove yourself!" },
+{ keywords: ["server event", "server events", "advaitmc event", "build battle event", "pvp event"], q: "What events do you have?", a: "Yup, AdvaitMC does offer events!\nBut they are not always occasional - some can be sudden SURPRISE events! 👀\nKeep your eyes on #Giveaway and #Announcement in 'Important' category in Discord. All requirements will be there with the event." },
+{ keywords: ["how to join event", "join event", "sign up event", "event signup"], q: "How to join events?", a: "Easy - keep your eyes on #Giveaway and #Announcement in 'Important' category in Discord.\nAll the requirements will be provided there with the event. Just follow them!" },
+{ keywords: ["advaitmc youtube", "advait youtube", "youtube channel of advait", "advaitmc instagram", "advaitmc socials"], q: "YouTube / Socials?", a: "📺 Our YouTube channel:\nGo to 'Info' category on this very website - top bar, 4th option - there you can get the link to our YouTube channel!" },
+{ keywords: ["suggest idea for advaitmc", "server suggestion", "suggestion for server", "idea for advaitmc"], q: "How to suggest ideas?", a: "To suggest ideas:\n1. Go to any channel where you have permission to type in Discord\n2. Type /Suggest and hit Enter\n3. A form will pop up - fill in your idea there and hit Enter\n\nYour idea will go to the #Suggestion channel to be voted on!" },
+{ keywords: ["giveaway", "giveaways", "free gems", "free rank", "prize", "win giveaway"], q: "How to join giveaways?", a: "🎁 To join giveaways:\nGo to #Giveaway channel in our Discord in the Important category.\nAll the information on how to enter will be provided there itself. Good luck!" },
+{ keywords: ["announcement", "announcements", "server news", "server updates"], q: "Where are announcements?", a: "Keep your eyes on #Announcement channel in 'Important' category in Discord for all events, updates, and news!" },
+{ keywords: ["are you real", "are you ai", "are you human", "are you robot"], q: "Are you real AI?", a: "Haha, I'm AdvaitBot - chill helper bot for AdvaitMC.\nI'm not a big AI like ChatGPT, I just know everything about AdvaitMC. But I try my best to be chill like Advait 😎" },
+{ keywords: ["thank", "thanks", "thank you", "thx"], q: "Thanks", a: "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!" },
+{ keywords: ["bye", "goodbye", "see you", "gtg"], q: "Bye", a: "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!" },
+{ keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules, or just ask me for a joke!" },
+{ keywords: ["msd","ms dhoni","dhoni","mahi"], q: "Who is MSD?", a: "MSD = MS Dhoni 🏏 Captain Cool, Thala for a reason!" },
+{ keywords: ["who are you", "your name", "advaitbot"], q: "Who are you?", a: "I'm AdvaitBot! 🤖\nChill helper for AdvaitMC. I can help you with Minecraft, Discord, Season 2, Team, Events, Rules, Tickets, and Commands. All in easy language." },
+{ keywords: ["my rank", "what is my rank", "what rank am i", "my role"], q: "What is my rank?", a: "__MY_RANK__" },
+];
+const ADVAITBOT_QUIZ = [
+  { q: "Q1/5: Who is the Owner of AdvaitMC?", answers: ["advait","theadvaitxd"] },
+  { q: "Q2/5: When is Season 2? (just the date)", answers: ["20/09/2027","20-09-2027","20 09 2027","20 september","september 20","20/9/2027"] },
+  { q: "Q3/5: Who is the Manager?", answers: ["foxy"] },
+  { q: "Q4/5: How many Gems is Mythic rank?", answers: ["1499","1,499","1499 gems"] },
+  { q: "Q5/5: Senior Moderator role is...? (empty / filled)", answers: ["empty","open"] },
+];
+let advaitbotQuizActive = false;
+let advaitbotQuizIndex = 0;
+let advaitbotQuizScore = 0;
+function startAdvaitBotQuiz(){
+  advaitbotQuizActive = true; advaitbotQuizIndex = 0; advaitbotQuizScore = 0;
+  addAdvaitBotMsg("🎯 QUIZ MODE ON! I ask, YOU answer!\nType 'stop quiz' anytime to quit.\n\n" + ADVAITBOT_QUIZ[0].q, 'bot', false);
 }
-
-/* --- Mayor's Office (Council Mission 1) --- */
-#mayor .mayor-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
-/* ===== SEASON 2: THE RECORD THAT LIED ===== */
-.ab-s2-box-btn{position:absolute;right:14px;bottom:14px;z-index:5;background:rgba(16,19,15,.92);border:1px solid #62734e;color:var(--text);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;cursor:pointer}
-.ab-s2-box-btn:hover{border-color:var(--green)}
-.world-card{position:relative}
-.ab-s2-slot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
-.ab-s2-slot.got{border-color:var(--green)}
-.ab-s2-slot h4{margin:0 0 6px;font-size:15px}
-.ab-s2-slot p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
-.ab-s2-stamp{margin-top:8px;font-weight:900;letter-spacing:1px;color:var(--green)}
-.ab-s2-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:16px}
-.ab-s2-modal.open{display:flex}
-.ab-s2-modal-card{background:#191e18;border:2px solid #62734e;border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:22px;position:relative}
-.ab-s2-modal-card h2{margin:0 0 8px}
-.ab-s2-modal-card p{color:var(--muted);font-size:14px;line-height:1.6}
-.ab-s2-modal-card .frag-text{color:var(--text);font-size:16px;line-height:1.65;font-style:italic}
-.ab-s2-close{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer}
-.ab-s2-inputs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
-.ab-s2-inputs input{width:100%;padding:12px 4px;text-align:center;font-size:18px;font-weight:900;border-radius:10px;border:1px solid var(--line);background:#10130f;color:#fff}
-.ab-s2-btn{display:block;width:100%;text-align:center;font-weight:800;font-size:15px;padding:14px;border-radius:12px;border:none;cursor:pointer;background:var(--green);color:#172010}
-.ab-s2-btn.ghost{background:#20271e;color:#fff;border:1px solid var(--line)}
-.ab-s2-hidden-panel{position:absolute;top:0;right:0;bottom:0;width:min(320px,86%);background:#191e18;border-left:2px solid var(--green);padding:22px;transform:translateX(105%);transition:transform .35s ease;z-index:10;overflow-y:auto;box-shadow:-12px 0 30px rgba(0,0,0,.5)}
-.ab-s2-hidden-panel.open{transform:translateX(0)}
-.ab-s2-edge-tab{position:absolute;top:50%;right:0;transform:translateY(-50%);z-index:11;background:#191e18;border:1px solid var(--green);border-right:none;color:var(--green);border-radius:10px 0 0 10px;padding:14px 6px;font-size:16px;cursor:pointer}
-#mayor{position:relative;overflow:hidden}
-.ab-s2-discord-post{background:#10130f;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
-.ab-s2-discord-post pre{white-space:pre-wrap;word-break:break-word;color:var(--text);font-size:13px;line-height:1.6;margin:0;font-family:inherit}
-</style>
-</head>
-<body>
-<div id="ab-secret"><div id="ab-secret-card"><h2>🔓 SECRET PAGE</h2><p style="color:#b5b9a8">You typed <b>advait</b> + Enter.<br><br>👑 <b>Bonus clue (not a fragment):</b><br>The rest of the Season 2 story lives in the <b>Season 2 lore channel on Discord</b> — three fragments are pinned there. This easter egg is just a signpost, not a seventh stamp.<br><br><a href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener" style="color:var(--green)">Join Discord → find the lore channel</a></p><button onclick="closeAbSecret()">Close Secret 🤫</button></div></div>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ADVAIT<span style="color:var(--green)">MC</span></span></a><button class="menu-button" id="menuButton">Menu</button><nav class="links" id="siteLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#team">Team</a><a href="#mayor">Mayor's Office</a><a href="#info">Info</a><a href="#terms">TOS</a></nav><div id="user-info" style="display:flex;gap:8px;align-items:center"><button class="signin-btn" onclick="openLogin()">👤 Sign In</button></div><a class="button small-button" href="#shop">Visit the shop ↗</a></div></header>
-<main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> Your next adventure starts here</div><h1>Advait<em>MC</em></h1><p style="margin:12px 0 0;font-size:clamp(26px,3.4vw,40px);font-weight:650;line-height:1.2;letter-spacing:0;text-transform:none">Butter Smooth, Creeper Approved!</p><p class="lead">A place to build, explore, and play together. Meet the community, find your next rank, and jump into the world.</p>
-<div id="ab-countdown-wrap" style="margin-top:22px;padding:16px;border:1px solid #62734e;border-radius:14px;background:rgba(25,30,24,.7)"><div style="font-size:12px;font-weight:850;color:var(--green)">🚀 SEASON 2 - 20/09/2027 • 4:10 PM IST</div><div id="ab-countdown"><div class="ab-cd-box"><b id="cd-d">--</b><span>DAYS</span></div><div class="ab-cd-box"><b id="cd-h">--</b><span>HOURS</span></div><div class="ab-cd-box"><b id="cd-m">--</b><span>MINS</span></div><div class="ab-cd-box"><b id="cd-s">--</b><span>SECS</span></div></div><div id="ab-countdown-note" style="margin-top:8px;font-size:12px;color:#b5b9a8">Countdown is in YOUR timezone. </div></div>
-<div id="ab-theme-bar"><span style="font-size:12px;font-weight:800;color:#b5b9a8;width:100%">🎨 THEME:</span><div class="ab-theme-dot" style="background:#b8f26a" onclick="setAbTheme('green')"></div><div class="ab-theme-dot" style="background:#ff6b6b" onclick="setAbTheme('red')"></div><div class="ab-theme-dot" style="background:#60a5fa" onclick="setAbTheme('blue')"></div><div class="ab-theme-dot" style="background:#f472b6" onclick="setAbTheme('pink')"></div><div class="ab-theme-dot" style="background:#f1cb75" onclick="setAbTheme('gold')"></div></div>
-<div class="actions"><a class="button" href="#info">Explore the server →</a><a class="button" href="#shop">Browse the shop</a></div><p class="hero-note">Tip: type <b>advait</b> + Enter 👀</p></div><div class="world-card"><div class="world-top"><span>ADVAITMC · COMMUNITY WORLD</span><span class="live-pill"><span class="dot"></span> THE WORLD AWAITS</span></div><div class="pixel-scene"><span class="moon"></span><span class="mountain m1"></span><span class="mountain m2"></span><span class="mountain m3"></span><span class="ground"></span><span class="tree one"></span><span class="tree two"></span><span class="block-house"></span><span class="scene-label">Find your people. Build your world.</span></div><button class="ab-s2-box-btn ab-smash" onclick="abS2OpenLock()" aria-label="Open the sealed archive box">📦 Sealed Archive Box</button><div class="world-foot"><span>PLAY YOUR WAY</span><strong>ADVAITMC</strong></div></div></div></section>
-<section class="section" id="shop"><div class="wrap"><div class="section-head"><div><div class="kicker">The shop</div><h2>Buy as many gems as you want!</h2></div><p>Buy gems for your account or as a gift. Scout is the starter rank; higher ranks are upgrades in-game.</p></div><div class="ab-smash" style="margin:14px 0 18px;padding:14px 16px;border:2px solid #62734e;border-radius:14px;background:#191e18;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><div><strong>🛒 Buy as many gems as you want!</strong><div style="font-size:13px;opacity:.8">One pack. Any amount. 1 gem = $0.01. Store opens to the public once verification is done.</div></div><a href="https://advaitmc.tebex.store" target="_blank" rel="noopener" style="background:#b8f26a;color:#172010;font-weight:900;padding:10px 16px;border-radius:99px;text-decoration:none;white-space:nowrap">Buy on Tebex ↗</a></div><div class="ab-smash" style="border:2px solid #62734e;border-radius:18px;background:#191e18;padding:22px;text-align:center"><div style="font-size:28px">💎</div><p style="color:#b5b9a8;margin:0 0 18px;font-size:14px">One pack. Any amount. 1 gem = $0.01.</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center"><button onclick="abGems(-1000)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">-1000</button><button onclick="abGems(-100)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">-100</button><button onclick="abGems(-10)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">-10</button><button onclick="abGems(-1)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">-1</button><div style="min-width:190px;padding:10px 14px;border-radius:12px;background:#10130f;border:2px solid #b8f26a"><div style="font-size:15px">Buying <b id="ab-gems-n">50</b> gems</div><div id="ab-gems-price" style="font-size:22px;font-weight:900;color:#b8f26a">$0.50</div></div><button onclick="abGems(1)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">+1</button><button onclick="abGems(10)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">+10</button><button onclick="abGems(100)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">+100</button><button onclick="abGems(1000)" style="padding:10px 12px;border-radius:10px;border:1px solid #62734e;background:#10130f;color:#fff;font-weight:800;cursor:pointer">+1000</button></div><a href="https://advaitmc.tebex.store" target="_blank" rel="noopener" class="button" style="display:inline-block;margin-top:18px">Buy on Tebex ↗</a><p style="color:#b5b9a8;font-size:13px;margin:12px 0 0">Min 50 gems ($0.50) — card payments can&apos;t process a 1¢ charge. Max 100,000 gems ($1,000).<br>On Tebex, buy the 1-gem pack and set the quantity to the gems you want — one order, one thank-you. Store opens to the public once verification is done.</p></div><article class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-top:18px"><div class="card-icon" style="margin:0">⚔</div><div style="flex:1;min-width:180px"><h3 style="margin:0">Scout rank</h3><p style="margin:2px 0 0">Starter rank.</p></div><span class="price" style="margin:0">$2.99</span><a class="button secondary small-button" href="https://advaitmc.tebex.store" target="_blank" rel="noopener">Buy on Tebex ↗</a></article><div class="notice"><strong>Rank values:</strong> Scout — 299 gems · Ranger — 599 gems · Champion — 999 gems · Mythic — 1,499 gems.</div></div></section><script>var abGemsN=50;function abGems(d){abGemsN=Math.max(50,Math.min(100000,abGemsN+d));var n=document.getElementById('ab-gems-n');if(n)n.textContent=abGemsN.toLocaleString('en-US');var pr=document.getElementById('ab-gems-price');if(pr)pr.textContent='$'+(abGemsN/100).toFixed(2);}</script>
-<section class="section" id="team" style="background:#141812"><div class="wrap"><div class="section-head"><div><div class="kicker">The people behind the world</div><h2>Meet the team.</h2></div><p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p></div><div class="team-grid"><article class="staff"><div class="avatar">👑</div><h3>TheAdvaitXD</h3><div class="role">OWNER</div><p>Leads the server.</p></article><article class="staff"><div class="avatar">🛡</div><h3>Foxy</h3><div class="role">MANAGER</div><p>Manages community.</p></article><article class="staff"><div class="avatar">⚔</div><h3>Position open</h3><div class="role">SENIOR MODERATOR</div><p>No staff yet.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Liam_larry</h3><div class="role">MODERATOR</div><p>Helps moderate.</p></article><article class="staff"><div class="avatar">🔰</div><h3>Leo</h3><div class="role">MODERATOR</div><p>Helps moderate.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Dragon</h3><div class="role">TRAINEE</div><p>Learning.</p></article><article class="staff"><div class="avatar">🌱</div><h3>Star the Train</h3><div class="role">TRAINEE</div><p>Learning.</p></article><article class="staff"><div class="avatar">✨</div><h3>ChatGPT & Meta AI</h3><div class="role">SITE DEVELOPERS</div><p>Helped build this.</p></article></div></div></section>
-
-<section class="section" id="mayor" style="background:#141812"><div class="wrap">
-<div class="section-head"><div><div class="kicker">The Mayor's Office · Council Mission 1</div><h2>Your town. Your voice.</h2></div><p>The Mayor leads by listening, not by having admin powers. Suggest events, bring ideas to staff, host town meetings.</p></div>
-<div class="cards"><article class="card mayor-card"><div class="card-icon">🏛</div><h3>The Mayor's Office</h3><p>The Mayor is the town's voice, not its ruler. The office exists to listen, suggest, and bring the town together — never to command it.</p></article><article class="card mayor-card"><div class="card-icon">🔥</div><h3>The East Beacon</h3><p>When the evacuation came, the Mayor lit the East Beacon to guide people out. The light saved lives — and drew the Dragon to the archive. The Mayor lit it, and answered for the damage.</p></article><article class="card mayor-card"><div class="card-icon">📜</div><h3>The Constitution</h3><p>The office serves the players. Decisions are transparent. The Mayor cannot ban, mute, punish, change rules or plugins, or promise ranks or items.</p></article><article class="card mayor-card"><div class="card-icon">📕</div><h3>The Altered Record</h3><p>The official record of that night was changed after the fact. Season 2 asks: who altered it, and why? The Hall of Fame is the town's memory — and someone tried to rewrite it.</p></article><article class="card mayor-card"><div class="card-icon">🚫</div><h3>Red Lines</h3><p>NEVER: No NSFW, No hacks, No pay-to-win, No doxxing.</p></article><article class="card mayor-card"><div class="card-icon">🏃</div><h3>Want to be Mayor?</h3><p>No forms on this page. Open an application in <b>#apply-for-mod</b> in the <b>Mayor</b> category on our Discord. Staff read every application — tell them your in-game name, why you want the office, and 1–3 things you'd actually do for the town.</p><div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">💬 Apply in Discord →</a></div></article></div>
-<h3 style="margin:28px 0 0">🏛 Hall of Fame</h3>
-<div class="hof"><b>📜 No past Mayors yet</b><p>The archive opens with Season 2. Every past Mayor gets a permanent entry here: <b>Mayor · Term · Promises · What they accomplished · How their term ended · Legacy.</b> The archive is read-only after a term ends.</p><p><b>Season 2 mystery:</b> who altered the old record, and why? The Hall of Fame is the town memory — and someone may be trying to rewrite it.</p></div>
-</div>
-<div class="ab-s2-hidden-panel ab-smash" id="ab-s2-hidden-panel" aria-label="Hidden archive panel">
-<button class="ab-s2-close" onclick="abS2CloseHidden()" aria-label="Close hidden panel">×</button>
-<div class="kicker">HIDDEN ARCHIVE · FRAGMENT #3</div>
-<h3 style="margin:10px 0">A page that shouldn't be here.</h3>
-<p class="frag-text" style="color:var(--text);font-size:15px;line-height:1.65">"I chose to light the beacon. I'll answer for the damage. But I never ordered anyone left behind."</p>
-<p class="ab-s2-stamp">ARCHIVE STAMP #3: 608</p>
-<p style="color:var(--muted);font-size:13px">This fragment is saved to your collection. The other five are out there — two in boss fights, three in the Discord lore channel.</p>
-<button class="ab-s2-btn ghost" onclick="abS2CloseHidden();abS2OpenLock()">📦 Open the Archive Box →</button>
-</div>
-<button class="ab-s2-edge-tab ab-smash" id="ab-s2-edge-tab" onclick="abS2OpenHidden()" aria-label="Reveal hidden panel">›</button>
-</section>
-<section class="section" id="season2"><div class="wrap">
-<div class="section-head"><div><div class="kicker">SEASON 2 · THE RECORD THAT LIED</div><h2>The Archive is sealed.</h2></div><p>Six fragments. Three on this site, three in Discord. Find them all, enter the six archive stamps in order, and read the record the town was never meant to see.</p></div>
-<div style="display:grid;gap:12px" id="ab-s2-slots"></div>
-<p style="color:var(--muted);font-size:13px">Boss fragments (#1 Creeper, #2 Dragon) drop <b>once per save</b> when you defeat that boss in the <a href="game.html" style="color:var(--green)">website game 🎮</a>. Fragment #3 is hidden at the Mayor's Office — swipe inward from the right edge there. Fragments #4–#6 live in the Season 2 lore channel on Discord.</p>
-<button class="ab-s2-btn ab-smash" onclick="abS2OpenLock()" style="max-width:340px">📦 Open the Sealed Archive Box</button>
-
-</div></section>
-<section class="section" id="info"><div class="wrap"><div class="section-head"><div><div class="kicker">Everything you need</div><h2>Get ready to join.</h2></div><p>Server address, game edition, and community invite here.</p></div><div class="split"><article class="info-box"><h3>Server details</h3><p>Coming soon.</p><div class="server-address"><span>SERVER ADDRESS</span><strong>Coming soon</strong></div></article><article class="info-box"><h3>Join the community</h3><p>Get announcements in Discord.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="button" href="https://discord.gg/TQhfU3uDR8" target="_blank">Join Discord ↗</a><a class="button secondary" href="https://www.youtube.com/channel/UCw-QuzYV4flvHN69JeWFQKw" target="_blank">YouTube: @AdvaitMC ↗</a></div></article></div></div></section>
-<section class="section" id="terms" style="background:#141812"><div class="wrap terms"><div class="section-head"><div><div class="kicker">The rules</div><h2>Terms of Service.</h2></div><p>AdvaitMC has its own community rules.</p></div><details open><summary>1. Using AdvaitMC</summary><p>Follow the rules published by the server team.</p></details></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="cta"><div class="cta-row"><div><h2>Ready to join AdvaitMC?</h2><p></p></div><a class="button" href="#info">Server info →</a></div></div></div></section>
-</main>
-<footer><div class="wrap footer-row"><span>© <span id="year">2026</span> AdvaitMC. Made for the community.</span><div class="footer-links"><a href="#terms">TOS</a><a href="#team">Staff</a><a href="#mayor">Mayor's Office</a><a href="#home">Back to top ↑</a></div></div><div class="wrap" style="margin-top:12px;color:#93998b;font-size:13px">You are viewing PC version of this website, switch to <a href="mobile.html">mobile version ↗</a>?</div></footer>
-<script>const menuButton=document.getElementById('menuButton');const siteLinks=document.getElementById('siteLinks');menuButton.addEventListener('click',()=>{const e=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!e));siteLinks.classList.toggle('open',!e)});document.getElementById('year').textContent=new Date().getFullYear();</script>
-<div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this) closeLogin()"><div style="background:#191e18;border:1px solid #354032;border-radius:18px;padding:28px;width:100%;max-width:360px;text-align:center"><h2 style="margin:0 0 6px">Welcome to AdvaitMC</h2><p style="color:#b5b9a8;margin:0 0 20px;font-size:14px">Choose how to sign in</p><button id="login-discord-btn" onclick="loginWithDiscord()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#5865F2;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px">💬 Continue with Discord</button><button id="login-google-btn" onclick="loginWithGoogle()" style="width:100%;padding:13px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:800;cursor:pointer;margin-bottom:18px">G Continue with Google</button><div style="border-top:1px solid #354032;padding-top:16px"><input id="login-email" type="email" placeholder="Email" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:8px;box-sizing:border-box"><input id="login-pass" type="password" placeholder="Password" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354032;background:#10130f;color:#fff;margin-bottom:10px;box-sizing:border-box"><button id="login-email-btn" onclick="loginWithEmail()" style="width:100%;padding:12px;border-radius:10px;border:none;background:var(--green);color:#172010;font-weight:800;cursor:pointer">Continue with Email</button></div><p id="login-status" style="display:none;color:#ff9d9d;font-size:13px;margin:12px 0 0"></p><button onclick="closeLogin()" style="margin-top:14px;background:none;border:none;color:#888;cursor:pointer">Close ✕</button></div></div>
-
-<style>#advaitbot-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:var(--green);border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}#advaitbot-box{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;height:480px;background:#191e18;border:1px solid #354032;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999}#advaitbot-box.open{display:flex}#advaitbot-box.expanded{width:520px;height:600px}#advaitbot-head{background:var(--green);color:#172010;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}#advaitbot-messages{flex:1;padding:12px;overflow-y:auto;color:#f5f4e9;font-size:14px;display:flex;flex-direction:column;gap:9px;white-space:pre-line}.ab-msg{padding:9px 11px;border-radius:12px;max-width:88%}.ab-bot{background:#20271e;align-self:flex-start}.ab-user{background:var(--green);color:#172010;align-self:flex-end;font-weight:700}#advaitbot-input-row{display:flex;border-top:1px solid #354032;background:#10130f}#advaitbot-input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none}#advaitbot-input-row button{background:var(--green);color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}#advaitbot-game-dot{position:fixed;bottom:20px;right:88px;width:60px;height:60px;background:var(--green);border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999}#ab-break-overlay{position:fixed;inset:0;background:transparent;z-index:10001;display:none;overflow:hidden;pointer-events:none}#ab-break-overlay.open{display:block}#ab-break-top{position:absolute;top:60px;left:12px;right:12px;z-index:5;background:rgba(25,30,24,.92);border:1px solid var(--green);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;pointer-events:auto}#ab-break-top b{color:var(--green)}#ab-break-top button{background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}#ab-break-top button.reset-btn{background:var(--green);color:#172010;font-weight:800}#ab-break-first-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;color:#fff;pointer-events:auto}#ab-break-first{width:160px;height:160px;background:linear-gradient(145deg,var(--green),var(--green2));border:4px solid #172010;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;cursor:pointer;animation:abPulse 1s infinite}@keyframes abPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}#ab-break-layer{position:absolute;inset:0;pointer-events:none}.ab-block{position:absolute;width:120px;min-height:110px;background:#20271e;border:2px solid var(--green);border-radius:14px;padding:12px 8px;text-align:center;cursor:grab;color:#fff;user-select:none;pointer-events:auto;box-shadow:0 10px 25px rgba(0,0,0,.5);touch-action:none}.ab-block:active{cursor:grabbing}.ab-block.selected{border-color:#fff;box-shadow:0 0 0 3px var(--green)}#ab-break-controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:6;display:none;gap:8px;background:rgba(25,30,24,.95);border:1px solid var(--green);border-radius:99px;padding:8px;pointer-events:auto}#ab-break-controls button{background:var(--green);color:#172010;border:none;padding:8px 14px;border-radius:99px;font-weight:800;cursor:pointer;font-size:13px}#ab-break-hint{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;white-space:nowrap;pointer-events:none}#ab-break-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10002;display:none;align-items:center;justify-content:center;padding:20px}#ab-break-modal.open{display:flex}#ab-break-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center;color:#fff}#ab-break-card button{width:100%;padding:11px;margin-top:8px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}#ab-break-card .ab-opt{background:#20271e;color:#fff;border:1px solid #354032}</style>
-<div id="ab-sound-btn" onclick="toggleAbSoundPack()">🔊</div><div id="ab-sound-pack"><button onclick="setAbSoundPack('classic',this)" class="active">🎵 Classic</button><button onclick="setAbSoundPack('minecraft',this)">⛏ Minecraft</button><button onclick="setAbSoundPack('meme',this)">😂 Meme</button><button onclick="toggleAbSound()">🔇 Mute / Unmute</button></div>
-<div id="advaitbot-btn" onclick="toggleAdvaitBot()">🤖</div><div id="advaitbot-game-dot" onclick="location.href='game.html'" title="Play the website game">🎮</div>
-<div id="advaitbot-box"><div id="advaitbot-head"><span>🤖 AdvaitBot</span><span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:10px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer">✖</span></span></div><div id="advaitbot-messages"></div><div id="advaitbot-input-row"><input id="advaitbot-input" data-ab-bound="1" placeholder="Ask me anything..."><button onclick="sendAdvaitBotMsg()">Send</button></div></div>
-<script>
-// THEME + SECRET (Destroy/Edit/Boss code removed)
-const AB_THEMES={green:{green:'#b8f26a',green2:'#86c849',light:'#c9fb8a',glow:'rgba(184,242,106,.35)',soft:'rgba(184,242,106,.12)'},red:{green:'#ff6b6b',green2:'#ee5253',light:'#ff9a9a',glow:'rgba(255,107,107,.35)',soft:'rgba(255,107,107,.12)'},blue:{green:'#60a5fa',green2:'#3b82f6',light:'#93c5fd',glow:'rgba(96,165,250,.35)',soft:'rgba(96,165,250,.12)'},pink:{green:'#f472b6',green2:'#ec4899',light:'#f9a8d4',glow:'rgba(244,114,182,.35)',soft:'rgba(244,114,182,.12)'},gold:{green:'#f1cb75',green2:'#f59e0b',light:'#fde68a',glow:'rgba(241,203,117,.35)',soft:'rgba(241,203,117,.12)'}};
-function setAbTheme(name){let t=AB_THEMES[name]||AB_THEMES.green;let r=document.documentElement.style;r.setProperty('--green',t.green);r.setProperty('--green2',t.green2);r.setProperty('--green-light',t.light);r.setProperty('--green-glow',t.glow);r.setProperty('--green-soft',t.soft);localStorage.setItem('ab_theme',name);if(typeof abPlaySound==='function')abPlaySound('click');}
-let savedTheme=localStorage.getItem('ab_theme'); if(savedTheme) setAbTheme(savedTheme);
-let abTyped=''; function openAbSecret(){document.getElementById('ab-secret').classList.add('open');abPlaySound('win');} function closeAbSecret(){document.getElementById('ab-secret').classList.remove('open');}
-document.addEventListener('keydown',e=>{var tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable))return;if(e.key==='Enter'){if(abTyped.slice(-6)==='advait'){abTyped='';openAbSecret();return;}abTyped='';return;}if(e.key.length!==1)return;abTyped=(abTyped+e.key.toLowerCase()).slice(-6);});
-</script>
-<script>
-let abSoundOn=localStorage.getItem('ab_sound')!=='off'; let abAudioCtx=null;
-function abPlaySound(type){if(!abSoundOn)return;try{if(!abAudioCtx)abAudioCtx=new (window.AudioContext||window.webkitAudioContext)();if(abAudioCtx.state==='suspended')abAudioCtx.resume();let o=abAudioCtx.createOscillator(),g=abAudioCtx.createGain();o.connect(g);g.connect(abAudioCtx.destination);let now=abAudioCtx.currentTime;let mult=abSoundPack==='minecraft'?0.6:abSoundPack==='meme'?1.8:1;if(type==='click'){o.type='square';o.frequency.setValueAtTime(600*mult,now);o.frequency.exponentialRampToValueAtTime(300*mult,now+0.08);g.gain.setValueAtTime(0.08,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.08);o.start(now);o.stop(now+0.09);}if(type==='break'){o.type='sawtooth';o.frequency.setValueAtTime(200*mult,now);o.frequency.exponentialRampToValueAtTime(40*mult,now+0.25);g.gain.setValueAtTime(0.18,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.25);o.start(now);o.stop(now+0.26);}if(type==='throw'){o.type='sine';o.frequency.setValueAtTime(300*mult,now);o.frequency.exponentialRampToValueAtTime(900*mult,now+0.15);g.gain.setValueAtTime(0.07,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.15);o.start(now);o.stop(now+0.16);}if(type==='hit'){o.type='triangle';o.frequency.setValueAtTime(150*mult,now);o.frequency.exponentialRampToValueAtTime(60*mult,now+0.12);g.gain.setValueAtTime(0.15,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.12);o.start(now);o.stop(now+0.13);}if(type==='win'){[523,659,784,1046].forEach((f,i)=>{let o2=abAudioCtx.createOscillator(),g2=abAudioCtx.createGain();o2.connect(g2);g2.connect(abAudioCtx.destination);o2.type='sine';o2.frequency.value=f*mult;let t=abAudioCtx.currentTime+i*0.12;g2.gain.setValueAtTime(0.1,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.3);o2.start(t);o2.stop(t+0.3);});}if(type==='bot'){o.type='sine';o.frequency.setValueAtTime(500*mult,now);o.frequency.exponentialRampToValueAtTime(700*mult,now+0.07);g.gain.setValueAtTime(0.05,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.08);o.start(now);o.stop(now+0.09);}}catch(e){}}
-let abSoundPack=localStorage.getItem('ab_sound_pack')||'classic';
-function toggleAbSoundPack(){let p=document.getElementById('ab-sound-pack');p.style.display=p.style.display==='flex'?'none':'flex';}
-function setAbSoundPack(pack,btn){abSoundPack=pack;localStorage.setItem('ab_sound_pack',pack);document.querySelectorAll('#ab-sound-pack button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');abPlaySound('click');}
-function toggleAbSound(){abSoundOn=!abSoundOn;localStorage.setItem('ab_sound',abSoundOn?'on':'off');document.getElementById('ab-sound-btn').textContent=abSoundOn?'🔊':'🔇';if(abSoundOn)abPlaySound('click');}
-document.getElementById('ab-sound-btn').textContent=abSoundOn?'🔊':'🔇';
-const AB_LAUNCH=new Date('2027-09-20T16:10:00+05:30');
-function updateCountdown(){let diff=AB_LAUNCH-new Date();if(diff<=0){document.getElementById('ab-countdown-note').textContent='🚀 SEASON 2 IS LIVE!';return;}let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=String(h).padStart(2,'0');document.getElementById('cd-m').textContent=String(m).padStart(2,'0');document.getElementById('cd-s').textContent=String(s).padStart(2,'0');}
-updateCountdown(); setInterval(updateCountdown,1000);
-</script>
-<script src="switchboard.js"></script>
-<script src="ai.js?v=sync3"></script>
-<div class="ab-s2-modal" id="ab-s2-frag-modal"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="abS2CloseFrag()">×</button><div class="kicker" id="ab-s2-frag-kicker">FRAGMENT FOUND</div><h2 id="ab-s2-frag-title">Fragment</h2><p class="frag-text" id="ab-s2-frag-text"></p><p class="ab-s2-stamp" id="ab-s2-frag-stamp"></p><button class="ab-s2-btn" onclick="abS2CloseFrag()">Keep hunting →</button></div></div>
-<div class="ab-s2-modal" id="ab-s2-lock-modal"><div class="ab-s2-modal-card"><button class="ab-s2-close" onclick="abS2CloseLock()">×</button><div class="kicker">THE ARCHIVE IS SEALED</div><h2>Enter the six archive stamps</h2><p>Enter the six archive stamps in fragment order to reveal the final record.</p><div class="ab-s2-inputs"><input id="ab-s2-in0" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 1"><input id="ab-s2-in1" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 2"><input id="ab-s2-in2" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 3"><input id="ab-s2-in3" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 4"><input id="ab-s2-in4" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 5"><input id="ab-s2-in5" inputmode="numeric" maxlength="3" placeholder="___" aria-label="Stamp 6"></div><p id="ab-s2-lock-msg" style="color:#ff8b8b;min-height:20px"></p><button class="ab-s2-btn" onclick="abS2CheckLock()">🔓 Unlock the Archive</button><div id="ab-s2-final" style="display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3>📜 The Final Record</h3><p class="frag-text" id="ab-s2-final-text"></p><p style="color:var(--green);font-weight:900;margin-top:12px">ARCHIVE REWARD UNLOCKED<br>Redeem code: ADVAIT50903911<br>Reward: 200 Gems · Limited time</p><p style="font-size:12px">This is a display code — it does <b>not</b> add gems automatically. Give this code to staff / redeem it in the store system once real redemption is configured. One redemption per player.</p></div></div></div>
-
-<script>
-/* ===== SEASON 2: THE RECORD THAT LIED — hunt engine ===== */
-var AB_S2_FRAGMENTS = {
-1:{title:'Fragment #1 — Creeper Boss', text:'"18:04. The Mayor ordered the East Gate opened. The blast struck after the last villagers had cleared it."', stamp:'456', where:'Defeat the Creeper Boss (website game) — once per save'},
-2:{title:'Fragment #2 — Dragon Boss', text:'"The Dragon followed the signal beacon to the archive roof. The Mayor lit it to guide the evacuees. The signal worked—and brought the danger with it."', stamp:'923', where:'Defeat the Dragon Boss (website game) — once per save'},
-3:{title:'Fragment #3 — Hidden Mayor panel', text:'"I chose to light the beacon. I\'ll answer for the damage. But I never ordered anyone left behind."', stamp:'608', where:'Swipe inward from the right edge at the Mayor\'s Office'},
-4:{title:'Fragment #4 — Safety report (Discord)', text:'"WARNING: Do not light the East Beacon while a Dragon alert is active. The signal may draw it toward the archive. — The Archivist"', stamp:'315', where:'Season 2 lore channel on Discord'},
-5:{title:'Fragment #5 — Witness statement (Discord)', text:'"After the evacuation, I saw the Archivist enter the records room carrying the red ledger. The Mayor was already at the East Gate."', stamp:'742', where:'Season 2 lore channel on Discord'},
-6:{title:'Fragment #6 — Confession (Discord)', text:'"The record said the Mayor lit the beacon to guide people to safety. I changed it to \'for glory.\' I knew the beacon was dangerous, and I had signed the warning. I was afraid the town would blame me for not stopping it. One edit protected me—and turned the Mayor into a villain."', stamp:'784', where:'Season 2 lore channel on Discord'}
-};
-var AB_S2_CODE = ['456','923','608','315','742','784'];
-function abS2Load(){ try{ return JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){ return {}; } }
-function abS2Save(d){ try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(d)); }catch(e){} try{ if(window.abS2CloudSet){ var _u=false; try{ _u = localStorage.getItem('ab_s2_unlocked')==='1'; }catch(e){} abS2CloudSet(d, _u); } }catch(e){} }
-function abS2Has(n){ return !!abS2Load()[n]; }
-function abS2AwardFragment(n, silent){
-  var d = abS2Load(); if(d[n]) return false;
-  d[n]=1; abS2Save(d); abS2Render();
-  if(!silent){ var f=AB_S2_FRAGMENTS[n];
-    document.getElementById('ab-s2-frag-kicker').textContent='FRAGMENT #'+n+' FOUND';
-    document.getElementById('ab-s2-frag-title').textContent=f.title;
-    document.getElementById('ab-s2-frag-text').textContent=f.text;
-    document.getElementById('ab-s2-frag-stamp').textContent='ARCHIVE STAMP #'+n+': '+f.stamp;
-    document.getElementById('ab-s2-frag-modal').classList.add('open');
+function handleAdvaitBotQuizAnswer(text){
+  let clean = text.toLowerCase().trim();
+  if(clean === "stop quiz" || clean === "quit" || clean === "stop"){
+    advaitbotQuizActive = false;
+    addAdvaitBotMsg(`Quiz stopped! Score: ${advaitbotQuizScore}/${advaitbotQuizIndex} - Type 'quiz me' to try again!`, 'bot', false);
+    return;
   }
-  return true;
-}
-function abS2CloseFrag(){ document.getElementById('ab-s2-frag-modal').classList.remove('open'); }
-function abS2Render(){
-  var d=abS2Load(), wrap=document.getElementById('ab-s2-slots'); if(!wrap) return;
-  var html='', got=0;
-  for(var n=1;n<=6;n++){ var f=AB_S2_FRAGMENTS[n], has=!!d[n]; if(has) got++;
-    html += '<div class="ab-s2-slot'+(has?' got':'')+'"><h4>'+(has?'✅ ':'🔒 ')+f.title+'</h4>';
-    if(has){ html += '<p>'+f.text+'</p><p class="ab-s2-stamp">ARCHIVE STAMP #'+n+': '+f.stamp+'</p>'; }
-    else { html += '<p>Not found yet — '+f.where+'</p>'; }
-    html += '</div>';
-  }
-  wrap.innerHTML = '<p style="color:var(--muted);font-size:13px">Collected: <b style="color:var(--green)">'+got+' / 6</b></p>' + html;
-  }
-function abS2OpenHidden(){ abS2AwardFragment(3, true); document.getElementById('ab-s2-hidden-panel').classList.add('open'); }
-function abS2CloseHidden(){ document.getElementById('ab-s2-hidden-panel').classList.remove('open'); }
-async function abS2OpenLock(){ var _u=null; try{ if(window.abGetCurrentUser) _u = await abGetCurrentUser(); }catch(e){} var _fin=document.getElementById('ab-s2-final'); var _msg=document.getElementById('ab-s2-lock-msg'); if(!_u){ if(_fin) _fin.style.display='none'; if(_msg) _msg.textContent='Please sign in first to unlock the Archive 🙏'; } else { if(_msg) _msg.textContent=''; if(_fin) _fin.style.display = (localStorage.getItem('ab_s2_unlocked')==='1') ? 'block' : 'none'; } document.getElementById('ab-s2-lock-modal').classList.add('open'); setTimeout(function(){ var el=document.getElementById('ab-s2-in0'); if(el) el.focus(); }, 80); }
-function abS2CloseLock(){ document.getElementById('ab-s2-lock-modal').classList.remove('open'); }
-async function abS2CheckLock(){ var _u=null; try{ if(window.abGetCurrentUser) _u = await abGetCurrentUser(); }catch(e){} if(!_u){ var _m=document.getElementById('ab-s2-lock-msg'); if(_m) _m.textContent='Please sign in first to unlock the Archive 🙏'; if(typeof abS2CloseLock==='function') abS2CloseLock(); if(typeof openLogin==='function') openLogin(); return; } 
-  var vals=[]; for(var i=0;i<6;i++){ vals.push((document.getElementById('ab-s2-in'+i).value||'').trim()); }
-  if(vals.some(function(v){ return !/^\d{3}$/.test(v); })){ document.getElementById('ab-s2-lock-msg').textContent='Enter all six stamps — three digits each.'; return; }
-  if(vals.join(' ')===AB_S2_CODE.join(' ')){
-    try{ localStorage.setItem('ab_s2_unlocked','1'); }catch(e){} try{ if(window.abS2CloudSet) abS2CloudSet(abS2Load(), true); }catch(e){}
-    document.getElementById('ab-s2-lock-msg').textContent='';
-    document.getElementById('ab-s2-final-text').textContent='"The Mayor made a dangerous choice to guide the evacuation and accepted responsibility for the damage. The Archivist changed the record to hide their own failure. The Mayor was not innocent of every mistake—but the town\'s story about why they acted was a lie."';
-    document.getElementById('ab-s2-final').style.display='block';
-    if(typeof abPlaySound==='function'){ try{ abPlaySound('win'); }catch(e){} }
+  let cur = ADVAITBOT_QUIZ[advaitbotQuizIndex];
+  let correct = cur.answers.some(a => clean.includes(a));
+  if(correct){ advaitbotQuizScore++; addAdvaitBotMsg(`✅ CORRECT! Score: ${advaitbotQuizScore}/${advaitbotQuizIndex+1}`, 'bot', false); }
+  else { addAdvaitBotMsg(`❌ Nope! Correct was: ${cur.answers[0]}\nScore: ${advaitbotQuizScore}/${advaitbotQuizIndex+1}`, 'bot', false); }
+  advaitbotQuizIndex++;
+  if(advaitbotQuizIndex >= ADVAITBOT_QUIZ.length){
+    advaitbotQuizActive = false;
+    let msg = advaitbotQuizScore === 5 ? "👑 PERFECT 5/5! You are a TRUE AdvaitMC legend!" : advaitbotQuizScore >= 3 ? `Nice! ${advaitbotQuizScore}/5 - Pretty good!` : `You got ${advaitbotQuizScore}/5 - Go read the Team page and try again! 😅`;
+    setTimeout(()=>addAdvaitBotMsg(`🎯 QUIZ DONE!\n${msg}\nType 'quiz me' to play again!`, 'bot', false), 600);
+    let mem = getAdvaitMemory(); mem.quizBest = Math.max(mem.quizBest||0, advaitbotQuizScore); saveAdvaitMemory(mem);
   } else {
-    document.getElementById('ab-s2-lock-msg').textContent='That sequence didn\'t open the archive. Check your fragments — order matters.';
+    setTimeout(()=>addAdvaitBotMsg(ADVAITBOT_QUIZ[advaitbotQuizIndex].q, 'bot', false), 600);
   }
 }
-(function abS2Init(){
-  abS2Render();
-  for(var i=0;i<6;i++){ (function(i){ var el=document.getElementById('ab-s2-in'+i); if(!el) return;
-    el.addEventListener('input', function(){ this.value=this.value.replace(/\D/g,'').slice(0,3); if(this.value.length===3 && i<5){ var nx=document.getElementById('ab-s2-in'+(i+1)); if(nx) nx.focus(); } });
-    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ abS2CheckLock(); } if(e.key==='Backspace' && !this.value && i>0){ var pv=document.getElementById('ab-s2-in'+(i-1)); if(pv) pv.focus(); } });
-  })(i); }
-  var mayor=document.getElementById('mayor'); if(mayor){
-    var sx=0, sy=0, started=false, edgeStart=false;
-    mayor.addEventListener('touchstart', function(e){ if(!e.touches.length) return; var r=mayor.getBoundingClientRect(), x=e.touches[0].clientX; edgeStart = x > r.right - 28; sx=x; sy=e.touches[0].clientY; started=true; }, {passive:true});
-    mayor.addEventListener('touchmove', function(e){ if(!started || !edgeStart || !e.touches.length) return; var dx=e.touches[0].clientX - sx, dy=e.touches[0].clientY - sy;
-      if(dx < -40 && Math.abs(dx) > Math.abs(dy)*1.5){ e.preventDefault(); abS2OpenHidden(); started=false; }
-      else if(Math.abs(dy) > 30){ started=false; }
-    }, {passive:false});
-    mayor.addEventListener('touchend', function(){ started=false; edgeStart=false; }, {passive:true});
-    var mx=0, mdown=false, medge=false;
-    mayor.addEventListener('mousedown', function(e){ var r=mayor.getBoundingClientRect(); medge = e.clientX > r.right - 28; mx=e.clientX; mdown=true; });
-    mayor.addEventListener('mousemove', function(e){ if(!mdown || !medge) return; if(e.clientX - mx < -60){ abS2OpenHidden(); mdown=false; } });
-    document.addEventListener('mouseup', function(){ mdown=false; medge=false; });
+const DISCORD_WEBHOOK_URL = ""; // REMOVED: was exposed publicly, regenerate in Discord, never commit webhook URLs
+async function sendToDiscordWebhook(content){
+  if(!DISCORD_WEBHOOK_URL || !DISCORD_WEBHOOK_URL.includes("/api/webhooks/")) return false;
+  try{ let res = await fetch(DISCORD_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: content.slice(0,1900) }) }); return res.ok; }catch(e){ return false; }
+}
+// --- MEMORY + RANK - NEW ---
+function getAdvaitMemory(){
+  try{ let m = JSON.parse(localStorage.getItem('advaitbot_memory_v17') || '{}'); return { name: m.name||"", rank: m.rank||"", asked: m.asked||[], lastQ: m.lastQ||"", lastA: m.lastA||"", quizBest: m.quizBest||0 }; }catch(e){ return {name:"",rank:"",asked:[],lastQ:"",lastA:"",quizBest:0}; }
+}
+function saveAdvaitMemory(mem){ localStorage.setItem('advaitbot_memory_v17', JSON.stringify(mem)); }
+function getAbDisplayName(){
+  let mem = getAdvaitMemory();
+  if(mem.rank && mem.name) return mem.rank + ' ' + mem.name;
+  if(mem.rank) return mem.rank;
+  if(mem.name) return mem.name;
+  return "";
+}
+function detectRank(input){
+  let lower = input.toLowerCase();
+  // "i am mythic" / "my rank is champion" / "i have scout" / "rank mythic"
+  let m = lower.match(/(?:my rank is|i am|i'm|im|i have|rank is|rank)\s+(scout|ranger|champion|mythic|owner|manager|moderator|senior moderator|trainee)/);
+  if(!m) return null;
+  // Don't treat "what is my rank" as setting rank
+  if(lower.includes("what") && lower.includes("rank")) return null;
+  let r = m[1];
+  if(r === "senior moderator") return "Senior Moderator";
+  return r.charAt(0).toUpperCase()+r.slice(1);
+}
+function detectName(input){
+  let lower = input.toLowerCase();
+  // If it's a rank sentence, don't steal it as name
+  if(detectRank(input)) return null;
+  let m = lower.match(/(?:i am|i'm|im|my name is|call me)\s+([a-zA-Z0-9_]{2,16})/);
+  if(!m) return null;
+  let name = m[1].replace(/[^a-zA-Z0-9_]/g,'');
+  // Block rank words + bot words from becoming name
+  if(["advaitbot","bot","minecraft","minecraftplayer","player","admin","moderator","owner","staff","scout","ranger","champion","mythic","manager","trainee"].includes(name.toLowerCase())) return null;
+  if(name.length < 2 || name.length > 16) return null;
+  return name;
+}
+function getAdvaitBotScores(){
+  try{ return JSON.parse(localStorage.getItem('advaitbot_scores') || '{}'); }catch(e){ return {}; }
+}
+function saveAdvaitBotScore(question, answer, delta){
+  let scores = getAdvaitBotScores();
+  let key = question.toLowerCase().trim().slice(0,80);
+  if(!scores[key]) scores[key] = { score: 0, answer: answer.slice(0,300), count: 0 };
+  scores[key].score += delta; scores[key].count += 1; scores[key].answer = answer.slice(0,300);
+  if(scores[key].score > 100) scores[key].score = 100;
+  if(scores[key].score < -100) scores[key].score = -100;
+  localStorage.setItem('advaitbot_scores', JSON.stringify(scores));
+  return scores[key].score;
+}
+function isBlacklisted(question){
+  let scores = getAdvaitBotScores();
+  let key = question.toLowerCase().trim().slice(0,80);
+  return scores[key] && scores[key].score <= -90;
+}
+function isTrustedAnswer(question){
+  let scores = getAdvaitBotScores();
+  let key = question.toLowerCase().trim().slice(0,80);
+  return scores[key] && scores[key].score >= 100 ? scores[key] : null;
+}
+let advaitbotLastQA = { q: "", a: "" };
+let advaitbotReportQA = { q: "", a: "", btn: null };
+function toggleAdvaitBot(){
+  const box=document.getElementById('advaitbot-box');
+  if(!box) return;
+  box.classList.toggle('open');
+  if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){
+    let mem = getAdvaitMemory();
+    let display = getAbDisplayName();
+    let greet = display ? `Hey ${display}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
+    if(!mem.rank) greet += `\n\nTip: Tell me your rank - type 'I am Mythic' and I'll remember it! 👑`;
+    if(mem.lastQ) greet += `\n\n🧠 Last time you asked: "${mem.lastQ}"\nWant me to continue on that? Or type 'quiz me' to play!`;
+    else greet += `\n\nTip: Type 'quiz me' - I will quiz YOU! 🎯`;
+    if(mem.quizBest) greet += `\n🏆 Your quiz best: ${mem.quizBest}/5`;
+    addAdvaitBotMsg(greet, 'bot', false);
   }
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="login.js"></script>
-<script>
-/* Login safety net: popup opens even if login.js fails, and login buttons show a real message instead of dying silently */
-if(typeof openLogin==='undefined'){window.openLogin=function(){var m=document.getElementById('login-modal');if(m)m.style.display='flex';};}
-if(typeof closeLogin==='undefined'){window.closeLogin=function(){var m=document.getElementById('login-modal');if(m)m.style.display='none';};}
-(function(){
-  function showStatus(msg){var s=document.getElementById('login-status');if(s){s.style.display='block';s.textContent=msg;}}
-  function fail(){
-    showStatus('Sign-in code (login.js) did not load. Upload login.js next to this file, then refresh.');
-    alert('login.js did not load.\n\nMake sure login.js is uploaded next to index.html / mobile.html, then refresh the page.');
+}
+function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
+function addAdvaitBotMsg(text, who, showReport=true){
+  if(who==='user' && window._abSuppressUserOnce){ window._abSuppressUserOnce=false; return null; }
+  const box=document.getElementById('advaitbot-messages');
+  if(!box) return;
+  const div=document.createElement('div');
+  div.className='ab-msg ab-'+who;
+  const txt=document.createElement('div');
+  if(who==='bot'){
+    let h=String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    h=h.replace(/^#{1,4}\s*(.+)$/gm,'<b style="font-size:1.08em">$1</b>')
+       .replace(/^---+$/gm,'<hr style="border:none;border-top:1px solid #ffffff33;margin:8px 0">')
+       .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+       .replace(/(^|\n)\*\s+/g,'$1• ')
+       .replace(/\n/g,'<br>');
+    txt.innerHTML=h;
+  } else txt.textContent=text;
+  div.appendChild(txt);
+  if(who==='bot' && showReport){
+    const btn=document.createElement('button');
+    btn.className='ab-report-btn';
+    btn.style.cssText='background:transparent!important;background-color:transparent!important;border:none!important;color:#b8f26a!important;font-size:11px!important;cursor:pointer!important;margin-top:6px!important;padding:0!important;text-align:left!important;box-shadow:none!important;outline:none!important';
+    btn.textContent='⭐ How was the response?';
+    btn.onclick=()=>openAdvaitBotReport(text, btn);
+    div.appendChild(btn);
   }
-  function retry(name){
-    if(typeof window[name]==='function' && window[name]!==true && !window['__fb_'+name]){ return window[name](); }
-    var s=document.createElement('script');s.src='login.js';
-    s.onload=function(){ if(typeof window[name]==='function' && !window['__fb_'+name]){ window[name](); } else { fail(); } };
-    s.onerror=fail;
-    showStatus('Loading sign-in...');
-    document.head.appendChild(s);
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+  return div;
+}
+let advaitbotReportType = 'bad';
+let advaitbotReportReason = '';
+function setAdvaitBotReportType(type){
+  advaitbotReportType = type; advaitbotReportReason = '';
+  let g=document.getElementById('report-good-options'); if(g) g.style.display = type === 'good' ? 'block' : 'none';
+  let b=document.getElementById('report-bad-options'); if(b) b.style.display = type === 'bad' ? 'block' : 'none';
+  let goodBtn = document.getElementById('report-good-btn'); let badBtn = document.getElementById('report-bad-btn');
+  if(goodBtn){ goodBtn.style.background = type === 'good' ? '#a3e635' : '#333'; goodBtn.style.color = type === 'good' ? '#172010' : '#fff'; }
+  if(badBtn){ badBtn.style.background = type === 'bad' ? '#ef4444' : '#333'; badBtn.style.color = '#fff'; }
+}
+function selectAdvaitBotReason(btn, reason){
+  advaitbotReportReason = reason;
+  document.querySelectorAll('#advaitbot-report-panel button').forEach(b => b.style.outline = '');
+  btn.style.outline = '2px solid #a3e635';
+}
+function openAdvaitBotReport(botAnswer, btn){
+  advaitbotReportQA = { q: advaitbotLastQA.q, a: botAnswer, btn: btn };
+  advaitbotReportReason = '';
+  const note = document.getElementById('advaitbot-report-note'); if(note) note.value = '';
+  setAdvaitBotReportType('bad');
+  let p=document.getElementById('advaitbot-report-panel'); if(p) p.classList.add('open');
+}
+function closeAdvaitBotReport(){ let p=document.getElementById('advaitbot-report-panel'); if(p) p.classList.remove('open'); }
+async function sendAdvaitBotFeedback(){
+  let type = advaitbotReportType;
+  let reason = advaitbotReportReason || (type === 'good' ? 'Good' : 'Wrong');
+  let noteEl = document.getElementById('advaitbot-report-note');
+  let note = noteEl ? noteEl.value.trim() : '';
+  if(note) reason += ' | Note: ' + note;
+  let delta = type === 'good' ? 10 : -10;
+  let newScore = saveAdvaitBotScore(advaitbotReportQA.q, advaitbotReportQA.a, delta);
+  let emoji = type === 'good' ? '✅' : '🚨';
+  let extra = newScore <= -90 ? '⛔ BLACKLISTED' : newScore >= 100 ? '⭐ TRUSTED' : '';
+  let payload = `${emoji} **${type.toUpperCase()} Review (${newScore}/100)** ${extra}\n**Q:** ${advaitbotReportQA.q}\n**A:** ${advaitbotReportQA.a.slice(0,400)}\n**Reason:** ${reason}\n🕓 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
+  let ok = await sendToDiscordWebhook(payload);
+  if(advaitbotReportQA.btn){
+    let done=document.createElement('div'); done.className='ab-report-done'; done.style.cssText='background:transparent;color:#b8f26a;font-size:12px;margin-top:6px';
+    if(newScore <= -90) done.textContent='⛔ Blacklisted (-90). Will not use again.';
+    else if(newScore >= 100) done.textContent='⭐ Trusted (+100)! Will use first.';
+    else if(type === 'good') done.textContent=`Thanks! Score: ${newScore} 👍 Good noted!` + (ok ? " Sent to Discord!" : " (Discord failed)");
+    else done.textContent=`Thanks! Score: ${newScore} 👎 Will fix this.` + (ok ? " Sent to Discord!" : " (Discord failed)");
+    advaitbotReportQA.btn.replaceWith(done);
   }
-  ['loginWithDiscord','loginWithGoogle','loginWithEmail'].forEach(function(name){
-    if(typeof window[name]==='undefined'){
-      window['__fb_'+name]=function(){ retry(name); };
-      window[name]=window['__fb_'+name];
+  closeAdvaitBotReport();
+}
+function findAdvaitBotAnswer(input){
+  let lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
+  let clean = lower.replace(/\s+/g," ").trim();
+  if(["hi","hii","hey","heyy","hello","yo","namaste","hola","hi advait","hey advait","hi advaitbot","hello advaitbot"].includes(clean)){
+    return "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
+  }
+  if(["bye","goodbye","see you","gtg","bye bye"].includes(clean)){
+    return "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!";
+  }
+  if(["thanks","thank you","thx","thank","thanks bro","thanks advaitbot"].includes(clean)){
+    return "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!";
+  }
+  if(clean.includes("what did i ask") || clean.includes("last question") || clean.includes("what was my last") || clean === "remember me"){
+    let mem = getAdvaitMemory();
+    if(!mem.lastQ) return "I don't remember yet - ask me something first, then I'll remember it!";
+    return `🧠 Last time you asked: "${mem.lastQ}"\nMy answer was: ${mem.lastA.slice(0,300)}\nWant me to continue on that?`;
+  }
+  if(clean === "quiz me" || clean === "quiz" || clean === "test me" || clean === "ask me" || clean === "quiz mode"){
+    return "__START_QUIZ__";
+  }
+  if(isBlacklisted(input)) return null;
+  let trusted = isTrustedAnswer(input);
+  if(trusted) return trusted.answer + " ⭐ (Trusted answer)";
+  let best=null, bestScore=0;
+  for(const item of ADVAITBOT_BRAIN){
+    let score=0;
+    for(const k of item.keywords){
+      if(k.length <= 3){ if(lower.includes(" "+k.toLowerCase()+" ")) score += k.length * 3; }
+      else { if(clean.includes(" "+k.toLowerCase()+" " ) || clean.includes(k.toLowerCase())) score += k.length * 2; }
     }
-  });
-})();
-</script>
-<script>
-/* Season 2 account sync: account wins. If the account has progress, pull it
-   down; if only this browser has progress (played as guest), push it up. */
-async function abS2SyncAccount(){
+    if(score>bestScore){ bestScore=score; best=item; }
+  }
+  if(best && bestScore >= 6){
+    if(best.a === "__MY_RANK__"){
+      let mem = getAdvaitMemory();
+      if(mem.rank) return `Your rank is ${mem.rank}${mem.name ? ' ' + mem.name : ''} 👑\nWant to change it? Just type 'I am Scout' / 'I am Ranger' / 'I am Champion' / 'I am Mythic'`;
+      return "I don't know your rank yet! Tell me - type 'I am Mythic' / 'I am Scout' / 'I am Ranger' / 'I am Champion' and I'll remember it! 👑";
+    }
+    return best.a;
+  }
+  return null;
+}
+async function askAdvaitBot(text){
+  // RANK FIRST - before name, so "I am Mythic" doesn't become name=Mythic
+  let detectedRank = detectRank(text);
+  if(detectedRank){
+    let mem = getAdvaitMemory(); mem.rank = detectedRank; saveAdvaitMemory(mem);
+    addAdvaitBotMsg(text,'user', false);
+    let display = getAbDisplayName();
+    setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${display} from now on! 👑\nAsk me 'what is my rank' anytime and I'll tell you!`, 'bot', false), 400);
+    return;
+  }
+  let detectedName = detectName(text);
+  if(detectedName){
+    let mem = getAdvaitMemory(); mem.name = detectedName; saveAdvaitMemory(mem);
+    addAdvaitBotMsg(text,'user', false);
+    setTimeout(()=>addAdvaitBotMsg(`Got it! I'll remember you as ${getAbDisplayName()} from now on! 😎${mem.rank ? '' : "\nTip: Tell me your rank too - type 'I am Mythic' 👑"}`, 'bot', false), 400);
+    return;
+  }
+  addAdvaitBotMsg(text,'user', false);
+  if(advaitbotQuizActive){ handleAdvaitBotQuizAnswer(text); return; }
+  let mem = getAdvaitMemory();
+  mem.asked.push(text); if(mem.asked.length>20) mem.asked.shift(); saveAdvaitMemory(mem);
+  let ans = findAdvaitBotAnswer(text);
+  if(ans === "__START_QUIZ__"){ startAdvaitBotQuiz(); return; }
+  if(ans){
+    let display = getAbDisplayName();
+    if(display && !ans.startsWith("Hey")) ans = `Hey ${display}! ` + ans;
+    advaitbotLastQA = { q: text, a: ans };
+    mem.lastQ = text; mem.lastA = ans; saveAdvaitMemory(mem);
+    setTimeout(()=>addAdvaitBotMsg(ans,'bot', true),400);
+    return;
+  }
+  if(text.trim().length <= 3){
+    addAdvaitBotMsg("Hey! 👋 I'm AdvaitBot. Ask me something longer - like 'How to Join', 'Season 2', 'Elections', or 'Tell me a joke'!", 'bot', false);
+    return;
+  }
   try{
-    if(typeof abS2CloudGet!=='function') return;
-    var cloud = await abS2CloudGet();
-    var localF = {}; try{ localF = JSON.parse(localStorage.getItem('ab_s2_fragments')||'{}'); }catch(e){}
-    var localU = false; try{ localU = localStorage.getItem('ab_s2_unlocked')==='1'; }catch(e){}
-    if(cloud){
-      try{ localStorage.setItem('ab_s2_fragments', JSON.stringify(cloud.fragments||{})); }catch(e){}
-      try{ localStorage.setItem('ab_s2_unlocked', cloud.unlocked?'1':''); }catch(e){}
-      var fin = document.getElementById('ab-s2-final'); if(fin) fin.style.display = cloud.unlocked ? 'block' : 'none';
-      if(typeof abS2Render==='function') abS2Render();
-    } else if(typeof abS2CloudSet==='function' && (Object.keys(localF).length || localU)){
-      await abS2CloudSet(localF, localU);
+    let saved = JSON.parse(localStorage.getItem('advaitbot_saved_questions') || '[]');
+    saved.push({ q: text, time: new Date().toLocaleString() });
+    localStorage.setItem('advaitbot_saved_questions', JSON.stringify(saved));
+  }catch(e){}
+  let display = getAbDisplayName();
+  addAdvaitBotMsg((display ? display + ", " : "") + "I don't know that yet but I saved your question for Advait to teach me! Try asking about: How to Join, Team, Rules, Elections, or Website Game.", 'bot', false);
+}
+function sendAdvaitBotMsg(){
+  const inp = document.getElementById('advaitbot-input');
+  if(!inp) return;
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  askAdvaitBot(text);
+}
+function sendAdvaitBot(){ sendAdvaitBotMsg(); }
+function bindAdvaitBotEnter(){
+  const inp = document.getElementById('advaitbot-input');
+  if(inp && !inp.dataset.bound){
+    inp.dataset.bound = "1";
+    inp.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendAdvaitBotMsg(); });
+  }
+}
+document.addEventListener('DOMContentLoaded', bindAdvaitBotEnter);
+bindAdvaitBotEnter();
+
+// --- FIX: index.html used to look for window.advaitBotReply, but ai.js called it askAdvaitBot --
+// Paste these 3 lines at the VERY END of ai.js so both names work:
+console.log('AdvaitBot loaded from ai.js ✅');
+
+
+/* ============================================================
+   ADVAITBOT SMART LAYER V7 — paste at VERY END of ai.js
+   (after window.advaitBotReply lines, then DELETE those 2 lines)
+   Flow: obvious/local -> AdvaitBot | else NVIDIA bouncer ->
+   SERVER=AdvaitBot, WORLD/MIXED=AI chain, UNSURE=ask back
+   Keys NEVER live here. They live in the Worker secrets.
+   ============================================================ */
+window.AB_AI_ENDPOINT = window.AB_AI_ENDPOINT || ""; // set in switchboard.js
+function abSw(name){ try{ if(typeof abSwitch==="function") return abSwitch(name); if(window.AB_SWITCHES && name in AB_SWITCHES) return !!AB_SWITCHES[name]; }catch(e){} return true; }
+function abSign(text, who){ if(!abSw('advaitBotSignatures')) return text; return text + "\n\n" + (who === 'AdvaitBot' ? '-AdvaitBot' : 'Used ' + who + ' Model to answer'); }
+const AB_BRAINS = [
+  ['advaitBotGroq','groq','Groq'],['advaitBotCloudflare','cloudflare','Cloudflare'],
+  ['advaitBotGemini','gemini','Gemini'],['advaitBotNvidia','nvidia','NVIDIA'],
+  ['advaitBotOpenRouter','openrouter','OpenRouter'],['advaitBotKilo','kilo','Kilo'],
+  ['advaitBotRequesty','requesty','Requesty'],['advaitBotCohere','cohere','Cohere'],
+];
+const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore.";
+async function abCallAI(mode, brain, question){
+  if(!window.AB_AI_ENDPOINT) return null;
+  try{
+    const r = await fetch(window.AB_AI_ENDPOINT, {method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({mode, brain, question, facts: AB_FACTS, history:(window.abHistoryForAI?abHistoryForAI(question):[])})});
+    if(!r.ok) return null;
+    const d = await r.json();
+    return (d && d.text) ? String(d.text).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/__([^_]+)__/g,'$1').trim() : null;
+  }catch(e){ return null; }
+}
+async function abRoute(q){
+  if(!abSw('advaitBotRouter')) return null;
+  let v = null;
+  for(const b of ['nvidia','groq','gemini','openrouter']){ v = await abCallAI('route',b,q); if(v) break; } // bouncer fallback chain
+  if(!v) return null;
+  const m = v.toUpperCase().match(/SERVER|WORLD|MIXED|UNSURE/);
+  return m ? m[0] : null; // bouncer said nonsense -> ignore him
+}
+async function abSmartAnswer(q, mixed){
+  for(const [sw,brain,label] of AB_BRAINS){
+    if(!abSw(sw)) continue;
+    const a = await abCallAI(mixed?'mixed':'world', brain, q);
+    if(a) return abSign(a, label);
+  }
+  return null;
+}
+
+/* ===== ADMIN (commands checked in Worker, password never saved/echoed) ===== */
+function abUserId(){ let id=localStorage.getItem('advaitbot_user_id');
+  if(!id){ id='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('advaitbot_user_id',id); } return id; }
+let _abAwaitPass=false;
+async function abAdmin(command,password){
+  try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
+    const d=await r.json(); if(d.needPassword) _abAwaitPass=true;
+    addAdvaitBotMsg(d.text||'Access denied.','bot',false);
+  }catch(e){ addAdvaitBotMsg('Access denied.','bot',false); }
+}
+const _abOriginalAsk = askAdvaitBot;
+let _abPendingUnsure = null;
+async function askAdvaitBotSmart(text){
+  if(window._abBusy) return; // anti-spam: one question at a time
+  const clean = text.toLowerCase().trim();
+  if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
+  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
+  if(['/admin','/lock','/version','/api','/links'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
+  // answer to "which mayor?" style follow-up
+  if(_abPendingUnsure){
+    const orig = _abPendingUnsure; _abPendingUnsure = null;
+    if(/server|advait|here/.test(clean)) return _abOriginalAsk(orig + " advaitmc");
+    const a = await abSmartAnswer(orig, false);
+    if(a){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg(a,'bot',true); }
+    return _abOriginalAsk(orig);
+  }
+  // fixed game answer (Destroy Mode is DEAD)
+  if(/website game|web game|play game|game on website/.test(clean) && !/minecraft|survival/.test(clean)){
+    addAdvaitBotMsg(text,'user',false);
+    return addAdvaitBotMsg(abSign("🎮 The website game is its own page now (game.html)!\nClick mobs to collect mob-blocks (max 10), hotbar + offhand, sword & shield have health, cobwebs trap bosses.\nZombie/Spider = 10 clicks, Creeper = 50 (it explodes!), Dragon = 100. Skeletons shoot arrows. If you die: respawn in the middle, no keep-inventory 😭","AdvaitBot"),'bot',true);
+  }
+  const local = (typeof findAdvaitBotAnswer==="function") ? findAdvaitBotAnswer(text) : null;
+  const obvious = /advaitmc|tebex|season 2|scout rank|ranger rank|champion rank|mythic rank/.test(clean);
+  // smart off / no server yet / quiz / commands / rank-name setting -> original bot, untouched
+  if(!abSw('advaitBotSmartBrain') || !window.AB_AI_ENDPOINT || obvious ||
+     advaitbotQuizActive || clean.startsWith('/') || detectRank(text) || detectName(text)){
+    return _abOriginalAsk(text);
+  }
+  window._abBusy = true;
+  addAdvaitBotMsg(text,'user',false);
+  const thinking = addAdvaitBotMsg("Thinking 🧠...",'bot',false);
+  const verdict = await abRoute(text);
+  const serverish = /advait|server|season|rank|discord|\bip\b|mayor|election|shop|gem|join|rules|staff|mod\b/.test(clean);
+  if(verdict === 'SERVER' && !/who (made|created|invented|founded|is|was) (minecraft|youtube|google|fortnite|roblox|mrbeast|the president|the prime minister)/.test(clean) || (verdict === null && local && serverish)){
+    window._abSuppressUserOnce = true; window._abBusy = false;
+    const r = _abOriginalAsk(text);
+    setTimeout(()=>{ if(thinking) thinking.remove(); }, 450);
+    return r;
+  }
+  if(verdict === 'UNSURE' && abSw('advaitBotAskWhenUnsure')){
+    _abPendingUnsure = text;
+    if(thinking) thinking.remove(); window._abBusy = false;
+    return addAdvaitBotMsg(abSign("Wait 👀 do you mean on AdvaitMC, or in real life?","AdvaitBot"),'bot',false);
+  }
+  if(verdict === 'WORLD' || verdict === 'MIXED' || verdict === null || verdict === 'SERVER'){
+    const a = await abSmartAnswer(text, verdict==='MIXED');
+    if(thinking) thinking.remove(); window._abBusy = false;
+    if(a){ advaitbotLastQA={q:text,a}; return addAdvaitBotMsg(a,'bot',true); }
+    window._abSuppressUserOnce = true;
+    return _abOriginalAsk(text);
+  }
+  return _abOriginalAsk(text);
+}
+window.advaitBotReply = askAdvaitBotSmart;
+window.advaitBotReplyAsync = askAdvaitBotSmart;
+// send button uses sendAdvaitBotMsg -> askAdvaitBot, so reroute it too:
+sendAdvaitBotMsg = function(){
+  const inp=document.getElementById('advaitbot-input'); if(!inp) return;
+  const t=inp.value.trim(); if(!t) return; inp.value=''; askAdvaitBotSmart(t);
+};
+console.log('AdvaitBot SMART layer V7 loaded 🧠');
+
+/* ===== MEMORY: chats stay after refresh + follow-ups remember ===== */
+function abLoadChat(){ try{return JSON.parse(localStorage.getItem('ab_chat_v1')||'[]');}catch(e){return[];} }
+function abSaveChat(list){
+  list=list.slice(-60);
+  try{ if(typeof abCloudSchedule==='function') abCloudSchedule(); }catch(e){}
+  for(let tries=0;tries<8;tries++){
+    try{localStorage.setItem('ab_chat_v1',JSON.stringify(list));return;}catch(e){
+      const old=list.find(m=>m.img); if(!old)return; delete old.img; // drop oldest saved picture, keep text
+    }
+  }
+}
+function abShrinkSrc(src){
+  return new Promise(res=>{
+    if(!src||!src.startsWith('data:'))return res(src); // web URL is tiny, save as-is
+    const im=new Image();
+    im.onload=()=>{try{
+      const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      res(c.toDataURL('image/jpeg',0.72));
+    }catch(e){res(null);}};
+    im.onerror=()=>res(null); im.src=src;
+  });
+}
+
+/* ===== Account chat sync (Supabase): same account = same chat on PC + mobile.
+   Key is the Supabase user id. Google/Discord/email with the same verified
+   email are linked by Supabase into ONE user, so they share one chat.
+   Not signed in = localStorage only, like before. ===== */
+function abCloudClient(){
+  try{
+    if(window.supabaseClient) return window.supabaseClient;
+    if(window.__abAuthFb) return window.__abAuthFb;
+    if(window.supabase && window.supabase.createClient){
+      window.__abChatClient = window.__abChatClient ||
+        window.supabase.createClient("https://bvxoubxggcywkxctlsll.supabase.co","sb_publishable_45m7Sz87ZwpjO0fiRM1b0Q_ZLCpsRRh");
+      return window.__abChatClient;
     }
   }catch(e){}
+  return null;
 }
-window.addEventListener('load', function(){ abS2SyncAccount(); setTimeout(abS2SyncAccount, 2000); });
-</script>
-</body>
-</html>
+let _abCloudUser=null,_abCloudTimer=null,_abCloudReady=false;
+function abChatPayload(list){
+  // keep text for all, pictures only for the newest 3 drawings (size)
+  let imgs=0; const out=[];
+  for(let i=list.length-1;i>=0;i--){
+    const m={role:list[i].role,content:list[i].content};
+    if(list[i].via)m.via=list[i].via;
+    if(list[i].img&&imgs<3){m.img=list[i].img;imgs++;}
+    out.unshift(m);
+  }
+  return out.slice(-60);
+}
+async function abCloudPush(){
+  const c=abCloudClient(); if(!c||!_abCloudUser)return;
+  const list=abChatPayload(abLoadChat());
+  try{
+    const r=await c.from('advaitbot_chats').upsert(
+      {user_id:_abCloudUser.id,email:_abCloudUser.email||null,messages:list,updated_at:new Date().toISOString()},
+      {onConflict:'user_id'});
+    if(r.error) throw r.error;
+  }catch(e){
+    // table not created yet: fallback to account metadata, text only
+    try{ await c.auth.updateUser({data:{ab_chat:list.map(m=>({role:m.role,content:m.content})).slice(-30)}}); }catch(e2){}
+  }
+}
+function abCloudSchedule(){
+  if(!_abCloudReady)return;
+  clearTimeout(_abCloudTimer); _abCloudTimer=setTimeout(abCloudPush,1500);
+}
+async function abCloudInit(){ if(window.__abCloudInitDone)return; window.__abCloudInitDone=1;
+  for(let i=0;i<40&&!abCloudClient();i++) await new Promise(r=>setTimeout(r,250));
+  const c=abCloudClient(); if(!c)return;
+  let user=null;
+  try{ const r=await c.auth.getUser(); user=r.data&&r.data.user; }catch(e){}
+  if(!user)return; // guest: local only
+  _abCloudUser=user; _abCloudReady=true;
+  let cloud=null;
+  try{
+    const r=await c.from('advaitbot_chats').select('messages,updated_at').eq('user_id',user.id).maybeSingle();
+    if(!r.error&&r.data) cloud=r.data.messages;
+  }catch(e){}
+  if(!cloud&&user.user_metadata&&Array.isArray(user.user_metadata.ab_chat)) cloud=user.user_metadata.ab_chat;
+  const local=abLoadChat();
+  if(Array.isArray(cloud)&&cloud.length){
+    // merge: cloud order first, then any local messages cloud does not have
+    const seen=new Set(cloud.map(m=>m.role+'|'+m.content));
+    const merged=cloud.concat(local.filter(m=>!seen.has(m.role+'|'+m.content))).slice(-60);
+    if(JSON.stringify(merged)!==JSON.stringify(local)){
+      try{localStorage.setItem('ab_chat_v1',JSON.stringify(merged));}catch(e){}
+      const box=document.getElementById('advaitbot-messages');
+      if(box){ box.querySelectorAll('.ab-msg').forEach(el=>el.remove()); delete box.dataset.abRestored; abRestoreChat(); }
+    }
+  }
+  abCloudPush(); // upload merged/local chat so the other device gets it
+}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(abCloudInit,600));
+setTimeout(abCloudInit,1500);
+
+window.abHistoryForAI=function(currentQ){
+  let list=abLoadChat();
+  if(list.length&&list[list.length-1].role==='user'&&list[list.length-1].content===currentQ) list=list.slice(0,-1);
+  return list.slice(-12).map(m=>({role:m.role,content:m.content}));
+};
+const _abAddMsgOrig=addAdvaitBotMsg;
+addAdvaitBotMsg=function(text,who,showReport=true){
+  const div=_abAddMsgOrig(text,who,showReport);
+  const t=String(text||'');
+  if(div&&!window._abRestoring&&t&&!/^(Thinking|Looking|Listening|Drawing)/.test(t)&&t!=='••••••'){
+    const list=abLoadChat(); const role=who==='user'?'user':'assistant';
+    if(!list.length||list[list.length-1].content!==t||list[list.length-1].role!==role){ list.push({role,content:t.slice(0,1500)}); abSaveChat(list); }
+  }
+  return div;
+};
+function abRestoreChat(){
+  const box=document.getElementById('advaitbot-messages'); if(!box||box.dataset.abRestored) return;
+  box.dataset.abRestored='1'; const list=abLoadChat(); if(!list.length) return;
+  window._abRestoring=true;
+  list.forEach(m=>{
+    if(m.img){
+      const div=document.createElement('div');div.className='ab-msg ab-bot';
+      const cap=document.createElement('div');
+      cap.textContent='🎨 '+m.content.replace(/^\[drew image:\s*/,'').replace(/\]$/,'')+(m.via?'\nUsed '+m.via+' to draw':'');
+      cap.style.cssText='margin-bottom:6px;white-space:pre-wrap;word-break:break-word';div.appendChild(cap);
+      const im=document.createElement('img');im.src=m.img;im.alt=cap.textContent;
+      im.style.cssText='max-width:min(420px,100%);max-height:55vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block';
+      div.appendChild(im);box.appendChild(div);
+    }else if(/^\[drew image:/.test(m.content)){
+      _abAddMsgOrig('🎨 '+m.content.replace(/^\[drew image:\s*/,'').replace(/\]$/,''),'bot',false);
+    }else _abAddMsgOrig(m.content,m.role==='user'?'user':'bot',false);
+  });
+  box.scrollTop=box.scrollHeight;
+  window._abRestoring=false;
+}
+document.addEventListener('DOMContentLoaded',abRestoreChat); abRestoreChat();
+const _abSmartOrig=askAdvaitBotSmart;
+askAdvaitBotSmart=async function(text){
+  const clean=text.toLowerCase().trim();
+  if(clean==='/clear'||clean==='clear chat'||clean==='new chat'){
+    localStorage.removeItem('ab_chat_v1'); try{abCloudSchedule();}catch(e){}
+    const box=document.getElementById('advaitbot-messages'); if(box)box.innerHTML='';
+    return addAdvaitBotMsg('Fresh chat 🧹 Old memory cleared!','bot',false);
+  }
+  const _hist0=abLoadChat(); const _lastBot=[..._hist0].reverse().find(m=>m.role==='assistant');
+  const _imgContext=_lastBot&&/Image brains refused|\[drew image|Drawing/.test(_lastBot.content);
+  if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/^(why|what|how|then|but)/.test(clean)&&!/\b(thank|thanks|butiful|beautiful|wow|nice|cool|great|awesome|love|good|amazing|perfect|eh|ok|okay|haha|lol)\b/.test(clean)))){
+    addAdvaitBotMsg(text,'user',false);
+    const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
+    return abGenerateImage(prompt);
+  }
+  // follow-up like "make it aura farming" -> skip local gate, go straight to brain WITH history
+  const hist=abLoadChat();
+  if(hist.length>=2&&/\b(it|that|this|them|more|again|same|bhi|aur|wala|wali)\b/.test(clean)&&clean.split(/\s+/).length<=12&&!window._abBusy){
+    window._abBusy=true; addAdvaitBotMsg(text,'user',false);
+    const thinking=addAdvaitBotMsg('Thinking 🧠...','bot',false);
+    const ans=await abSmartAnswer(text,false);
+    if(thinking)thinking.remove(); window._abBusy=false;
+    if(ans) return addAdvaitBotMsg(ans,'bot',true);
+  }
+  return _abSmartOrig(text);
+};
+
+/* ===== LANES: vision staging, any-size, voice-in, image-gen, fullscreen ===== */
+function abFileToDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
+async function abShrinkAnySize(file){
+  let src,W,H; const bmp=await createImageBitmap(file).catch(()=>null);
+  if(bmp){src=bmp;W=bmp.width;H=bmp.height;}
+  else{const url=await abFileToDataURL(file);src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;});W=src.width;H=src.height;}
+  let last='';
+  for(const maxDim of [1600,1280,1024,800,640]){
+    const s=Math.min(1,maxDim/Math.max(W,H)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));
+    c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+    for(const q of [0.85,0.7,0.55,0.4,0.35]){last=c.toDataURL('image/jpeg',q);if(last.length<1100000)return last;}
+  }
+  return last;
+}
+window._abPendingFile=null;
+function abStageFile(file){
+  window._abPendingFile=file; document.getElementById('ab-pending')?.remove();
+  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input'); if(!inp)return;
+  const chip=document.createElement('span'); chip.id='ab-pending';
+  chip.style.cssText='position:relative;display:inline-flex;flex:0 0 auto;margin:0 4px;vertical-align:middle';
+  if(file.type.startsWith('image/')){
+    const im=document.createElement('img');im.src=URL.createObjectURL(file);im.alt=file.name;
+    im.style.cssText='width:38px;height:38px;object-fit:cover;border-radius:10px;display:block;border:1px solid #ffffff33';
+    chip.appendChild(im);
+  }else{
+    const s=document.createElement('span');s.textContent='🎤';
+    s.style.cssText='width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#1a2016;border-radius:10px;font-size:18px';
+    chip.appendChild(s);
+  }
+  const x=document.createElement('button');x.textContent='✕';x.title='Remove';
+  x.style.cssText='position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#222;color:#fff;border:1px solid #ffffff55;font-size:10px;line-height:1;cursor:pointer;padding:0';
+  x.onclick=()=>{window._abPendingFile=null;chip.remove();inp.placeholder='Ask AdvaitBot...';inp.focus();};
+  chip.appendChild(x);
+  inp.parentElement.insertBefore(chip,inp);
+  inp.placeholder='Ask about this...'; inp.focus();
+}
+function abAddUserImageMsg(file,q){
+  const box=document.getElementById('advaitbot-messages'); if(!box)return;
+  const div=document.createElement('div');div.className='ab-msg ab-user';
+  const im=document.createElement('img');im.src=URL.createObjectURL(file);im.alt=q;
+  im.style.cssText='max-width:min(220px,100%);max-height:220px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px';
+  div.appendChild(im);
+  const t=document.createElement('div');t.textContent=q;div.appendChild(t);
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+async function abSendPending(typed){
+  const file=window._abPendingFile; window._abPendingFile=null; document.getElementById('ab-pending')?.remove();
+  if(!file||window._abBusy)return; window._abBusy=true;
+  try{
+    if(file.type.startsWith('image/')){
+      const q=typed||'What is in this image?'; abAddUserImageMsg(file,q);
+      const th=addAdvaitBotMsg('Looking 👀...','bot',false);
+      const image=await abShrinkAnySize(file);
+      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
+      const d=await r.json().catch(()=>null); if(th)th.remove();
+      addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 ['+((d&&d.debug)||('no debug, worker status '+r.status))+']','bot',true);
+    }else{
+      if(file.size>5*1024*1024){addAdvaitBotMsg('Voice note too big 😭 Under 5MB please.','bot',false);return;}
+      addAdvaitBotMsg('🎤 Voice note','user',false);
+      const th=addAdvaitBotMsg('Listening 🎧...','bot',false);
+      const url=await abFileToDataURL(file);
+      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'transcribe',audio:url.split(',')[1],mime:file.type})});
+      const d=await r.json().catch(()=>null); if(th)th.remove();
+      window._abBusy=false;
+      if(d&&d.text){addAdvaitBotMsg('🎤 "'+d.text+'"','bot',false);return askAdvaitBotSmart(d.text);}
+      addAdvaitBotMsg('Sorry, I could not hear that 😭','bot',false);
+    }
+  }catch(e){addAdvaitBotMsg('That lane failed 😭 Text chat still works!','bot',false);}
+  finally{window._abBusy=false;}
+}
+function abIsImageRequest(t){
+  return /\b(draw|generate|create|make|banao|dikhao)\b.*\b(image|picture|photo|pic|drawing|art|wallpaper|tasveer)\b/i.test(t)
+      ||/\b(image|picture|photo|pic)\b.{0,12}\b(of|oof|banao)\b/i.test(t)||/^(draw|paint|sketch)\s+/i.test(t);
+}
+async function abGenerateImage(prompt){
+  const today=new Date().toDateString(); let rec={};
+  try{rec=JSON.parse(localStorage.getItem('ab_imggen')||'{}');}catch(e){}
+  if(rec.day!==today)rec={day:today,count:0,last:0};
+  if(Date.now()-rec.last<20000)return addAdvaitBotMsg('Slow down artist 😭 Wait a few seconds between images.','bot',false);
+  if(rec.count>=20)return addAdvaitBotMsg('Image quota over for today 🎨😭 Text chat still infinite!','bot',false);
+  rec.count++;rec.last=Date.now();localStorage.setItem('ab_imggen',JSON.stringify(rec));
+  const th=addAdvaitBotMsg('Drawing 🎨...','bot',false);
+  let src=null,via='';
+  try{const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'imagegen',question:prompt})});
+    const d=await r.json().catch(()=>null); if(d&&d.image){src=d.image;via=d.via;} window._abImgDebug=d&&d.debug;}catch(e){}
+  if(!src&&/\b(boy|girl|kid|child|baby|teen)\b/i.test(prompt)){if(th)th.remove();return addAdvaitBotMsg('Image brains refused that one 😭 Try "cartoon character with glasses" instead! '+(window._abImgDebug?'['+window._abImgDebug+']':''),'bot',false);}
+  if(!src){src='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=768&height=768&seed='+Date.now();via='Pollinations';}
+  if(th)th.remove();
+  const box=document.getElementById('advaitbot-messages'),div=document.createElement('div');
+  div.className='ab-msg ab-bot';
+  const im=document.createElement('img');im.src=src;im.alt=prompt;im.style.cssText='max-width:min(420px,100%);max-height:55vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block';
+  im.onerror=()=>{div.textContent='Image failed 😭 Try again.';};
+  const cap=document.createElement('div');cap.textContent='🎨 '+prompt+'\nUsed '+via+' to draw'+(via==='Pollinations'?'\n[CF failed: '+(window._abImgDebug||'NO DEBUG - worker not updated/deploy failed')+']':'');cap.style.cssText='margin-bottom:6px;white-space:pre-wrap;word-break:break-word';div.appendChild(cap);
+  div.appendChild(im);
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+  const small=await abShrinkSrc(src);
+  const list=abLoadChat();list.push({role:'assistant',content:'[drew image: '+prompt+']',img:small||undefined,via});abSaveChat(list);
+}
+function abToggleFullscreen(){
+  const box=document.getElementById('advaitbot-box')||document.getElementById('bot-box');if(!box)return;
+  if(box.dataset.abFull){box.style.cssText=box.dataset.abSaved||'';delete box.dataset.abFull;}
+  else{box.dataset.abSaved=box.style.cssText;box.dataset.abFull='1';
+    box.style.cssText='position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;z-index:99999!important;display:flex!important;flex-direction:column!important';}
+}
+window.toggleAdvaitBotExpand=function(e){if(e)e.stopPropagation();abToggleFullscreen();};
+function abAddAttachButton(){
+  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input');
+  const row=document.getElementById('advaitbot-input-row')||(inp&&inp.parentElement);
+  if(!row||document.getElementById('ab-attach-btn'))return;
+  const btn=document.createElement('button');btn.id='ab-attach-btn';btn.type='button';btn.textContent='📎';btn.title='Send image or voice note';
+  btn.style.cssText='background:transparent;border:none;font-size:18px;cursor:pointer;padding:0 8px';
+  const picker=document.createElement('input');picker.type='file';picker.accept='image/*,audio/*';picker.style.display='none';
+  picker.onchange=()=>{if(picker.files[0])abStageFile(picker.files[0]);picker.value='';};
+  btn.onclick=()=>picker.click(); row.insertBefore(btn,row.firstChild); row.appendChild(picker);
+  const box=document.getElementById('bot-box');
+  if(box&&!document.getElementById('ab-full-btn')){
+    const b=document.createElement('button');b.id='ab-full-btn';b.textContent='⛶ Full screen';
+    b.style.cssText='align-self:flex-end;background:transparent;border:1px solid #354032;color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;margin:6px';
+    b.onclick=abToggleFullscreen;box.insertBefore(b,box.firstChild);
+  }
+}
+const _abSendOrig=sendAdvaitBotMsg;
+sendAdvaitBotMsg=function(){
+  if(window._abPendingFile){const inp=document.getElementById('advaitbot-input');const t=inp?inp.value.trim():'';if(inp)inp.value='';return abSendPending(t);}
+  return _abSendOrig();
+};
+sendAdvaitBot=function(){sendAdvaitBotMsg();};
+document.addEventListener('DOMContentLoaded',()=>{
+  abAddAttachButton(); abRestoreChat();
+  if(typeof sendMbot==='function'){const old=sendMbot;window.sendMbot=function(){
+    if(window._abPendingFile){const inp=document.getElementById('bot-input');const t=inp?inp.value.trim():'';if(inp)inp.value='';return abSendPending(t);}
+    return old();};}
+});
+abAddAttachButton();
+
+window.advaitBotReply=askAdvaitBotSmart; window.advaitBotReplyAsync=askAdvaitBotSmart;
+askAdvaitBot=function(t){return askAdvaitBotSmart(t);};
+
+/* ===== UI GLOW-UP + scroll to bottom ===== */
+function abScrollBottom(){
+  const box=document.getElementById('advaitbot-messages');
+  if(box) requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});
+  const mb=document.getElementById('bot-msgs'); if(mb) mb.scrollTop=mb.scrollHeight;
+}
+const _abRestoreOrig=abRestoreChat;
+abRestoreChat=function(){ _abRestoreOrig(); abScrollBottom(); setTimeout(abScrollBottom,300); setTimeout(abScrollBottom,1000); };
+document.addEventListener('DOMContentLoaded',()=>{abScrollBottom();setTimeout(abScrollBottom,500);});
+const _abFullOrig=abToggleFullscreen;
+abToggleFullscreen=function(){_abFullOrig();abScrollBottom();setTimeout(abScrollBottom,200);};
+(function abCoolUI(){
+  if(document.getElementById('ab-cool-ui'))return;
+  const st=document.createElement('style'); st.id='ab-cool-ui';
+  st.textContent=`
+  #advaitbot-messages{background:
+    radial-gradient(600px 300px at 85% 0%,rgba(168,85,247,.18),transparent 60%),
+    radial-gradient(500px 300px at 0% 100%,rgba(236,72,153,.14),transparent 60%),
+    url('ai-coin.png') center center/300px auto no-repeat, #10130f !important;
+    background-attachment:local,local,local,local !important; scrollbar-width:thin; scrollbar-color:#a855f7 transparent;}
+  #advaitbot-messages::-webkit-scrollbar{width:6px}
+  #advaitbot-messages::-webkit-scrollbar-thumb{background:linear-gradient(#a855f7,#ec4899);border-radius:99px}
+  .ab-msg{border-radius:18px !important;padding:10px 14px !important;max-width:82% !important;line-height:1.45;
+    animation:abPop .25s ease; box-shadow:0 4px 18px rgba(0,0,0,.35);}
+  @keyframes abPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  .ab-user{background:linear-gradient(135deg,#b8f26a,#7ee787) !important;color:#172010 !important;border-bottom-right-radius:6px !important;}
+  .ab-bot{background:rgba(28,24,40,.88) !important;color:#f5f4e9 !important;border:1px solid rgba(168,85,247,.45);
+    border-bottom-left-radius:6px !important;backdrop-filter:blur(6px);}
+  .ab-bot img{border-radius:14px;border:1px solid rgba(168,85,247,.5)}
+  #advaitbot-head{background:linear-gradient(90deg,#b8f26a,#a3e635 55%,#c084fc) !important;}
+  #advaitbot-input-row{padding:8px;gap:6px;align-items:center}
+  #advaitbot-input{background:rgba(255,255,255,.06) !important;border:1px solid rgba(168,85,247,.4) !important;
+    border-radius:99px !important;padding:10px 16px !important;outline:none}
+  #advaitbot-input:focus{border-color:#ec4899 !important;box-shadow:0 0 0 3px rgba(236,72,153,.25)}
+  #advaitbot-input-row button{border-radius:99px !important}
+  #ab-attach-btn{transition:transform .15s} #ab-attach-btn:hover{transform:scale(1.25) rotate(-12deg)}
+  #advaitbot-box{border:1px solid rgba(168,85,247,.5) !important;box-shadow:0 12px 50px rgba(168,85,247,.35) !important;border-radius:20px;overflow:hidden}
+  `;
+  document.head.appendChild(st);
+})();
+
+/* ===== Custom flat emojis (also lives in ai.js so HTML version cannot kill them) ===== */
+if(!window.__abIconsInAiJs){window.__abIconsInAiJs=1;
+
+/* AdvaitMC flat gradient SVG icons (Discord/Nitro style, no image files) */
+(function(){
+ var ICONS={"package": "<path d=\"M12 3l9 5v8l-9 5-9-5V8z\"/><path d=\"M3 8l9 5 9-5M12 13v8\"/>", "scroll": "<path d=\"M7 4h11a2 2 0 012 2v12a2 2 0 01-2 2H7\"/><path d=\"M7 4a2 2 0 00-2 2v1h4M7 20a2 2 0 01-2-2v-1h4M11 9h6M11 13h6\"/>", "speaker": "<path d=\"M4 10v4h4l5 4V6l-5 4z\"/><path d=\"M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11\"/>", "mute": "<path d=\"M4 10v4h4l5 4V6l-5 4z\"/><path d=\"M16 9l6 6M22 9l-6 6\"/>", "unlock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 017.8-1.3\"/><circle cx=\"12\" cy=\"15.5\" r=\"1.4\" fill=\"currentColor\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 018 0v4\"/><circle cx=\"12\" cy=\"15.5\" r=\"1.4\" fill=\"currentColor\"/>", "crown": "<path d=\"M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 9H4.6z\"/><path d=\"M5 20h14\"/>", "rocket": "<path d=\"M12 15c5-4 7-9 7-12-3 0-8 2-12 7l-3 7 7-3z\"/><circle cx=\"14.5\" cy=\"9.5\" r=\"1.8\"/><path d=\"M5 15c-1.5.5-2.5 2-3 5 3-.5 4.5-1.5 5-3\"/>", "swords": "<path d=\"M4 4l11 11M20 4L9 15\"/><path d=\"M14 4h6v6M10 4H4v6\"/><path d=\"M13 17l3 3M11 17l-3 3\"/>", "badge": "<path d=\"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "shield": "<path d=\"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z\"/>", "sprout": "<path d=\"M12 21v-8\"/><path d=\"M12 13C12 9 9 6 4 6c0 5 3 8 8 7z\"/><path d=\"M12 11c0-4 3-7 8-7 0 5-3 8-8 7z\"/>", "temple": "<path d=\"M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M3 11l9-7 9 7z\"/>", "chat": "<path d=\"M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z\"/><path d=\"M8.5 12h.01M12 12h.01M15.5 12h.01\" stroke-width=\"3\"/>", "game": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"11\" rx=\"5.5\"/><path d=\"M7 11v4M5 13h4\"/><circle cx=\"16\" cy=\"11.5\" r=\"1\" fill=\"currentColor\"/><circle cx=\"18.5\" cy=\"14.5\" r=\"1\" fill=\"currentColor\"/>", "robot": "<rect x=\"4\" y=\"8\" width=\"16\" height=\"11\" rx=\"3\"/><path d=\"M12 8V4M8 4h8\"/><circle cx=\"9\" cy=\"13\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"13\" r=\"1.2\" fill=\"currentColor\"/><path d=\"M9.5 16.5h5\"/>", "heart": "<path d=\"M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0112 7a4.6 4.6 0 018 2.8c0 5.7-8 10.7-8 10.7z\"/>", "eyeoff": "<path d=\"M3 12s3.5-6 9-6c2 0 3.7.8 5.1 2M21 12s-3.5 6-9 6c-2 0-3.7-.8-5.1-2\"/><path d=\"M4 4l16 16\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5\"/>", "palette": "<path d=\"M12 3a9 9 0 100 18c1.5 0 2-1 1.4-2.2-.5-1 .2-2.3 1.6-2.3H18a3.5 3.5 0 003.5-3.5C21.5 7.5 17.2 3 12 3z\"/><circle cx=\"7.5\" cy=\"10\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"7\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"10\" r=\"1.2\" fill=\"currentColor\"/>", "eyes": "<path d=\"M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "cart": "<path d=\"M3 4h2l2.4 12.2A2 2 0 009.4 18h8.9a2 2 0 002-1.6L22 8H6\"/><circle cx=\"10\" cy=\"21\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"21\" r=\"1.3\" fill=\"currentColor\"/>", "gem": "<path d=\"M7 3h10l4 6-9 12L3 9z\"/><path d=\"M3 9h18M12 21L8.5 9 12 3l3.5 6z\"/>", "sparkles": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z\"/>", "fire": "<path d=\"M12 3s5 4.5 5 9.5A5 5 0 017 12.5c0-2 1-3.5 1-3.5s.3 1.3 1.5 2C9.5 8 10.5 5.5 12 3z\"/><path d=\"M12 21a3 3 0 01-3-3c0-2 3-4 3-4s3 2 3 4a3 3 0 01-3 3z\"/>", "book": "<path d=\"M5 3h13a1 1 0 011 1v17H6a2 2 0 01-2-2V4a1 1 0 011-1z\"/><path d=\"M4 19a2 2 0 012-2h13\"/>", "prohibited": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M5.5 5.5l13 13\"/>", "runner": "<circle cx=\"15\" cy=\"4.5\" r=\"1.8\"/><path d=\"M13 8l-3.5 2L7 13M13 8l2.5 3 3.5 1M13 8l-1 5 3 3v5M12 13l-4 2-1 5\"/>", "music": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>", "pickaxe": "<path d=\"M4 4c6-2 14 2 16 8-5-4-11-5-16-3z\"/><path d=\"M12 9L5 21\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.5a5 5 0 007 0\"/><path d=\"M9 9.5h.01M15 9.5h.01\" stroke-width=\"3\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.5 2.5L16 9.5\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"currentColor\"/>", "phone": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/>", "arrowdown": "<path d=\"M12 3v16M6 13l6 6 6-6\"/>", "close": "<path d=\"M5 5l14 14M19 5L5 19\"/>", "expand": "<path d=\"M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5\"/>", "brain": "<path d=\"M9 4a3.5 3.5 0 00-3.5 3.5c-1.7.6-2.5 2-2.5 3.7 0 1.2.5 2.2 1.3 2.9A4 4 0 008 20.5c.6 0 1-.4 1-1V6c0-1.1 0-2 0-2z\"/><path d=\"M15 4a3.5 3.5 0 013.5 3.5c1.7.6 2.5 2 2.5 3.7 0 1.2-.5 2.2-1.3 2.9A4 4 0 0116 20.5c-.6 0-1-.4-1-1V6c0-1.1 0-2 0-2z\"/>", "camera": "<path d=\"M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11a6.5 6.5 0 0013 0M12 17.5V21\"/>", "paperclip": "<path d=\"M20 12.5l-8.2 8.2a5 5 0 01-7-7L13 5.5a3.3 3.3 0 014.7 4.7l-8.2 8.2a1.7 1.7 0 01-2.4-2.4l7.4-7.4\"/>", "coin": "<ellipse cx=\"12\" cy=\"17\" rx=\"8\" ry=\"3.2\"/><path d=\"M4 17v-2.5c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V17\"/><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M9.5 12V6l3 4V6M15 6v6\"/>"};
+ var MAP={"📦": "package", "📜": "scroll", "🔊": "speaker", "🔇": "mute", "🔓": "unlock", "👑": "crown", "🚀": "rocket", "⚔️": "swords", "⚔": "swords", "🔰": "badge", "🌱": "sprout", "🏛️": "temple", "🏛": "temple", "💬": "chat", "🎮": "game", "🤖": "robot", "🙏": "heart", "🤫": "eyeoff", "👤": "person", "🎨": "palette", "👀": "eyes", "🛒": "cart", "💎": "gem", "🛡️": "shield", "🛡": "shield", "✨": "sparkles", "🔥": "fire", "📕": "book", "🚫": "prohibited", "🏃": "runner", "🎵": "music", "⛏️": "pickaxe", "⛏": "pickaxe", "😂": "smile", "✅": "check", "🔒": "lock", "🏹": "target", "📱": "phone", "👇": "arrowdown", "✖": "close", "✕": "close", "⛶": "expand", "🧠": "brain", "📷": "camera", "🎤": "mic", "📎": "paperclip", "🪙": "coin"};
+ var keys=Object.keys(MAP).sort(function(a,b){return b.length-a.length;});
+ var st=document.createElement('style');
+ st.textContent='.ab-icon{display:inline-flex;width:1.3em;height:1.3em;vertical-align:-0.3em;color:#c084fc}'+
+ '.ab-icon svg{width:100%;height:100%}'+
+ '#advaitbot-btn{background:linear-gradient(145deg,#a855f7,#ec4899)!important;box-shadow:0 8px 28px rgba(217,70,239,.5)!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center}'+
+ '#advaitbot-btn .ab-icon{width:34px;height:34px;color:#fff}'+
+ '#advaitbot-btn:hover{transform:scale(1.08) rotate(-4deg)}';
+ document.head.appendChild(st);
+ function icon(name){
+   var s=document.createElement('span');s.className='ab-icon';
+   s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg>';
+   return s;
+ }
+ function swap(node){
+  if(node.nodeType===3){
+   var t=node.nodeValue;
+   if(!keys.some(function(k){return t.indexOf(k)>-1;}))return;
+   var frag=document.createDocumentFragment(),rest=t;
+   while(rest){
+     var best=null,bi=-1;
+     keys.forEach(function(k){var i=rest.indexOf(k);if(i>-1&&(bi<0||i<bi)){bi=i;best=k;}});
+     if(!best){frag.appendChild(document.createTextNode(rest));break;}
+     if(bi>0)frag.appendChild(document.createTextNode(rest.slice(0,bi)));
+     frag.appendChild(icon(MAP[best])); rest=rest.slice(bi+best.length);
+   }
+   node.parentNode.replaceChild(frag,node); return;
+  }
+  if(node.nodeType===1&&!/SCRIPT|STYLE|TEXTAREA|INPUT/.test(node.tagName)&&!node.classList.contains('ab-icon')){
+   Array.prototype.slice.call(node.childNodes).forEach(swap);
+  }
+ }
+ function run(){
+   if(!document.body)return;
+   var btn=document.getElementById('advaitbot-btn');
+   if(btn&&!btn.dataset.coin){btn.dataset.coin='1';btn.innerHTML='';btn.appendChild(icon('coin'));}
+   swap(document.body);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ [300,1000,2500].forEach(function(t){setTimeout(run,t);});
+ var _obs=new MutationObserver(function(ms){
+   _obs.disconnect();
+   try{ms.forEach(function(m){m.addedNodes.forEach(function(n){
+     if(n.nodeType===1&&n.classList&&n.classList.contains('ab-icon'))return;
+     swap(n);
+   });});}catch(e){}
+   _obs.observe(document.documentElement,{childList:true,subtree:true});
+ });
+ _obs.observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+}
