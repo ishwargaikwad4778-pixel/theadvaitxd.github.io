@@ -43,6 +43,7 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["thank", "thanks", "thank you", "thx"], q: "Thanks", a: "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!" },
 { keywords: ["bye", "goodbye", "see you", "gtg"], q: "Bye", a: "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!" },
 { keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules!" },
+{ keywords: ["msd", "ms dhoni", "dhoni", "mahi"], q: "Who is MSD?", a: "MSD = MS Dhoni 🏏 Captain Cool, Thala for a reason!" },
 { keywords: ["who are you", "your name", "advaitbot"], q: "Who are you?", a: "I'm AdvaitBot! 🤖\nChill helper for AdvaitMC. I can help you with Minecraft, Discord, Season 2, Team, Events, Rules, Tickets, and Commands. All in easy language." },
 { keywords: ["my rank", "what is my rank", "what rank am i", "my role"], q: "What is my rank?", a: "__MY_RANK__" },
 ];
@@ -463,7 +464,57 @@ window.advaitBotReply = askAdvaitBotSmart;
 window.advaitBotReplyAsync = askAdvaitBotSmart;
 // send button uses sendAdvaitBotMsg -> askAdvaitBot, so reroute it too:
 sendAdvaitBotMsg = function(){
-  const inp=document.getElementById('advaitbot-input'); if(!inp) return;
+  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input'); if(!inp) return;
   const t=inp.value.trim(); if(!t) return; inp.value=''; askAdvaitBotSmart(t);
 };
 console.log('AdvaitBot SMART layer V7 loaded 🧠');
+
+/* ===== VISION + VOICE-IN LANES (skip local gate, never break text chat) ===== */
+function abFileToDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
+async function abShrinkImage(file){
+  const url=await abFileToDataURL(file);
+  return new Promise(res=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,1024/Math.max(im.width,im.height));
+    const c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.82)); };
+    im.onerror=()=>res(url); im.src=url; });
+}
+async function abHandleFile(file){
+  if(!file||window._abBusy) return;
+  if(!window.AB_AI_ENDPOINT) return addAdvaitBotMsg('Worker endpoint empty in switchboard.js ⚠️','bot',false);
+  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input');
+  const typed=inp?inp.value.trim():'';
+  window._abBusy=true;
+  try{
+    if(file.type.startsWith('image/')){
+      if(!abSw('advaitBotVision')) return addAdvaitBotMsg('Vision is OFF in switchboard 📷','bot',false);
+      const q=typed||'What is in this image?'; if(inp) inp.value='';
+      addAdvaitBotMsg('📷 '+q,'user',false);
+      const thinking=addAdvaitBotMsg('Looking 👀...','bot',false);
+      const image=await abShrinkImage(file);
+      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
+      const d=await r.json().catch(()=>null); if(thinking) thinking.remove();
+      addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 Try a smaller/clearer one.','bot',true);
+    } else if(file.type.startsWith('audio/')){
+      if(!abSw('advaitBotVoiceIn')) return addAdvaitBotMsg('Voice-in is OFF in switchboard 🎤','bot',false);
+      if(file.size>5*1024*1024) return addAdvaitBotMsg('Voice note too big 😭 Keep under 5MB / ~1 minute.','bot',false);
+      addAdvaitBotMsg('🎤 Voice note','user',false);
+      const thinking=addAdvaitBotMsg('Listening 🎧...','bot',false);
+      const dataUrl=await abFileToDataURL(file);
+      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'transcribe',audio:dataUrl.split(',')[1],mime:file.type})});
+      const d=await r.json().catch(()=>null); if(thinking) thinking.remove();
+      if(d&&d.text){ window._abBusy=false; addAdvaitBotMsg('🎤 "'+d.text+'"','bot',false); return askAdvaitBotSmart(d.text); }
+      addAdvaitBotMsg('Sorry, I could not hear that 😭 Try again closer to mic.','bot',false);
+    } else addAdvaitBotMsg('Only image 📷 or voice 🎤 files please!','bot',false);
+  }catch(e){ addAdvaitBotMsg('That file lane failed 😭 Text chat still works!','bot',false); }
+  finally{ window._abBusy=false; }
+}
+function abAddAttachButton(){
+  const inp0=document.getElementById('advaitbot-input')||document.getElementById('bot-input'); const row=document.getElementById('advaitbot-input-row')||(inp0&&inp0.parentElement); if(!row||document.getElementById('ab-attach-btn')) return;
+  const btn=document.createElement('button'); btn.id='ab-attach-btn'; btn.type='button'; btn.textContent='📎'; btn.title='Send image or voice note';
+  btn.style.cssText='background:transparent;border:none;font-size:18px;cursor:pointer;padding:0 8px';
+  const picker=document.createElement('input'); picker.type='file'; picker.accept='image/*,audio/*'; picker.style.display='none';
+  picker.onchange=()=>{ abHandleFile(picker.files[0]); picker.value=''; };
+  btn.onclick=()=>picker.click();
+  row.insertBefore(btn,row.firstChild); row.appendChild(picker);
+}
+document.addEventListener('DOMContentLoaded',abAddAttachButton); abAddAttachButton();
