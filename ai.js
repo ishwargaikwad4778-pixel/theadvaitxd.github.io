@@ -535,21 +535,39 @@ window._abPendingFile=null;
 function abStageFile(file){
   window._abPendingFile=file; document.getElementById('ab-pending')?.remove();
   const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input'); if(!inp)return;
-  const chip=document.createElement('div'); chip.id='ab-pending';
-  chip.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1a2016;color:#f5f4e9;font-size:13px';
-  if(file.type.startsWith('image/')){const im=document.createElement('img');im.src=URL.createObjectURL(file);im.style.cssText='width:44px;height:44px;object-fit:cover;border-radius:8px';chip.appendChild(im);}
-  const label=document.createElement('span');label.textContent=(file.type.startsWith('image/')?'📷 ':'🎤 ')+file.name+' — type your question, then Send';label.style.flex='1';chip.appendChild(label);
-  const x=document.createElement('button');x.textContent='✖';x.style.cssText='background:transparent;border:none;color:#fff;cursor:pointer';
-  x.onclick=()=>{window._abPendingFile=null;chip.remove();};chip.appendChild(x);
-  inp.parentElement.parentElement.insertBefore(chip,inp.parentElement);
+  const chip=document.createElement('span'); chip.id='ab-pending';
+  chip.style.cssText='position:relative;display:inline-flex;flex:0 0 auto;margin:0 4px;vertical-align:middle';
+  if(file.type.startsWith('image/')){
+    const im=document.createElement('img');im.src=URL.createObjectURL(file);im.alt=file.name;
+    im.style.cssText='width:38px;height:38px;object-fit:cover;border-radius:10px;display:block;border:1px solid #ffffff33';
+    chip.appendChild(im);
+  }else{
+    const s=document.createElement('span');s.textContent='🎤';
+    s.style.cssText='width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#1a2016;border-radius:10px;font-size:18px';
+    chip.appendChild(s);
+  }
+  const x=document.createElement('button');x.textContent='✕';x.title='Remove';
+  x.style.cssText='position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#222;color:#fff;border:1px solid #ffffff55;font-size:10px;line-height:1;cursor:pointer;padding:0';
+  x.onclick=()=>{window._abPendingFile=null;chip.remove();inp.placeholder='Ask AdvaitBot...';inp.focus();};
+  chip.appendChild(x);
+  inp.parentElement.insertBefore(chip,inp);
   inp.placeholder='Ask about this...'; inp.focus();
+}
+function abAddUserImageMsg(file,q){
+  const box=document.getElementById('advaitbot-messages'); if(!box)return;
+  const div=document.createElement('div');div.className='ab-msg ab-user';
+  const im=document.createElement('img');im.src=URL.createObjectURL(file);im.alt=q;
+  im.style.cssText='max-width:min(220px,100%);max-height:220px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px';
+  div.appendChild(im);
+  const t=document.createElement('div');t.textContent=q;div.appendChild(t);
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
 }
 async function abSendPending(typed){
   const file=window._abPendingFile; window._abPendingFile=null; document.getElementById('ab-pending')?.remove();
   if(!file||window._abBusy)return; window._abBusy=true;
   try{
     if(file.type.startsWith('image/')){
-      const q=typed||'What is in this image?'; addAdvaitBotMsg('📷 '+q,'user',false);
+      const q=typed||'What is in this image?'; abAddUserImageMsg(file,q);
       const th=addAdvaitBotMsg('Looking 👀...','bot',false);
       const image=await abShrinkAnySize(file);
       const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
@@ -589,10 +607,10 @@ async function abGenerateImage(prompt){
   if(th)th.remove();
   const box=document.getElementById('advaitbot-messages'),div=document.createElement('div');
   div.className='ab-msg ab-bot';
-  const im=document.createElement('img');im.src=src;im.alt=prompt;im.style.cssText='max-width:100%;border-radius:12px;display:block';
+  const im=document.createElement('img');im.src=src;im.alt=prompt;im.style.cssText='max-width:min(420px,100%);max-height:55vh;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block';
   im.onerror=()=>{div.textContent='Image failed 😭 Try again.';};
+  const cap=document.createElement('div');cap.textContent='🎨 '+prompt+'\nUsed '+via+' to draw'+(via==='Pollinations'?'\n[CF failed: '+(window._abImgDebug||'NO DEBUG - worker not updated/deploy failed')+']':'');cap.style.cssText='margin-bottom:6px;white-space:pre-wrap;word-break:break-word';div.appendChild(cap);
   div.appendChild(im);
-  const cap=document.createElement('div');cap.textContent='🎨 '+prompt+'\nUsed '+via+' to draw'+(via==='Pollinations'&&window._abImgDebug?'\n[CF failed: '+window._abImgDebug+']':'');cap.style.marginTop='6px';div.appendChild(cap);
   box.appendChild(div);box.scrollTop=box.scrollHeight;
   const list=abLoadChat();list.push({role:'assistant',content:'[drew image: '+prompt+']'});abSaveChat(list);
 }
