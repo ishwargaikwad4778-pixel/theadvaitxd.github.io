@@ -573,7 +573,8 @@ async function abGenerateImage(prompt){
   const th=addAdvaitBotMsg('Drawing 🎨...','bot',false);
   let src=null,via='';
   try{const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'imagegen',question:prompt})});
-    const d=await r.json().catch(()=>null); if(d&&d.image){src=d.image;via=d.via;}}catch(e){}
+    const d=await r.json().catch(()=>null); if(d&&d.image){src=d.image;via=d.via;} window._abImgDebug=d&&d.debug;}catch(e){}
+  if(!src&&/\b(boy|girl|kid|child|baby|teen)\b/i.test(prompt)){if(th)th.remove();return addAdvaitBotMsg('Image brains refused that one 😭 Try "cartoon character with glasses" instead! '+(window._abImgDebug?'['+window._abImgDebug+']':''),'bot',false);}
   if(!src){src='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&nologo=true&seed='+Date.now();via='Pollinations';}
   if(th)th.remove();
   const box=document.getElementById('advaitbot-messages'),div=document.createElement('div');
@@ -624,3 +625,44 @@ abAddAttachButton();
 
 window.advaitBotReply=askAdvaitBotSmart; window.advaitBotReplyAsync=askAdvaitBotSmart;
 askAdvaitBot=function(t){return askAdvaitBotSmart(t);};
+
+/* ===== UI GLOW-UP + scroll to bottom ===== */
+function abScrollBottom(){
+  const box=document.getElementById('advaitbot-messages');
+  if(box) requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});
+  const mb=document.getElementById('bot-msgs'); if(mb) mb.scrollTop=mb.scrollHeight;
+}
+const _abRestoreOrig=abRestoreChat;
+abRestoreChat=function(){ _abRestoreOrig(); abScrollBottom(); setTimeout(abScrollBottom,300); setTimeout(abScrollBottom,1000); };
+document.addEventListener('DOMContentLoaded',()=>{abScrollBottom();setTimeout(abScrollBottom,500);});
+const _abFullOrig=abToggleFullscreen;
+abToggleFullscreen=function(){_abFullOrig();abScrollBottom();setTimeout(abScrollBottom,200);};
+(function abCoolUI(){
+  if(document.getElementById('ab-cool-ui'))return;
+  const st=document.createElement('style'); st.id='ab-cool-ui';
+  st.textContent=`
+  #advaitbot-messages{background:
+    radial-gradient(600px 300px at 85% 0%,rgba(168,85,247,.18),transparent 60%),
+    radial-gradient(500px 300px at 0% 100%,rgba(236,72,153,.14),transparent 60%),
+    url('ai-coin.png') center center/300px auto no-repeat, #10130f !important;
+    background-attachment:local,local,local,local !important; scrollbar-width:thin; scrollbar-color:#a855f7 transparent;}
+  #advaitbot-messages::-webkit-scrollbar{width:6px}
+  #advaitbot-messages::-webkit-scrollbar-thumb{background:linear-gradient(#a855f7,#ec4899);border-radius:99px}
+  .ab-msg{border-radius:18px !important;padding:10px 14px !important;max-width:82% !important;line-height:1.45;
+    animation:abPop .25s ease; box-shadow:0 4px 18px rgba(0,0,0,.35);}
+  @keyframes abPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  .ab-user{background:linear-gradient(135deg,#b8f26a,#7ee787) !important;color:#172010 !important;border-bottom-right-radius:6px !important;}
+  .ab-bot{background:rgba(28,24,40,.88) !important;color:#f5f4e9 !important;border:1px solid rgba(168,85,247,.45);
+    border-bottom-left-radius:6px !important;backdrop-filter:blur(6px);}
+  .ab-bot img{border-radius:14px;border:1px solid rgba(168,85,247,.5)}
+  #advaitbot-head{background:linear-gradient(90deg,#b8f26a,#a3e635 55%,#c084fc) !important;}
+  #advaitbot-input-row{padding:8px;gap:6px;align-items:center}
+  #advaitbot-input{background:rgba(255,255,255,.06) !important;border:1px solid rgba(168,85,247,.4) !important;
+    border-radius:99px !important;padding:10px 16px !important;outline:none}
+  #advaitbot-input:focus{border-color:#ec4899 !important;box-shadow:0 0 0 3px rgba(236,72,153,.25)}
+  #advaitbot-input-row button{border-radius:99px !important}
+  #ab-attach-btn{transition:transform .15s} #ab-attach-btn:hover{transform:scale(1.25) rotate(-12deg)}
+  #advaitbot-box{border:1px solid rgba(168,85,247,.5) !important;box-shadow:0 12px 50px rgba(168,85,247,.35) !important;border-radius:20px;overflow:hidden}
+  `;
+  document.head.appendChild(st);
+})();
