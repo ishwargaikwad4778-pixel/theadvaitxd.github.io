@@ -329,5 +329,8 @@ async function abS2SyncAccount(){
 }
 window.addEventListener('load', function(){ abS2SyncAccount(); setTimeout(abS2SyncAccount, 2000); });
 </script>
+<script>/* anti website-ception: if this page is inside a frame, hide the game section */
+if(window.self!==window.top){document.addEventListener('DOMContentLoaded',function(){var g=document.getElementById('ab-game');if(g)g.style.display='none';});}
+</script>
 </body>
 </html>
