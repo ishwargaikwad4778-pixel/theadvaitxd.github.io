@@ -446,5 +446,8 @@ window.addEventListener('load', function(){ abS2SyncAccount(); setTimeout(abS2Sy
 
 <div id="ab-theme-picker"><span>🎨 THEME:</span><button data-t="green" title="Green"></button><button data-t="red" title="Red"></button><button data-t="blue" title="Blue"></button><button data-t="pink" title="Pink"></button><button data-t="gold" title="Gold"></button></div>
 <script>(function(){try{var s=localStorage.getItem('ab_theme')||'green';document.documentElement.setAttribute('data-theme',s);}catch(e){}function mark(){var cur=document.documentElement.getAttribute('data-theme')||'green';document.querySelectorAll('#ab-theme-picker button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===cur);});}mark();document.querySelectorAll('#ab-theme-picker button').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('ab_theme',t);}catch(e){}mark();});});})();</script>
+<script>/* anti website-ception: if this page is inside a frame, hide the game section */
+if(window.self!==window.top){document.addEventListener('DOMContentLoaded',function(){var g=document.getElementById('ab-game');if(g)g.style.display='none';});}
+</script>
 </body>
 </html>
