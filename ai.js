@@ -489,7 +489,9 @@ askAdvaitBotSmart=async function(text){
     const box=document.getElementById('advaitbot-messages'); if(box)box.innerHTML='';
     return addAdvaitBotMsg('Fresh chat 🧹 Old memory cleared!','bot',false);
   }
-  if(abIsImageRequest(text)&&abSw('advaitBotImageGen')){
+  const _hist0=abLoadChat(); const _lastBot=[..._hist0].reverse().find(m=>m.role==='assistant');
+  const _imgContext=_lastBot&&/Image brains refused|\[drew image|Drawing/.test(_lastBot.content);
+  if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/^(why|what|how|then|but)/.test(clean)))){
     addAdvaitBotMsg(text,'user',false);
     const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
     return abGenerateImage(prompt);
