@@ -572,7 +572,7 @@ async function abSendPending(typed){
       const image=await abShrinkAnySize(file);
       const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
       const d=await r.json().catch(()=>null); if(th)th.remove();
-      addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 '+(d&&d.debug?'['+d.debug+']':''),'bot',true);
+      addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 ['+((d&&d.debug)||('no debug, worker status '+r.status))+']','bot',true);
     }else{
       if(file.size>5*1024*1024){addAdvaitBotMsg('Voice note too big 😭 Under 5MB please.','bot',false);return;}
       addAdvaitBotMsg('🎤 Voice note','user',false);
