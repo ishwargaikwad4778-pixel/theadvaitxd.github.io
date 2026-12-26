@@ -425,7 +425,10 @@ async function askAdvaitBotSmart(text){
     return addAdvaitBotMsg(abSign("🎮 The website game is its own page now (game.html)!\nClick mobs to collect mob-blocks (max 10), hotbar + offhand, sword & shield have health, cobwebs trap bosses.\nZombie/Spider = 10 clicks, Creeper = 50 (it explodes!), Dragon = 100. Skeletons shoot arrows. If you die: respawn in the middle, no keep-inventory 😭","AdvaitBot"),'bot',true);
   }
   const local = (typeof findAdvaitBotAnswer==="function") ? findAdvaitBotAnswer(text) : null;
-  const obvious = /advaitmc|tebex|season 2|scout rank|ranger rank|champion rank|mythic rank/.test(clean);
+  const serverishEarly = /advait|server|season|rank|discord|\bip\b|mayor|election|shop|gem|join|rules|staff|mod\b|ticket|gamemode|bedrock|website game/.test(clean);
+  const worldGuard = /who (made|created|invented|founded|is|was) (minecraft|youtube|google|fortnite|roblox|mrbeast|the president|the prime minister)|what is minecraft|how old is/.test(clean);
+  // LOCAL FIRST: obvious server question + local answer = instant, router never called, truly infinite
+  const obvious = /advaitmc|tebex|season 2|scout rank|ranger rank|champion rank|mythic rank/.test(clean) || (local && serverishEarly && !worldGuard);
   // smart off / no server yet / quiz / commands / rank-name setting -> original bot, untouched
   if(!abSw('advaitBotSmartBrain') || !window.AB_AI_ENDPOINT || obvious ||
      advaitbotQuizActive || clean.startsWith('/') || detectRank(text) || detectName(text)){
