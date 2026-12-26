@@ -42,8 +42,8 @@ const ADVAITBOT_BRAIN = [
 { keywords: ["are you real", "are you ai", "are you human", "are you robot"], q: "Are you real AI?", a: "Haha, I'm AdvaitBot - chill helper bot for AdvaitMC.\nI'm not a big AI like ChatGPT, I just know everything about AdvaitMC. But I try my best to be chill like Advait 😎" },
 { keywords: ["thank", "thanks", "thank you", "thx"], q: "Thanks", a: "Anytime! Chill 😎\nIf you need anything else about AdvaitMC, just ask me. And join Discord - that's where all the fun is!" },
 { keywords: ["bye", "goodbye", "see you", "gtg"], q: "Bye", a: "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!" },
-{ keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules!" },
-{ keywords: ["msd", "ms dhoni", "dhoni", "mahi"], q: "Who is MSD?", a: "MSD = MS Dhoni 🏏 Captain Cool, Thala for a reason!" },
+{ keywords: ["hi", "hello", "hey", "yo", "namaste", "hola"], q: "Hi", a: "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Team, Events, Rules, or just ask me for a joke!" },
+{ keywords: ["msd","ms dhoni","dhoni","mahi"], q: "Who is MSD?", a: "MSD = MS Dhoni 🏏 Captain Cool, Thala for a reason!" },
 { keywords: ["who are you", "your name", "advaitbot"], q: "Who are you?", a: "I'm AdvaitBot! 🤖\nChill helper for AdvaitMC. I can help you with Minecraft, Discord, Season 2, Team, Events, Rules, Tickets, and Commands. All in easy language." },
 { keywords: ["my rank", "what is my rank", "what rank am i", "my role"], q: "What is my rank?", a: "__MY_RANK__" },
 ];
@@ -154,7 +154,7 @@ function toggleAdvaitBot(){
   if(box.classList.contains('open') && document.getElementById('advaitbot-messages').innerHTML===''){
     let mem = getAdvaitMemory();
     let display = getAbDisplayName();
-    let greet = display ? `Hey ${display}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game!";
+    let greet = display ? `Hey ${display}! 👋 I'm AdvaitBot 🤖\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!` : "Hey! I'm AdvaitBot 🤖 Chill helper for AdvaitMC.\nAsk me anything - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
     if(!mem.rank) greet += `\n\nTip: Tell me your rank - type 'I am Mythic' and I'll remember it! 👑`;
     if(mem.lastQ) greet += `\n\n🧠 Last time you asked: "${mem.lastQ}"\nWant me to continue on that? Or type 'quiz me' to play!`;
     else greet += `\n\nTip: Type 'quiz me' - I will quiz YOU! 🎯`;
@@ -233,7 +233,7 @@ function findAdvaitBotAnswer(input){
   let lower = " " + input.toLowerCase().replace(/[?!.,]/g," ") + " ";
   let clean = lower.replace(/\s+/g," ").trim();
   if(["hi","hii","hey","heyy","hello","yo","namaste","hola","hi advait","hey advait","hi advaitbot","hello advaitbot"].includes(clean)){
-    return "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Elections, Team, Events, Rules, Website Game!";
+    return "Hey! 👋 Chill, I'm AdvaitBot.\nAsk me anything about AdvaitMC - How to Join, Season 2, Elections, Team, Events, Rules, Website Game, or just say 'Tell me a joke'!";
   }
   if(["bye","goodbye","see you","gtg","bye bye"].includes(clean)){
     return "See you! 👋\nCome back anytime. And don't forget - Season 2 is coming, stay ready!";
@@ -303,7 +303,7 @@ async function askAdvaitBot(text){
     return;
   }
   if(text.trim().length <= 3){
-    addAdvaitBotMsg("Hey! 👋 I'm AdvaitBot. Ask me something longer - like 'How to Join', 'Season 2', 'Elections'!", 'bot', false);
+    addAdvaitBotMsg("Hey! 👋 I'm AdvaitBot. Ask me something longer - like 'How to Join', 'Season 2', 'Elections', or 'Tell me a joke'!", 'bot', false);
     return;
   }
   try{
@@ -359,7 +359,7 @@ async function abCallAI(mode, brain, question){
   if(!window.AB_AI_ENDPOINT) return null;
   try{
     const r = await fetch(window.AB_AI_ENDPOINT, {method:'POST',headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({mode, brain, question, facts: AB_FACTS})});
+      body: JSON.stringify({mode, brain, question, facts: AB_FACTS, history:(window.abHistoryForAI?abHistoryForAI(question):[])})});
     if(!r.ok) return null;
     const d = await r.json();
     return (d && d.text) ? String(d.text).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/__([^_]+)__/g,'$1').trim() : null;
@@ -383,23 +383,15 @@ async function abSmartAnswer(q, mixed){
 }
 
 /* ===== ADMIN (commands checked in Worker, password never saved/echoed) ===== */
-let _abUid=null;
-function abUserId(){ if(_abUid) return _abUid;
-  try{ _abUid=localStorage.getItem('advaitbot_user_id'); }catch(e){}
-  if(!_abUid){ _abUid='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
-    try{ localStorage.setItem('advaitbot_user_id',_abUid); }catch(e){} }
-  return _abUid; }
+function abUserId(){ let id=localStorage.getItem('advaitbot_user_id');
+  if(!id){ id='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('advaitbot_user_id',id); } return id; }
 let _abAwaitPass=false;
-let _abPendingCmd=null;
 async function abAdmin(command,password){
-  if(!window.AB_AI_ENDPOINT) return addAdvaitBotMsg('Worker endpoint empty in switchboard.js ⚠️','bot',false);
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
-    const d=await r.json();
-    if(d.needPassword){ _abAwaitPass=true; _abPendingCmd=(command==='/admin'?null:command); }
+    const d=await r.json(); if(d.needPassword) _abAwaitPass=true;
     addAdvaitBotMsg(d.text||'Access denied.','bot',false);
-    if(d.unlocked && _abPendingCmd){ const c=_abPendingCmd; _abPendingCmd=null; return abAdmin(c); }
-  }catch(e){ addAdvaitBotMsg('Worker unreachable: '+e.message+' ⚠️','bot',false); }
+  }catch(e){ addAdvaitBotMsg('Access denied.','bot',false); }
 }
 const _abOriginalAsk = askAdvaitBot;
 let _abPendingUnsure = null;
@@ -407,10 +399,7 @@ async function askAdvaitBotSmart(text){
   if(window._abBusy) return; // anti-spam: one question at a time
   const clean = text.toLowerCase().trim();
   if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
-  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false);
-    return (async()=>{ try{ const c=window.supabaseClient||window.__abAuthFb; const {data}=await c.auth.getUser();
-      addAdvaitBotMsg(data&&data.user?('Signed in as: '+(data.user.email||'no email on account')):'Not signed in. Sign in first 🔐','bot',false);
-    }catch(e){ addAdvaitBotMsg('Not signed in. Sign in first 🔐','bot',false); } })(); }
+  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
   if(['/admin','/lock','/version','/api','/links'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
   // answer to "which mayor?" style follow-up
   if(_abPendingUnsure){
@@ -426,10 +415,7 @@ async function askAdvaitBotSmart(text){
     return addAdvaitBotMsg(abSign("🎮 The website game is its own page now (game.html)!\nClick mobs to collect mob-blocks (max 10), hotbar + offhand, sword & shield have health, cobwebs trap bosses.\nZombie/Spider = 10 clicks, Creeper = 50 (it explodes!), Dragon = 100. Skeletons shoot arrows. If you die: respawn in the middle, no keep-inventory 😭","AdvaitBot"),'bot',true);
   }
   const local = (typeof findAdvaitBotAnswer==="function") ? findAdvaitBotAnswer(text) : null;
-  const serverishEarly = /advait|server|season|rank|discord|\bip\b|mayor|election|shop|gem|join|rules|staff|mod\b|ticket|gamemode|bedrock|website game/.test(clean);
-  const worldGuard = /who (made|created|invented|founded|is|was) (minecraft|youtube|google|fortnite|roblox|mrbeast|the president|the prime minister)|what is minecraft|how old is/.test(clean);
-  // LOCAL FIRST: obvious server question + local answer = instant, router never called, truly infinite
-  const obvious = /advaitmc|tebex|season 2|scout rank|ranger rank|champion rank|mythic rank/.test(clean) || (local && serverishEarly && !worldGuard);
+  const obvious = /advaitmc|tebex|season 2|scout rank|ranger rank|champion rank|mythic rank/.test(clean);
   // smart off / no server yet / quiz / commands / rank-name setting -> original bot, untouched
   if(!abSw('advaitBotSmartBrain') || !window.AB_AI_ENDPOINT || obvious ||
      advaitbotQuizActive || clean.startsWith('/') || detectRank(text) || detectName(text)){
@@ -464,177 +450,177 @@ window.advaitBotReply = askAdvaitBotSmart;
 window.advaitBotReplyAsync = askAdvaitBotSmart;
 // send button uses sendAdvaitBotMsg -> askAdvaitBot, so reroute it too:
 sendAdvaitBotMsg = function(){
-  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input'); if(!inp) return;
+  const inp=document.getElementById('advaitbot-input'); if(!inp) return;
   const t=inp.value.trim(); if(!t) return; inp.value=''; askAdvaitBotSmart(t);
 };
 console.log('AdvaitBot SMART layer V7 loaded 🧠');
 
-/* ===== VISION + VOICE-IN LANES (skip local gate, never break text chat) ===== */
-function abFileToDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
-async function abShrinkImage(file){
-  const url=await abFileToDataURL(file);
-  return new Promise(res=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,1024/Math.max(im.width,im.height));
-    const c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
-    c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.82)); };
-    im.onerror=()=>res(url); im.src=url; });
-}
-async function abHandleFile(file){
-  if(!file||window._abBusy) return;
-  if(!window.AB_AI_ENDPOINT) return addAdvaitBotMsg('Worker endpoint empty in switchboard.js ⚠️','bot',false);
-  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input');
-  const typed=inp?inp.value.trim():'';
-  window._abBusy=true;
-  try{
-    if(file.type.startsWith('image/')){
-      if(!abSw('advaitBotVision')) return addAdvaitBotMsg('Vision is OFF in switchboard 📷','bot',false);
-      const q=typed||'What is in this image?'; if(inp) inp.value='';
-      addAdvaitBotMsg('📷 '+q,'user',false);
-      const thinking=addAdvaitBotMsg('Looking 👀...','bot',false);
-      const image=await abShrinkImage(file);
-      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
-      const d=await r.json().catch(()=>null); if(thinking) thinking.remove();
-      addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 Try a smaller/clearer one.','bot',true);
-    } else if(file.type.startsWith('audio/')){
-      if(!abSw('advaitBotVoiceIn')) return addAdvaitBotMsg('Voice-in is OFF in switchboard 🎤','bot',false);
-      if(file.size>5*1024*1024) return addAdvaitBotMsg('Voice note too big 😭 Keep under 5MB / ~1 minute.','bot',false);
-      addAdvaitBotMsg('🎤 Voice note','user',false);
-      const thinking=addAdvaitBotMsg('Listening 🎧...','bot',false);
-      const dataUrl=await abFileToDataURL(file);
-      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'transcribe',audio:dataUrl.split(',')[1],mime:file.type})});
-      const d=await r.json().catch(()=>null); if(thinking) thinking.remove();
-      if(d&&d.text){ window._abBusy=false; addAdvaitBotMsg('🎤 "'+d.text+'"','bot',false); return askAdvaitBotSmart(d.text); }
-      addAdvaitBotMsg('Sorry, I could not hear that 😭 Try again closer to mic.','bot',false);
-    } else addAdvaitBotMsg('Only image 📷 or voice 🎤 files please!','bot',false);
-  }catch(e){ addAdvaitBotMsg('That file lane failed 😭 Text chat still works!','bot',false); }
-  finally{ window._abBusy=false; }
-}
-function abAddAttachButton(){
-  const inp0=document.getElementById('advaitbot-input')||document.getElementById('bot-input'); const row=document.getElementById('advaitbot-input-row')||(inp0&&inp0.parentElement); if(!row||document.getElementById('ab-attach-btn')) return;
-  const btn=document.createElement('button'); btn.id='ab-attach-btn'; btn.type='button'; btn.textContent='📎'; btn.title='Send image or voice note';
-  btn.style.cssText='background:transparent;border:none;font-size:18px;cursor:pointer;padding:0 8px';
-  const picker=document.createElement('input'); picker.type='file'; picker.accept='image/*,audio/*'; picker.style.display='none';
-  picker.onchange=()=>{ abHandleFile(picker.files[0]); picker.value=''; };
-  btn.onclick=()=>picker.click();
-  row.insertBefore(btn,row.firstChild); row.appendChild(picker);
-}
-document.addEventListener('DOMContentLoaded',abAddAttachButton); abAddAttachButton();
-
-/* ===== V2: staged attachment + any-size image + true fullscreen ===== */
-window._abPendingFile=null;
-async function abShrinkAnySize(file){
-  const bmp=await createImageBitmap(file).catch(()=>null);
-  let src=bmp, W,H;
-  if(bmp){ W=bmp.width; H=bmp.height; }
-  else { const url=await abFileToDataURL(file); src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;}); W=src.width; H=src.height; }
-  let lastOut='';
-  for(const maxDim of [1600,1280,1024,800,640]){
-    const s=Math.min(1,maxDim/Math.max(W,H));
-    const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(W*s)); c.height=Math.max(1,Math.round(H*s));
-    c.getContext('2d').drawImage(src,0,0,c.width,c.height);
-    for(const qual of [0.85,0.7,0.55,0.4,0.35]){ lastOut=c.toDataURL('image/jpeg',qual); if(lastOut.length<1100000) return lastOut; }
-  }
-  return lastOut;
-}
-function abStageFile(file){
-  window._abPendingFile=file;
-  document.getElementById('ab-pending')?.remove();
-  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input');
-  const row=inp.parentElement;
-  const chip=document.createElement('div'); chip.id='ab-pending';
-  chip.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1a2016;color:#f5f4e9;font-size:13px';
-  if(file.type.startsWith('image/')){ const im=document.createElement('img'); im.src=URL.createObjectURL(file); im.style.cssText='width:44px;height:44px;object-fit:cover;border-radius:8px'; chip.appendChild(im); }
-  const label=document.createElement('span'); label.textContent=(file.type.startsWith('image/')?'📷 ':'🎤 ')+file.name+' — type your question, then Send'; label.style.flex='1'; chip.appendChild(label);
-  const x=document.createElement('button'); x.textContent='✖'; x.style.cssText='background:transparent;border:none;color:#fff;cursor:pointer';
-  x.onclick=()=>{ window._abPendingFile=null; chip.remove(); }; chip.appendChild(x);
-  row.parentElement.insertBefore(chip,row);
-  inp.placeholder=file.type.startsWith('image/')?'Ask about this image...':'Add a note (optional)...'; inp.focus();
-}
-const _abOldHandle=abHandleFile;
-abHandleFile=async function(file){
-  if(file&&(file.type.startsWith('image/')||file.type.startsWith('audio/'))) return abStageFile(file);
-  return _abOldHandle(file);
+/* ===== MEMORY: chats stay after refresh + follow-ups remember ===== */
+function abLoadChat(){ try{return JSON.parse(localStorage.getItem('ab_chat_v1')||'[]');}catch(e){return[];} }
+function abSaveChat(list){ try{localStorage.setItem('ab_chat_v1',JSON.stringify(list.slice(-60)));}catch(e){} }
+window.abHistoryForAI=function(currentQ){
+  let list=abLoadChat();
+  if(list.length&&list[list.length-1].role==='user'&&list[list.length-1].content===currentQ) list=list.slice(0,-1);
+  return list.slice(-12);
 };
-async function abSendPending(typed){
-  const file=window._abPendingFile; window._abPendingFile=null; document.getElementById('ab-pending')?.remove();
-  if(file.type.startsWith('audio/')) return _abOldHandle(file);
-  if(window._abBusy) return; window._abBusy=true;
-  const q=typed||'What is in this image?';
-  try{
-    addAdvaitBotMsg('📷 '+q,'user',false);
-    const thinking=addAdvaitBotMsg('Looking 👀...','bot',false);
-    const image=await abShrinkAnySize(file);
-    const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
-    const d=await r.json().catch(()=>null); if(thinking) thinking.remove();
-    addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 '+(d&&d.debug?'['+d.debug+']':''),'bot',true);
-  }catch(e){ addAdvaitBotMsg('Image lane failed 😭 Text chat still works!','bot',false); }
-  finally{ window._abBusy=false; }
-}
-const _abOldSend=sendAdvaitBotMsg;
-sendAdvaitBotMsg=function(){
-  if(window._abPendingFile){ const inp=document.getElementById('advaitbot-input'); const t=inp?inp.value.trim():''; if(inp)inp.value=''; return abSendPending(t); }
-  return _abOldSend();
-};
-sendAdvaitBot=function(){ sendAdvaitBotMsg(); };
-document.addEventListener('DOMContentLoaded',()=>{
-  if(typeof sendMbot==='function'){ const old=sendMbot; window.sendMbot=function(){
-    if(window._abPendingFile){ const inp=document.getElementById('bot-input'); const t=inp?inp.value.trim():''; if(inp)inp.value=''; return abSendPending(t); }
-    return old(); }; }
-  abAddFullscreenBtn();
-});
-function abToggleFullscreen(){
-  const box=document.getElementById('advaitbot-box')||document.getElementById('bot-box'); if(!box) return;
-  if(box.dataset.abFull){ box.style.cssText=box.dataset.abSaved||''; delete box.dataset.abFull; }
-  else{ box.dataset.abSaved=box.style.cssText; box.dataset.abFull='1';
-    box.style.cssText='position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;z-index:99999!important;display:flex!important;flex-direction:column!important'; }
-  const msgs=document.getElementById('advaitbot-messages'); if(msgs) msgs.scrollTop=msgs.scrollHeight;
-}
-window.toggleAdvaitBotExpand=function(e){ if(e)e.stopPropagation(); abToggleFullscreen(); };
-function abAddFullscreenBtn(){
-  const box=document.getElementById('bot-box');
-  if(box&&!document.getElementById('ab-full-btn')){
-    const b=document.createElement('button'); b.id='ab-full-btn'; b.textContent='⛶ Full screen';
-    b.style.cssText='align-self:flex-end;background:transparent;border:1px solid #354032;color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;margin:6px';
-    b.onclick=abToggleFullscreen; box.insertBefore(b,box.firstChild);
+const _abAddMsgOrig=addAdvaitBotMsg;
+addAdvaitBotMsg=function(text,who,showReport=true){
+  const div=_abAddMsgOrig(text,who,showReport);
+  const t=String(text||'');
+  if(div&&!window._abRestoring&&t&&!/^(Thinking|Looking|Listening|Drawing)/.test(t)&&t!=='••••••'){
+    const list=abLoadChat(); const role=who==='user'?'user':'assistant';
+    if(!list.length||list[list.length-1].content!==t||list[list.length-1].role!==role){ list.push({role,content:t.slice(0,1500)}); abSaveChat(list); }
   }
+  return div;
+};
+function abRestoreChat(){
+  const box=document.getElementById('advaitbot-messages'); if(!box||box.dataset.abRestored) return;
+  box.dataset.abRestored='1'; const list=abLoadChat(); if(!list.length) return;
+  window._abRestoring=true;
+  list.forEach(m=>_abAddMsgOrig(m.content,m.role==='user'?'user':'bot',false));
+  window._abRestoring=false;
 }
-abAddFullscreenBtn();
-
-/* ===== IMAGE GENERATION LANE ===== */
-function abIsImageRequest(t){
-  return /\b(draw|generate|create|make|banao|bana do|dikhao)\b.*\b(image|picture|photo|pic|drawing|art|wallpaper|tasveer)\b/i.test(t)
-      || /\b(image|picture|photo|pic)\b.{0,12}\b(of|oof|banao)\b/i.test(t)
-      || /^(draw|paint|sketch)\s+/i.test(t);
-}
-async function abGenerateImage(prompt){
-  const today=new Date().toDateString();
-  let rec={}; try{ rec=JSON.parse(localStorage.getItem('ab_imggen')||'{}'); }catch(e){}
-  if(rec.day!==today) rec={day:today,count:0,last:0};
-  if(Date.now()-rec.last<20000) return addAdvaitBotMsg('Slow down artist 😭 Wait '+(20-Math.floor((Date.now()-rec.last)/1000))+'s between images.','bot',false);
-  if(rec.count>=20) return addAdvaitBotMsg('Image quota over for today 🎨😭 Come back tomorrow, text chat still infinite!','bot',false);
-  rec.count++; rec.last=Date.now(); localStorage.setItem('ab_imggen',JSON.stringify(rec));
-  const thinking=addAdvaitBotMsg('Drawing 🎨...','bot',false);
-  let src=null, via='';
-  try{
-    const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'imagegen',question:prompt})});
-    const d=await r.json().catch(()=>null);
-    if(d&&d.image){ src=d.image; via=d.via; }
-  }catch(e){}
-  if(!src){ src='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&nologo=true&seed='+Date.now(); via='Pollinations'; }
-  if(thinking) thinking.remove();
-  const box=document.getElementById('advaitbot-messages');
-  const div=document.createElement('div'); div.className='ab-msg ab-bot';
-  const im=document.createElement('img'); im.src=src; im.alt=prompt;
-  im.style.cssText='max-width:100%;border-radius:12px;display:block';
-  im.onerror=()=>{ div.textContent='Image failed 😭 Try again in a bit.'; };
-  div.appendChild(im);
-  const cap=document.createElement('div'); cap.textContent='🎨 '+prompt+'\nUsed '+via+' to draw'; cap.style.marginTop='6px'; div.appendChild(cap);
-  box.appendChild(div); box.scrollTop=box.scrollHeight;
-}
-const _abOldSmart=askAdvaitBotSmart;
+document.addEventListener('DOMContentLoaded',abRestoreChat); abRestoreChat();
+const _abSmartOrig=askAdvaitBotSmart;
 askAdvaitBotSmart=async function(text){
-  if(abSw('advaitBotImageGen')&&abIsImageRequest(text)){
-    const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of\s+)?/i,'').trim()||text;
+  const clean=text.toLowerCase().trim();
+  if(clean==='/clear'||clean==='clear chat'||clean==='new chat'){
+    localStorage.removeItem('ab_chat_v1');
+    const box=document.getElementById('advaitbot-messages'); if(box)box.innerHTML='';
+    return addAdvaitBotMsg('Fresh chat 🧹 Old memory cleared!','bot',false);
+  }
+  if(abIsImageRequest(text)&&abSw('advaitBotImageGen')){
+    addAdvaitBotMsg(text,'user',false);
+    const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
     return abGenerateImage(prompt);
   }
-  return _abOldSmart(text);
+  // follow-up like "make it aura farming" -> skip local gate, go straight to brain WITH history
+  const hist=abLoadChat();
+  if(hist.length>=2&&/\b(it|that|this|them|more|again|same|bhi|aur|wala|wali)\b/.test(clean)&&clean.split(/\s+/).length<=12&&!window._abBusy){
+    window._abBusy=true; addAdvaitBotMsg(text,'user',false);
+    const thinking=addAdvaitBotMsg('Thinking 🧠...','bot',false);
+    const ans=await abSmartAnswer(text,false);
+    if(thinking)thinking.remove(); window._abBusy=false;
+    if(ans) return addAdvaitBotMsg(ans,'bot',true);
+  }
+  return _abSmartOrig(text);
 };
+
+/* ===== LANES: vision staging, any-size, voice-in, image-gen, fullscreen ===== */
+function abFileToDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
+async function abShrinkAnySize(file){
+  let src,W,H; const bmp=await createImageBitmap(file).catch(()=>null);
+  if(bmp){src=bmp;W=bmp.width;H=bmp.height;}
+  else{const url=await abFileToDataURL(file);src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url;});W=src.width;H=src.height;}
+  let last='';
+  for(const maxDim of [1600,1280,1024,800,640]){
+    const s=Math.min(1,maxDim/Math.max(W,H)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));
+    c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+    for(const q of [0.85,0.7,0.55,0.4,0.35]){last=c.toDataURL('image/jpeg',q);if(last.length<1100000)return last;}
+  }
+  return last;
+}
+window._abPendingFile=null;
+function abStageFile(file){
+  window._abPendingFile=file; document.getElementById('ab-pending')?.remove();
+  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input'); if(!inp)return;
+  const chip=document.createElement('div'); chip.id='ab-pending';
+  chip.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1a2016;color:#f5f4e9;font-size:13px';
+  if(file.type.startsWith('image/')){const im=document.createElement('img');im.src=URL.createObjectURL(file);im.style.cssText='width:44px;height:44px;object-fit:cover;border-radius:8px';chip.appendChild(im);}
+  const label=document.createElement('span');label.textContent=(file.type.startsWith('image/')?'📷 ':'🎤 ')+file.name+' — type your question, then Send';label.style.flex='1';chip.appendChild(label);
+  const x=document.createElement('button');x.textContent='✖';x.style.cssText='background:transparent;border:none;color:#fff;cursor:pointer';
+  x.onclick=()=>{window._abPendingFile=null;chip.remove();};chip.appendChild(x);
+  inp.parentElement.parentElement.insertBefore(chip,inp.parentElement);
+  inp.placeholder='Ask about this...'; inp.focus();
+}
+async function abSendPending(typed){
+  const file=window._abPendingFile; window._abPendingFile=null; document.getElementById('ab-pending')?.remove();
+  if(!file||window._abBusy)return; window._abBusy=true;
+  try{
+    if(file.type.startsWith('image/')){
+      const q=typed||'What is in this image?'; addAdvaitBotMsg('📷 '+q,'user',false);
+      const th=addAdvaitBotMsg('Looking 👀...','bot',false);
+      const image=await abShrinkAnySize(file);
+      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'vision',question:q,image})});
+      const d=await r.json().catch(()=>null); if(th)th.remove();
+      addAdvaitBotMsg(d&&d.text?abSign(d.text,d.via||'Vision'):'Sorry, I could not see that image 😭 '+(d&&d.debug?'['+d.debug+']':''),'bot',true);
+    }else{
+      if(file.size>5*1024*1024){addAdvaitBotMsg('Voice note too big 😭 Under 5MB please.','bot',false);return;}
+      addAdvaitBotMsg('🎤 Voice note','user',false);
+      const th=addAdvaitBotMsg('Listening 🎧...','bot',false);
+      const url=await abFileToDataURL(file);
+      const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'transcribe',audio:url.split(',')[1],mime:file.type})});
+      const d=await r.json().catch(()=>null); if(th)th.remove();
+      window._abBusy=false;
+      if(d&&d.text){addAdvaitBotMsg('🎤 "'+d.text+'"','bot',false);return askAdvaitBotSmart(d.text);}
+      addAdvaitBotMsg('Sorry, I could not hear that 😭','bot',false);
+    }
+  }catch(e){addAdvaitBotMsg('That lane failed 😭 Text chat still works!','bot',false);}
+  finally{window._abBusy=false;}
+}
+function abIsImageRequest(t){
+  return /\b(draw|generate|create|make|banao|dikhao)\b.*\b(image|picture|photo|pic|drawing|art|wallpaper|tasveer)\b/i.test(t)
+      ||/\b(image|picture|photo|pic)\b.{0,12}\b(of|oof|banao)\b/i.test(t)||/^(draw|paint|sketch)\s+/i.test(t);
+}
+async function abGenerateImage(prompt){
+  const today=new Date().toDateString(); let rec={};
+  try{rec=JSON.parse(localStorage.getItem('ab_imggen')||'{}');}catch(e){}
+  if(rec.day!==today)rec={day:today,count:0,last:0};
+  if(Date.now()-rec.last<20000)return addAdvaitBotMsg('Slow down artist 😭 Wait a few seconds between images.','bot',false);
+  if(rec.count>=20)return addAdvaitBotMsg('Image quota over for today 🎨😭 Text chat still infinite!','bot',false);
+  rec.count++;rec.last=Date.now();localStorage.setItem('ab_imggen',JSON.stringify(rec));
+  const th=addAdvaitBotMsg('Drawing 🎨...','bot',false);
+  let src=null,via='';
+  try{const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'imagegen',question:prompt})});
+    const d=await r.json().catch(()=>null); if(d&&d.image){src=d.image;via=d.via;}}catch(e){}
+  if(!src){src='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&nologo=true&seed='+Date.now();via='Pollinations';}
+  if(th)th.remove();
+  const box=document.getElementById('advaitbot-messages'),div=document.createElement('div');
+  div.className='ab-msg ab-bot';
+  const im=document.createElement('img');im.src=src;im.alt=prompt;im.style.cssText='max-width:100%;border-radius:12px;display:block';
+  im.onerror=()=>{div.textContent='Image failed 😭 Try again.';};
+  div.appendChild(im);
+  const cap=document.createElement('div');cap.textContent='🎨 '+prompt+'\nUsed '+via+' to draw';cap.style.marginTop='6px';div.appendChild(cap);
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+  const list=abLoadChat();list.push({role:'assistant',content:'[drew image: '+prompt+']'});abSaveChat(list);
+}
+function abToggleFullscreen(){
+  const box=document.getElementById('advaitbot-box')||document.getElementById('bot-box');if(!box)return;
+  if(box.dataset.abFull){box.style.cssText=box.dataset.abSaved||'';delete box.dataset.abFull;}
+  else{box.dataset.abSaved=box.style.cssText;box.dataset.abFull='1';
+    box.style.cssText='position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;z-index:99999!important;display:flex!important;flex-direction:column!important';}
+}
+window.toggleAdvaitBotExpand=function(e){if(e)e.stopPropagation();abToggleFullscreen();};
+function abAddAttachButton(){
+  const inp=document.getElementById('advaitbot-input')||document.getElementById('bot-input');
+  const row=document.getElementById('advaitbot-input-row')||(inp&&inp.parentElement);
+  if(!row||document.getElementById('ab-attach-btn'))return;
+  const btn=document.createElement('button');btn.id='ab-attach-btn';btn.type='button';btn.textContent='📎';btn.title='Send image or voice note';
+  btn.style.cssText='background:transparent;border:none;font-size:18px;cursor:pointer;padding:0 8px';
+  const picker=document.createElement('input');picker.type='file';picker.accept='image/*,audio/*';picker.style.display='none';
+  picker.onchange=()=>{if(picker.files[0])abStageFile(picker.files[0]);picker.value='';};
+  btn.onclick=()=>picker.click(); row.insertBefore(btn,row.firstChild); row.appendChild(picker);
+  const box=document.getElementById('bot-box');
+  if(box&&!document.getElementById('ab-full-btn')){
+    const b=document.createElement('button');b.id='ab-full-btn';b.textContent='⛶ Full screen';
+    b.style.cssText='align-self:flex-end;background:transparent;border:1px solid #354032;color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;margin:6px';
+    b.onclick=abToggleFullscreen;box.insertBefore(b,box.firstChild);
+  }
+}
+const _abSendOrig=sendAdvaitBotMsg;
+sendAdvaitBotMsg=function(){
+  if(window._abPendingFile){const inp=document.getElementById('advaitbot-input');const t=inp?inp.value.trim():'';if(inp)inp.value='';return abSendPending(t);}
+  return _abSendOrig();
+};
+sendAdvaitBot=function(){sendAdvaitBotMsg();};
+document.addEventListener('DOMContentLoaded',()=>{
+  abAddAttachButton(); abRestoreChat();
+  if(typeof sendMbot==='function'){const old=sendMbot;window.sendMbot=function(){
+    if(window._abPendingFile){const inp=document.getElementById('bot-input');const t=inp?inp.value.trim():'';if(inp)inp.value='';return abSendPending(t);}
+    return old();};}
+});
+abAddAttachButton();
+
+window.advaitBotReply=askAdvaitBotSmart; window.advaitBotReplyAsync=askAdvaitBotSmart;
+askAdvaitBot=function(t){return askAdvaitBotSmart(t);};
