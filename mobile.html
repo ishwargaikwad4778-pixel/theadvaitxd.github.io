@@ -246,7 +246,10 @@ footer a{color:var(--muted)}
 <section class="wrap sec" id="ab-game">
   <h2>🎮 Play the Game</h2>
   <p>Battle mobs, dodge the dragon, survive the arena — right here. Best in landscape, or go fullscreen.</p>
-  <iframe id="ab-game-frame" src="game.html" loading="lazy" title="AdvaitMC Arena Game" allow="autoplay; fullscreen"></iframe>
+  <div id="ab-game-frame" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px">
+    <button type="button" onclick="var f=document.createElement('iframe');f.src='game.html';f.allow='autoplay; fullscreen';f.style.cssText='width:100%;height:520px;border:0;border-radius:14px';this.parentNode.replaceWith(f);" style="padding:16px 34px;border-radius:999px;border:0;background:var(--acc);color:#0a0f0a;font-weight:900;font-size:18px;cursor:pointer">▶ Play Here</button>
+    <span style="opacity:.75;font-size:14px">Tap to load the arena</span>
+  </div>
   <p style="margin-top:10px"><a class="join-btn" href="game.html">⛶ Play Fullscreen</a></p>
 </section>
 <section class="wrap sec" id="terms">
@@ -271,7 +274,7 @@ footer a{color:var(--muted)}
 </div>
 
 <script src="switchboard.js"></script>
-<script src="ai.js?v=sync3"></script>
+<script src="ai.js?v=sync4"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 var target = new Date('2027-09-20T10:40:00Z').getTime();
