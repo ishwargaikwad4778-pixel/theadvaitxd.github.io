@@ -51,7 +51,6 @@ window.AB_SWITCHES = {
   advaitBotKilo: true,       // Kilo answers?
   advaitBotRequesty: true,   // Requesty answers?
   advaitBotCohere: true,     // Cohere answers?
-  advaitBotSambaNova: true,  // SambaNova answers?
   advaitBotSignatures: true, // show -Gemini / -Groq / -AdvaitBot at end?
   advaitBotAskWhenUnsure: true, // UNSURE = ask "which one do you mean?"
 
@@ -94,4 +93,5 @@ window.abSwitch = function(name){
   return true;
 };
 console.log('Switch Board loaded ✅');
-window.AB_AI_ENDPOINT = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
+
+window.AB_AI_ENDPOINT = ""; // paste Worker URL here later, e.g. "https://advaitbot.xxx.workers.dev"
