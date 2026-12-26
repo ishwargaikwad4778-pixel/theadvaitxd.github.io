@@ -382,21 +382,14 @@ async function abSmartAnswer(q, mixed){
 }
 
 /* ===== ADMIN (commands checked in Worker, password never saved/echoed) ===== */
-let _abUid=null;
-function abUserId(){ if(_abUid) return _abUid;
-  try{ _abUid=localStorage.getItem('advaitbot_user_id'); }catch(e){}
-  if(!_abUid){ _abUid='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
-    try{ localStorage.setItem('advaitbot_user_id',_abUid); }catch(e){} }
-  return _abUid; }
+function abUserId(){ let id=localStorage.getItem('advaitbot_user_id');
+  if(!id){ id='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('advaitbot_user_id',id); } return id; }
 let _abAwaitPass=false;
-let _abPendingCmd=null;
 async function abAdmin(command,password){
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
-    const d=await r.json();
-    if(d.needPassword){ _abAwaitPass=true; _abPendingCmd=(command==='/admin'?null:command); }
+    const d=await r.json(); if(d.needPassword) _abAwaitPass=true;
     addAdvaitBotMsg(d.text||'Access denied.','bot',false);
-    if(d.unlocked && _abPendingCmd){ const c=_abPendingCmd; _abPendingCmd=null; return abAdmin(c); }
   }catch(e){ addAdvaitBotMsg('Access denied.','bot',false); }
 }
 const _abOriginalAsk = askAdvaitBot;
@@ -405,10 +398,7 @@ async function askAdvaitBotSmart(text){
   if(window._abBusy) return; // anti-spam: one question at a time
   const clean = text.toLowerCase().trim();
   if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
-  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false);
-    return (async()=>{ try{ const c=window.supabaseClient||window.__abAuthFb; const {data}=await c.auth.getUser();
-      addAdvaitBotMsg(data&&data.user?('Signed in as: '+(data.user.email||'no email on account')):'Not signed in. Sign in first 🔐','bot',false);
-    }catch(e){ addAdvaitBotMsg('Not signed in. Sign in first 🔐','bot',false); } })(); }
+  if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
   if(['/admin','/lock','/version','/api','/links'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
   // answer to "which mayor?" style follow-up
   if(_abPendingUnsure){
