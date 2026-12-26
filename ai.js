@@ -389,15 +389,14 @@ function abUserId(){ if(_abUid) return _abUid;
     try{ localStorage.setItem('advaitbot_user_id',_abUid); }catch(e){} }
   return _abUid; }
 let _abAwaitPass=false;
-async function abToken(){ try{ const c=window.supabaseClient||window.__abAuthFb; if(!c) return "";
-  await c.auth.getUser(); const {data}=await c.auth.getSession(); return (data&&data.session&&data.session.access_token)||""; }catch(e){ return ""; } }
+let _abPendingCmd=null;
 async function abAdmin(command,password){
-  const token=await abToken();
-  if(!token) return addAdvaitBotMsg('Sign in first (Discord/Google/Email), then /admin 🔐','bot',false);
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({mode:'admin',command,token,password})});
-    const d=await r.json(); if(d.needPassword) _abAwaitPass=true;
+    body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
+    const d=await r.json();
+    if(d.needPassword){ _abAwaitPass=true; _abPendingCmd=(command==='/admin'?null:command); }
     addAdvaitBotMsg(d.text||'Access denied.','bot',false);
+    if(d.unlocked && _abPendingCmd){ const c=_abPendingCmd; _abPendingCmd=null; return abAdmin(c); }
   }catch(e){ addAdvaitBotMsg('Access denied.','bot',false); }
 }
 const _abOriginalAsk = askAdvaitBot;
