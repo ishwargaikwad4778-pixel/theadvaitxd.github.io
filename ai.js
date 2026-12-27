@@ -669,14 +669,14 @@ askAdvaitBotSmart=async function(text){
   }
   const _hist0=abLoadChat(); const _lastBot=[..._hist0].reverse().find(m=>m.role==='assistant');
   const _imgContext=_lastBot&&/Image brains refused|\[drew image|Drawing/.test(_lastBot.content);
-  if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/^(why|what|how|then|but)/.test(clean)&&!/\b(thank|thanks|butiful|beautiful|wow|nice|cool|great|awesome|love|good|amazing|perfect|eh|ok|okay|haha|lol)\b/.test(clean)))){
+  if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/\?\s*$/.test(clean)&&!/^(why|what|how|who|when|where|which|is|are|do|does|did|can|could|then|but|i asked|tell me|explain)/.test(clean)&&!/\b(thank|thanks|butiful|beautiful|wow|nice|cool|great|awesome|love|good|amazing|perfect|eh|ok|okay|haha|lol)\b/.test(clean)))){
     addAdvaitBotMsg(text,'user',false);
     const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
     return abGenerateImage(prompt);
   }
   // follow-up like "make it aura farming" -> skip local gate, go straight to brain WITH history
   const hist=abLoadChat();
-  if(hist.length>=2&&/\b(it|that|this|them|more|again|same|bhi|aur|wala|wali)\b/.test(clean)&&clean.split(/\s+/).length<=12&&!window._abBusy){
+  if(hist.length>=2&&!/\b(discord|server|ip|join|rank|ranks|gem|gems|shop|season|mayor|rules|staff|election|advaitmc)\b/.test(clean)&&/\b(it|that|this|them|more|again|same|bhi|aur|wala|wali)\b/.test(clean)&&clean.split(/\s+/).length<=12&&!window._abBusy){
     window._abBusy=true; addAdvaitBotMsg(text,'user',false);
     const thinking=addAdvaitBotMsg('Thinking 🧠...','bot',false);
     const ans=await abSmartAnswer(text,false);
@@ -765,8 +765,8 @@ async function abGenerateImage(prompt){
   const today=new Date().toDateString(); let rec={};
   try{rec=JSON.parse(localStorage.getItem('ab_imggen')||'{}');}catch(e){}
   if(rec.day!==today)rec={day:today,count:0,last:0};
-  if(Date.now()-rec.last<20000)return addAdvaitBotMsg('Slow down artist 😭 Wait a few seconds between images.','bot',false);
-  if(rec.count>=20)return addAdvaitBotMsg('Image quota over for today 🎨😭 Text chat still infinite!','bot',false);
+  if(Date.now()-rec.last<90000)return addAdvaitBotMsg('Slow down artist 😭 Wait '+Math.ceil((90000-(Date.now()-rec.last))/1000)+'s between images.','bot',false);
+  if(rec.count>=4)return addAdvaitBotMsg('Image quota over for today (4/day) 🎨😭 Text chat still infinite!','bot',false);
   rec.count++;rec.last=Date.now();localStorage.setItem('ab_imggen',JSON.stringify(rec));
   const th=addAdvaitBotMsg('Drawing 🎨...','bot',false);
   let src=null,via='';
