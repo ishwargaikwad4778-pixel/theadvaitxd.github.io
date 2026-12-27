@@ -488,6 +488,19 @@ async function askAdvaitBotSmart(text){
     addAdvaitBotMsg(text,'user',false);
     return addAdvaitBotMsg(abSign("🎮 The website game is its own page now (game.html)!\nClick mobs to collect mob-blocks (max 10), hotbar + offhand, sword & shield have health, cobwebs trap bosses.\nZombie/Spider = 10 clicks, Creeper = 50 (it explodes!), Dragon = 100. Skeletons shoot arrows. If you die: respawn in the middle, no keep-inventory 😭","AdvaitBot"),'bot',true);
   }
+  // local maths: instant, free, no Groq, no ugly LaTeX
+  const _mathM = clean.replace(/^(what is|whats|calculate|calc|solve)\s+/,'').replace(/\?$/,'').trim();
+  if(/^[\d\s+\-*/().%x×÷^]+$/.test(_mathM) && /\d/.test(_mathM) && /[+\-*/x×÷^%]/.test(_mathM)){
+    try{
+      const expr=_mathM.replace(/[x×]/g,'*').replace(/÷/g,'/').replace(/\^/g,'**');
+      const val=Function('"use strict";return('+expr+')')();
+      if(typeof val==='number' && isFinite(val)){
+        const pretty=_mathM.replace(/\*/g,' × ').replace(/\//g,' ÷ ');
+        addAdvaitBotMsg(text,'user',false);
+        return addAdvaitBotMsg(abSign(pretty+' = '+(Math.round(val*1e10)/1e10),'AdvaitBot'),'bot',true);
+      }
+    }catch(e){}
+  }
   const local = (typeof findAdvaitBotAnswer==="function") ? findAdvaitBotAnswer(text) : null;
   const obvious = /advaitmc|tebex|season 2|scout rank|ranger rank|champion rank|mythic rank/.test(clean);
   // smart off / no server yet / quiz / commands / rank-name setting -> original bot, untouched
