@@ -469,7 +469,7 @@ async function askAdvaitBotSmart(text){
   const clean = text.toLowerCase().trim();
   if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
   if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
-  if(['/admin','/lock','/version','/api','/links'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
+  if(['/admin','/lock','/version','/api','/links','/test'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
   if(typeof abIsImageRequest==='function' && abIsImageRequest(text)){
     addAdvaitBotMsg(text,'user',false);
     const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
