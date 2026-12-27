@@ -449,5 +449,23 @@ window.addEventListener('load', function(){ abS2SyncAccount(); setTimeout(abS2Sy
 <script>/* anti website-ception: if this page is inside a frame, hide the game section */
 if(window.self!==window.top){document.addEventListener('DOMContentLoaded',function(){var g=document.getElementById('ab-game');if(g)g.style.display='none';});}
 </script>
+<script>/* game exit: show exited message instead of loading site inside frame */
+window.addEventListener('message',function(e){
+ if(e.data!=='ab-game-exit')return;
+ var f=document.querySelector('#ab-game iframe');
+ if(!f)return;
+ var d=document.createElement('div');
+ d.id='ab-game-frame';
+ d.style.cssText='display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px';
+ d.innerHTML='<div style="font-size:22px;font-weight:900">👋 You exited the game!</div>'+
+  '<button type="button" style="padding:14px 30px;border-radius:999px;border:0;background:var(--acc);color:#0a0f0a;font-weight:900;font-size:17px;cursor:pointer">▶ Play Again</button>';
+ d.querySelector('button').onclick=function(){
+   var fr=document.createElement('iframe');fr.src='game.html';fr.allow='autoplay; fullscreen';
+   fr.style.cssText='width:100%;height:520px;border:0;border-radius:14px';
+   d.replaceWith(fr);
+ };
+ f.replaceWith(d);
+});
+</script>
 </body>
 </html>
