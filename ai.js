@@ -470,6 +470,11 @@ async function askAdvaitBotSmart(text){
   if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
   if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
   if(['/admin','/lock','/version','/api','/links'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
+  if(typeof abIsImageRequest==='function' && abIsImageRequest(text)){
+    addAdvaitBotMsg(text,'user',false);
+    const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
+    return abGenerateImage(prompt);
+  }
   // answer to "which mayor?" style follow-up
   if(_abPendingUnsure){
     const orig = _abPendingUnsure; _abPendingUnsure = null;
@@ -490,11 +495,12 @@ async function askAdvaitBotSmart(text){
      advaitbotQuizActive || clean.startsWith('/') || detectRank(text) || detectName(text)){
     return _abOriginalAsk(text);
   }
+  const serverish = /advait|server|season|rank|discord|\bip\b|mayor|election|shop|gem|join|rules|staff|mod\b/.test(clean);
+  if(local && serverish){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg(abSign(local,'AdvaitBot'),'bot',true); }
   window._abBusy = true;
   addAdvaitBotMsg(text,'user',false);
   const thinking = addAdvaitBotMsg("Thinking 🧠...",'bot',false);
   const verdict = await abRoute(text);
-  const serverish = /advait|server|season|rank|discord|\bip\b|mayor|election|shop|gem|join|rules|staff|mod\b/.test(clean);
   if(verdict === 'SERVER' && !/who (made|created|invented|founded|is|was) (minecraft|youtube|google|fortnite|roblox|mrbeast|the president|the prime minister)/.test(clean) || (verdict === null && local && serverish)){
     window._abSuppressUserOnce = true; window._abBusy = false;
     const r = _abOriginalAsk(text);
