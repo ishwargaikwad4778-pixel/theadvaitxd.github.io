@@ -416,10 +416,12 @@ window.AB_AI_ENDPOINT = window.AB_AI_ENDPOINT || ""; // set in switchboard.js
 function abSw(name){ try{ if(typeof abSwitch==="function") return abSwitch(name); if(window.AB_SWITCHES && name in AB_SWITCHES) return !!AB_SWITCHES[name]; }catch(e){} return true; }
 function abSign(text, who){ if(!abSw('advaitBotSignatures')) return text; return text + "\n\n" + (who === 'AdvaitBot' ? '-AdvaitBot' : 'Used ' + who + ' Model to answer'); }
 const AB_BRAINS = [
-  ['advaitBotGroq','groq','Groq'],['advaitBotCloudflare','cloudflare','Cloudflare'],
-  ['advaitBotGemini','gemini','Gemini'],['advaitBotNvidia','nvidia','NVIDIA'],
-  ['advaitBotOpenRouter','openrouter','OpenRouter'],['advaitBotKilo','kilo','Kilo'],
-  ['advaitBotRequesty','requesty','Requesty'],['advaitBotCohere','cohere','Cohere'],
+  ['advaitBotGroq','groq','Groq'],['advaitBotCerebras','cerebras','Cerebras'],
+  ['advaitBotNvidia','nvidia','NVIDIA'],['advaitBotMistral','mistral','Mistral'],
+  ['advaitBotCloudflare','cloudflare','Cloudflare'],['advaitBotOpenRouter','openrouter','OpenRouter'],
+  ['advaitBotKilo','kilo','Kilo'],['advaitBotRequesty','requesty','Requesty'],
+  ['advaitBotCohere','cohere','Cohere'],['advaitBotAgnes','agnes','Agnes'],
+  ['advaitBotGemini','gemini','Gemini'],
 ];
 const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore.";
 async function abCallAI(mode, brain, question){
@@ -435,7 +437,7 @@ async function abCallAI(mode, brain, question){
 async function abRoute(q){
   if(!abSw('advaitBotRouter')) return null;
   let v = null;
-  for(const b of ['nvidia','groq','gemini','openrouter']){ v = await abCallAI('route',b,q); if(v) break; } // bouncer fallback chain
+  for(const b of ['groq','cerebras','nvidia','mistral','cloudflare','openrouter','kilo','requesty','cohere','agnes','gemini']){ v = await abCallAI('route',b,q); if(v) break; } // bouncer fallback chain
   if(!v) return null;
   const m = v.toUpperCase().match(/SERVER|WORLD|MIXED|UNSURE/);
   return m ? m[0] : null; // bouncer said nonsense -> ignore him
