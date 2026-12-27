@@ -550,7 +550,7 @@ function abSaveChat(list){
   try{ if(typeof abCloudSchedule==='function') abCloudSchedule(); }catch(e){}
   for(let tries=0;tries<8;tries++){
     try{localStorage.setItem('ab_chat_v1',JSON.stringify(list));return;}catch(e){
-      const old=list.find(m=>m.img); if(!old)return; delete old.img; // drop oldest saved picture, keep text
+      const old=list.find(m=>m.img); if(old){delete old.img;continue;} if(list.length>10){list=list.slice(5);continue;} return;
     }
   }
 }
@@ -589,7 +589,7 @@ function abChatPayload(list){
   // keep text for all, pictures only for the newest 3 drawings (size)
   let imgs=0; const out=[];
   for(let i=list.length-1;i>=0;i--){
-    const m={role:list[i].role,content:list[i].content};
+    const m={role:list[i].role,content:list[i].content,ts:list[i].ts||0};
     if(list[i].via)m.via=list[i].via;
     if(list[i].img&&imgs<3){m.img=list[i].img;imgs++;}
     out.unshift(m);
@@ -611,7 +611,7 @@ async function abCloudPush(){
 }
 function abCloudSchedule(){
   if(!_abCloudReady)return;
-  clearTimeout(_abCloudTimer); _abCloudTimer=setTimeout(abCloudPush,1500);
+  clearTimeout(_abCloudTimer); _abCloudTimer=setTimeout(abCloudPush,400);
 }
 async function abCloudInit(){ if(window.__abCloudInitDone)return; window.__abCloudInitDone=1;
   for(let i=0;i<40&&!abCloudClient();i++) await new Promise(r=>setTimeout(r,250));
@@ -629,8 +629,9 @@ async function abCloudInit(){ if(window.__abCloudInitDone)return; window.__abClo
   const local=abLoadChat();
   if(Array.isArray(cloud)&&cloud.length){
     // merge: cloud order first, then any local messages cloud does not have
-    const seen=new Set(cloud.map(m=>m.role+'|'+m.content));
-    const merged=cloud.concat(local.filter(m=>!seen.has(m.role+'|'+m.content))).slice(-60);
+    const seen=new Set(); const all=cloud.concat(local).filter(m=>{const k=(m.ts||0)+'|'+m.role+'|'+m.content; if(m.ts&&seen.has(k))return false; seen.add(k); return true;});
+    all.sort((a,b)=>(a.ts||0)-(b.ts||0));
+    const merged=all.slice(-60);
     if(JSON.stringify(merged)!==JSON.stringify(local)){
       try{localStorage.setItem('ab_chat_v1',JSON.stringify(merged));}catch(e){}
       const box=document.getElementById('advaitbot-messages');
@@ -640,6 +641,7 @@ async function abCloudInit(){ if(window.__abCloudInitDone)return; window.__abClo
   abCloudPush(); // upload merged/local chat so the other device gets it
 }
 document.addEventListener('DOMContentLoaded',()=>setTimeout(abCloudInit,600));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)abCloudPush();});
 setTimeout(abCloudInit,1500);
 
 window.abHistoryForAI=function(currentQ){
@@ -653,7 +655,7 @@ addAdvaitBotMsg=function(text,who,showReport=true){
   const t=String(text||'');
   if(div&&!window._abRestoring&&t&&!/^(Thinking|Looking|Listening|Drawing)/.test(t)&&t!=='••••••'){
     const list=abLoadChat(); const role=who==='user'?'user':'assistant';
-    if(!list.length||list[list.length-1].content!==t||list[list.length-1].role!==role){ list.push({role,content:t.slice(0,1500)}); abSaveChat(list); }
+    if(!list.length||list[list.length-1].content!==t||list[list.length-1].role!==role){ list.push({role,content:t.slice(0,1500),ts:Date.now()}); abSaveChat(list); }
   }
   return div;
 };
