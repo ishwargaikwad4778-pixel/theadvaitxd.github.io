@@ -39,7 +39,7 @@ a{color:#f1cb75}
 @media(max-width:640px){.bar{width:90px}.hud{font-size:11px}.top h1{font-size:15px}}
 </style></head>
 <body>
-<div class="top"><img src="logo-v2.png" alt="AdvaitMC"><h1>ADVAITMC <span>— THE GAME</span></h1><div class="pts">💰 <span id="pts">0</span> PTS</div><a href="index.html" class="btn ghost">← Back to Site</a></div>
+<div class="top"><img src="logo-v2.png" alt="AdvaitMC"><h1>ADVAITMC <span>— THE GAME</span></h1><div class="pts">💰 <span id="pts">0</span> PTS</div><a href="index.html" class="btn ghost" onclick="if(window.self!==window.top){event.preventDefault();parent.postMessage('ab-game-exit','*');}">← Exit Game</a></div>
 <div class="hud">
   <span>❤️ HP <span class="bar"><i id="hpBar" style="width:100%;background:linear-gradient(90deg,#f87171,#dc2626)"></i></span> <b id="hpTxt">100</b></span>
   <span>🗡️ Sword <span class="bar"><i id="swordBar" style="width:100%;background:linear-gradient(90deg,#fde68a,#f1cb75)"></i></span> <b id="swordTxt">100</b></span>
