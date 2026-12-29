@@ -456,6 +456,7 @@ function abUserId(){ let id=localStorage.getItem('advaitbot_user_id');
   if(!id){ id='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('advaitbot_user_id',id); } return id; }
 let _abAwaitPass=false;
 async function abAdmin(command,password){
+  if(!window.AB_AI_ENDPOINT) return addAdvaitBotMsg('Worker URL missing in switchboard.js ⚠️ Paste workers.dev URL in AB_AI_ENDPOINT','bot',false);
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
     const _t=await r.text(); let d; try{ d=JSON.parse(_t); }catch(e){ throw new Error('HTTP '+r.status+' empty/bad reply: '+_t.slice(0,80)); } if(d.needPassword) _abAwaitPass=true;
