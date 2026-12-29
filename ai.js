@@ -458,7 +458,7 @@ let _abAwaitPass=false;
 async function abAdmin(command,password){
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
-    const d=await r.json(); if(d.needPassword) _abAwaitPass=true;
+    const _t=await r.text(); let d; try{ d=JSON.parse(_t); }catch(e){ throw new Error('HTTP '+r.status+' empty/bad reply: '+_t.slice(0,80)); } if(d.needPassword) _abAwaitPass=true;
     addAdvaitBotMsg(d.text||('Worker error: '+JSON.stringify(d).slice(0,120)),'bot',false);
   }catch(e){ addAdvaitBotMsg('Worker unreachable: '+e.message,'bot',false); }
 }
