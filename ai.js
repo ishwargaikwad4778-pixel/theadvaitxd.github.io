@@ -473,7 +473,7 @@ async function abAdmin(command,password){
   if(!window.AB_AI_ENDPOINT) return addAdvaitBotMsg('Worker URL missing in switchboard.js ⚠️ Paste workers.dev URL in AB_AI_ENDPOINT','bot',false);
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
-    const _t=await r.text(); let d; try{ d=JSON.parse(_t); }catch(e){ throw new Error('HTTP '+r.status+' empty/bad reply: '+_t.slice(0,80)); } if(d.needPassword) _abAwaitPass=true; else if(password) localStorage.setItem('ab_admin_ok','1');
+    const _t=await r.text(); let d; try{ d=JSON.parse(_t); }catch(e){ throw new Error('HTTP '+r.status+' empty/bad reply: '+_t.slice(0,80)); } if(d.needPassword) _abAwaitPass=true; else if(password && /unlocked/i.test(d.text||'')) localStorage.setItem('ab_admin_ok','1'); if(command==='/lock') localStorage.removeItem('ab_admin_ok');
     addAdvaitBotMsg(d.text||('Worker error: '+JSON.stringify(d).slice(0,120)),'bot',false);
   }catch(e){ addAdvaitBotMsg('Worker unreachable: '+e.message,'bot',false); }
 }
@@ -925,4 +925,34 @@ abToggleFullscreen=function(){_abFullOrig();abScrollBottom();setTimeout(abScroll
   #advaitbot-box{border:1px solid rgba(168,85,247,.5) !important;box-shadow:0 12px 50px rgba(168,85,247,.35) !important;border-radius:20px;overflow:hidden}
   `;
   document.head.appendChild(st);
+})();
+
+/* ===== ADMIN SLASH MENU (Discord-style, only after /admin unlock) ===== */
+(function(){
+ const CMDS=[
+  ['/version','bot versions','🔢'],['/api','API key health and usage','🩺'],
+  ['/test','ping Mistral + Agnes + NVIDIA','📡'],['/links','my links','🔗'],
+  ['/dev plus','Plus mode, image quota bypassed','💎'],['/dev free','back to free mode','🆓'],
+  ['/dev reset','reset image quota','♻️'],['/dev off','developer mode off','⏹️'],
+  ['/myid','your user ID','🪪'],['/clear','clear chat history','🧹'],
+  ['/lock','lock admin','🔒']];
+ function menu(){
+  const inp=document.getElementById('advaitbot-input'); if(!inp) return;
+  let m=document.getElementById('ab-slash-menu');
+  const show=localStorage.getItem('ab_admin_ok')==='1' && inp.value.startsWith('/');
+  if(!show){ if(m)m.remove(); return; }
+  const q=inp.value.toLowerCase();
+  const list=CMDS.filter(c=>c[0].startsWith(q)||q==='/');
+  if(!list.length){ if(m)m.remove(); return; }
+  if(!m){ m=document.createElement('div'); m.id='ab-slash-menu';
+   m.style.cssText='position:absolute;left:8px;right:8px;bottom:64px;z-index:100000;background:#1e1f22;border:1px solid rgba(168,85,247,.5);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.6);max-height:320px;overflow-y:auto';
+   const box=document.getElementById('advaitbot-box'); if(box){box.style.position=box.style.position||'relative';box.appendChild(m);} }
+  m.innerHTML='<div style="padding:8px 12px;color:#b5bac1;font-size:12px;font-weight:700">🕐 Admin Commands</div>'+
+   list.map(c=>'<div class="ab-cmd" data-c="'+c[0]+'" style="display:flex;gap:10px;align-items:center;padding:9px 12px;cursor:pointer;color:#fff"><span style="font-size:18px">'+c[2]+'</span><span><b>'+c[0]+'</b><br><small style="color:#b5bac1">'+c[1]+'</small></span><small style="margin-left:auto;color:#949ba4">AdvaitBot</small></div>').join('');
+  m.querySelectorAll('.ab-cmd').forEach(el=>{
+   el.onmouseenter=()=>el.style.background='#2b2d31'; el.onmouseleave=()=>el.style.background='';
+   el.onclick=()=>{ inp.value=el.dataset.c; m.remove(); sendAdvaitBotMsg(); };});
+ }
+ document.addEventListener('input',e=>{ if(e.target&&e.target.id==='advaitbot-input') menu(); });
+ document.addEventListener('keydown',e=>{ if(e.key==='Escape'){const m=document.getElementById('ab-slash-menu'); if(m)m.remove();} });
 })();
