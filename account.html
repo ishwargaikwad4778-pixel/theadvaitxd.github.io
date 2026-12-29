@@ -13,6 +13,18 @@
   button{ padding:12px 20px; border-radius:10px; border:none; background:var(--green,#b8f26a); font-weight:800; cursor:pointer; margin:8px 4px; color:#172010; }
   button.secondary{ background:transparent; color:#fff; border:1px solid #53604b; }
   a{ color:var(--green,#b8f26a); }
+
+  .switcher{max-width:420px;margin:18px auto 0;background:#141816;border:1px solid #354032;border-radius:16px;padding:14px;text-align:left}
+  .switcher h3{margin:2px 6px 10px;font-size:15px}
+  .acct{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;background:transparent;color:#fff;border:0;border-radius:12px;padding:9px 10px;margin:0;text-align:left}
+  .acct:hover{background:#ffffff14}
+  .acct img,.acct .mini{width:38px;height:38px;border-radius:50%;flex:0 0 38px;display:grid;place-items:center;background:#2a332a;font-size:19px}
+  .acct .who{flex:1;min-width:0}.acct .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acct .who span{display:block;color:#b5b9a8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acct .tick{color:#3b82f6;font-size:19px}
+  .acct .remove{background:transparent;color:#ff8a8a;border:0;padding:6px 8px;margin:0;font-size:16px}
+  .add-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .add-row button{flex:1;margin:0;padding:11px 8px}
   .muted{ color:#b5b9a8; font-size:14px; }
 </style>
 </head>
@@ -23,6 +35,46 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="login.js"></script>
   <script>
+
+    function savedAccounts(){ try{return JSON.parse(localStorage.getItem('ab_accounts')||'[]');}catch(e){return[];} }
+    function storeAccounts(a){ try{localStorage.setItem('ab_accounts',JSON.stringify(a));}catch(e){} }
+    async function rememberAccount(u,name,avatar){
+      try{
+        const { data } = await supabaseClient.auth.getSession();
+        if(!data.session) return;
+        let a=savedAccounts().filter(x=>x.id!==u.id);
+        a.unshift({id:u.id,name:name,email:u.email||'',avatar:avatar||'',
+          access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+        storeAccounts(a.slice(0,5));
+      }catch(e){}
+    }
+    async function switchAccount(id){
+      const a=savedAccounts().find(x=>x.id===id); if(!a) return;
+      const { error } = await supabaseClient.auth.setSession({access_token:a.access_token,refresh_token:a.refresh_token});
+      if(error){ alert('That account login expired. Remove it and add it again.'); return; }
+      location.reload();
+    }
+    function removeAccount(id,ev){
+      ev.stopPropagation();
+      if(!confirm('Remove this account from this device?')) return;
+      storeAccounts(savedAccounts().filter(x=>x.id!==id));
+      load();
+    }
+    function switcherHtml(currentId,esc){
+      const a=savedAccounts();
+      let h='<div class="switcher"><h3>🔀 Switch Accounts</h3>';
+      a.forEach(x=>{
+        const av=x.avatar?'<img src="'+esc(x.avatar)+'" alt="">':'<span class="mini">👤</span>';
+        h+='<button class="acct" onclick="switchAccount(\''+x.id+'\')">'+av+
+           '<span class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.email)+'</span></span>'+
+           (x.id===currentId?'<span class="tick">✔</span>':'')+
+           '<span class="remove" title="Remove account" onclick="removeAccount(\''+x.id+'\',event)">✕</span></button>';
+      });
+      h+='<div class="add-row"><button onclick="loginWithDiscord()">＋ Add Discord</button>'+
+         '<button class="secondary" onclick="loginWithGoogle()">＋ Add Google</button></div>'+
+         '<p class="muted" style="margin:10px 6px 2px">Manage Accounts · saved on this device only</p></div>';
+      return h;
+    }
     async function load(){
       const info = document.getElementById('info');
       try {
@@ -40,7 +92,8 @@
         const s2 = u.user_metadata.ab_s2 || {};
         const fragCount = s2.fragments ? Object.keys(s2.fragments).length : 0;
         const s2Html = '<p class="muted">📦 Season 2 Archive: <b>' + fragCount + ' / 6</b> fragments' + (s2.unlocked ? ' · 🔓 Unlocked!' : '') + '</p>';
-        info.innerHTML = '<div class="card">' + avatarHtml + '<h2>' + esc(name) + '</h2><p class="muted">' + esc(u.email || '') + '</p>' + s2Html + '<button onclick="logout()">Logout</button><a href="/"><button class="secondary" type="button">Back Home</button></a><a href="game.html"><button class="secondary" type="button">🎮 Game</button></a></div>';
+        await rememberAccount(u,name,avatar);
+        info.innerHTML = '<div class="card">' + avatarHtml + '<h2>' + esc(name) + '</h2><p class="muted">' + esc(u.email || '') + '</p>' + s2Html + '<button onclick="logout()">Logout</button><a href="/"><button class="secondary" type="button">Back Home</button></a><a href="game.html"><button class="secondary" type="button">🎮 Game</button></a></div>' + switcherHtml(u.id,esc);
       } catch(e){
         info.innerHTML = '<div class="card"><p>Could not load account. Try refreshing.</p><a href="/">Go Home</a></div>';
       }
