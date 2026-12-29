@@ -107,5 +107,5 @@ window.abSwitch = function(name){
   return true;
 };
 /* AdvaitBot Worker URL: paste your https://....workers.dev URL between quotes */
-window.AB_AI_ENDPOINT = "";
+window.AB_AI_ENDPOINT = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
 console.log('Switch Board loaded ✅');
