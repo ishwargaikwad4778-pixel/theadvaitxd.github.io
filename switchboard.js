@@ -106,4 +106,6 @@ window.abSwitch = function(name){
   }catch(e){}
   return true;
 };
+/* AdvaitBot Worker URL: paste your https://....workers.dev URL between quotes */
+window.AB_AI_ENDPOINT = "";
 console.log('Switch Board loaded ✅');
