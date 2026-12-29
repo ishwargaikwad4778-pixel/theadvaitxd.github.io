@@ -608,7 +608,7 @@ function abChatPayload(list){
   for(let i=list.length-1;i>=0;i--){
     const m={role:list[i].role,content:list[i].content,ts:list[i].ts||0};
     if(list[i].via)m.via=list[i].via;
-    if(list[i].img&&imgs<1){m.img=list[i].img;imgs++;}
+    if(list[i].img&&imgs<3){m.img=list[i].img;imgs++;}
     out.unshift(m);
   }
   return out.slice(-60);
@@ -646,7 +646,7 @@ async function abCloudInit(){ if(window.__abCloudInitDone)return; window.__abClo
   const local=abLoadChat();
   if(Array.isArray(cloud)&&cloud.length){
     // merge: cloud order first, then any local messages cloud does not have
-    const seen=new Set(); const all=cloud.concat(local).filter(m=>{const k=(m.ts||0)+'|'+m.role+'|'+m.content; if(m.ts&&seen.has(k))return false; seen.add(k); return true;});
+    const seen=new Map(); cloud.concat(local).forEach(m=>{const k=(m.ts||0)+'|'+m.role+'|'+m.content; const prev=seen.get(k); if(!prev||(m.img&&!prev.img))seen.set(k,m);}); const all=[...seen.values()];
     all.sort((a,b)=>(a.ts||0)-(b.ts||0));
     const merged=all.slice(-60);
     if(JSON.stringify(merged)!==JSON.stringify(local)){
@@ -664,7 +664,7 @@ setTimeout(abCloudInit,1500);
 window.abHistoryForAI=function(currentQ){
   let list=abLoadChat();
   if(list.length&&list[list.length-1].role==='user'&&list[list.length-1].content===currentQ) list=list.slice(0,-1);
-  return list.slice(-12).map(m=>({role:m.role,content:m.content}));
+  return list.slice(-16).map(m=>({role:m.role,content:m.content}));
 };
 const _abAddMsgOrig=addAdvaitBotMsg;
 addAdvaitBotMsg=function(text,who,showReport=true){
@@ -849,7 +849,7 @@ async function abGenerateImage(prompt){
   div.appendChild(im);
   box.appendChild(div);box.scrollTop=box.scrollHeight;
   const small=await abShrinkSrc(src);
-  const list=abLoadChat();list.push({role:'assistant',content:'[drew image: '+prompt+']',img:small||undefined,via});abSaveChat(list);
+  const list=abLoadChat();list.push({role:'assistant',content:'[drew image: '+prompt+']',img:small||undefined,via,ts:Date.now()});abSaveChat(list);
 }
 function abToggleFullscreen(){
   const box=document.getElementById('advaitbot-box')||document.getElementById('bot-box');if(!box)return;
@@ -955,4 +955,63 @@ abToggleFullscreen=function(){_abFullOrig();abScrollBottom();setTimeout(abScroll
  }
  document.addEventListener('input',e=>{ if(e.target&&e.target.id==='advaitbot-input') menu(); });
  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){const m=document.getElementById('ab-slash-menu'); if(m)m.remove();} });
+})();
+
+/* ===== QUOTE REPLY (WhatsApp-style) + EDIT & REGENERATE ===== */
+(function(){
+ let quote=null;
+ function bar(){
+  let b=document.getElementById('ab-quote-bar');
+  if(!quote){ if(b)b.remove(); return; }
+  if(!b){ b=document.createElement('div'); b.id='ab-quote-bar';
+   b.style.cssText='margin:0 8px;padding:6px 10px;background:rgba(168,85,247,.18);border-left:3px solid #a855f7;border-radius:8px;color:#eee;font-size:12px;display:flex;gap:8px;align-items:center';
+   const row=document.getElementById('advaitbot-input-row'); row.parentNode.insertBefore(b,row); }
+  b.innerHTML='<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">↩ '+quote.replace(/</g,'&lt;').slice(0,90)+'</span><button type="button" style="background:none;border:none;color:#fff;cursor:pointer">✕</button>';
+  b.querySelector('button').onclick=()=>{quote=null;bar();};
+ }
+ function decorate(){
+  document.querySelectorAll('#advaitbot-messages .ab-msg').forEach(div=>{
+   if(div.dataset.abBtns) return; div.dataset.abBtns='1';
+   const txt=(div.firstChild?div.firstChild.textContent:div.textContent)||'';
+   if(/^(Thinking|Drawing|Looking|Listening)/.test(txt)) return;
+   const tools=document.createElement('span');
+   tools.style.cssText='display:inline-flex;gap:2px;margin-left:6px;opacity:.55;vertical-align:middle';
+   const qb=document.createElement('button'); qb.textContent='↩'; qb.title='Reply to this';
+   qb.style.cssText='background:none;border:none;cursor:pointer;font-size:12px;padding:0';
+   qb.onclick=()=>{ quote=txt.trim(); bar(); document.getElementById('advaitbot-input').focus(); };
+   tools.appendChild(qb);
+   if(div.classList.contains('ab-user')){
+    const eb=document.createElement('button'); eb.textContent='✏️'; eb.title='Edit & regenerate';
+    eb.style.cssText='background:none;border:none;cursor:pointer;font-size:11px;padding:0';
+    eb.onclick=()=>{
+     const edited=prompt('Edit your message:',txt.trim()); if(!edited||!edited.trim())return;
+     const list=abLoadChat(); let idx=-1;
+     for(let i=list.length-1;i>=0;i--) if(list[i].role==='user'&&list[i].content===txt.trim()){idx=i;break;}
+     if(idx>=0) abSaveChat(list.slice(0,idx));
+     let n=div; while(n){const nx=n.nextElementSibling; n.remove(); n=nx;}
+     const inp=document.getElementById('advaitbot-input'); inp.value=edited.trim(); sendAdvaitBotMsg();
+    };
+    tools.appendChild(eb);
+   }
+   div.appendChild(tools);
+  });
+ }
+ new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+ setInterval(decorate,1500);
+ const _send=sendAdvaitBotMsg;
+ sendAdvaitBotMsg=function(){
+  const inp=document.getElementById('advaitbot-input');
+  if(quote&&inp&&inp.value.trim()&&!window._abPendingFile){
+   const text=inp.value.trim(); inp.value='';
+   const list=abLoadChat(); let idx=-1;
+   for(let i=list.length-1;i>=0;i--) if(list[i].content===quote||quote.startsWith(list[i].content.slice(0,60))){idx=i;break;}
+   let ctx='';
+   if(idx>=0) ctx=list.slice(Math.max(0,idx-5),idx+6).map(m=>(m.role==='user'?'User: ':'AdvaitBot: ')+m.content).join('\n');
+   const q=quote; quote=null; bar();
+   addAdvaitBotMsg('↩ "'+q.slice(0,120)+'"\n'+text,'user',false);
+   window._abSuppressUserOnce=true;
+   return askAdvaitBotSmart('[The user is replying to this specific earlier message: "'+q.slice(0,400)+'". Surrounding context, up to 5 messages before and after it:\n'+ctx+'\nAnswer their reply about THAT message accurately.]\nTheir reply: '+text);
+  }
+  return _send();
+ };
 })();
