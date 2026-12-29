@@ -71,21 +71,21 @@
            '<span class="remove" title="Remove account" onclick="removeAccount(\''+x.id+'\',event)">✕</span></button>';
       });
       h+='<div class="add-row"><button onclick="loginWithDiscord()">＋ Add Discord</button>'+
-         '<button class="secondary" onclick="loginWithGoogle()">＋ Add Google</button></div>'+
+         '</div>'+
          '<p class="muted" style="margin:10px 6px 2px">Manage Accounts · saved on this device only</p></div>';
       return h;
     }
     async function load(){
       const info = document.getElementById('info');
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       try {
         if(!supabaseClient) throw new Error('no client');
         const { data } = await supabaseClient.auth.getUser();
         const u = data.user;
         if(!u){
-          info.innerHTML = '<div class="card"><p>Not logged in.</p><a href="/">Go Home to Login</a></div>';
+          info.innerHTML = '<div class="card"><p>Not logged in.</p><a href="/">🏠 Back to Homepage to Login</a></div>';
           return;
         }
-        const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const name = u.user_metadata.full_name || u.user_metadata.name || u.user_metadata.preferred_username || (u.email ? u.email.split('@')[0] : 'Player');
         const avatar = u.user_metadata.avatar_url || u.user_metadata.picture || '';
         const avatarHtml = avatar ? '<img src="' + esc(avatar) + '" alt="Profile">' : '<div class="avatar-fallback">👤</div>';
@@ -95,7 +95,7 @@
         await rememberAccount(u,name,avatar);
         info.innerHTML = '<div class="card">' + avatarHtml + '<h2>' + esc(name) + '</h2><p class="muted">' + esc(u.email || '') + '</p>' + s2Html + '<button onclick="logout()">Logout</button><a href="/"><button class="secondary" type="button">Back Home</button></a><a href="game.html"><button class="secondary" type="button">🎮 Game</button></a></div>' + switcherHtml(u.id,esc);
       } catch(e){
-        info.innerHTML = '<div class="card"><p>Could not load account. Try refreshing.</p><a href="/">Go Home</a></div>';
+        info.innerHTML = '<div class="card"><p>Could not load account here. Open this page on advaitmc.qd.je after Discord sign-in.</p><button onclick="loginWithDiscord()">💬 Sign in with Discord</button><a href="/"><button class="secondary" type="button">🏠 Back to Homepage</button></a></div>' + switcherHtml('',esc);
       }
     }
     load();
