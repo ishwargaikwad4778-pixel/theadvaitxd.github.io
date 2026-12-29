@@ -702,7 +702,13 @@ askAdvaitBotSmart=async function(text){
   const _imgContext=_lastBot&&/Image brains refused|\[drew image|Drawing/.test(_lastBot.content);
   if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/\?\s*$/.test(clean)&&!/^(why|what|how|who|when|where|which|is|are|do|does|did|can|could|then|but|i asked|tell me|explain)/.test(clean)&&!/\b(thank|thanks|butiful|beautiful|wow|nice|cool|great|awesome|love|good|amazing|perfect|eh|ok|okay|haha|lol)\b/.test(clean)))){
     addAdvaitBotMsg(text,'user',false);
-    const prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
+    let prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
+    if(!abIsImageRequest(text)){ // edit follow-up: keep previous subject
+      const _prev=[..._hist0].reverse().find(m=>m.role==='assistant'&&/\[drew image:/.test(m.content));
+      const _subj=_prev?_prev.content.replace(/^\[drew image:\s*/,'').replace(/\]$/,''):'';
+      const _edit=prompt.replace(/^(now\s+)?(make|turn|change)\s+(it|that|this)\s+/i,'').trim();
+      if(_subj) prompt=_subj+', '+_edit;
+    }
     return abGenerateImage(prompt);
   }
   // follow-up like "make it aura farming" -> skip local gate, go straight to brain WITH history
@@ -796,7 +802,7 @@ async function abGenerateImage(prompt){
   const today=new Date().toDateString(); let rec={};
   try{rec=JSON.parse(localStorage.getItem('ab_imggen')||'{}');}catch(e){}
   if(rec.day!==today)rec={day:today,count:0,last:0};
-  if(Date.now()-rec.last<90000)return addAdvaitBotMsg('Slow down artist 😭 Wait '+Math.ceil((90000-(Date.now()-rec.last))/1000)+'s between images.','bot',false);
+  if(Date.now()-rec.last<15000)return addAdvaitBotMsg('Slow down artist 😭 Wait '+Math.ceil((15000-(Date.now()-rec.last))/1000)+'s between images.','bot',false);
   if(rec.count>=4)return addAdvaitBotMsg('Image quota over for today (4/day) 🎨😭 Text chat still infinite!','bot',false);
   rec.count++;rec.last=Date.now();localStorage.setItem('ab_imggen',JSON.stringify(rec));
   const th=addAdvaitBotMsg('Drawing 🎨...','bot',false);
