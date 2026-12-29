@@ -31,6 +31,19 @@ window.AB_SWITCHES = {
   ranks: true,               // Scout / Ranger / Champion / Mythic rank cards
   tebex: true,               // all Tebex store links / buttons
 
+
+  /* ---------- SEASON SPECIAL ---------- */
+  seasonSpecial: true,       // season's special thing: S2 = Mayor + Elections, S3 = whatever comes next. false = hidden
+
+  /* ---------- EVENTS (festival decorations) ---------- */
+  events: true,              // MASTER: false = NO festival decoration at all
+  eventChristmas: true,      // Christmas: snow, lights, pointy trees, wreath (auto Dec 1 - Jan 6)
+  eventNewYear: true,        // New Year decoration (coming soon)
+  eventHoli: true,           // Holi decoration (coming soon)
+  eventDussehra: true,       // Dussehra decoration (coming soon)
+  eventDiwali: true,         // Diwali decoration (coming soon)
+  eventHalloween: true,      // Halloween decoration (coming soon)
+
   /* ---------- SEASON 2 HUNT ---------- */
   season2: true,             // whole Season 2 section
   s2EdgeTab: true,           // the Season 2 edge tab on the side
@@ -51,6 +64,7 @@ window.AB_SWITCHES = {
   advaitBotKilo: true,       // Kilo answers?
   advaitBotRequesty: true,   // Requesty answers?
   advaitBotCohere: true,     // Cohere answers?
+  advaitBotSambaNova: true,  // SambaNova answers?
   advaitBotSignatures: true, // show -Gemini / -Groq / -AdvaitBot at end?
   advaitBotAskWhenUnsure: true, // UNSURE = ask "which one do you mean?"
 
@@ -93,5 +107,3 @@ window.abSwitch = function(name){
   return true;
 };
 console.log('Switch Board loaded ✅');
-
-window.AB_AI_ENDPOINT = "https://advaitbot-verify.ishwargaikwad4778.workers.dev";
