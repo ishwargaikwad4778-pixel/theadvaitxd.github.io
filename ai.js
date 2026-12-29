@@ -424,7 +424,7 @@ const AB_BRAINS = [
   ['advaitBotCohere','cohere','Cohere'],['advaitBotAgnes','agnes','Agnes'],
   ['advaitBotGemini','gemini','Gemini'],
 ];
-const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore.";
+const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore. AdvaitBot: free without sign-in, infinite text chat, 4 images/day, 15s image cooldown, vision+voice attach. AdvaitBot Plus: Same brain, less limits, $1.49/month or $5.99 lifetime, 5% off everything, Coming Soon until Tebex ready, gift codes stack, referral gives buyer 5% off Plus and referrer 100 gems. Developer mode is owner-only after /admin unlock: /dev plus, /dev free, /dev reset.";
 async function abCallAI(mode, brain, question){
   if(!window.AB_AI_ENDPOINT) return null;
   try{
@@ -460,7 +460,7 @@ async function abAdmin(command,password){
   if(!window.AB_AI_ENDPOINT) return addAdvaitBotMsg('Worker URL missing in switchboard.js ⚠️ Paste workers.dev URL in AB_AI_ENDPOINT','bot',false);
   try{ const r=await fetch(window.AB_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({mode:'admin',command,userId:abUserId(),password})});
-    const _t=await r.text(); let d; try{ d=JSON.parse(_t); }catch(e){ throw new Error('HTTP '+r.status+' empty/bad reply: '+_t.slice(0,80)); } if(d.needPassword) _abAwaitPass=true;
+    const _t=await r.text(); let d; try{ d=JSON.parse(_t); }catch(e){ throw new Error('HTTP '+r.status+' empty/bad reply: '+_t.slice(0,80)); } if(d.needPassword) _abAwaitPass=true; else if(password) localStorage.setItem('ab_admin_ok','1');
     addAdvaitBotMsg(d.text||('Worker error: '+JSON.stringify(d).slice(0,120)),'bot',false);
   }catch(e){ addAdvaitBotMsg('Worker unreachable: '+e.message,'bot',false); }
 }
@@ -687,6 +687,15 @@ function abRestoreSoon(){abRestoreChat();[300,1000,2500].forEach(t=>setTimeout(a
 const _abSmartOrig=askAdvaitBotSmart;
 askAdvaitBotSmart=async function(text){
   const clean=text.toLowerCase().trim();
+  if(clean.startsWith('/dev')){
+    addAdvaitBotMsg(text,'user',false);
+    if(localStorage.getItem('ab_admin_ok')!=='1') return addAdvaitBotMsg('Developer mode is owner-only 🔐 Unlock with /admin first.','bot',false);
+    if(clean==='/dev plus'){localStorage.setItem('ab_dev','plus');return addAdvaitBotMsg('Developer mode: PLUS 🟣 Image quota bypassed for testing.','bot',false);}
+    if(clean==='/dev free'){localStorage.setItem('ab_dev','free');return addAdvaitBotMsg('Developer mode: FREE ⚪ Normal limits, like a normal user.','bot',false);}
+    if(clean==='/dev reset'){localStorage.removeItem('ab_imggen');return addAdvaitBotMsg('Image quota reset 🎨 4 fresh images.','bot',false);}
+    if(clean==='/dev off'){localStorage.removeItem('ab_dev');return addAdvaitBotMsg('Developer mode OFF.','bot',false);}
+    return addAdvaitBotMsg('Dev commands: /dev plus | /dev free | /dev reset | /dev off\nCurrent: '+(localStorage.getItem('ab_dev')||'off'),'bot',false);
+  }
   if(clean==='/clear'||clean==='clear chat'||clean==='new chat'){
     localStorage.removeItem('ab_chat_v1'); try{abCloudSchedule();}catch(e){}
     const box=document.getElementById('advaitbot-messages'); if(box)box.innerHTML='';
@@ -717,6 +726,13 @@ askAdvaitBotSmart=async function(text){
     window._abBusy=true; addAdvaitBotMsg(text,'user',false);
     const thinking=addAdvaitBotMsg('Thinking 🧠...','bot',false);
     const ans=await abSmartAnswer(text,false);
+    if(thinking)thinking.remove(); window._abBusy=false;
+    if(ans) return addAdvaitBotMsg(ans,'bot',true);
+  }
+  if(/\b(advaitbot|advait bot|plus|claude|claud|chatgpt|developer mode|dev mode|quota|next image|tomorrow|towmarrow)\b/.test(clean)&&!window._abBusy){
+    window._abBusy=true; addAdvaitBotMsg(text,'user',false);
+    const thinking=addAdvaitBotMsg('Thinking 🧠...','bot',false);
+    const ans=await abSmartAnswer(text,true);
     if(thinking)thinking.remove(); window._abBusy=false;
     if(ans) return addAdvaitBotMsg(ans,'bot',true);
   }
@@ -802,8 +818,8 @@ async function abGenerateImage(prompt){
   const today=new Date().toDateString(); let rec={};
   try{rec=JSON.parse(localStorage.getItem('ab_imggen')||'{}');}catch(e){}
   if(rec.day!==today)rec={day:today,count:0,last:0};
-  if(Date.now()-rec.last<15000)return addAdvaitBotMsg('Slow down artist 😭 Wait '+Math.ceil((15000-(Date.now()-rec.last))/1000)+'s between images.','bot',false);
-  if(rec.count>=4)return addAdvaitBotMsg('Image quota over for today (4/day) 🎨😭 Text chat still infinite!','bot',false);
+  if(Date.now()-rec.last<15000&&localStorage.getItem('ab_dev')!=='plus')return addAdvaitBotMsg('Slow down artist 😭 Wait '+Math.ceil((15000-(Date.now()-rec.last))/1000)+'s between images.','bot',false);
+  if(rec.count>=4&&localStorage.getItem('ab_dev')!=='plus')return addAdvaitBotMsg('Image quota over for today (4/day) 🎨😭 Text chat still infinite!','bot',false);
   rec.count++;rec.last=Date.now();localStorage.setItem('ab_imggen',JSON.stringify(rec));
   const th=addAdvaitBotMsg('Drawing 🎨...','bot',false);
   let src=null,via='';
