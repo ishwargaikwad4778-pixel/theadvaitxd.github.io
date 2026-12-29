@@ -832,12 +832,7 @@ function abAddAttachButton(){
   const picker=document.createElement('input');picker.type='file';picker.accept='image/*,audio/*';picker.style.display='none';
   picker.onchange=()=>{if(picker.files[0])abStageFile(picker.files[0]);picker.value='';};
   btn.onclick=()=>picker.click(); row.insertBefore(btn,row.firstChild); row.appendChild(picker);
-  const box=document.getElementById('advaitbot-box')||document.getElementById('bot-box');
-  if(box&&!document.getElementById('ab-full-btn')){
-    const b=document.createElement('button');b.id='ab-full-btn';b.textContent='⛶ Full screen';
-    b.style.cssText='align-self:flex-end;background:transparent;border:1px solid #354032;color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;margin:6px';
-    b.onclick=abToggleFullscreen;box.insertBefore(b,box.firstChild);
-  }
+  const _dup=document.getElementById('ab-full-btn'); if(_dup)_dup.remove(); // header expand icon is the only fullscreen button
 }
 const _abSendOrig=sendAdvaitBotMsg;
 sendAdvaitBotMsg=function(){
