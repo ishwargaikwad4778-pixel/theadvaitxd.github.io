@@ -196,17 +196,37 @@ footer a{color:var(--muted)}
     <div class="kicker">THE PEOPLE BEHIND THE WORLD</div>
     <h2>Meet the team.</h2>
     <p>Meet the staff who help keep AdvaitMC welcoming, fair, and fun.</p>
-    <div class="team">
-      <div class="member"><div class="av">👑</div><b>TheAdvaitXD</b><span>OWNER</span><p>Leads the server.</p></div>
-      <div class="member"><div class="av">🛡</div><b>Foxy</b><span>MANAGER</span><p>Manages community.</p></div>
-      <div class="member"><div class="av">⚔</div><b>Position open</b><span>SENIOR MODERATOR</span><p>No staff yet.</p></div>
-      <div class="member"><div class="av">🔰</div><b>Liam_larry</b><span>MODERATOR</span><p>Helps moderate.</p></div>
-      <div class="member"><div class="av">🔰</div><b>Leo</b><span>MODERATOR</span><p>Helps moderate.</p></div>
-      <div class="member"><div class="av">🌱</div><b>Dragon</b><span>TRAINEE</span><p>Learning.</p></div>
-      <div class="member"><div class="av">🌱</div><b>Star the Train</b><span>TRAINEE</span><p>Learning.</p></div>
-      <div class="member"><div class="av">✨</div><b>ChatGPT &amp; Meta AI</b><span>SITE DEVELOPERS</span><p>Helped build this.</p></div>
-    </div>
-  </section>
+    <style>
+.ab-top{display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:760px;margin:0 auto 15px}
+.ab-person{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;text-align:center}
+.ab-person .ab-av{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:var(--panel2,#20271e);border:2px solid var(--green,#b8f26a);color:var(--text)}
+.ab-person h3,.ab-person b{margin:4px 0;font-size:18px}.ab-role{font-size:11px;letter-spacing:.14em;font-weight:900;color:var(--green,#b8f26a)}
+.ab-person p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.ab-mayor{max-width:760px;margin:0 auto 22px;border-color:#f1cb75;background:linear-gradient(180deg,rgba(241,203,117,.16),var(--panel))}
+.ab-mayor .ab-av{border-color:#f1cb75;background:rgba(241,203,117,.18)} .ab-mayor .ab-role{color:#f1cb75}
+.ab-branches{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.ab-branch{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;padding:16px}
+.ab-branch h3{margin:0 0 13px;color:var(--bc);font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.ab-slot{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+.ab-slot:first-of-type{border-top:0}.ab-slot .ab-av{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--panel2,#20271e);border:2px solid var(--bc);overflow:hidden}
+.ab-slot .ab-av img{width:100%;height:100%;object-fit:cover}.ab-slot b{display:block;font-size:15px}.ab-slot span{font-size:12px;color:var(--muted)}
+.ab-apply{margin-left:auto;flex:0 0 auto;text-decoration:none;font-size:12px;font-weight:900;color:#10130f;background:var(--bc);padding:8px 11px;border-radius:999px}
+.ab-plus-wrap{overflow-x:auto}.ab-plus{width:100%;border-collapse:separate;border-spacing:0;min-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ab-plus th,.ab-plus td{padding:15px 17px;text-align:left;border-top:1px solid var(--line);font-size:15px}
+.ab-plus thead th{border-top:0;font-size:19px}.ab-plus td:first-child{color:var(--muted);font-weight:700}
+.ab-plus .ab-rec{background:rgba(184,242,106,.12);box-shadow:inset 2px 0 var(--green,#b8f26a),inset -2px 0 var(--green,#b8f26a)}
+.ab-badge{display:inline-block;background:var(--green,#b8f26a);color:#10130f;font-size:10px;font-weight:900;letter-spacing:.1em;padding:4px 8px;border-radius:999px;vertical-align:middle;margin-left:7px}
+.ab-price{font-size:30px;font-weight:900}.ab-price small{font-size:13px;color:var(--muted)}
+.ab-soon{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:#394236;color:#cfd4c2;font-weight:900;font-size:16px;cursor:not-allowed}
+@media(max-width:760px){.ab-branches{grid-template-columns:1fr}.ab-top{grid-template-columns:1fr 1fr}.ab-plus{min-width:500px}}
+</style>
+<div class="ab-top">
+<article class="ab-person"><div class="ab-av">👑</div><h3>TheAdvaitXD</h3><div class="ab-role">OWNER</div><p>Leads the server.</p></article>
+<article class="ab-person"><div class="ab-av">🛡</div><h3>Foxy</h3><div class="ab-role">MANAGER</div><p>Manages community.</p></article>
+</div>
+<article class="ab-person ab-mayor"><div class="ab-av">👑</div><h3>Vacant</h3><div class="ab-role">MAYOR - ELECTED FOR 1 MONTH</div><p>The town's voice for one month.</p><p><a class="ab-apply" style="--bc:#f1cb75;background:#f1cb75" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Vacant - Apply</a></p></article>
+<div class="ab-branches"><div class="ab-branch" style="--bc:#a78bfa"><h3>Discord Staff</h3><div class="ab-slot"><div class="ab-av">?</div><div><b>Vacant</b><span>Discord Sr Mod</span></div><a class="ab-apply" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Apply</a></div><div class="ab-slot"><div class="ab-av">?</div><div><b>Vacant</b><span>Discord Mod</span></div><a class="ab-apply" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Apply</a></div><div class="ab-slot"><div class="ab-av">?</div><div><b>Vacant</b><span>Discord Trainee</span></div><a class="ab-apply" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Apply</a></div></div><div class="ab-branch" style="--bc:#b8f26a"><h3>Minecraft Staff</h3><div class="ab-slot"><div class="ab-av">?</div><div><b>Vacant</b><span>Minecraft Sr Mod</span></div><a class="ab-apply" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Apply</a></div><div class="ab-slot"><div class="ab-av">L</div><div><b>Liam_larry</b><span>Minecraft Mod</span></div></div><div class="ab-slot"><div class="ab-av">L</div><div><b>Leo</b><span>Minecraft Mod</span></div></div><div class="ab-slot"><div class="ab-av">D</div><div><b>Dragon</b><span>Minecraft Trainee</span></div></div><div class="ab-slot"><div class="ab-av">S</div><div><b>Star the Train</b><span>Minecraft Trainee</span></div></div></div><div class="ab-branch" style="--bc:#60a5fa"><h3>Developer</h3><div class="ab-slot"><div class="ab-av">✨</div><div><b>ChatGPT &amp; Meta AI</b><span>Site Developer</span></div></div><div class="ab-slot"><div class="ab-av">?</div><div><b>Vacant</b><span>Discord Developer</span></div><a class="ab-apply" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Apply</a></div><div class="ab-slot"><div class="ab-av">?</div><div><b>Vacant</b><span>Minecraft Developer</span></div><a class="ab-apply" href="https://discord.gg/TQhfU3uDR8" target="_blank" rel="noopener">Apply</a></div></div></div></section>
+<section class="wrap sec" id="advaitbot-plus"><div class="kicker">ADVAITBOT PLUS</div><h2>AdvaitBot Plus - Same brain, less limits</h2><p>More messages, more uploads, more images.</p><div class="ab-plus-wrap"><table class="ab-plus"><thead><tr><th></th><th>Free<br><span class="ab-price">₹0</span></th><th class="ab-rec">Plus<span class="ab-badge">RECOMMENDED</span><br><span class="ab-price">₹99<small>/month</small></span></th></tr></thead><tbody><tr><td>Messages</td><td>100 messages/day</td><td class="ab-rec">1,000 messages/day</td></tr><tr><td>Uploads</td><td>3 uploads/day</td><td class="ab-rec">20 uploads/day</td></tr><tr><td>Image generations</td><td>2 image gens/day</td><td class="ab-rec">10 image gens/day (150/month)</td></tr><tr><td>Homework solver</td><td>Solve 5 questions at once</td><td class="ab-rec">Solve full paper</td></tr><tr><td>Speed</td><td>Normal speed</td><td class="ab-rec">Priority speed ⚡</td></tr><tr><td>Memory</td><td>Normal memory</td><td class="ab-rec">Longer memory 🧠</td></tr><tr><td>Badge</td><td>—</td><td class="ab-rec">Plus badge ✨</td></tr></tbody></table></div><button class="ab-soon" disabled>Coming Soon</button></section>
 
   <section class="wrap sec" id="mayor">
      <div class="kicker">THE MAYOR'S OFFICE · COUNCIL MISSION 1</div>
