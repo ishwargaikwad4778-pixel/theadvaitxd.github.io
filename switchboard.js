@@ -71,8 +71,8 @@ window.AB_SWITCHES = {
   /* ---------- LOGIN ---------- */
   login: true,               // Sign In button + login modal (all methods)
   discordLogin: true,        // "Continue with Discord"
-  googleLogin: true,         // "Continue with Google"
-  emailLogin: true,          // email + password login
+  googleLogin: false,         // "Continue with Google"
+  emailLogin: false,          // email + password login
 
   /* ---------- SOCIAL ---------- */
   discordLinks: true,        // every Discord invite link
