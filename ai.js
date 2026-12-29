@@ -595,7 +595,7 @@ function abChatPayload(list){
   for(let i=list.length-1;i>=0;i--){
     const m={role:list[i].role,content:list[i].content,ts:list[i].ts||0};
     if(list[i].via)m.via=list[i].via;
-    if(list[i].img&&imgs<3){m.img=list[i].img;imgs++;}
+    if(list[i].img&&imgs<1){m.img=list[i].img;imgs++;}
     out.unshift(m);
   }
   return out.slice(-60);
@@ -615,7 +615,7 @@ async function abCloudPush(){
 }
 function abCloudSchedule(){
   if(!_abCloudReady)return;
-  clearTimeout(_abCloudTimer); _abCloudTimer=setTimeout(abCloudPush,400);
+  clearTimeout(_abCloudTimer); _abCloudTimer=setTimeout(abCloudPush,3000);
 }
 async function abCloudInit(){ if(window.__abCloudInitDone)return; window.__abCloudInitDone=1;
   for(let i=0;i<40&&!abCloudClient();i++) await new Promise(r=>setTimeout(r,250));
@@ -699,13 +699,13 @@ askAdvaitBotSmart=async function(text){
       const prompt=_prevUser.content.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||_prevUser.content;
       return abGenerateImage(prompt); }
   }
-  const _imgContext=_lastBot&&/Image brains refused|\[drew image|Drawing/.test(_lastBot.content);
+  const _imgContext=_hist0.slice(-8).some(m=>m.role==='assistant'&&/\[drew image:/.test(m.content));
   if(abSw('advaitBotImageGen')&&(abIsImageRequest(text)||(_imgContext&&clean.split(/\s+/).length<=10&&!/\?\s*$/.test(clean)&&!/^(why|what|how|who|when|where|which|is|are|do|does|did|can|could|then|but|i asked|tell me|explain)/.test(clean)&&!/\b(thank|thanks|butiful|beautiful|wow|nice|cool|great|awesome|love|good|amazing|perfect|eh|ok|okay|haha|lol)\b/.test(clean)))){
     addAdvaitBotMsg(text,'user',false);
     let prompt=text.replace(/^(please\s+)?(draw|generate|create|make|give me|show me|banao)\s+(me\s+)?(an?\s+)?(image|picture|photo|pic|drawing)?\s*(of|oof)?\s*/i,'').trim()||text;
-    if(!abIsImageRequest(text)){ // edit follow-up: keep previous subject
+    if(!abIsImageRequest(text)&&/\b(it|that|this)\b/i.test(text)){ // pronoun edit only: keep previous subject
       const _prev=[..._hist0].reverse().find(m=>m.role==='assistant'&&/\[drew image:/.test(m.content));
-      const _subj=_prev?_prev.content.replace(/^\[drew image:\s*/,'').replace(/\]$/,''):'';
+      const _sm=_prev?_prev.content.match(/\[drew image:\s*([^\]]+)\]/):null; const _subj=_sm?_sm[1].trim():'';
       const _edit=prompt.replace(/^(now\s+)?(make|turn|change)\s+(it|that|this)\s+/i,'').trim();
       if(_subj) prompt=_subj+', '+_edit;
     }
@@ -796,7 +796,7 @@ async function abSendPending(typed){
 }
 function abIsImageRequest(t){
   return /\b(draw|generate|create|make|banao|dikhao)\b.*\b(image|picture|photo|pic|drawing|art|wallpaper|tasveer)\b/i.test(t)
-      ||/\b(image|picture|photo|pic)\b.{0,12}\b(of|oof|banao)\b/i.test(t)||/^(draw|paint|sketch)\s+/i.test(t);
+      ||/\b(image|picture|photo|pic)\b.{0,12}\b(of|oof|banao)\b/i.test(t)||/^(draw|paint|sketch)\s+/i.test(t)||/^\s*(please\s+)?(make|draw|create|generate)\s+(me\s+)?(a|an|one)\s+\w+(\s+\w+){0,4}\s*$/i.test(t);
 }
 async function abGenerateImage(prompt){
   const today=new Date().toDateString(); let rec={};
