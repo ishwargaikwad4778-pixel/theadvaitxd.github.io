@@ -467,7 +467,8 @@ let _abPendingUnsure = null;
 async function askAdvaitBotSmart(text){
   if(window._abBusy) return; // anti-spam: one question at a time
   const clean = text.toLowerCase().trim();
-  if(_abAwaitPass){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
+  if(clean.startsWith('/')) _abAwaitPass=false;
+  if(_abAwaitPass && !clean.startsWith('/')){ _abAwaitPass=false; addAdvaitBotMsg('••••••','user',false); return abAdmin('/admin',text.trim()); }
   if(clean==='/myid'){ addAdvaitBotMsg(text,'user',false); return addAdvaitBotMsg('Your ID: '+abUserId(),'bot',false); }
   if(['/admin','/lock','/version','/api','/links','/test'].includes(clean)){ addAdvaitBotMsg(text,'user',false); return abAdmin(clean); }
   if(typeof abIsImageRequest==='function' && abIsImageRequest(text)){
@@ -542,6 +543,7 @@ sendAdvaitBotMsg = function(){
   const t=inp.value.trim(); if(!t) return; inp.value=''; askAdvaitBotSmart(t);
 };
 console.log('AdvaitBot SMART layer V7 loaded 🧠');
+(function(){const i=document.getElementById('advaitbot-input');if(i){i.spellcheck=true;i.lang='en';i.setAttribute('autocapitalize','sentences');}})();
 
 /* ===== MEMORY: chats stay after refresh + follow-ups remember ===== */
 function abLoadChat(){ try{return JSON.parse(localStorage.getItem('ab_chat_v1')||'[]');}catch(e){return[];} }
