@@ -29,7 +29,7 @@
 .ab-falling{transform:translateY(120px) rotate(25deg)!important;opacity:0!important}
 .ab-ghost{visibility:hidden!important;opacity:0!important;pointer-events:none;transform:none!important}
 .ab-sticky-note{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:18px;z-index:1;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.4);pointer-events:none}
-#ab-sound-btn{position:fixed;bottom:20px;right:158px;width:60px;height:60px;background:#191e18;border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:9999}
+#ab-sound-btn{position:fixed;bottom:20px;right:158px;width:60px;height:60px;background:var(--green);border:2px solid #172010;box-shadow:0 5px 20px rgba(0,0,0,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:9999}
 #ab-sound-pack{position:fixed;bottom:90px;right:158px;display:none;flex-direction:column;gap:6px;background:#191e18;border:1px solid var(--green);border-radius:12px;padding:8px;z-index:9999}
 #ab-sound-pack button{background:#20271e;color:#fff;border:1px solid #354032;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700}
 #ab-sound-pack button.active{background:var(--green);color:#172010}
@@ -204,7 +204,7 @@ body.ab-peaceful #ab-edit-btn{background:#4ade80 !important}
 <style>#advaitbot-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:var(--green);border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999;box-shadow:0 5px 20px rgba(0,0,0,.5)}#advaitbot-box{position:fixed;bottom:90px;right:20px;width:340px;max-width:92vw;height:480px;background:#191e18;border:1px solid #354032;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:9999}#advaitbot-box.open{display:flex}#advaitbot-box.expanded{width:520px;height:600px}#advaitbot-head{background:var(--green);color:#172010;padding:12px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}#advaitbot-messages{flex:1;padding:12px;overflow-y:auto;color:#f5f4e9;font-size:14px;display:flex;flex-direction:column;gap:9px;white-space:pre-line}.ab-msg{padding:9px 11px;border-radius:12px;max-width:88%}.ab-bot{background:#20271e;align-self:flex-start}.ab-user{background:var(--green);color:#172010;align-self:flex-end;font-weight:700}#advaitbot-input-row{display:flex;border-top:1px solid #354032;background:#10130f}#advaitbot-input{flex:1;background:transparent;color:#fff;border:none;padding:13px;outline:none}#advaitbot-input-row button{background:var(--green);color:#172010;border:none;padding:0 16px;font-weight:800;cursor:pointer}#advaitbot-game-dot{position:fixed;bottom:20px;right:88px;width:60px;height:60px;background:var(--green);border-radius:50%;border:2px solid #172010;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:9999}#ab-break-overlay{position:fixed;inset:0;background:transparent;z-index:10001;display:none;overflow:hidden;pointer-events:none}#ab-break-overlay.open{display:block}#ab-break-top{position:absolute;top:60px;left:12px;right:12px;z-index:5;background:rgba(25,30,24,.92);border:1px solid var(--green);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;pointer-events:auto}#ab-break-top b{color:var(--green)}#ab-break-top button{background:#333;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}#ab-break-top button.reset-btn{background:var(--green);color:#172010;font-weight:800}#ab-break-first-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;color:#fff;pointer-events:auto}#ab-break-first{width:160px;height:160px;background:linear-gradient(145deg,var(--green),var(--green2));border:4px solid #172010;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;cursor:pointer;animation:abPulse 1s infinite}@keyframes abPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}#ab-break-layer{position:absolute;inset:0;pointer-events:none}.ab-block{position:absolute;width:120px;min-height:110px;background:#20271e;border:2px solid var(--green);border-radius:14px;padding:12px 8px;text-align:center;cursor:grab;color:#fff;user-select:none;pointer-events:auto;box-shadow:0 10px 25px rgba(0,0,0,.5);touch-action:none}.ab-block:active{cursor:grabbing}.ab-block.selected{border-color:#fff;box-shadow:0 0 0 3px var(--green)}#ab-break-controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:6;display:none;gap:8px;background:rgba(25,30,24,.95);border:1px solid var(--green);border-radius:99px;padding:8px;pointer-events:auto}#ab-break-controls button{background:var(--green);color:#172010;border:none;padding:8px 14px;border-radius:99px;font-weight:800;cursor:pointer;font-size:13px}#ab-break-hint{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 14px;border-radius:99px;font-size:12px;white-space:nowrap;pointer-events:none}#ab-break-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10002;display:none;align-items:center;justify-content:center;padding:20px}#ab-break-modal.open{display:flex}#ab-break-card{background:#191e18;border:2px solid var(--green);border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center;color:#fff}#ab-break-card button{width:100%;padding:11px;margin-top:8px;background:var(--green);color:#172010;border:none;border-radius:10px;font-weight:800;cursor:pointer}#ab-break-card .ab-opt{background:#20271e;color:#fff;border:1px solid #354032}</style>
 <div id="ab-sound-btn" onclick="toggleAbSoundPack()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#172010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><div id="ab-sound-pack"><button onclick="setAbSoundPack('classic',this)" class="active">🎵 Classic</button><button onclick="setAbSoundPack('minecraft',this)">⛏ Minecraft</button><button onclick="setAbSoundPack('meme',this)">😂 Meme</button><button onclick="toggleAbSound()">🔇 Mute / Unmute</button></div>
 <div id="advaitbot-btn" onclick="toggleAdvaitBot()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#172010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r=".8" fill="#172010"/><circle cx="15" cy="13" r=".8" fill="#172010"/><path d="M9.5 17h5"/></svg></div><div id="advaitbot-game-dot" onclick="location.href='game.html'" title="Play the website game"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#172010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r=".6" fill="#172010"/><circle cx="18.5" cy="14" r=".6" fill="#172010"/></svg></div>
-<div id="advaitbot-box"><div id="advaitbot-head"><span>AdvaitBot</span><span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:12px;color:#000;font-size:18px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer;color:#000;font-size:18px">✖</span></span></div><div id="advaitbot-messages"></div><div id="advaitbot-input-row"><input id="advaitbot-input" data-ab-bound="1" placeholder="Ask me anything..."><button onclick="sendAdvaitBotMsg()">Send</button></div></div>
+<div id="advaitbot-box"><div id="advaitbot-head"><span>AdvaitBot</span><span><span onclick="toggleAdvaitBotExpand(event)" style="cursor:pointer;margin-right:12px;color:#000;font-size:18px">⛶</span><span onclick="toggleAdvaitBot()" style="cursor:pointer;color:#000;font-size:18px">✖</span></span></div><div id="advaitbot-messages"></div><div id="advaitbot-input-row"><input id="advaitbot-input" data-ab-bound="1" placeholder="Ask me anything..." spellcheck="true" lang="en" autocapitalize="sentences" autocomplete="off"><button onclick="sendAdvaitBotMsg()">Send</button></div></div>
 <script>
 // THEME + SECRET (Destroy/Edit/Boss code removed)
 const AB_THEMES={green:{green:'#b8f26a',green2:'#86c849',light:'#c9fb8a',glow:'rgba(184,242,106,.35)',soft:'rgba(184,242,106,.12)'},red:{green:'#ff6b6b',green2:'#ee5253',light:'#ff9a9a',glow:'rgba(255,107,107,.35)',soft:'rgba(255,107,107,.12)'},blue:{green:'#60a5fa',green2:'#3b82f6',light:'#93c5fd',glow:'rgba(96,165,250,.35)',soft:'rgba(96,165,250,.12)'},pink:{green:'#f472b6',green2:'#ec4899',light:'#f9a8d4',glow:'rgba(244,114,182,.35)',soft:'rgba(244,114,182,.12)'},gold:{green:'#f1cb75',green2:'#f59e0b',light:'#fde68a',glow:'rgba(241,203,117,.35)',soft:'rgba(241,203,117,.12)'}};
@@ -375,6 +375,95 @@ window.addEventListener('message',function(e){
  };
  f.replaceWith(d);
 });
+</script>
+
+<!-- ===== CHRISTMAS DECORATION (auto Dec 1 - Jan 6, toggle saved) ===== -->
+<style>
+#ab-xmas-lights{position:fixed;top:0;left:0;right:0;height:34px;z-index:9990;pointer-events:none;overflow:hidden}
+#ab-xmas-lights svg{width:100%;height:34px;display:block}
+.ab-bulb{animation:abTwinkle 1.1s ease-in-out infinite alternate}
+@keyframes abTwinkle{from{opacity:.45}to{opacity:1}}
+#ab-xmas-snow{position:fixed;inset:0;z-index:9989;pointer-events:none}
+#ab-xmas-hat{position:fixed;z-index:9992;pointer-events:none;font-size:30px;transform:rotate(-18deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#ab-xmas-garland{position:fixed;top:26px;right:0;z-index:9990;pointer-events:none;font-size:22px;letter-spacing:2px}
+.pixel-scene .tree .ab-snowcap{display:none !important}
+.pixel-scene .tree .ab-star{top:-92px !important}
+.block-house .ab-wreath{width:36px;height:36px;top:14px;border:10px solid #2f6b33;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px #57a047}
+.block-house .ab-wreath:after{content:'🎀';position:absolute;left:50%;top:-16px;transform:translateX(-50%);font-size:15px}
+
+.pixel-scene .tree .ab-star{top:-100px !important}.pixel-scene .tree .ab-snowcap{left:-7px !important;top:-70px !important;width:32px !important;height:9px !important}
+
+.pixel-scene .tree:before{left:-26px;top:-64px;width:70px;height:82px;background:linear-gradient(180deg,#7fae56,#4e7a38);clip-path:polygon(50% 0,68% 22%,60% 22%,80% 46%,70% 46%,92% 74%,78% 74%,100% 100%,0 100%,22% 74%,8% 74%,30% 46%,20% 46%,40% 22%,32% 22%)}
+.ab-star{top:-94px}
+.ab-snowcap{left:-7px;top:-68px;width:32px;height:9px}
+.ab-orn{position:absolute;width:9px;height:9px;border-radius:50%;z-index:4;box-shadow:0 0 7px currentColor;animation:abTwinkle 1s ease-in-out infinite alternate}
+.ab-star{position:absolute;left:50%;top:-58px;transform:translateX(-50%);font-size:24px;z-index:5;filter:drop-shadow(0 0 8px #ffd166)}
+.ab-snowcap{position:absolute;left:-20px;top:-36px;width:58px;height:11px;background:#fff;border-radius:6px 6px 3px 3px;z-index:4;opacity:.95}
+.ab-gift{position:absolute;bottom:29%;font-size:24px;z-index:4}
+.ab-wreath{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:30px;z-index:4;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+@media(prefers-reduced-motion:reduce){.ab-bulb,.ab-orn{animation:none}}
+</style>
+<script>
+(function(){
+ var now=new Date(),m=now.getMonth(),d=now.getDate();
+ var season=(m===11)||(m===0&&d<=6);
+ if(!season&&location.search.indexOf('xmas=1')<0)return;
+ localStorage.removeItem('ab_xmas');
+ build();
+ function build(){
+  // string lights across the top
+  var colors=['#ff5a5a','#ffd166','#7CFC9A','#6ecbff','#c084fc','#ff9f43'];
+  var bulbs='',W=1600,n=42;
+  for(var i=0;i<n;i++){var x=(i+.5)*W/n,y=14+Math.sin(i*1.7)*7;
+    bulbs+='<line x1="'+x+'" y1="'+(y-7)+'" x2="'+x+'" y2="'+y+'" stroke="#2f4a2f" stroke-width="2"/>'
+    +'<circle class="ab-bulb" cx="'+x+'" cy="'+(y+5)+'" r="5" fill="'+colors[i%colors.length]+'" style="animation-delay:'+(i%7*0.16)+'s"/>';}
+  var lights=document.createElement('div');lights.id='ab-xmas-lights';
+  lights.innerHTML='<svg viewBox="0 0 '+W+' 34" preserveAspectRatio="none"><path d="M0,6 Q'+W/4+',20 '+W/2+',6 T'+W+',6" fill="none" stroke="#2f4a2f" stroke-width="2.5"/>'+bulbs+'</svg>';
+  document.body.appendChild(lights);
+  var g=document.createElement('div');g.id='ab-xmas-garland';g.textContent='🌿🔴🌿🟡🌿';
+  document.body.appendChild(g);
+  // santa hat on AdvaitBot button
+  var btn=document.getElementById('advaitbot-btn');
+  if(btn){var hat=document.createElement('div');hat.id='ab-xmas-hat';hat.textContent='🎅';
+    document.body.appendChild(hat);
+    var place=function(){var r=btn.getBoundingClientRect();hat.style.left=(r.left-8)+'px';hat.style.top=(r.top-24)+'px';};
+    place();addEventListener('resize',place);setInterval(place,1200);}
+
+  // decorate the hero trees + house
+  var ornColors=['#ff5a5a','#ffd166','#6ecbff','#c084fc','#ff9f43','#7CFC9A'];
+  document.querySelectorAll('.pixel-scene .tree').forEach(function(tree,ti){
+    var star=document.createElement('span');star.className='ab-star';star.textContent='⭐';tree.appendChild(star);
+    var cap=document.createElement('span');cap.className='ab-snowcap';tree.appendChild(cap);
+    var spots=[[2,-52],[-8,-38],[12,-34],[-14,-20],[6,-16],[16,-6],[-6,-4]];
+    spots.forEach(function(p,i){var o=document.createElement('span');o.className='ab-orn';
+      o.style.left=p[0]+'px';o.style.top=p[1]+'px';
+      o.style.background=ornColors[(i+ti*3)%ornColors.length];o.style.color=ornColors[(i+ti*3)%ornColors.length];
+      o.style.animationDelay=(i*0.17)+'s';tree.appendChild(o);});
+  });
+  var scene=document.querySelector('.pixel-scene');
+  if(scene){
+    [['18%','🎁'],['30%','🎁'],['76%','🎁']].forEach(function(g){
+      var el=document.createElement('span');el.className='ab-gift';el.textContent=g[1];el.style.left=g[0];scene.appendChild(el);});
+    var house=scene.querySelector('.block-house');
+    if(house){var w=document.createElement('span');w.className='ab-wreath';w.textContent='';house.appendChild(w);}
+  }
+  // falling snow (light, pauses when tab hidden)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var c=document.createElement('canvas');c.id='ab-xmas-snow';document.body.appendChild(c);
+    var ctx=c.getContext('2d'),flakes=[];
+    function size(){c.width=innerWidth;c.height=innerHeight;}
+    size();addEventListener('resize',size);
+    var N=Math.min(90,Math.floor(innerWidth/14));
+    for(var i=0;i<N;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.35+Math.random()*.9,ph:Math.random()*6.28});
+    (function loop(t){requestAnimationFrame(loop);if(document.hidden)return;
+      ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='rgba(255,255,255,.85)';
+      flakes.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.ph)*.35;
+        if(f.y>c.height+4){f.y=-4;f.x=Math.random()*c.width;}
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();});
+    })(0);
+  }
+ }
+})();
 </script>
 </body>
 </html>
