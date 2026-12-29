@@ -975,9 +975,9 @@ abToggleFullscreen=function(){_abFullOrig();abScrollBottom();setTimeout(abScroll
    const txt=(div.firstChild?div.firstChild.textContent:div.textContent)||'';
    if(/^(Thinking|Drawing|Looking|Listening)/.test(txt)) return;
    const tools=document.createElement('span');
-   tools.style.cssText='display:inline-flex;gap:2px;margin-left:6px;opacity:.55;vertical-align:middle';
+   div.style.position='relative'; tools.style.cssText='position:absolute;top:4px;right:6px;display:inline-flex;gap:4px;background:#000;border:1px solid #b8f26a;border-radius:99px;padding:2px 7px;opacity:1;z-index:2';
    const qb=document.createElement('button'); qb.textContent='↩'; qb.title='Reply to this';
-   qb.style.cssText='background:none;border:none;cursor:pointer;font-size:12px;padding:0';
+   qb.style.cssText='background:none;border:none;cursor:pointer;font-size:13px;padding:0;color:#b8f26a;font-weight:900';
    qb.onclick=()=>{ quote=txt.trim(); bar(); document.getElementById('advaitbot-input').focus(); };
    tools.appendChild(qb);
    if(div.classList.contains('ab-user')){
