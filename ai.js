@@ -222,6 +222,18 @@ function toggleAdvaitBot(){
   }
 }
 function toggleAdvaitBotExpand(e){ if(e) e.stopPropagation(); document.getElementById('advaitbot-box').classList.toggle('expanded'); }
+function abMdTable(h){
+  const lines=h.split('\n'); let out=[],i=0;
+  const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+  while(i<lines.length){
+    if(/^\s*\|.*\|\s*$/.test(lines[i])&&i+1<lines.length&&/^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+      const head=cells(lines[i]); i+=2; let rows=[];
+      while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){rows.push(cells(lines[i]));i++;}
+      out.push('<div style="overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;width:100%;font-size:.92em;background:rgba(255,255,255,.04);border-radius:10px;overflow:hidden"><thead><tr>'+head.map(c=>'<th style="text-align:left;padding:8px 10px;border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.18)">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,ri)=>'<tr style="background:'+(ri%2?'rgba(255,255,255,.03)':'transparent')+'">'+r.map(c=>'<td style="padding:7px 10px;border:1px solid rgba(168,85,247,.25)">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+    } else {out.push(lines[i]);i++;}
+  }
+  return out.join('\n');
+}
 function addAdvaitBotMsg(text, who, showReport=true){
   if(who==='user' && window._abSuppressUserOnce){ window._abSuppressUserOnce=false; return null; }
   const box=document.getElementById('advaitbot-messages');
@@ -234,7 +246,7 @@ function addAdvaitBotMsg(text, who, showReport=true){
     h=h.replace(/^#{1,4}\s*(.+)$/gm,'<b style="font-size:1.08em">$1</b>')
        .replace(/^---+$/gm,'<hr style="border:none;border-top:1px solid #ffffff33;margin:8px 0">')
        .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
-       .replace(/(^|\n)\*\s+/g,'$1• ')
+       .replace(/(^|\n)\*\s+/g,'$1• '); h=abMdTable(h); h=h
        .replace(/\n/g,'<br>');
     txt.innerHTML=h;
   } else txt.textContent=text;
@@ -424,7 +436,7 @@ const AB_BRAINS = [
   ['advaitBotCohere','cohere','Cohere'],['advaitBotAgnes','agnes','Agnes'],
   ['advaitBotGemini','gemini','Gemini'],
 ];
-const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore. AdvaitBot: free without sign-in, infinite text chat, 4 images/day, 15s image cooldown, vision+voice attach. AdvaitBot Plus: Same brain, less limits, $1.49/month or $5.99 lifetime, 5% off everything, Coming Soon until Tebex ready, gift codes stack, referral gives buyer 5% off Plus and referrer 100 gems. Developer mode is owner-only after /admin unlock: /dev plus, /dev free, /dev reset.";
+const AB_FACTS = "AdvaitMC facts (ONLY source for server stuff, never invent): IP not configured yet, paused for Season 2 launching 20/09/2027 16:10 IST. Owner Advait/TheAdvaitXD, Manager Foxy, Mods Liam_Larry+Leo, Trainees Dragon+Star, Senior Mod empty. Modes: Survival, Lifesteal, OneBlock, SkyBlock, Parkour, TNT Run, Head Steal. Weekly Mayor elections, Constitution, polls need 20+ votes + 60% yes. Gems: 1 gem = $0.01, buy any amount on Tebex. Website game is separate game.html: click mobs/blocks, max 10 mob-blocks, hotbar+offhand, sword/shield, cobwebs trap bosses, Creeper 50 clicks explodes, Dragon 100, zombie/spider 10, skeletons shoot arrows. NO Destroy Mode, NO Edit Mode anymore. AdvaitBot: free without sign-in, infinite text chat, 4 images/day, 15s image cooldown, vision+voice attach. AdvaitBot Plus: Same brain, less limits, $1.49/month or $5.99 lifetime, 5% off everything, Coming Soon until Tebex ready, gift codes stack, referral gives buyer 5% off Plus and referrer 100 gems. Developer mode is owner-only after /admin unlock: /dev plus, /dev free, /dev reset. FORMAT RECIPE: chat UI renders markdown. When comparing 2+ things, ALWAYS use a markdown table like | Feature | A | B | then |---|---|---| then rows. Use **bold** for key names/prices, bullet lists with - for lists, ## headings only for long answers. Keep answers short and fun, table cells short. Never say you cannot make tables.";
 async function abCallAI(mode, brain, question){
   if(!window.AB_AI_ENDPOINT) return null;
   try{
@@ -729,7 +741,7 @@ askAdvaitBotSmart=async function(text){
     if(thinking)thinking.remove(); window._abBusy=false;
     if(ans) return addAdvaitBotMsg(ans,'bot',true);
   }
-  if(/\b(advaitbot|advait bot|plus|claude|claud|chatgpt|developer mode|dev mode|quota|next image|tomorrow|towmarrow)\b/.test(clean)&&!window._abBusy){
+  if(/\b(advaitbot|advait bot|plus|claude|claud|chatgpt|developer mode|dev mode|quota|next image|tomorrow|towmarrow|yourself|your self|about you|who are you)\b/.test(clean)&&!window._abBusy){
     window._abBusy=true; addAdvaitBotMsg(text,'user',false);
     const thinking=addAdvaitBotMsg('Thinking 🧠...','bot',false);
     const ans=await abSmartAnswer(text,true);
