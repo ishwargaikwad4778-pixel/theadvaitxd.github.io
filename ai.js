@@ -875,7 +875,7 @@ abToggleFullscreen=function(){_abFullOrig();abScrollBottom();setTimeout(abScroll
   .ab-bot{background:rgba(28,24,40,.88) !important;color:#f5f4e9 !important;border:1px solid rgba(168,85,247,.45);
     border-bottom-left-radius:6px !important;backdrop-filter:blur(6px);}
   .ab-bot img{border-radius:14px;border:1px solid rgba(168,85,247,.5)}
-  #advaitbot-head{background:linear-gradient(90deg,#b8f26a,#a3e635 55%,#c084fc) !important;}
+  #advaitbot-head{background:linear-gradient(90deg,#b8f26a,#a3e635 55%,#c084fc) !important;color:#000 !important;} #advaitbot-head span{color:#000 !important;}
   #advaitbot-input-row{padding:8px;gap:6px;align-items:center}
   #advaitbot-input{background:rgba(255,255,255,.06) !important;border:1px solid rgba(168,85,247,.4) !important;
     border-radius:99px !important;padding:10px 16px !important;outline:none}
