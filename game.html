@@ -61,6 +61,8 @@ const TEX={
    g.fillStyle='#4a2f0e';g.fillRect(0,0,64,5);g.fillRect(0,59,64,5);g.fillRect(0,0,5,64);g.fillRect(59,0,5,64);g.fillRect(0,21,64,5);}),
  chestTop:tex(g=>{noise(g,['#b9853a','#a9742f','#c99a52']);
    g.fillStyle='#4a2f0e';g.fillRect(0,0,64,5);g.fillRect(0,59,64,5);g.fillRect(0,0,5,64);g.fillRect(59,0,5,64);}),
+ water:tex(g=>noise(g,['#2266dd','#3388ff','#1155cc'])),
+ lava:tex(g=>noise(g,['#ff6600','#ffaa00','#dd3300'])),
  diamond:tex(g=>{noise(g,['#7d7d7d','#6f6f6f','#8a8a8a']);g.fillStyle='#5ff2e0';[[12,12],[40,24],[24,44],[48,48]].forEach(([x,y])=>g.fillRect(x,y,9,9));}),
 };
 TEX.grassSide=tex(g=>{noise(g,['#8a5a33','#79502c','#96653a']);g.fillStyle='#5fae3f';g.fillRect(0,0,64,16);
@@ -69,7 +71,7 @@ function mat(t){return new THREE.MeshLambertMaterial({map:t});}
 const MATS={
  grass:[mat(TEX.grassSide),mat(TEX.grassSide),mat(TEX.grassTop),mat(TEX.dirt),mat(TEX.grassSide),mat(TEX.grassSide)],
  dirt:mat(TEX.dirt),stone:mat(TEX.stone),log:mat(TEX.log),leaves:mat(TEX.leaves),
- plank:mat(TEX.plank),sand:mat(TEX.sand),glass:mat(TEX.glass),brick:mat(TEX.brick),diamond:mat(TEX.diamond),chest:[mat(TEX.chestSide),mat(TEX.chestSide),mat(TEX.chestTop),mat(TEX.chestSide),mat(TEX.chest),mat(TEX.chestSide)]};
+ plank:mat(TEX.plank),sand:mat(TEX.sand),glass:mat(TEX.glass),brick:mat(TEX.brick),diamond:mat(TEX.diamond),water:new THREE.MeshLambertMaterial({map:TEX.water,transparent:true,opacity:.75}),lava:new THREE.MeshBasicMaterial({map:TEX.lava}),chest:[mat(TEX.chestSide),mat(TEX.chestSide),mat(TEX.chestTop),mat(TEX.chestSide),mat(TEX.chest),mat(TEX.chestSide)]};
 const geo=new THREE.BoxGeometry(1,1,1),world=new Map(),key=(x,y,z)=>x+','+y+','+z;
 function setBlock(x,y,z,type){let k=key(x,y,z),old=world.get(k);if(old){scene.remove(old);world.delete(k);}
  if(!type)return;let m=new THREE.Mesh(geo,MATS[type]);m.position.set(x+.5,y+.5,z+.5);m.userData={x,y,z,type};scene.add(m);world.set(k,m);}
@@ -95,6 +97,7 @@ for(let i=0;i<24;i++){let c=new THREE.Mesh(new THREE.BoxGeometry(4+Math.random()
 let lastW=0,sprint=false;let pos=new THREE.Vector3(.5,10,.5),vel=new THREE.Vector3(),yaw=0,pitch=0,keys={},ground=false;
 const HOT=['grass','dirt','stone','plank','log','leaves','glass','brick','sand'];let sel=1,offhand='dirt';
 let inv=saved?.inv||{grass:0,dirt:0,stone:0,plank:0,log:0,leaves:0,glass:0,brick:0,sand:0,waterBucket:0,lavaBucket:0};
+inv.emptyBucket=inv.emptyBucket||0;inv.waterBucket=inv.waterBucket||0;inv.lavaBucket=inv.lavaBucket||0;
 let chestOpened=!!saved?.chestOpened;
 const hot=document.getElementById('hot');
 HOT.forEach((h,i)=>{let d=document.createElement('div');d.className='slot'+(i==1?' sel':'');hot.appendChild(d);});
@@ -102,13 +105,13 @@ let offDiv=document.createElement('div');offDiv.className='slot';offDiv.style.bo
 function drawHot(){[...hot.children].forEach((d,i)=>{if(i<9)d.innerHTML=(i+1)+'<br>'+HOT[i]+'<br>x'+(inv[HOT[i]]||0);});
  offDiv.innerHTML='F<br>offhand<br>'+offhand+' x'+(inv[offhand]||0);}
 drawHot();
-const ALLITEMS=['grass','dirt','stone','plank','log','leaves','glass','brick','sand','waterBucket','lavaBucket'];
-const ICON={grass:'🟩',dirt:'🟫',stone:'🪨',plank:'🪵',log:'🌲',leaves:'🍃',glass:'🪟',brick:'🧱',sand:'🏖️',waterBucket:'🪣💧',lavaBucket:'🪣🔥'};
+const ALLITEMS=['grass','dirt','stone','plank','log','leaves','glass','brick','sand','waterBucket','lavaBucket','emptyBucket'];
+const ICON={grass:'🟩',dirt:'🟫',stone:'🪨',plank:'🪵',log:'🌲',leaves:'🍃',glass:'🪟',brick:'🧱',sand:'🏖️',waterBucket:'🪣💧',lavaBucket:'🪣🔥',emptyBucket:'🪣'};
 function drawInv(){let g=document.getElementById('invGrid');g.innerHTML='';
  ALLITEMS.forEach(it=>{let d=document.createElement('button');
   d.style.cssText='background:#8b8b8b;border:3px solid '+(HOT[sel]==it?'#fff':'#555')+';color:#fff;font-size:12px;padding:10px 4px;border-radius:8px';
   d.innerHTML=ICON[it]+'<br>'+it+'<br>x'+(inv[it]||0);
-  d.onclick=()=>{if(it.includes('Bucket')){showMsg(ICON[it]+' '+it+' — bucket placing coming soon');return;}
+  d.onclick=()=>{
    let old=HOT.indexOf(it);if(old>=0)HOT[old]=HOT[sel];HOT[sel]=it;drawHot();drawInv();saveGame();};
   g.appendChild(d);});}
 function toggleInv(force){let ui=document.getElementById('invUI');
@@ -128,7 +131,7 @@ document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElemen
 addEventListener('mousemove',e=>{if(!document.pointerLockElement&&!dragging)return;yaw-=e.movementX*.0022;pitch=Math.max(-1.5,Math.min(1.5,pitch-e.movementY*.0022));});
 const ray=new THREE.Raycaster();ray.far=7;
 window.showMsg=t=>{document.getElementById('msg').textContent=t;window._msgUntil=performance.now()+2500;};
-const HP={leaves:.2,grass:.6,dirt:.6,sand:.6,plank:1.2,log:1.5,glass:.3,stone:2.5,brick:3,diamond:4,chest:1.5};
+const HP={water:.1,lava:.1,leaves:.2,grass:.6,dirt:.6,sand:.6,plank:1.2,log:1.5,glass:.3,stone:2.5,brick:3,diamond:4,chest:1.5};
 let mining=null,mineT=0,mouseDown=false;
 function openChest(){let ui=document.getElementById('chestUI');ui.style.display='flex';
  document.exitPointerLock&&document.exitPointerLock();
@@ -152,6 +155,15 @@ addEventListener('mousedown',e=>{if(document.getElementById('ui').style.display!
   showMsg('⚔️ Hit '+m.kind+' HP '+Math.max(0,m.hp));return;}
  let hit=targetBlock();if(!hit)return;let {x,y,z,type}=hit.object.userData;
  if(e.button==2){if(type=='chest'){openChest();return;}
+  let held=HOT[sel],n0=hit.face.normal,px=x+n0.x,py=y+n0.y,pz=z+n0.z;
+  if(held=='emptyBucket'&&(type=='water'||type=='lava')){
+   setBlock(x,y,z,null);inv.emptyBucket--;inv[type+'Bucket']++;drawHot();saveGame();
+   showMsg('🪣 Scooped '+type+'!');return;}
+  if(held=='waterBucket'||held=='lavaBucket'){
+   if((inv[held]||0)<=0){showMsg('⚠️ No '+held);return;}
+   let fluid=held=='waterBucket'?'water':'lava';
+   setBlock(px,py,pz,fluid);inv[held]--;inv.emptyBucket++;drawHot();saveGame();
+   showMsg(fluid=='water'?'💧 Poured water!':'🔥 Poured LAVA!');return;}
   if((inv[HOT[sel]]||0)<=0){let alt=HOT.findIndex(h=>(inv[h]||0)>0);if(alt>=0){select(alt);showMsg('Switched to '+HOT[sel]);}else{showMsg('⚠️ No blocks at all!');return;}}
   let n=hit.face.normal;inv[HOT[sel]]--;setBlock(x+n.x,y+n.y,z+n.z,HOT[sel]);drawHot();saveGame();}
  if(e.button==0){mouseDown=true;mining=key(x,y,z);mineT=0;}});
@@ -241,12 +253,27 @@ function mobTick(dt,night){
   return true;});
  document.getElementById('hearts').textContent='❤️'.repeat(Math.ceil(playerHP/2))+'🖤'.repeat(10-Math.ceil(playerHP/2));
 }
+let fluidT=0;
+function fluidTick(dt){fluidT-=dt;
+ let feet=world.get(key(Math.floor(pos.x),Math.floor(pos.y),Math.floor(pos.z)));
+ if(feet&&feet.userData.type=='lava'){hurtPlayer(2,'🔥 Lava');vel.y=8;}
+ if(fluidT>0)return;fluidT=.45;
+ let add=[],conv=[];
+ world.forEach(m=>{let {x,y,z,type}=m.userData;if(type!='water'&&type!='lava')return;
+  [[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,-1,0]].forEach(d=>{
+   let nx=x+d[0],ny=y+d[1],nz=z+d[2],t=world.get(key(nx,ny,nz));
+   if(t&&(t.userData.type=='water'||t.userData.type=='lava')&&t.userData.type!=type)conv.push([nx,ny,nz]);
+   else if(!t&&(d[1]<0||world.has(key(x,y-1,z))))add.push([nx,ny,nz,type]);});});
+ conv.forEach(c=>setBlock(c[0],c[1],c[2],'stone'));
+ if(conv.length)showMsg('🪨 Water + Lava = STONE!');
+ add.slice(0,40).forEach(a=>{if(!world.has(key(a[0],a[1],a[2])))setBlock(a[0],a[1],a[2],a[3]);});
+ if(add.length||conv.length)saveGame();}
 let last=performance.now(),dayT=0;
 function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;
  dayT+=dt;let a=dayT/180*Math.PI*2;sun.position.set(Math.cos(a)*50,Math.sin(a)*50+10,20);
  let day=Math.max(.25,Math.min(1,Math.sin(a)+.4));scene.background.setHSL(.58,.65,.25+day*.45);sun.intensity=day*1.6;
  if(!window._msgUntil||performance.now()>window._msgUntil)document.getElementById('msg').textContent='☀️ AdvaitMC 3D · '+(Math.sin(a)>0?'Day':'Night')+' · selected: '+HOT[sel]+' x'+(inv[HOT[sel]]||0);
- mineTick(dt);mobTick(dt,Math.sin(a)<=0);let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x),mv=new THREE.Vector3();
+ mineTick(dt);fluidTick(dt);mobTick(dt,Math.sin(a)<=0);let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x),mv=new THREE.Vector3();
  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);
  mv.normalize().multiplyScalar(((keys.ShiftLeft||keys.ShiftRight||sprint)?9.5:6)*dt);
  let np=pos.clone();np.x+=mv.x;if(!collide(np))pos.x=np.x;
