@@ -7,7 +7,7 @@
 .slot.sel{border-color:#fff;background:#fff5}#msg{position:fixed;top:10px;left:50%;transform:translateX(-50%);color:#fff;font-weight:900;text-shadow:0 2px 4px #000;z-index:4}
 button{font-size:20px;padding:12px 28px;border-radius:12px;border:3px solid #fff;background:#3f9e4d;color:#fff;font-weight:900;cursor:pointer}
 </style><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script></head><body>
-<div id="ui"><h1>⛏️ AdvaitMC 3D</h1><p>WASD move · Mouse look · Space jump<br>Left click mine · Right click place · 1-7 hotbar</p><button id="play">▶ PLAY</button></div>
+<div id="ui"><h1>⛏️ AdvaitMC 3D</h1><p>WASD move · Shift / double-W sprint · Mouse look · Space jump<br>Left click mine · Right click place · 1-7 hotbar</p><button id="play">▶ PLAY</button></div>
 <div id="cross">+</div><div id="msg"></div><div id="hot"></div>
 <script type="module">
 import * as THREE from 'three';
@@ -56,13 +56,13 @@ for(let i=0;i<24;i++){let c=new THREE.Mesh(new THREE.BoxGeometry(4+Math.random()
  new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.85}));
  c.position.set(Math.random()*90-45,22+Math.random()*4,Math.random()*90-45);scene.add(c);}
 // player
-let pos=new THREE.Vector3(.5,heightAt(0,0)+3,.5),vel=new THREE.Vector3(),yaw=0,pitch=0,keys={},ground=false;
+let lastW=0,sprint=false;let pos=new THREE.Vector3(.5,heightAt(0,0)+3,.5),vel=new THREE.Vector3(),yaw=0,pitch=0,keys={},ground=false;
 const HOT=['grass','dirt','stone','plank','log','glass','brick'];let sel=0;
 const hot=document.getElementById('hot');
 HOT.forEach((h,i)=>{let d=document.createElement('div');d.className='slot'+(i==0?' sel':'');d.innerHTML=(i+1)+'<br>'+h;hot.appendChild(d);});
 function select(i){sel=i;[...hot.children].forEach((d,j)=>d.classList.toggle('sel',j==i));}
-addEventListener('keydown',e=>{keys[e.code]=1;if(e.key>='1'&&e.key<='7')select(+e.key-1);});
-addEventListener('keyup',e=>keys[e.code]=0);
+addEventListener('keydown',e=>{if(e.code=='KeyW'&&!keys.KeyW){let n=performance.now();if(n-lastW<300)sprint=true;lastW=n;}keys[e.code]=1;if(e.key>='1'&&e.key<='7')select(+e.key-1);});
+addEventListener('keyup',e=>{keys[e.code]=0;if(e.code=='KeyW')sprint=false;});
 document.getElementById('play').onclick=()=>ren.domElement.requestPointerLock();
 document.addEventListener('pointerlockchange',()=>{document.getElementById('ui').style.display=document.pointerLockElement?'none':'flex';});
 addEventListener('mousemove',e=>{if(!document.pointerLockElement)return;yaw-=e.movementX*.0022;pitch=Math.max(-1.5,Math.min(1.5,pitch-e.movementY*.0022));});
@@ -83,14 +83,14 @@ function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/10
  document.getElementById('msg').textContent='☀️ AdvaitMC 3D · '+(Math.sin(a)>0?'Day':'Night');
  let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x),mv=new THREE.Vector3();
  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);
- mv.normalize().multiplyScalar(6*dt);
+ mv.normalize().multiplyScalar((keys.ShiftLeft||keys.ShiftRight||sprint)?9.5:6)*dt);
  let np=pos.clone();np.x+=mv.x;if(!collide(np))pos.x=np.x;
  np=pos.clone();np.z+=mv.z;if(!collide(np))pos.z=np.z;
  vel.y-=24*dt;if(keys.Space&&ground){vel.y=8.5;ground=false;}
  np=pos.clone();np.y+=vel.y*dt;
  if(collide(np)){if(vel.y<0)ground=true;vel.y=0;}else{pos.y=np.y;ground=false;}
  if(pos.y<0){pos.set(.5,heightAt(0,0)+3,.5);vel.y=0;}
- cam.position.set(pos.x,pos.y+1.62,pos.z);cam.rotation.order='YXZ';cam.rotation.y=yaw;cam.rotation.x=pitch;
+ cam.fov+=(((keys.ShiftLeft||sprint)?82:75)-cam.fov)*.15;cam.updateProjectionMatrix();cam.position.set(pos.x,pos.y+1.62,pos.z);cam.rotation.order='YXZ';cam.rotation.y=yaw;cam.rotation.x=pitch;
  ren.render(scene,cam);}
 requestAnimationFrame(loop);
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
