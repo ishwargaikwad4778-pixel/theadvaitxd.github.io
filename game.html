@@ -73,11 +73,11 @@ const MATS={
  dirt:mat(TEX.dirt),stone:mat(TEX.stone),log:mat(TEX.log),leaves:mat(TEX.leaves),
  plank:mat(TEX.plank),sand:mat(TEX.sand),glass:mat(TEX.glass),brick:mat(TEX.brick),diamond:mat(TEX.diamond),water:new THREE.MeshLambertMaterial({map:TEX.water,transparent:true,opacity:.75}),lava:new THREE.MeshBasicMaterial({map:TEX.lava}),chest:[mat(TEX.chestSide),mat(TEX.chestSide),mat(TEX.chestTop),mat(TEX.chestSide),mat(TEX.chest),mat(TEX.chestSide)]};
 const geo=new THREE.BoxGeometry(1,1,1),world=new Map(),key=(x,y,z)=>x+','+y+','+z;
-function setBlock(x,y,z,type){let k=key(x,y,z),old=world.get(k);if(old){scene.remove(old);world.delete(k);}
- if(!type)return;let m=new THREE.Mesh(geo,MATS[type]);m.position.set(x+.5,y+.5,z+.5);m.userData={x,y,z,type};scene.add(m);world.set(k,m);}
+function setBlock(x,y,z,type,level){let k=key(x,y,z),old=world.get(k);if(old){scene.remove(old);world.delete(k);}
+ if(!type)return;let m=new THREE.Mesh(geo,MATS[type]);m.position.set(x+.5,y+.5,z+.5);m.userData={x,y,z,type,level:level==null?99:level};scene.add(m);world.set(k,m);}
 function heightAt(x,z){return Math.round(3+Math.sin(x*.18)*1.6+Math.cos(z*.15)*1.6+Math.sin((x+z)*.07)*1.2);}
 let saved=null;try{saved=JSON.parse(localStorage.getItem('advaitmc_sky_save')||'null')}catch(e){}
-if(saved&&saved.blocks){saved.blocks.forEach(([x,y,z,t])=>setBlock(x,y,z,t));}
+if(saved&&saved.blocks){saved.blocks.forEach(([x,y,z,t,l])=>setBlock(x,y,z,t,l));}
 else{
 for(let x=-9;x<=9;x++)for(let z=-9;z<=9;z++){let d=Math.hypot(x,z);if(d>9)continue;let h=d<5?6:d<7?5:4;
  for(let y=h-3;y<h;y++)setBlock(x,y,z,y==h-3?'stone':'dirt');
@@ -162,7 +162,7 @@ addEventListener('mousedown',e=>{if(document.getElementById('ui').style.display!
   if(held=='waterBucket'||held=='lavaBucket'){
    if((inv[held]||0)<=0){showMsg('⚠️ No '+held);return;}
    let fluid=held=='waterBucket'?'water':'lava';
-   setBlock(px,py,pz,fluid);inv[held]--;inv.emptyBucket++;drawHot();saveGame();
+   setBlock(px,py,pz,fluid,0);inv[held]--;inv.emptyBucket++;drawHot();saveGame();
    showMsg(fluid=='water'?'💧 Poured water!':'🔥 Poured LAVA!');return;}
   if((inv[HOT[sel]]||0)<=0){let alt=HOT.findIndex(h=>(inv[h]||0)>0);if(alt>=0){select(alt);showMsg('Switched to '+HOT[sel]);}else{showMsg('⚠️ No blocks at all!');return;}}
   let n=hit.face.normal;inv[HOT[sel]]--;setBlock(x+n.x,y+n.y,z+n.z,HOT[sel]);drawHot();saveGame();}
@@ -177,7 +177,7 @@ function mineTick(dt){if(!mouseDown)return;let hit=targetBlock();if(!hit){mining
  if(mineT>=need){setBlock(x,y,z,null);let drop=type=='grass'?'dirt':type;
   if(inv[drop]!=null)inv[drop]++;drawHot();mining=null;mineT=0;saveGame();
   showMsg('+1 '+drop+' (now x'+inv[drop]+')');}}
-function saveGame(){let data={blocks:[...world.values()].map(m=>[m.userData.x,m.userData.y,m.userData.z,m.userData.type]),
+function saveGame(){let data={blocks:[...world.values()].map(m=>[m.userData.x,m.userData.y,m.userData.z,m.userData.type,m.userData.level]),
  inv,chestOpened,pos:[pos.x,pos.y,pos.z]};
  try{localStorage.setItem('advaitmc_sky_save',JSON.stringify(data));}catch(e){}
  try{let c=window.supabaseClient;if(c&&c.auth)c.auth.getUser().then(({data:u})=>{
@@ -258,16 +258,23 @@ function fluidTick(dt){fluidT-=dt;
  let feet=world.get(key(Math.floor(pos.x),Math.floor(pos.y),Math.floor(pos.z)));
  if(feet&&feet.userData.type=='lava'){hurtPlayer(2,'🔥 Lava');vel.y=8;}
  if(fluidT>0)return;fluidT=.45;
- let add=[],conv=[];
- world.forEach(m=>{let {x,y,z,type}=m.userData;if(type!='water'&&type!='lava')return;
+ let add=[],conv=[],decay=[];
+ world.forEach(m=>{let {x,y,z,type,level}=m.userData;if(type!='water'&&type!='lava')return;
+  let max=type=='water'?7:3;
+  if(level>0){let fed=[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,1,0]].some(d=>{
+    let t=world.get(key(x+d[0],y+d[1],z+d[2]));
+    return t&&t.userData.type==type&&(d[1]==1||t.userData.level<level);});
+   if(!fed){decay.push([x,y,z]);return;}}
   [[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,-1,0]].forEach(d=>{
    let nx=x+d[0],ny=y+d[1],nz=z+d[2],t=world.get(key(nx,ny,nz));
    if(t&&(t.userData.type=='water'||t.userData.type=='lava')&&t.userData.type!=type)conv.push([nx,ny,nz]);
-   else if(!t&&(d[1]<0||world.has(key(x,y-1,z))))add.push([nx,ny,nz,type]);});});
+   else if(!t&&level<max&&(d[1]<0||world.has(key(x,y-1,z))))
+    add.push([nx,ny,nz,type,d[1]<0?level:level+1]);});});
+ decay.slice(0,60).forEach(c=>setBlock(c[0],c[1],c[2],null));
  conv.forEach(c=>setBlock(c[0],c[1],c[2],'stone'));
  if(conv.length)showMsg('🪨 Water + Lava = STONE!');
- add.slice(0,40).forEach(a=>{if(!world.has(key(a[0],a[1],a[2])))setBlock(a[0],a[1],a[2],a[3]);});
- if(add.length||conv.length)saveGame();}
+ add.slice(0,40).forEach(a=>{if(!world.has(key(a[0],a[1],a[2])))setBlock(a[0],a[1],a[2],a[3],a[4]);});
+ if(add.length||conv.length||decay.length)saveGame();}
 let last=performance.now(),dayT=0;
 function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;
  dayT+=dt;let a=dayT/180*Math.PI*2;sun.position.set(Math.cos(a)*50,Math.sin(a)*50+10,20);
