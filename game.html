@@ -11,6 +11,13 @@ button{font-size:20px;padding:12px 28px;border-radius:12px;border:3px solid #fff
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script></head><body>
 <div id="ui"><h1>⛏️ AdvaitMC 3D</h1><p>WASD · Shift sprint · Space jump · HOLD left click mine · Right click place/open chest · 1-9 hotbar · F offhand swap</p><button id="play">▶ PLAY</button></div>
 <div id="cross">+</div><div id="msg"></div><div id="hot"></div>
+<script>
+window.addEventListener('error',e=>{let m=document.getElementById('msg');if(m)m.textContent='⚠️ '+e.message;});
+document.getElementById('ui').addEventListener('click',()=>{
+ document.getElementById('ui').style.display='none';
+ try{let r=document.body.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(e){}
+});
+</script>
 <script type="module">
 import * as THREE from 'three';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x7fd4ff);scene.fog=new THREE.Fog(0x7fd4ff,40,120);
@@ -122,7 +129,7 @@ function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/10
  document.getElementById('msg').textContent='☀️ AdvaitMC 3D · '+(Math.sin(a)>0?'Day':'Night');
  mineTick(dt);let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x),mv=new THREE.Vector3();
  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);
- mv.normalize().multiplyScalar((keys.ShiftLeft||keys.ShiftRight||sprint)?9.5:6)*dt);
+ mv.normalize().multiplyScalar(((keys.ShiftLeft||keys.ShiftRight||sprint)?9.5:6)*dt);
  let np=pos.clone();np.x+=mv.x;if(!collide(np))pos.x=np.x;
  np=pos.clone();np.z+=mv.z;if(!collide(np))pos.z=np.z;
  vel.y-=24*dt;if(keys.Space&&ground){vel.y=8.5;ground=false;}
