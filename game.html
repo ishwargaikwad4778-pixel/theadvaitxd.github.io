@@ -17,7 +17,7 @@ button{font-size:20px;padding:12px 28px;border-radius:12px;border:3px solid #fff
   <p style="margin:0 0 12px;font-size:13px">Click an item → it goes into your <b>selected hotbar slot</b> (highlighted below). E / ✕ to close.</p>
   <div id="invGrid" style="display:grid;grid-template-columns:repeat(auto-fill,72px);gap:8px"></div>
   <button id="invClose" style="margin-top:14px;font-size:15px;padding:8px 20px">✕ Close (E)</button>
- </div></div><button id="reset" style="position:fixed;top:10px;right:10px;z-index:6;font-size:13px;padding:8px 12px">↺ New Island</button><div id="msg"></div><div id="hot"></div>
+ </div></div><button id="reset" style="position:fixed;top:10px;right:10px;z-index:6;font-size:13px;padding:8px 12px">↺ New Island</button><div id="msg"></div><div id="hearts" style="position:fixed;bottom:78px;left:50%;transform:translateX(-50%);font-size:20px;z-index:4;text-shadow:0 2px 3px #000"></div><div id="hot"></div>
 <script>
 window.addEventListener('error',e=>{let m=document.getElementById('msg');if(m)m.textContent='⚠️ '+e.message;});
 document.getElementById('ui').addEventListener('click',()=>{
@@ -117,6 +117,11 @@ const HP={leaves:.2,grass:.6,dirt:.6,sand:.6,plank:1.2,log:1.5,glass:.3,stone:2.
 let mining=null,mineT=0,mouseDown=false;
 function targetBlock(){ray.setFromCamera({x:0,y:0},cam);return ray.intersectObjects([...world.values()])[0];}
 addEventListener('mousedown',e=>{if(document.getElementById('ui').style.display!='none')return;if(document.getElementById('invUI').style.display!='none')return;
+ ray.setFromCamera({x:0,y:0},cam);
+ let mh=ray.intersectObjects(mobs.map(m=>m.g),true)[0];
+ if(e.button==0&&mh&&mh.distance<4){let m=mh.object.userData.mob;m.hp-=3;
+  m.pos.x+=(m.pos.x-pos.x)*.25;m.pos.z+=(m.pos.z-pos.z)*.25;m.vel.y=4;
+  showMsg('⚔️ Hit '+m.kind+' HP '+Math.max(0,m.hp));return;}
  let hit=targetBlock();if(!hit)return;let {x,y,z,type}=hit.object.userData;
  if(e.button==2){if(type=='chest'){if(!chestOpened){chestOpened=true;inv.waterBucket++;inv.lavaBucket++;inv.dirt+=10;inv.sand+=2;drawHot();
    document.getElementById('msg').textContent='🎁 Chest: 🪣💧 water + 🪣🔥 lava + 10 dirt + 2 sand!';saveGame();}
@@ -148,12 +153,74 @@ addEventListener('contextmenu',e=>e.preventDefault());
 function solid(x,y,z){return world.has(key(Math.floor(x),Math.floor(y),Math.floor(z)));}
 function collide(p){for(let dx of[-.3,.3])for(let dz of[-.3,.3])for(let dy of[0,.9,1.7])
  if(solid(p.x+dx,p.y+dy,p.z+dz))return true;return false;}
+/* ===== MOBS ===== */
+let mobs=[],arrows=[],playerHP=20,dayNum=1,wasNight=false,spawnT=3;
+const MOBDEF={zombie:{body:0x2e7d32,head:0x43a047,hp:10,sp:2.2,dmg:3,drop:'dirt'},
+ skeleton:{body:0xd9d9d9,head:0xf2f2f2,hp:8,sp:2.4,dmg:2,drop:'stone'},
+ spider:{body:0x332222,head:0x551111,hp:8,sp:3.6,dmg:2,drop:'leaves'},
+ creeper:{body:0x43c93a,head:0x35a82e,hp:10,sp:2.6,dmg:0,drop:'leaves'}};
+function makeMob(kind,x,y,z){let d=MOBDEF[kind],g=new THREE.Group();
+ let body=new THREE.Mesh(new THREE.BoxGeometry(.7,.9,.4),new THREE.MeshLambertMaterial({color:d.body}));
+ body.position.y=.95;g.add(body);
+ let head=new THREE.Mesh(new THREE.BoxGeometry(.55,.55,.55),new THREE.MeshLambertMaterial({color:d.head}));
+ head.position.y=1.7;g.add(head);
+ [-.15,.15].forEach(dx=>{let eye=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,.02),
+  new THREE.MeshBasicMaterial({color:kind=='spider'?0xff2222:0x111111}));
+  eye.position.set(dx,1.75,.29);g.add(eye);});
+ if(kind=='spider'){body.scale.set(1.5,.6,1.5);body.position.y=.45;head.position.y=.55;}
+ g.position.set(x,y,z);scene.add(g);
+ let m={kind,g,pos:g.position,vel:new THREE.Vector3(),hp:d.hp,cd:0,shoot:2};
+ g.traverse(o=>o.userData.mob=m);mobs.push(m);return m;}
+function hurtPlayer(dmg,why){playerHP-=dmg;showMsg('💔 '+why+' -'+dmg+' HP');
+ if(playerHP<=0){playerHP=20;pos.set(.5,10,.5);vel.y=0;showMsg('💀 You died! Respawned');}}
+function mobTick(dt,night){
+ if(night&&!wasNight)showMsg('🌙 Night '+dayNum+'... they are coming 🧟');
+ if(!night&&wasNight){dayNum++;showMsg('☀️ Day '+dayNum+' survived!');playerHP=Math.min(20,playerHP+6);
+  mobs.forEach(m=>scene.remove(m.g));mobs=[];}
+ wasNight=night;
+ spawnT-=dt;
+ if(night&&spawnT<=0&&mobs.length<6+dayNum){spawnT=5;
+  let kinds=Object.keys(MOBDEF),kind=kinds[Math.random()*kinds.length|0];
+  let a=Math.random()*Math.PI*2,bx=Math.round(pos.x+Math.cos(a)*8),bz=Math.round(pos.z+Math.sin(a)*8);
+  let top=-99;world.forEach(m=>{if(m.userData.x==bx&&m.userData.z==bz)top=Math.max(top,m.userData.y);});
+  if(top>-99)makeMob(kind,bx+.5,top+1,bz+.5);}
+ mobs=mobs.filter(m=>{if(m.hp<=0){scene.remove(m.g);
+   let drop=MOBDEF[m.kind].drop;inv[drop]=(inv[drop]||0)+2;drawHot();
+   showMsg('⚔️ Killed '+m.kind+' +2 '+drop);return false;}return true;});
+ mobs.forEach(m=>{let dx=pos.x-m.pos.x,dz=pos.z-m.pos.z,d=Math.hypot(dx,dz);
+  m.g.rotation.y=Math.atan2(dx,dz);m.cd-=dt;
+  if(m.kind=='creeper'&&d<1.6){m.cd-=dt*3;
+   if(m.cd<=-1.2){showMsg('💥 CREEPER BOOM!');
+    for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)
+     setBlock(Math.round(m.pos.x)+x,Math.round(m.pos.y)+y,Math.round(m.pos.z)+z,null);
+    hurtPlayer(8,'Explosion');m.hp=0;saveGame();return;}}
+  if(m.kind=='skeleton'){m.shoot-=dt;
+   if(d<12&&d>3&&m.shoot<=0){m.shoot=2.5;
+    let ar=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.5),new THREE.MeshBasicMaterial({color:0xffffff}));
+    ar.position.copy(m.pos).y+=1.5;scene.add(ar);
+    arrows.push({mesh:ar,vel:new THREE.Vector3(dx/d*10,1.5,dz/d*10)});}}
+  if(d>1.1){let sp=MOBDEF[m.kind].sp*dt,nx=m.pos.x+dx/d*sp,nz=m.pos.z+dz/d*sp;
+   let feetY=Math.floor(m.pos.y);
+   if(world.has(key(Math.floor(nx),feetY,Math.floor(nz)))&&!world.has(key(Math.floor(nx),feetY+1,Math.floor(nz))))m.vel.y=7;
+   m.pos.x=nx;m.pos.z=nz;}
+  else if(m.cd<=0&&m.kind!='creeper'){m.cd=1;hurtPlayer(MOBDEF[m.kind].dmg,m.kind);}
+  m.vel.y-=22*dt;m.pos.y+=m.vel.y*dt;
+  let gy=Math.floor(m.pos.y);
+  if(world.has(key(Math.floor(m.pos.x),gy,Math.floor(m.pos.z)))){m.pos.y=gy+1;m.vel.y=0;}
+  if(m.pos.y<-20)m.hp=0;});
+ arrows=arrows.filter(a=>{a.vel.y-=9*dt;a.mesh.position.addScaledVector(a.vel,dt);
+  a.mesh.lookAt(a.mesh.position.clone().add(a.vel));
+  if(a.mesh.position.distanceTo(cam.position)<.8){hurtPlayer(2,'Arrow 🏹');scene.remove(a.mesh);return false;}
+  if(a.mesh.position.y<-20||solid(a.mesh.position.x,a.mesh.position.y,a.mesh.position.z)){scene.remove(a.mesh);return false;}
+  return true;});
+ document.getElementById('hearts').textContent='❤️'.repeat(Math.ceil(playerHP/2))+'🖤'.repeat(10-Math.ceil(playerHP/2));
+}
 let last=performance.now(),dayT=0;
 function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;
- dayT+=dt;let a=dayT/120*Math.PI*2;sun.position.set(Math.cos(a)*50,Math.sin(a)*50+10,20);
+ dayT+=dt;let a=dayT/180*Math.PI*2;sun.position.set(Math.cos(a)*50,Math.sin(a)*50+10,20);
  let day=Math.max(.25,Math.min(1,Math.sin(a)+.4));scene.background.setHSL(.58,.65,.25+day*.45);sun.intensity=day*1.6;
  if(!window._msgUntil||performance.now()>window._msgUntil)document.getElementById('msg').textContent='☀️ AdvaitMC 3D · '+(Math.sin(a)>0?'Day':'Night')+' · selected: '+HOT[sel]+' x'+(inv[HOT[sel]]||0);
- mineTick(dt);let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x),mv=new THREE.Vector3();
+ mineTick(dt);mobTick(dt,Math.sin(a)<=0);let f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(-f.z,0,f.x),mv=new THREE.Vector3();
  if(keys.KeyW)mv.add(f);if(keys.KeyS)mv.sub(f);if(keys.KeyD)mv.add(r);if(keys.KeyA)mv.sub(r);
  mv.normalize().multiplyScalar(((keys.ShiftLeft||keys.ShiftRight||sprint)?9.5:6)*dt);
  let np=pos.clone();np.x+=mv.x;if(!collide(np))pos.x=np.x;
