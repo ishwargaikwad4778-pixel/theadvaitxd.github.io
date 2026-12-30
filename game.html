@@ -11,6 +11,19 @@ button{font-size:20px;padding:12px 28px;border-radius:12px;border:3px solid #fff
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script></head><body>
 <div id="ui"><h1>⛏️ AdvaitMC 3D</h1><p>WASD · Shift sprint · Space jump · HOLD left click mine · Right click place/open chest · 1-9 hotbar · E inventory · F offhand swap</p><button id="play">▶ PLAY</button></div>
 <div id="cross">+</div>
+<div id="pauseUI" style="display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center">
+ <div style="background:#1c1c28;border:3px solid #7c3aed;border-radius:16px;padding:26px;color:#fff;text-align:center;min-width:280px">
+  <h2 style="margin:0 0 18px">⏸️ Game has been paused</h2>
+  <button id="pauseContinue" style="display:block;width:100%;font-size:17px;padding:12px;margin:8px 0">▶️ Continue Game</button>
+  <button id="pauseControls" style="display:block;width:100%;font-size:17px;padding:12px;margin:8px 0">⌨️ Key Binds &amp; Controls</button>
+  <button id="pauseHome" style="display:block;width:100%;font-size:17px;padding:12px;margin:8px 0">🏠 Back to Website</button>
+  <div id="controlsList" style="display:none;text-align:left;font-size:14px;line-height:1.9;margin-top:12px">
+   <b>WASD</b> move · <b>Shift</b> sprint · <b>Space</b> jump<br>
+   <b>Hold Left Click</b> mine / hit mob<br>
+   <b>Right Click</b> place block / open chest / pour bucket<br>
+   <b>1-9</b> hotbar · <b>E</b> inventory · <b>F</b> offhand swap<br>
+   <b>R</b> respawn on highest block · <b>Esc</b> pause menu</div>
+ </div></div>
 <div id="chestUI" style="display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center">
  <div style="background:#c6c6c6;border:4px solid #555;border-radius:12px;padding:18px;color:#222;max-width:460px;width:92vw;text-align:center">
   <h3 style="margin:0 0 10px">🎁 Starter Chest</h3>
@@ -77,7 +90,7 @@ function setBlock(x,y,z,type,level){let k=key(x,y,z),old=world.get(k);if(old){sc
  if(!type)return;let m=new THREE.Mesh(geo,MATS[type]);m.position.set(x+.5,y+.5,z+.5);m.userData={x,y,z,type,level:level==null?99:level};scene.add(m);world.set(k,m);}
 function heightAt(x,z){return Math.round(3+Math.sin(x*.18)*1.6+Math.cos(z*.15)*1.6+Math.sin((x+z)*.07)*1.2);}
 let saved=null;try{saved=JSON.parse(localStorage.getItem('advaitmc_sky_save')||'null')}catch(e){}
-if(saved&&saved.blocks){saved.blocks.forEach(([x,y,z,t,l])=>setBlock(x,y,z,t,l));}
+if(saved&&saved.blocks){saved.blocks.forEach(([x,y,z,t,l])=>{if((t=='water'||t=='lava')&&(l==null||l>7))return;setBlock(x,y,z,t,l);});}
 else{
 for(let x=-9;x<=9;x++)for(let z=-9;z<=9;z++){let d=Math.hypot(x,z);if(d>9)continue;let h=d<5?6:d<7?5:4;
  for(let y=h-3;y<h;y++)setBlock(x,y,z,y==h-3?'stone':'dirt');
@@ -127,7 +140,16 @@ let dragging=false;
 document.getElementById('ui').onclick=()=>{document.getElementById('ui').style.display='none';
  try{let r=document.body.requestPointerLock({unadjustedMovement:true});if(r&&r.catch)r.catch(()=>document.body.requestPointerLock());}catch(e){try{document.body.requestPointerLock()}catch(_){}}};
 addEventListener('mousedown',e=>{dragging=true});addEventListener('mouseup',()=>dragging=false);
-document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)document.getElementById('ui').style.display='none';});
+let started=false,paused=false;
+document.addEventListener('pointerlockchange',()=>{
+ if(document.pointerLockElement){document.getElementById('ui').style.display='none';started=true;paused=false;
+  document.getElementById('pauseUI').style.display='none';}
+ else if(started&&document.getElementById('invUI').style.display=='none'&&document.getElementById('chestUI').style.display=='none'){
+  paused=true;document.getElementById('pauseUI').style.display='flex';saveGame();}});
+document.getElementById('pauseContinue').onclick=()=>{try{let r=document.body.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+document.getElementById('pauseHome').onclick=()=>{saveGame();location.href='/';};
+document.getElementById('pauseControls').onclick=()=>{let c=document.getElementById('controlsList');
+ c.style.display=c.style.display=='none'?'block':'none';};
 addEventListener('mousemove',e=>{if(!document.pointerLockElement&&!dragging)return;yaw-=e.movementX*.0022;pitch=Math.max(-1.5,Math.min(1.5,pitch-e.movementY*.0022));});
 const ray=new THREE.Raycaster();ray.far=7;
 window.showMsg=t=>{document.getElementById('msg').textContent=t;window._msgUntil=performance.now()+2500;};
@@ -188,7 +210,7 @@ document.getElementById('reset').onclick=()=>{if(confirm('Delete this island and
 addEventListener('keydown',e=>{if(e.code=='KeyR'){let b=[...world.values()].sort((a,b)=>b.userData.y-a.userData.y)[0];
  if(b)pos.set(b.userData.x+.5,b.userData.y+2,b.userData.z+.5);else pos.set(.5,10,.5);vel.y=0;showMsg('↺ Respawned on highest block');}});
 addEventListener('contextmenu',e=>e.preventDefault());
-function solid(x,y,z){return world.has(key(Math.floor(x),Math.floor(y),Math.floor(z)));}
+function solid(x,y,z){let m=world.get(key(Math.floor(x),Math.floor(y),Math.floor(z)));return !!m&&m.userData.type!='water'&&m.userData.type!='lava';}
 function collide(p){for(let dx of[-.3,.3])for(let dz of[-.3,.3])for(let dy of[0,.9,1.7])
  if(solid(p.x+dx,p.y+dy,p.z+dz))return true;return false;}
 /* ===== MOBS ===== */
@@ -217,7 +239,7 @@ function mobTick(dt,night){
   mobs.forEach(m=>scene.remove(m.g));mobs=[];}
  wasNight=night;
  spawnT-=dt;
- if(night&&spawnT<=0&&mobs.length<6+dayNum){spawnT=5;
+ if(night&&spawnT<=0&&mobs.length<Math.min(5,2+dayNum)){spawnT=8;
   let kinds=Object.keys(MOBDEF),kind=kinds[Math.random()*kinds.length|0];
   let a=Math.random()*Math.PI*2,bx=Math.round(pos.x+Math.cos(a)*8),bz=Math.round(pos.z+Math.sin(a)*8);
   let top=-99;world.forEach(m=>{if(m.userData.x==bx&&m.userData.z==bz)top=Math.max(top,m.userData.y);});
@@ -239,12 +261,13 @@ function mobTick(dt,night){
     arrows.push({mesh:ar,vel:new THREE.Vector3(dx/d*10,1.5,dz/d*10)});}}
   if(d>1.1){let sp=MOBDEF[m.kind].sp*dt,nx=m.pos.x+dx/d*sp,nz=m.pos.z+dz/d*sp;
    let feetY=Math.floor(m.pos.y);
-   if(world.has(key(Math.floor(nx),feetY,Math.floor(nz)))&&!world.has(key(Math.floor(nx),feetY+1,Math.floor(nz))))m.vel.y=7;
+   if(solid(nx,feetY,nz)&&!solid(nx,feetY+1,nz))m.vel.y=7;
    m.pos.x=nx;m.pos.z=nz;}
-  else if(m.cd<=0&&m.kind!='creeper'){m.cd=1;hurtPlayer(MOBDEF[m.kind].dmg,m.kind);}
+  else if(m.cd<=0&&m.kind!='creeper'&&Math.abs(pos.y-m.pos.y)<2&&
+   !solid((pos.x+m.pos.x)/2,pos.y+.8,(pos.z+m.pos.z)/2)){m.cd=1;hurtPlayer(MOBDEF[m.kind].dmg,m.kind);}
   m.vel.y-=22*dt;m.pos.y+=m.vel.y*dt;
   let gy=Math.floor(m.pos.y);
-  if(world.has(key(Math.floor(m.pos.x),gy,Math.floor(m.pos.z)))){m.pos.y=gy+1;m.vel.y=0;}
+  if(solid(m.pos.x,gy,m.pos.z)){m.pos.y=gy+1;m.vel.y=0;}
   if(m.pos.y<-20)m.hp=0;});
  arrows=arrows.filter(a=>{a.vel.y-=9*dt;a.mesh.position.addScaledVector(a.vel,dt);
   a.mesh.lookAt(a.mesh.position.clone().add(a.vel));
@@ -256,7 +279,7 @@ function mobTick(dt,night){
 let fluidT=0;
 function fluidTick(dt){fluidT-=dt;
  let feet=world.get(key(Math.floor(pos.x),Math.floor(pos.y),Math.floor(pos.z)));
- if(feet&&feet.userData.type=='lava'){hurtPlayer(2,'🔥 Lava');vel.y=8;}
+ if(feet&&feet.userData.type=='lava'&&(!window._lavaCd||performance.now()>window._lavaCd)){window._lavaCd=performance.now()+700;hurtPlayer(2,'🔥 Lava');}
  if(fluidT>0)return;fluidT=.45;
  let add=[],conv=[],decay=[];
  world.forEach(m=>{let {x,y,z,type,level}=m.userData;if(type!='water'&&type!='lava')return;
@@ -270,13 +293,19 @@ function fluidTick(dt){fluidT-=dt;
    if(t&&(t.userData.type=='water'||t.userData.type=='lava')&&t.userData.type!=type)conv.push([nx,ny,nz]);
    else if(!t&&level<max&&(d[1]<0||world.has(key(x,y-1,z))))
     add.push([nx,ny,nz,type,d[1]<0?level:level+1]);});});
+ // fire: lava burns leaves/log/plank next to it
+ world.forEach(m=>{let {x,y,z,type}=m.userData;if(type!='lava')return;
+  [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(d=>{
+   let t=world.get(key(x+d[0],y+d[1],z+d[2]));
+   if(t&&['leaves','log','plank'].includes(t.userData.type)&&Math.random()<.25){
+    setBlock(x+d[0],y+d[1],z+d[2],null);showMsg('🔥 Tree is burning!');}});});
  decay.slice(0,60).forEach(c=>setBlock(c[0],c[1],c[2],null));
  conv.forEach(c=>setBlock(c[0],c[1],c[2],'stone'));
  if(conv.length)showMsg('🪨 Water + Lava = STONE!');
  add.slice(0,40).forEach(a=>{if(!world.has(key(a[0],a[1],a[2])))setBlock(a[0],a[1],a[2],a[3],a[4]);});
  if(add.length||conv.length||decay.length)saveGame();}
 let last=performance.now(),dayT=0;
-function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;
+function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/1000);last=now;if(paused){ren.render(scene,cam);return;}
  dayT+=dt;let a=dayT/180*Math.PI*2;sun.position.set(Math.cos(a)*50,Math.sin(a)*50+10,20);
  let day=Math.max(.25,Math.min(1,Math.sin(a)+.4));scene.background.setHSL(.58,.65,.25+day*.45);sun.intensity=day*1.6;
  if(!window._msgUntil||performance.now()>window._msgUntil)document.getElementById('msg').textContent='☀️ AdvaitMC 3D · '+(Math.sin(a)>0?'Day':'Night')+' · selected: '+HOT[sel]+' x'+(inv[HOT[sel]]||0);
