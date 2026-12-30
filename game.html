@@ -16,6 +16,7 @@ button{font-size:20px;padding:12px 28px;border-radius:12px;border:3px solid #fff
   <h2 style="margin:0 0 18px">⏸️ Game has been paused</h2>
   <button id="pauseContinue" style="display:block;width:100%;font-size:17px;padding:12px;margin:8px 0">▶️ Continue Game</button>
   <button id="pauseControls" style="display:block;width:100%;font-size:17px;padding:12px;margin:8px 0">⌨️ Key Binds &amp; Controls</button>
+  <button id="pauseNew" style="display:block;width:100%;font-size:17px;padding:12px;margin:8px 0">↺ New Island</button>
   <button id="pauseHome" style="display:block;width:100%;font-size:17px;padding:12px;margin:8px 0">🏠 Back to Website</button>
   <div id="controlsList" style="display:none;text-align:left;font-size:14px;line-height:1.9;margin-top:12px">
    <b>WASD</b> move · <b>Shift</b> sprint · <b>Space</b> jump<br>
@@ -37,7 +38,7 @@ button{font-size:20px;padding:12px 28px;border-radius:12px;border:3px solid #fff
   <p style="margin:0 0 12px;font-size:13px">Click an item → it goes into your <b>selected hotbar slot</b> (highlighted below). E / ✕ to close.</p>
   <div id="invGrid" style="display:grid;grid-template-columns:repeat(auto-fill,72px);gap:8px"></div>
   <button id="invClose" style="margin-top:14px;font-size:15px;padding:8px 20px">✕ Close (E)</button>
- </div></div><button id="reset" style="position:fixed;top:10px;right:10px;z-index:6;font-size:13px;padding:8px 12px">↺ New Island</button><div id="msg"></div><div id="hearts" style="position:fixed;bottom:78px;left:50%;transform:translateX(-50%);font-size:20px;z-index:4;text-shadow:0 2px 3px #000"></div><div id="hot"></div>
+ </div></div><div id="msg"></div><div id="hearts" style="position:fixed;bottom:78px;left:50%;transform:translateX(-50%);font-size:20px;z-index:4;text-shadow:0 2px 3px #000"></div><div id="hot"></div>
 <script>
 window.addEventListener('error',e=>{let m=document.getElementById('msg');if(m)m.textContent='⚠️ '+e.message;});
 document.getElementById('ui').addEventListener('click',()=>{
@@ -147,6 +148,7 @@ document.addEventListener('pointerlockchange',()=>{
  else if(started&&document.getElementById('invUI').style.display=='none'&&document.getElementById('chestUI').style.display=='none'){
   paused=true;document.getElementById('pauseUI').style.display='flex';saveGame();}});
 document.getElementById('pauseContinue').onclick=()=>{try{let r=document.body.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(e){}};
+document.getElementById('pauseNew').onclick=()=>{if(confirm('Delete this island and start fresh?')){localStorage.removeItem('advaitmc_sky_save');location.reload();}};
 document.getElementById('pauseHome').onclick=()=>{saveGame();location.href='/';};
 document.getElementById('pauseControls').onclick=()=>{let c=document.getElementById('controlsList');
  c.style.display=c.style.display=='none'?'block':'none';};
@@ -206,7 +208,6 @@ function saveGame(){let data={blocks:[...world.values()].map(m=>[m.userData.x,m.
   if(u&&u.user)c.auth.updateUser({data:{sky_save:JSON.stringify(data).slice(0,9000)}});});}catch(e){}}
 setInterval(saveGame,10000);
 if(saved?.pos)pos.set(saved.pos[0],saved.pos[1]+1,saved.pos[2]);
-document.getElementById('reset').onclick=()=>{if(confirm('Delete this island and start fresh?')){localStorage.removeItem('advaitmc_sky_save');location.reload();}};
 addEventListener('keydown',e=>{if(e.code=='KeyR'){let b=[...world.values()].sort((a,b)=>b.userData.y-a.userData.y)[0];
  if(b)pos.set(b.userData.x+.5,b.userData.y+2,b.userData.z+.5);else pos.set(.5,10,.5);vel.y=0;showMsg('↺ Respawned on highest block');}});
 addEventListener('contextmenu',e=>e.preventDefault());
