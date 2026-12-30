@@ -11,6 +11,13 @@ button{font-size:20px;padding:12px 28px;border-radius:12px;border:3px solid #fff
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script></head><body>
 <div id="ui"><h1>⛏️ AdvaitMC 3D</h1><p>WASD · Shift sprint · Space jump · HOLD left click mine · Right click place/open chest · 1-9 hotbar · E inventory · F offhand swap</p><button id="play">▶ PLAY</button></div>
 <div id="cross">+</div>
+<div id="chestUI" style="display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center">
+ <div style="background:#c6c6c6;border:4px solid #555;border-radius:12px;padding:18px;color:#222;max-width:460px;width:92vw;text-align:center">
+  <h3 style="margin:0 0 10px">🎁 Starter Chest</h3>
+  <div id="chestItems" style="font-size:17px;line-height:1.9"></div>
+  <button id="chestTake" style="margin-top:12px;font-size:16px;padding:9px 22px">🎒 Take All</button>
+  <button id="chestClose" style="margin-top:12px;font-size:16px;padding:9px 22px">✕ Close</button>
+ </div></div>
 <div id="invUI" style="display:none;position:fixed;inset:0;background:#000a;z-index:8;align-items:center;justify-content:center">
  <div style="background:#c6c6c6;border:4px solid #555;border-radius:12px;padding:18px;color:#222;max-width:520px;width:92vw">
   <h3 style="margin:0 0 4px">🎒 Inventory</h3>
@@ -45,7 +52,15 @@ const TEX={
  sand:tex(g=>noise(g,['#e3d59b','#d9c98c','#eee0aa'])),
  glass:tex(g=>{g.fillStyle='#cfeef5';g.fillRect(0,0,64,64);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(2,2,60,60);g.beginPath();g.moveTo(10,54);g.lineTo(34,10);g.stroke();}),
  brick:tex(g=>{g.fillStyle='#9a4a3a';g.fillRect(0,0,64,64);g.fillStyle='#c9b8a8';[0,16,32,48].forEach(y=>g.fillRect(0,y,64,3));[16,48].forEach(x=>g.fillRect(x,0,3,16));[0,32].forEach(x=>g.fillRect(x,16,3,16));[16,48].forEach(x=>g.fillRect(x,32,3,16));}),
- chest:tex(g=>{noise(g,['#a9742f','#96631f','#b9853a']);g.fillStyle='#5d3f14';g.fillRect(0,24,64,6);g.fillStyle='#d9d9d9';g.fillRect(27,22,10,14);}),
+ chest:tex(g=>{noise(g,['#b07a35','#9c6828','#c08a42']);
+   g.fillStyle='#4a2f0e';g.fillRect(0,0,64,5);g.fillRect(0,59,64,5);g.fillRect(0,0,5,64);g.fillRect(59,0,5,64);
+   g.fillRect(0,21,64,5);
+   g.fillStyle='#8a8a8a';g.fillRect(26,18,12,16);g.fillStyle='#c9c9c9';g.fillRect(28,20,8,12);
+   g.fillStyle='#333';g.fillRect(30,26,4,5);}),
+ chestSide:tex(g=>{noise(g,['#a9742f','#96631f','#b9853a']);
+   g.fillStyle='#4a2f0e';g.fillRect(0,0,64,5);g.fillRect(0,59,64,5);g.fillRect(0,0,5,64);g.fillRect(59,0,5,64);g.fillRect(0,21,64,5);}),
+ chestTop:tex(g=>{noise(g,['#b9853a','#a9742f','#c99a52']);
+   g.fillStyle='#4a2f0e';g.fillRect(0,0,64,5);g.fillRect(0,59,64,5);g.fillRect(0,0,5,64);g.fillRect(59,0,5,64);}),
  diamond:tex(g=>{noise(g,['#7d7d7d','#6f6f6f','#8a8a8a']);g.fillStyle='#5ff2e0';[[12,12],[40,24],[24,44],[48,48]].forEach(([x,y])=>g.fillRect(x,y,9,9));}),
 };
 TEX.grassSide=tex(g=>{noise(g,['#8a5a33','#79502c','#96653a']);g.fillStyle='#5fae3f';g.fillRect(0,0,64,16);
@@ -54,7 +69,7 @@ function mat(t){return new THREE.MeshLambertMaterial({map:t});}
 const MATS={
  grass:[mat(TEX.grassSide),mat(TEX.grassSide),mat(TEX.grassTop),mat(TEX.dirt),mat(TEX.grassSide),mat(TEX.grassSide)],
  dirt:mat(TEX.dirt),stone:mat(TEX.stone),log:mat(TEX.log),leaves:mat(TEX.leaves),
- plank:mat(TEX.plank),sand:mat(TEX.sand),glass:mat(TEX.glass),brick:mat(TEX.brick),diamond:mat(TEX.diamond),chest:mat(TEX.chest)};
+ plank:mat(TEX.plank),sand:mat(TEX.sand),glass:mat(TEX.glass),brick:mat(TEX.brick),diamond:mat(TEX.diamond),chest:[mat(TEX.chestSide),mat(TEX.chestSide),mat(TEX.chestTop),mat(TEX.chestSide),mat(TEX.chest),mat(TEX.chestSide)]};
 const geo=new THREE.BoxGeometry(1,1,1),world=new Map(),key=(x,y,z)=>x+','+y+','+z;
 function setBlock(x,y,z,type){let k=key(x,y,z),old=world.get(k);if(old){scene.remove(old);world.delete(k);}
  if(!type)return;let m=new THREE.Mesh(geo,MATS[type]);m.position.set(x+.5,y+.5,z+.5);m.userData={x,y,z,type};scene.add(m);world.set(k,m);}
@@ -115,17 +130,28 @@ const ray=new THREE.Raycaster();ray.far=7;
 window.showMsg=t=>{document.getElementById('msg').textContent=t;window._msgUntil=performance.now()+2500;};
 const HP={leaves:.2,grass:.6,dirt:.6,sand:.6,plank:1.2,log:1.5,glass:.3,stone:2.5,brick:3,diamond:4,chest:1.5};
 let mining=null,mineT=0,mouseDown=false;
+function openChest(){let ui=document.getElementById('chestUI');ui.style.display='flex';
+ document.exitPointerLock&&document.exitPointerLock();
+ document.getElementById('chestItems').innerHTML=chestOpened
+  ?'🕸️ Empty... you already looted it 😎'
+  :'🪣💧 Water Bucket x1<br>🪣🔥 Lava Bucket x1<br>🟫 Dirt x10<br>🏖️ Sand x2';
+ document.getElementById('chestTake').style.display=chestOpened?'none':'inline-block';}
+function closeChest(){document.getElementById('chestUI').style.display='none';
+ try{let r=document.body.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+document.getElementById('chestClose').onclick=closeChest;
+document.getElementById('chestTake').onclick=()=>{if(chestOpened)return;
+ chestOpened=true;inv.waterBucket=(inv.waterBucket||0)+1;inv.lavaBucket=(inv.lavaBucket||0)+1;
+ inv.dirt+=10;inv.sand+=2;drawHot();saveGame();closeChest();
+ showMsg('🎁 Looted! Check E inventory for buckets 🪣');};
 function targetBlock(){ray.setFromCamera({x:0,y:0},cam);return ray.intersectObjects([...world.values()])[0];}
-addEventListener('mousedown',e=>{if(document.getElementById('ui').style.display!='none')return;if(document.getElementById('invUI').style.display!='none')return;
+addEventListener('mousedown',e=>{if(document.getElementById('ui').style.display!='none')return;if(document.getElementById('invUI').style.display!='none')return;if(document.getElementById('chestUI').style.display!='none')return;
  ray.setFromCamera({x:0,y:0},cam);
  let mh=ray.intersectObjects(mobs.map(m=>m.g),true)[0];
  if(e.button==0&&mh&&mh.distance<4){let m=mh.object.userData.mob;m.hp-=3;
   m.pos.x+=(m.pos.x-pos.x)*.25;m.pos.z+=(m.pos.z-pos.z)*.25;m.vel.y=4;
   showMsg('⚔️ Hit '+m.kind+' HP '+Math.max(0,m.hp));return;}
  let hit=targetBlock();if(!hit)return;let {x,y,z,type}=hit.object.userData;
- if(e.button==2){if(type=='chest'){if(!chestOpened){chestOpened=true;inv.waterBucket++;inv.lavaBucket++;inv.dirt+=10;inv.sand+=2;drawHot();
-   document.getElementById('msg').textContent='🎁 Chest: 🪣💧 water + 🪣🔥 lava + 10 dirt + 2 sand!';saveGame();}
-  else document.getElementById('msg').textContent='Chest empty';return;}
+ if(e.button==2){if(type=='chest'){openChest();return;}
   if((inv[HOT[sel]]||0)<=0){let alt=HOT.findIndex(h=>(inv[h]||0)>0);if(alt>=0){select(alt);showMsg('Switched to '+HOT[sel]);}else{showMsg('⚠️ No blocks at all!');return;}}
   let n=hit.face.normal;inv[HOT[sel]]--;setBlock(x+n.x,y+n.y,z+n.z,HOT[sel]);drawHot();saveGame();}
  if(e.button==0){mouseDown=true;mining=key(x,y,z);mineT=0;}});
